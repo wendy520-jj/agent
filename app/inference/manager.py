@@ -55,10 +55,17 @@ class InferenceError(Exception):
         self.request_id: str | None = None
 
 
+class Citation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source_id: str = Field(min_length=1, max_length=200)
+    quote: str = Field(min_length=1, max_length=1000)
+
+
 class ModelSummary(BaseModel):
     model_config = ConfigDict(extra="forbid")
     observations: list[str] = Field(max_length=10)
     missing_evidence: list[str] = Field(max_length=10)
+    citations: list[Citation] = Field(default_factory=list, max_length=10)
 
 
 class Usage(BaseModel):

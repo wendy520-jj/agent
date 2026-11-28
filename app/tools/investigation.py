@@ -8,6 +8,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 
 from app.persistence.database import get_connection
 from app.tools.registry import ToolRegistry, ToolSpec
+from app.rag.retrieval import RunbookRetriever
 
 
 READ_TOOLS = frozenset({"query_metrics", "search_runbooks"})
@@ -36,15 +37,17 @@ class RunbookQuery(BaseModel):
 
 
 async def empty_search(query: RunbookQuery) -> list[dict[str, object]]:
-    """A6 supplies retrieval through the same boundary; no fabricated evidence."""
+    """Explicit empty retrieval for fallback/testing; no fabricated evidence."""
     return []
 
 
 def create_registry(
     database_path: Path,
-    search: Callable[[RunbookQuery], Awaitable[list[dict[str, object]]]] = empty_search,
+    search: Callable[[RunbookQuery], Awaitable[list[dict[str, object]]]] | None = None,
 ) -> ToolRegistry:
     registry = ToolRegistry()
+    if search is None:
+        search = RunbookRetriever.from_directory().search_tool
 
     async def query_metrics(args: MetricQuery) -> list[dict[str, object]]:
         def read():

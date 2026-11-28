@@ -19,7 +19,7 @@ from app.worker import Worker
 
 def response(text=None, usage=True, reason="stop"):
     payload = {"choices": [{"message": {"content": text if text is not None else json.dumps({
-        "observations": ["Error rate elevated"], "missing_evidence": ["No runbook evidence"]
+        "observations": ["Error rate elevated"], "missing_evidence": ["No downstream trace evidence"]
     })}, "finish_reason": reason}]}
     if usage:
         payload["usage"] = {"prompt_tokens": 200, "completion_tokens": 100}
@@ -231,7 +231,8 @@ def test_worker_model_summary_is_saved_and_finishes_within_lease(tmp_path):
     assert result["result"]["kind"] == "model_evidence_summary"
     assert result["result"]["model_call"]["task_id"] == task["id"]
     assert result["result"]["model_call"]["input_tokens"] == 200
-    assert result["result"]["tool_calls"][1]["status"] == "empty"
+    assert result["result"]["tool_calls"][1]["status"] == "success"
+    assert result["result"]["citation_checks"] == []
 
 
 def test_worker_model_timeout_does_not_multiply_retries(tmp_path):

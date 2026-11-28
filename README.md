@@ -37,7 +37,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 
 ## 当前进度与文件说明
 
-当前完成阶段1基础后端、阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker，以及 A5 只读工具框架和 Inference Manager。默认 Worker 仍收集只读证据，可显式选择模型摘要模式。A6 真实手册检索、A7 LangGraph 动态调查将在后续阶段接入。
+当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。默认 Worker 仍收集只读证据，可显式选择模型摘要模式。A7 LangGraph 动态调查将在后续阶段接入。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -49,7 +49,11 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 | `app/tasks/service.py` | 任务入队、原子领取、租约、结果提交、取消和步骤查询。 |
 | `app/worker.py` | 独立单机 Worker 入口，收集只读证据并推进任务状态。 |
 | `app/tools/registry.py` | 工具白名单、参数与输出校验、service 权限范围、超时、统一结果和调用日志。 |
-| `app/tools/investigation.py` | 指标时间窗查询和手册检索接口；检索实现将在 A6 提供。 |
+| `app/tools/investigation.py` | 指标时间窗查询和真实手册检索工具，支持显式注入检索实现。 |
+| `app/rag/retrieval.py` | 中文双字分词、段落加载、BM25 排序、service 过滤、来源定位与引用校验。 |
+| `app/rag/runbooks/*.md` | 两份自编模拟业务手册，包含7个稳定编号的排查段落。 |
+| `app/rag/evaluate.py`、`evaluation_cases.json` | 固定12条人工标注查询和可复跑的检索评估入口。 |
+| `reports/a6-retrieval.json`、`.md` | 实际逐查询检索结果、得分、指标分母和语料/用例哈希。 |
 | `app/inference/manager.py` | 模型配置、单 Provider、调用总预算、并发限制、有限重试、输出检查、Token/延迟/成本记录。 |
 | `app/api/infrastructure.py` | 工具执行和模型摘要 API，使用服务端创建的工具权限上下文。 |
 | `app/persistence/database.py` | SQLite 连接、事务和增量建表脚本，已有事件、检测状态、最近证据及预留任务表。 |
@@ -59,6 +63,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 | `tests/test_incidents.py` | 事件生命周期、回放去重、跨实例恢复、并发、数据库约束、旧库升级和故障回滚测试。 |
 | `tests/test_tasks.py` | 任务/事件事务、任务去重、Worker、竞争领取、重试上限、取消、子进程中断恢复、API 和旧任务表升级。 |
 | `tests/test_tools.py`、`tests/test_inference.py` | 工具权限/错误分类、模型接口 HTTP Mock、并发/超时/取消、Token/费用和 Worker 租约回归测试。 |
+| `tests/test_retrieval.py` | 分词、BM25手算、service过滤、来源行号、引用错误、语料版本和API/Worker集成测试。 |
 | `pyproject.toml` | 项目元数据、Python 版本、运行/测试依赖、pytest 和打包配置。 |
 | `.gitignore` | 排除虚拟环境、缓存、环境变量文件和运行数据库。 |
 | `README.md` | 项目状态、启动命令、接口和文件说明。 |
@@ -72,6 +77,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A4 快照为 `versions/003-stage2-a4/`，包含任务服务、独立 Worker、检测 API 和任务查询 API。
 - A4 测试补强快照为 `versions/004-stage2-a4-test-fix/`，补充执行成功与结果断言。
 - A5 快照为 `versions/005-stage2-a5/`，包含工具框架、模型调用管理及限时摘要模式。
+- A6 快照为 `versions/006-stage2-a6/`，包含手册、检索器、引用校验及实际评估报告。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -202,7 +208,7 @@ SELECT incident_id, COUNT(*) FROM tasks GROUP BY incident_id HAVING COUNT(*) > 1
 | 工具 | 参数 | 返回 |
 | --- | --- | --- |
 | `query_metrics` | service、metric、带时区的 start/end、limit（1～500） | 时间窗内采样，包含可追踪的数据库 ID，排除 scenario_id。 |
-| `search_runbooks` | service、query、top_k（1～5） | 通过注入的异步检索函数返回带来源的段落；默认返回 empty，A6 再接入真实手册。 |
+| `search_runbooks` | service、query、top_k（1～5） | 默认检索本地运维手册，返回带来源的段落；无匹配返回 empty，仍支持显式注入检索函数。 |
 
 工具参数禁止额外字段和反转时间窗。查询使用参数化 SQL、`query_only` 连接设置，时间边界转 UTC；当前指标采集使用 UTC ISO 字符串。旧库若混用其他时间格式，需先规范化再依赖 SQL 字符串时间比较。
 
@@ -226,7 +232,7 @@ Token 以 Provider 返回的 usage 为准，缺失时记 null，不用字符数�
 
 支持环境变量 `AIOPS_LLM_ENDPOINT`、`MODEL`、`API_KEY`、`ATTEMPT_TIMEOUT`、`TOTAL_TIMEOUT`、`RETRIES`、`CONCURRENCY`、`BACKOFF`、`INPUT_USD_PER_MILLION`、`OUTPUT_USD_PER_MILLION`，每个变量都必须带 `AIOPS_LLM_` 前缀。使用当前进程环境，不自动读取 .env。密钥单独存储，URL 禁止嵌入凭据或 query 参数。不跟随重定向，不自动使用系统代理。
 
-`POST /api/v1/inference/summary` 接收 prompt 和可选 max_tokens（1～1024），要求模型返回 `observations` 和 `missing_evidence` 两个字符串列表。成功返回内容、校验后的 JSON 和调用记录；失败返回脱敏错误码和 request_id。该接口也会访问配置的服务，启动真实/收费服务前需确认配置和预算。
+`POST /api/v1/inference/summary` 接收 prompt 和可选 max_tokens（1～1024），要求模型返回 `observations` 和 `missing_evidence` 两个字符串列表，可选 `citations` 列表含 source_id/quote。成功返回内容、校验后的 JSON 和调用记录；失败返回脱敏错误码和 request_id。该接口也会访问配置的服务，启动真实/收费服务前需确认配置和预算。该通用接口只做 schema 校验；与实际检索结果关联的引用校验在 Worker 流程中执行。
 
 当模型服务已由用户准备好时，可显式运行摘要模式：
 
@@ -234,7 +240,7 @@ Token 以 Provider 返回的 usage 为准，缺失时记 null，不用字符数�
 .\.venv\Scripts\python.exe -m app.worker --model-summary --once
 ```
 
-摘要模式通过相同工具接口获取证据，再调用统一模型管理器，保存 `kind=model_evidence_summary`。它按固定步骤汇总观测和缺失证据，尚未动态选择工具；A7 会替换为 LangGraph 调查。当前手册工具默认 empty，模型不能据此虚构手册来源。
+摘要模式通过相同工具接口获取证据，再调用统一模型管理器，保存 `kind=model_evidence_summary`。它按固定步骤汇总观测和缺失证据，尚未动态选择工具；A7 会替换为 LangGraph 调查。A6 已接入真实本地手册，生成的引用会校验实际检索结果与原文。
 
 ### 超时和租约验收
 
@@ -247,3 +253,40 @@ Token 以 Provider 返回的 usage 为准，缺失时记 null，不用字符数�
 A5 没有数据库 schema 变更；回退代码可以使用 `versions/004-stage2-a4-test-fix/`。已有数据库备份和恢复说明仍适用。httpx 已在开发环境中安装，本次仅将其声明移到运行依赖，没有安装或升级依赖。
 
 2026-11-28 A5 全量测试结果：100项通过，1条现有 Starlette/httpx 弃用警告。模型 Token 数和费用计算用测试夹具验证，不能作为真实模型的性能或业务效果数据。
+
+## A6 本地手册检索与引用
+
+知识库由两份自编、明确标注为模拟业务的 Markdown 手册组成，内容覆盖数据库连接压力、疑似下游超时、证据不足及审批/恢复边界。每个 `##` 标题含稳定编号，例如 `## checks 数据库连接池的检查顺序`，切分后得到 `orders-database#checks`。文件名和编号构成来源 ID，新增段落不会改变其他段落 ID；重命名属于来源变更。
+
+段落记录 service、revision、标题、正文、相对来源文件、起止行号及正文 SHA-256。完整语料还计算一个 corpus_sha256，随检索和 Worker 结果保存。修改正文需同步增加 revision 并重跑评估。API 的默认检索器在应用启动时加载，修改手册后需重启加载；Worker 每次摘要读取一份当前语料快照。缺少目录或格式错误会明确失败，空目录则检索为空。
+
+### 分词与 BM25
+
+先 NFKC 规范化并转小写，中文连续文本切成相邻双字，如“数据库”产生“数据”“据库”；单个汉字独立出现时保留单字。英文、数字和下划线组成完整词，如 `db_connections`。标点切开连续文本，不下载词典或模型。这个方法便于复现，但缺少词义和同义词能力，不能理解所有中文改写。
+
+BM25 在先过滤 service 后的候选段落中计算，标题和正文一起索引。参数 k1=1.2、b=0.75，IDF 使用 `log(1+(N-df+0.5)/(df+0.5))`，采用常见的词频饱和与长度归一化公式。参数与 IDF 参考 [Apache Lucene 官方 BM25 文档](https://lucene.apache.org/core/9_9_1/core/org/apache/lucene/search/similarities/BM25Similarity.html)，实现为项目内的小型 Python 版本，没有复制 Lucene 源码或引入搜索服务。
+
+查询词去重，返回正分段落的 Top-K，分数相同按 source_id 排序。得分表示相关性排序，不能解读为根因概率或可信度。整个语料只有7段，当前实现直接扫描即可；更大规模再评估索引方案。
+
+### 引用与来源定位
+
+`search_runbooks` 返回正文和来源元数据。可用 `GET /api/v1/services/orders/runbooks/orders-database%23checks` 定位对应段落；URL 中 `#` 必须编码成 `%23`。源文件路径相对于 `app/rag/`，可按 start_line/end_line 核对原文。服务不匹配或未知来源返回404。
+
+模型摘要可以返回 `citations: [{"source_id": "...", "quote": "原文片段"}]`。Worker 校验引用来源属于当前 service、实际出现在本次检索结果中、正文哈希和修订版本一致，且引文是原段落的精确子串。检查失败时任务记录 `invalid_citation`，不保存为成功摘要。
+
+这些检查验证引用出处，不判断段落是否在语义上支持某条根因结论。正确引文也可能被用于错误结论，该问题留给 A7 结果检查及 A11 诊断评估。空 citations 列表保持兼容，不能将它计算成“引用正确率100%”；真实模型引用正确率目前待验证。
+
+### 复跑评估
+
+```powershell
+.\.venv\Scripts\python.exe -B -m app.rag.evaluate --output reports/a6-retrieval.json
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+```
+
+评估入口不调用模型、不读写数据库。固定12条人工标注查询，其中10条有相关段落，2条预期为空。JSON 保存用例和语料哈希、预期来源、实际 Top-3、分数和失败原因；Markdown 给出逐查询表。正例 Top-3 命中率、平均 Recall@3 和负例空结果正确数分别统计。
+
+实际结果为 Top-3 命中10/10，平均 Recall@3=1.0000，Top-1命中9/10，空结果正确2/2。q01 的预期段落排第二，报告保留实际顺序。当前每条正例只标了一个目标段落，因此此用例集上的命中率与平均 Recall@3 数值相同。该小样本由同一项目作者编写和标注，未证明通用检索效果，也未测量真实模型生成质量。
+
+自动化测试另含一个故意无关键词重合的漏召回用例，以及伪造引用、引用未检索段落、跨service、正文/版本变更等反例。Worker 集成测试使用真实检索结果和受控模型 Mock，分别验证有效引文成功、伪造引文失败。
+
+2026-11-28 A6 全量回归：114项通过，1条现有测试依赖弃用警告。本轮没有数据库结构变更、依赖安装、模型下载或真实模型调用。回退代码可使用 A5 提交或 `versions/005-stage2-a5/`；既有数据库恢复方法仍适用。

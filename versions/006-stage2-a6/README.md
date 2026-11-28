@@ -1,0 +1,292 @@
+# AI SRE Agent
+
+A local, simulated enterprise operations agent prototype. It does not connect to or modify real infrastructure.
+
+## Stage 1: run locally
+
+```powershell
+cd aiops-agent
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m uvicorn app.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` for the API explorer.
+
+Stage 1 exposes:
+
+- `GET /health` — checks application access to SQLite.
+- `GET /api/v1/metrics/simulated?service=orders` — generates and persists normal synthetic metrics.
+- `GET /api/v1/metrics/simulated?service=orders&scenario_id=orders_error_rate` — simulate order errors.
+- `GET /api/v1/metrics/simulated?service=orders&scenario_id=database_connections` — simulate high DB connections.
+- `GET /api/v1/metrics/simulated?service=orders&scenario_id=downstream_timeout` — simulate a downstream timeout.
+- `GET /api/v1/metrics?service=orders&limit=50` — reads recent persisted samples.
+
+The `scenario_id` query only controls synthetic input data. It does not create an incident or run detection; those belong to a later stage.
+
+The SQLite database is created at `data/aiops.sqlite3`. Metrics are synthetic; no host metrics are collected.
+
+## Verify
+
+```powershell
+python -m pytest -q
+```
+
+Later stages will add incident detection, Agent investigation, retrieval, approvals, and recovery verification.
+
+## 当前进度与文件说明
+
+当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。默认 Worker 仍收集只读证据，可显式选择模型摘要模式。A7 LangGraph 动态调查将在后续阶段接入。
+
+| 文件 | 用途 |
+| --- | --- |
+| `app/main.py` | FastAPI 工厂、启动时初始化数据库，以及健康检查、生成模拟指标、查询指标三个接口。 |
+| `app/core/config.py` | 项目路径、数据目录和默认 SQLite 路径。 |
+| `app/monitor/simulator.py` | `MetricSample` 数据结构和五类模拟指标，支持三个故障场景。 |
+| `app/monitor/detector.py` | 检测规则、状态、结果和 `evaluate_sample()`；连续两次异常或恢复才转换状态，忽略重复或旧时间戳。 |
+| `app/monitor/incidents.py` | `IncidentService.process_sample()` 在一个事务中保存检测进度、创建/更新/恢复事件；`list_incidents()` 查询事件和最近证据。 |
+| `app/tasks/service.py` | 任务入队、原子领取、租约、结果提交、取消和步骤查询。 |
+| `app/worker.py` | 独立单机 Worker 入口，收集只读证据并推进任务状态。 |
+| `app/tools/registry.py` | 工具白名单、参数与输出校验、service 权限范围、超时、统一结果和调用日志。 |
+| `app/tools/investigation.py` | 指标时间窗查询和真实手册检索工具，支持显式注入检索实现。 |
+| `app/rag/retrieval.py` | 中文双字分词、段落加载、BM25 排序、service 过滤、来源定位与引用校验。 |
+| `app/rag/runbooks/*.md` | 两份自编模拟业务手册，包含7个稳定编号的排查段落。 |
+| `app/rag/evaluate.py`、`evaluation_cases.json` | 固定12条人工标注查询和可复跑的检索评估入口。 |
+| `reports/a6-retrieval.json`、`.md` | 实际逐查询检索结果、得分、指标分母和语料/用例哈希。 |
+| `app/inference/manager.py` | 模型配置、单 Provider、调用总预算、并发限制、有限重试、输出检查、Token/延迟/成本记录。 |
+| `app/api/infrastructure.py` | 工具执行和模型摘要 API，使用服务端创建的工具权限上下文。 |
+| `app/persistence/database.py` | SQLite 连接、事务和增量建表脚本，已有事件、检测状态、最近证据及预留任务表。 |
+| `app/**/__init__.py` | Python 包标识及简短模块说明。 |
+| `tests/test_stage1.py` | 三项阶段1 API、参数校验和临时 SQLite 持久化测试。 |
+| `tests/test_detector.py` | 26 项参数化检测用例，覆盖阈值、连续计数、恢复、分组、重复、乱序和固定种子回放。 |
+| `tests/test_incidents.py` | 事件生命周期、回放去重、跨实例恢复、并发、数据库约束、旧库升级和故障回滚测试。 |
+| `tests/test_tasks.py` | 任务/事件事务、任务去重、Worker、竞争领取、重试上限、取消、子进程中断恢复、API 和旧任务表升级。 |
+| `tests/test_tools.py`、`tests/test_inference.py` | 工具权限/错误分类、模型接口 HTTP Mock、并发/超时/取消、Token/费用和 Worker 租约回归测试。 |
+| `tests/test_retrieval.py` | 分词、BM25手算、service过滤、来源行号、引用错误、语料版本和API/Worker集成测试。 |
+| `pyproject.toml` | 项目元数据、Python 版本、运行/测试依赖、pytest 和打包配置。 |
+| `.gitignore` | 排除虚拟环境、缓存、环境变量文件和运行数据库。 |
+| `README.md` | 项目状态、启动命令、接口和文件说明。 |
+
+## 版本目录约定
+
+项目根目录保存当前开发代码。每次完成一个可验收迭代，新增一个 `versions/序号-阶段任务/` 目录，保留当时的源码、测试、README、`pyproject.toml` 和 `.gitignore`。
+
+- 首份快照为 `versions/001-stage2-a2/`，对应阶段1加 A2 检测器的当前状态。
+- A3 快照为 `versions/002-stage2-a3/`，包含事件持久化和新增数据库测试。
+- A4 快照为 `versions/003-stage2-a4/`，包含任务服务、独立 Worker、检测 API 和任务查询 API。
+- A4 测试补强快照为 `versions/004-stage2-a4-test-fix/`，补充执行成功与结果断言。
+- A5 快照为 `versions/005-stage2-a5/`，包含工具框架、模型调用管理及限时摘要模式。
+- A6 快照为 `versions/006-stage2-a6/`，包含手册、检索器、引用校验及实际评估报告。
+- 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
+- 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
+- 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
+
+A2 验证结果为 29 项测试通过。2026-11-28 的 A3 全量回归为 44 项通过，另有一条现有 Starlette/httpx 弃用警告。
+
+## A3 事件服务与状态语义
+
+先调用 `initialize_database(path)`，再用 `IncidentService(path).process_sample(sample)` 逐条处理同组按时间递增的 `MetricSample`。采集数据与检测是两个步骤，本服务不会向 `metric_samples` 再插入一份指标，也不会自动轮询已有数据。
+
+- 指纹为 JSON 编码的 `[service, metric, rule_id]` 的 SHA-256；模拟场景标签不进入检测或证据。
+- `detector_states` 保存每组的连续计数、最后处理时间、候选故障起点和规则配置。进程重启后从数据库恢复。
+- 同时间戳或旧采样被忽略，即使值不同也不重算；晚到数据需要上游排序或另行离线回放。
+- `BEGIN IMMEDIATE` 在读取状态前领取 SQLite 写锁；状态、事件和证据同事务提交。锁等待超时会返回 SQLite 错误，调用方可重试相同采样。
+- 部分唯一索引约束同一指纹最多一个 `resolved_at IS NULL` 的活动事件。持续越线更新事件，恢复后保留历史，再次异常创建新 ID。
+- `first_seen_at` 是连续异常的首个观测时间，`detected_at` 是确认异常时间，`last_seen_at` 是最近一次越过异常线的时间。`created_at` 是实际入库时间，回放时可能与观测时间相距较远。
+- `occurrence_count` 是本次故障内已接受的越线采样数，创建时包含确认所需的前置点。正常、中间区间和重复点不增加该数。
+- `incident_evidence` 保存最近观测的数值、阈值和判定原因，并非完整 Trace。当前严重级别固定为 `warning`。修改同一规则的参数时必须使用新的 `rule_id`，避免混用已有连续计数。
+- 最大采样间隔仅在规则配置 `max_gap` 时启用；绝对数据新鲜度和时钟校验由后续调用层负责。当前资源维度只有 service，尚无 host 标识。
+
+## 数据库升级与失败恢复
+
+A3 是增量升级，保留原有 `metric_samples`、`incidents` 和 `tasks`，新增两个表和一个活动事件唯一索引。初始化包在同一事务中，支持重复运行，尚无通用迁移框架。
+
+升级已有数据库前停止应用及其他写入进程，并使用 SQLite backup API 备份。以下示例应在项目根目录运行，每次使用新的备份文件名，确认备份成功后再启动新版应用。
+
+```powershell
+.\.venv\Scripts\python.exe -c "import sqlite3; src=sqlite3.connect('file:data/aiops.sqlite3?mode=ro', uri=True); dst=sqlite3.connect('data/aiops.pre-a3.sqlite3'); src.backup(dst); dst.close(); src.close()"
+```
+
+应用启动会执行增量初始化，也可以手动执行：
+
+```powershell
+.\.venv\Scripts\python.exe -c "from app.persistence.database import initialize_database; initialize_database()"
+```
+
+如果旧库已有同指纹的重复活动事件，升级失败并回滚，旧记录不删除。先检查冲突，不自动合并或清库：
+
+```sql
+SELECT fingerprint, COUNT(*) FROM incidents
+WHERE resolved_at IS NULL GROUP BY fingerprint HAVING COUNT(*) > 1;
+```
+
+失败时保留原库和错误记录，使用 A2 快照启动旧版。升级成功但需回退时，停止所有数据库访问进程，先备份当前库，再通过 SQLite backup API 将升级前备份恢复到运行库，最后从 `versions/001-stage2-a2/` 启动应用并指向恢复的数据库。恢复会撤销备份之后的数据库变更，应确认后执行。快照默认数据目录位于快照内部，切换代码时必须显式指定需要使用的数据库路径。
+
+确认需要撤销升级后变更后，在项目根目录恢复并用 A2 代码启动原数据库：
+
+```powershell
+.\.venv\Scripts\python.exe -c "import sqlite3; src=sqlite3.connect('file:data/aiops.pre-a3.sqlite3?mode=ro', uri=True); dst=sqlite3.connect('data/aiops.sqlite3'); src.backup(dst); dst.close(); src.close()"
+.\.venv\Scripts\python.exe -c "import sys; from pathlib import Path; import uvicorn; db=Path('data/aiops.sqlite3').resolve(); sys.path.insert(0, str(Path('versions/001-stage2-a2').resolve())); from app.main import create_app; uvicorn.run(create_app(db), host='127.0.0.1', port=8000)"
+```
+
+旧库如果存在手工创建但没有对应 `detector_states` 的活动事件，A3 服务会报告状态不一致并回滚。需先检查其来源并制定修复方案；原阶段1未实现事件写入，正常阶段1数据库不应有此类记录。
+
+## A4 任务接口和运行
+
+| 方法 | 接口 | 行为 |
+| --- | --- | --- |
+| POST | `/api/v1/detections/run?service=orders&limit=100` | 读取最近最多500条错误率样本，按时间正序处理，返回事件和任务 ID。 |
+| GET | `/api/v1/incidents?service=orders` | 查询事件和最近证据。 |
+| POST | `/api/v1/incidents/{incident_id}/tasks` | 幂等取得/创建调查任务，返回202；不存在的事件返回404。 |
+| GET | `/api/v1/tasks/{task_id}` | 查询任务状态、尝试次数、步骤、错误码和结果；不公开领取令牌。 |
+| POST | `/api/v1/tasks/{task_id}/cancel` | 取消排队或运行任务；已完成的任务返回409；重复取消保持取消状态。 |
+
+`POST /detections/run` 的每条采样各自提交事务，请求中断后重放可继续。初版只处理错误率规则，最近窗口大小由调用方指定；超过500条的积压需要另行分批回放，本接口不会自动补齐全部历史。采样没有定时任务，仍需实际多次请求生成。
+
+新事件与首个调查任务同事务创建。`tasks.incident_id` 唯一，一个事件对应一个初始调查任务，重复请求返回同一任务 ID，包括失败或取消后的请求。当前没有重新调查接口，故障恢复后再次发生会产生新事件及新任务。A3 已存在的事件可显式调用任务接口入队。
+
+状态变化为 `queued -> running -> succeeded`；可重试失败回到 `queued`，等待2秒后再领取；最多3次尝试，耗尽后 `failed`。参数或未知执行错误直接失败。每次领取生成 `collect_evidence` 步骤记录，失败、成功或中断均保留。查询时结果和步骤在同一读事务读取。
+
+Worker 独立运行，API 不会偷偷启动线程或执行调查：
+
+```powershell
+.\.venv\Scripts\python.exe -m app.worker
+# 最多领取并执行一个就绪任务
+.\.venv\Scripts\python.exe -m app.worker --once
+# 指定另一份数据库
+.\.venv\Scripts\python.exe -m app.worker --database data/demo-a4.sqlite3 --once
+```
+
+每次领取在短写事务中完成；执行步骤期间释放写锁。租约默认30秒，进程退出后，新 Worker 等待租约过期再回收。提交检查状态、尝试次数、领取令牌和租约，旧 Worker 的迟到结果被拒绝。取消会使领取令牌失效，无法强制终止已经运行的 Python 函数。当前步骤只读，可安全重跑；租约不能保证外部副作用只发生一次。后续工具阶段需要独立幂等保护，接入长耗时调用时也需要补充超时/续租设计。
+
+A5 接入模型调用前必须验收调用时限与租约的关系：无续租时，领取后等待并发名额、所有调用超时、有限重试、退避以及提交结果的总预算应小于租约，并预留余量。超过此预算的流程应实现受领取令牌保护的续租，并明确续租失败后停止调度和丢弃迟到结果。A5 采用总超时策略，具体预算和限制见下文；当前没有续租。
+
+默认任务保存 `kind=evidence_snapshot` 结果，包含实际事件与最近检测证据。它尚不作根因诊断。读取到已恢复事件时，快照中会保留其最新状态。
+
+### 独立演示
+
+首次使用一份尚不存在的演示库，在项目根目录的第一个终端启动：
+
+```powershell
+.\.venv\Scripts\python.exe -c "from pathlib import Path; import uvicorn; from app.main import create_app; uvicorn.run(create_app(Path('data/demo-a4.sqlite3')), host='127.0.0.1', port=8000)"
+```
+
+第二个终端生成两次故障采样、检测并领取任务：
+
+```powershell
+1..2 | ForEach-Object { Invoke-RestMethod 'http://127.0.0.1:8000/api/v1/metrics/simulated?scenario_id=orders_error_rate' }
+$detection = Invoke-RestMethod -Method Post 'http://127.0.0.1:8000/api/v1/detections/run'
+$taskId = ($detection.items | Where-Object task_id | Select-Object -Last 1).task_id
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/tasks/$taskId"
+.\.venv\Scripts\python.exe -m app.worker --database data/demo-a4.sqlite3 --once
+Invoke-RestMethod "http://127.0.0.1:8000/api/v1/tasks/$taskId"
+```
+
+预期任务从 `queued` 变成 `succeeded`，一次步骤为 `collect_evidence`。真实错误和失败记录应保留，不能将未运行的演示步骤描述成已验证的生产运行。
+
+## A4 数据库升级和回退
+
+升级前停止 API、Worker 和其他写库进程，沿用上面的 SQLite backup API，改用新备份名 `data/aiops.pre-a4.sqlite3`。初始化在一个事务内创建 `task_steps`、任务事件唯一索引，并检查 `PRAGMA table_info(tasks)`，仅补齐缺失列 `available_at`、`lease_token`、`lease_expires_at`、`max_attempts`。可重复运行，历史事件、指标、任务结果和尝试次数保留。默认最大尝试次数为3。
+
+旧 `pending` 任务转为 `queued`；没有完整租约的旧 `running` 任务也转为 `queued`，错误码标记为 `legacy_unleased_task`。已有有效租约保持原样。若旧库同一事件存在多条任务，唯一索引创建失败、升级回滚，不自动删记录。升级前可检查：
+
+```sql
+SELECT incident_id, COUNT(*) FROM tasks GROUP BY incident_id HAVING COUNT(*) > 1;
+```
+
+升级失败时保留数据库及错误，重新使用 A3 代码。需要撤销已成功升级后的数据变更时，停止所有写入，先备份当前库，再用上面的恢复命令将源改为 `data/aiops.pre-a4.sqlite3`，以 `versions/002-stage2-a3/` 代码启动并明确指定恢复的数据库路径。恢复会丢失备份后的更改，应确认后操作。Git 回退只能恢复代码，数据库必须独立备份和恢复。
+
+2026-11-28 A4 全量回归：64项通过，1条现有测试依赖弃用警告。包含正常执行、有限重试、领取竞争、过期令牌拒绝、单独子进程领取后退出再恢复、命令行执行以及 API 闭环测试。
+
+## A5 工具和统一模型调用
+
+### 工具执行
+
+`ToolRegistry.execute(name, parameters, context)` 的上下文由调用方后端按事件 service 创建，包含允许的工具名。模型参数不能增加权限。两个工具均只读：
+
+| 工具 | 参数 | 返回 |
+| --- | --- | --- |
+| `query_metrics` | service、metric、带时区的 start/end、limit（1～500） | 时间窗内采样，包含可追踪的数据库 ID，排除 scenario_id。 |
+| `search_runbooks` | service、query、top_k（1～5） | 默认检索本地运维手册，返回带来源的段落；无匹配返回 empty，仍支持显式注入检索函数。 |
+
+工具参数禁止额外字段和反转时间窗。查询使用参数化 SQL、`query_only` 连接设置，时间边界转 UTC；当前指标采集使用 UTC ISO 字符串。旧库若混用其他时间格式，需先规范化再依赖 SQL 字符串时间比较。
+
+统一结果包含 request_id、tool、status（success/empty/error）、items、error_code、latency_ms。错误区分未知工具、权限不足、service 越界、无效参数、异常工具输出、超时和执行失败；不直接返回底层异常文本。默认每工具最多等待2秒，无自动重试。取消协程不保证终止已在后台线程运行的 SQLite 只读查询，故只读工具不可执行修复。
+
+API `POST /api/v1/services/{service}/tools/{name}` 接收 `{"parameters": {...}}`，响应中的错误码映射到404、403、422、504或502。路径中的 service 是本地单用户演示的权限范围；当前没有登录鉴权或租户隔离。A7 调用工具时应由任务绑定的事件决定 service。
+
+### Inference Manager
+
+`InferenceManager.generate(prompt, max_tokens, output_model, task_id)` 只通过一个 `CompatibleProvider` 适配 chat-completions HTTP 服务。请求总超时覆盖并发排队、所有尝试和退避。配置在启动时读取，Provider 本身不重试，避免重试次数相乘。
+
+默认单次尝试4秒、最多重试1次、退避0.2秒、总超时12秒、单进程单 Manager 并发1。只重试网络/连接超时及429、500、502、503、504；401、异常响应、空文本、截断和输出 schema 错误直接失败。取消和超时均释放并发名额。API 与 Worker 是不同进程，限制不是跨进程全局限流。
+
+每次请求生成 `llm_call` JSON 日志，记录 request_id、可选 task_id、模型、状态、尝试次数、排队及总耗时、已知 Token 数和估算成本。`tool_call` 日志记录工具、状态、耗时和错误码。日志不记录 prompt、生成文本、API key 或响应错误正文。Worker 成功的摘要结果及调用记录会写入任务结果；失败调用记录目前保留在标准日志，持久化完整 Trace 后续实现。
+
+Token 以 Provider 返回的 usage 为准，缺失时记 null，不用字符数伪造。价格默认未知；只有 usage 完整且输入/输出单价均配置时，按每百万 Token 美元价估算成本。重试可能已产生费用但拿不到 usage，标记 usage_complete=false、保留已知 Token，整次请求成本为 null。价格是运行配置，必须在真实服务启用前核实币种和当时价格。0美元单价也必须明确配置，不能据默认值推断本地成本。
+
+### 配置与入口
+
+默认地址为 `http://127.0.0.1:8080/v1/chat/completions`，默认模型名 `local-model`。启动不会自动调用、安装或下载模型。全部100项测试通过进程内 HTTP Mock 运行；真实服务兼容性和生成质量尚待 A9 实测。
+
+支持环境变量 `AIOPS_LLM_ENDPOINT`、`MODEL`、`API_KEY`、`ATTEMPT_TIMEOUT`、`TOTAL_TIMEOUT`、`RETRIES`、`CONCURRENCY`、`BACKOFF`、`INPUT_USD_PER_MILLION`、`OUTPUT_USD_PER_MILLION`，每个变量都必须带 `AIOPS_LLM_` 前缀。使用当前进程环境，不自动读取 .env。密钥单独存储，URL 禁止嵌入凭据或 query 参数。不跟随重定向，不自动使用系统代理。
+
+`POST /api/v1/inference/summary` 接收 prompt 和可选 max_tokens（1～1024），要求模型返回 `observations` 和 `missing_evidence` 两个字符串列表，可选 `citations` 列表含 source_id/quote。成功返回内容、校验后的 JSON 和调用记录；失败返回脱敏错误码和 request_id。该接口也会访问配置的服务，启动真实/收费服务前需确认配置和预算。该通用接口只做 schema 校验；与实际检索结果关联的引用校验在 Worker 流程中执行。
+
+当模型服务已由用户准备好时，可显式运行摘要模式：
+
+```powershell
+.\.venv\Scripts\python.exe -m app.worker --model-summary --once
+```
+
+摘要模式通过相同工具接口获取证据，再调用统一模型管理器，保存 `kind=model_evidence_summary`。它按固定步骤汇总观测和缺失证据，尚未动态选择工具；A7 会替换为 LangGraph 调查。A6 已接入真实本地手册，生成的引用会校验实际检索结果与原文。
+
+### 超时和租约验收
+
+摘要模式默认租约45秒、handler 总预算20秒，内部模型总预算12秒，另为两个工具各预留2秒。构造时要求模型预算不超过 handler 预算减4秒，租约必须严格大于 handler 预算加10秒。10秒余量用于线程中的 SQLite 读操作返回及结果入库。普通只读 Worker 保持30秒租约。
+
+外层异步超时限制整个摘要流程。SQLite 线程被取消后仍可能等待操作返回，操作系统调度也可能造成额外延迟；最后提交仍需通过租约和令牌检查，迟到结果会被拒绝。模型错误不再触发 Worker 额外自动重试，防止两层重试放大调用量；进程中断后的租约回收仍可能重新执行模型请求，因此重跑可能增加真实调用费用。
+
+测试覆盖并发排队、退避、单次和总调用超时、handler 超时、取消释放名额、正常任务提交及过期结果拒绝。将来加入多步调查时，必须重新核算整段预算；若无法在预算内完成，应先实现续租并验证续租失败的行为。
+
+A5 没有数据库 schema 变更；回退代码可以使用 `versions/004-stage2-a4-test-fix/`。已有数据库备份和恢复说明仍适用。httpx 已在开发环境中安装，本次仅将其声明移到运行依赖，没有安装或升级依赖。
+
+2026-11-28 A5 全量测试结果：100项通过，1条现有 Starlette/httpx 弃用警告。模型 Token 数和费用计算用测试夹具验证，不能作为真实模型的性能或业务效果数据。
+
+## A6 本地手册检索与引用
+
+知识库由两份自编、明确标注为模拟业务的 Markdown 手册组成，内容覆盖数据库连接压力、疑似下游超时、证据不足及审批/恢复边界。每个 `##` 标题含稳定编号，例如 `## checks 数据库连接池的检查顺序`，切分后得到 `orders-database#checks`。文件名和编号构成来源 ID，新增段落不会改变其他段落 ID；重命名属于来源变更。
+
+段落记录 service、revision、标题、正文、相对来源文件、起止行号及正文 SHA-256。完整语料还计算一个 corpus_sha256，随检索和 Worker 结果保存。修改正文需同步增加 revision 并重跑评估。API 的默认检索器在应用启动时加载，修改手册后需重启加载；Worker 每次摘要读取一份当前语料快照。缺少目录或格式错误会明确失败，空目录则检索为空。
+
+### 分词与 BM25
+
+先 NFKC 规范化并转小写，中文连续文本切成相邻双字，如“数据库”产生“数据”“据库”；单个汉字独立出现时保留单字。英文、数字和下划线组成完整词，如 `db_connections`。标点切开连续文本，不下载词典或模型。这个方法便于复现，但缺少词义和同义词能力，不能理解所有中文改写。
+
+BM25 在先过滤 service 后的候选段落中计算，标题和正文一起索引。参数 k1=1.2、b=0.75，IDF 使用 `log(1+(N-df+0.5)/(df+0.5))`，采用常见的词频饱和与长度归一化公式。参数与 IDF 参考 [Apache Lucene 官方 BM25 文档](https://lucene.apache.org/core/9_9_1/core/org/apache/lucene/search/similarities/BM25Similarity.html)，实现为项目内的小型 Python 版本，没有复制 Lucene 源码或引入搜索服务。
+
+查询词去重，返回正分段落的 Top-K，分数相同按 source_id 排序。得分表示相关性排序，不能解读为根因概率或可信度。整个语料只有7段，当前实现直接扫描即可；更大规模再评估索引方案。
+
+### 引用与来源定位
+
+`search_runbooks` 返回正文和来源元数据。可用 `GET /api/v1/services/orders/runbooks/orders-database%23checks` 定位对应段落；URL 中 `#` 必须编码成 `%23`。源文件路径相对于 `app/rag/`，可按 start_line/end_line 核对原文。服务不匹配或未知来源返回404。
+
+模型摘要可以返回 `citations: [{"source_id": "...", "quote": "原文片段"}]`。Worker 校验引用来源属于当前 service、实际出现在本次检索结果中、正文哈希和修订版本一致，且引文是原段落的精确子串。检查失败时任务记录 `invalid_citation`，不保存为成功摘要。
+
+这些检查验证引用出处，不判断段落是否在语义上支持某条根因结论。正确引文也可能被用于错误结论，该问题留给 A7 结果检查及 A11 诊断评估。空 citations 列表保持兼容，不能将它计算成“引用正确率100%”；真实模型引用正确率目前待验证。
+
+### 复跑评估
+
+```powershell
+.\.venv\Scripts\python.exe -B -m app.rag.evaluate --output reports/a6-retrieval.json
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+```
+
+评估入口不调用模型、不读写数据库。固定12条人工标注查询，其中10条有相关段落，2条预期为空。JSON 保存用例和语料哈希、预期来源、实际 Top-3、分数和失败原因；Markdown 给出逐查询表。正例 Top-3 命中率、平均 Recall@3 和负例空结果正确数分别统计。
+
+实际结果为 Top-3 命中10/10，平均 Recall@3=1.0000，Top-1命中9/10，空结果正确2/2。q01 的预期段落排第二，报告保留实际顺序。当前每条正例只标了一个目标段落，因此此用例集上的命中率与平均 Recall@3 数值相同。该小样本由同一项目作者编写和标注，未证明通用检索效果，也未测量真实模型生成质量。
+
+自动化测试另含一个故意无关键词重合的漏召回用例，以及伪造引用、引用未检索段落、跨service、正文/版本变更等反例。Worker 集成测试使用真实检索结果和受控模型 Mock，分别验证有效引文成功、伪造引文失败。
+
+2026-11-28 A6 全量回归：114项通过，1条现有测试依赖弃用警告。本轮没有数据库结构变更、依赖安装、模型下载或真实模型调用。回退代码可使用 A5 提交或 `versions/005-stage2-a5/`；既有数据库恢复方法仍适用。

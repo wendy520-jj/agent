@@ -5,6 +5,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.inference.manager import InferenceError, ModelSummary
 from app.tools.investigation import READ_TOOLS
 from app.tools.registry import ToolContext
+from app.rag.retrieval import RunbookRetriever
+from dataclasses import asdict
 
 
 class SummaryRequest(BaseModel):
@@ -19,6 +21,14 @@ class ToolRequest(BaseModel):
 
 
 router = APIRouter(prefix="/api/v1", tags=["investigation infrastructure"])
+
+
+@router.get("/services/{service}/runbooks/{source_id}")
+def resolve_runbook(service: str, source_id: str):
+    chunk = RunbookRetriever.from_directory().resolve(source_id, service)
+    if chunk is None:
+        raise HTTPException(status_code=404, detail="Source not found")
+    return asdict(chunk)
 
 
 @router.post("/services/{service}/tools/{name}")

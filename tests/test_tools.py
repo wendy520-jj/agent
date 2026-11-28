@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from app.main import create_app
 from app.persistence.database import get_connection, initialize_database
-from app.tools.investigation import READ_TOOLS, RunbookQuery, create_registry
+from app.tools.investigation import READ_TOOLS, RunbookQuery, create_registry, empty_search
 from app.tools.registry import ToolContext, ToolRegistry, ToolSpec
 
 
@@ -49,7 +49,7 @@ def test_metrics_tool_uses_scoped_time_window_and_hides_labels(tmp_path):
 ])
 def test_invalid_tool_parameters(changes, tmp_path):
     async def run():
-        registry = create_registry(tmp_path / "unused.sqlite3")
+        registry = create_registry(tmp_path / "unused.sqlite3", search=empty_search)
         args = {"service": "orders", "metric": "error_rate", "start": "2026-01-01T00:00:00Z",
                 "end": "2026-01-02T00:00:00Z", **changes}
         result = await registry.execute("query_metrics", args, ToolContext("orders", READ_TOOLS))
@@ -62,7 +62,7 @@ def test_unknown_empty_timeout_failure_and_registered_search(tmp_path):
     async def run():
         context = ToolContext("orders", READ_TOOLS)
         args = {"service": "orders", "query": "数据库压力"}
-        registry = create_registry(tmp_path / "unused.sqlite3")
+        registry = create_registry(tmp_path / "unused.sqlite3", search=empty_search)
         assert (await registry.execute("unknown", args, context)).error_code == "unknown_tool"
         assert (await registry.execute("search_runbooks", args, context)).status == "empty"
 
@@ -100,9 +100,10 @@ def test_unknown_empty_timeout_failure_and_registered_search(tmp_path):
 def test_tool_api_routes(tmp_path):
     with TestClient(create_app(tmp_path / "api.sqlite3")) as client:
         args = {"parameters": {"service": "orders", "query": "数据库"}}
-        empty = client.post("/api/v1/services/orders/tools/search_runbooks", json=args)
-        assert empty.status_code == 200
-        assert empty.json()["status"] == "empty"
+        found = client.post("/api/v1/services/orders/tools/search_runbooks", json=args)
+        assert found.status_code == 200
+        assert found.json()["status"] == "success"
+        assert found.json()["items"][0]["source_id"].startswith("orders-database#")
         assert client.post("/api/v1/services/payments/tools/search_runbooks", json=args).status_code == 403
         assert client.post("/api/v1/services/orders/tools/missing", json=args).status_code == 404
         args["parameters"]["extra"] = 1

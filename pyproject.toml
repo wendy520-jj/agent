@@ -25,3 +25,6 @@ pythonpath = ["."]
 
 [tool.setuptools.packages.find]
 include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.rag" = ["runbooks/*.md", "evaluation_cases.json"]
