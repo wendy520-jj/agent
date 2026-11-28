@@ -76,7 +76,7 @@ class Worker:
             incident = snapshot["incident"]
             context = ToolContext(incident["service"], READ_TOOLS)
             retriever = RunbookRetriever.from_directory()
-            registry = create_registry(self.tasks.database_path, search=retriever.search_tool)
+            registry = create_registry(self.tasks.database_path, retriever=retriever)
             metrics = await registry.execute("query_metrics", {
                 "service": incident["service"], "metric": "error_rate",
                 "start": incident["first_seen_at"], "end": incident["last_seen_at"],

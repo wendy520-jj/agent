@@ -8,6 +8,7 @@ from app.main import create_app
 from app.persistence.database import get_connection, initialize_database
 from app.tools.investigation import READ_TOOLS, RunbookQuery, create_registry, empty_search
 from app.tools.registry import ToolContext, ToolRegistry, ToolSpec
+from app.rag.retrieval import RunbookRetriever
 
 
 def test_metrics_tool_uses_scoped_time_window_and_hides_labels(tmp_path):
@@ -68,11 +69,11 @@ def test_unknown_empty_timeout_failure_and_registered_search(tmp_path):
 
         async def search(query):
             assert query.service == "orders"
-            return [{"source_id": "test-runbook#db", "text": "检查数据库连接数"}]
+            return RunbookRetriever.from_directory().search(query.service, query.query, query.top_k)
 
         found = await create_registry(tmp_path / "unused.sqlite3", search).execute("search_runbooks", args, context)
         assert found.status == "success"
-        assert found.items[0]["source_id"] == "test-runbook#db"
+        assert found.items[0]["source_id"].startswith("orders-database#")
 
         async def slow(_):
             await asyncio.sleep(1)

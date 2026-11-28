@@ -11,6 +11,10 @@ from pydantic import BaseModel, ValidationError
 logger = logging.getLogger(__name__)
 
 
+class InvalidToolOutput(Exception):
+    """A tool returned structurally valid but untrusted business data."""
+
+
 @dataclass(frozen=True)
 class ToolContext:
     service: str
@@ -74,6 +78,8 @@ class ToolRegistry:
                                         status="success" if items else "empty", items=items)
         except ValidationError:
             result.error_code = "invalid_tool_output" if parameters_valid else "invalid_parameters"
+        except InvalidToolOutput:
+            result.error_code = "invalid_tool_output"
         except TimeoutError:
             result.error_code = "tool_timeout"
         except asyncio.CancelledError:

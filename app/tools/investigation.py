@@ -1,13 +1,14 @@
 import asyncio
 from collections.abc import Awaitable, Callable
 from datetime import UTC
+from dataclasses import asdict
 from pathlib import Path
 from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from app.persistence.database import get_connection
-from app.tools.registry import ToolRegistry, ToolSpec
+from app.tools.registry import InvalidToolOutput, ToolRegistry, ToolSpec
 from app.rag.retrieval import RunbookRetriever
 
 
@@ -36,6 +37,21 @@ class RunbookQuery(BaseModel):
     top_k: int = Field(default=3, ge=1, le=5, strict=True)
 
 
+class RunbookHit(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    source_id: str
+    service: str
+    revision: str
+    title: str
+    text: str = Field(min_length=1)
+    source_file: str
+    start_line: int = Field(ge=1)
+    end_line: int = Field(ge=1)
+    content_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    corpus_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    score: float = Field(gt=0, allow_inf_nan=False)
+
+
 async def empty_search(query: RunbookQuery) -> list[dict[str, object]]:
     """Explicit empty retrieval for fallback/testing; no fabricated evidence."""
     return []
@@ -44,10 +60,32 @@ async def empty_search(query: RunbookQuery) -> list[dict[str, object]]:
 def create_registry(
     database_path: Path,
     search: Callable[[RunbookQuery], Awaitable[list[dict[str, object]]]] | None = None,
+    retriever: RunbookRetriever | None = None,
 ) -> ToolRegistry:
     registry = ToolRegistry()
+    authoritative = retriever if retriever is not None else RunbookRetriever.from_directory()
     if search is None:
-        search = RunbookRetriever.from_directory().search_tool
+        search = authoritative.search_tool
+
+    async def validated_search(args: RunbookQuery) -> list[dict[str, object]]:
+        items = await search(args)
+        if not isinstance(items, list) or len(items) > args.top_k:
+            raise InvalidToolOutput("Invalid retrieval result count")
+        validated = []
+        seen = set()
+        for item in items:
+            hit = RunbookHit.model_validate(item)
+            source = authoritative.resolve(hit.source_id, args.service)
+            if source is None or hit.source_id in seen:
+                raise InvalidToolOutput("Unknown, duplicate, or out-of-scope source")
+            if hit.corpus_sha256 != authoritative.corpus_sha256:
+                raise InvalidToolOutput("Retrieval corpus version mismatch")
+            data = hit.model_dump()
+            if any(data[key] != value for key, value in asdict(source).items()):
+                raise InvalidToolOutput("Retrieval result does not match source snapshot")
+            seen.add(hit.source_id)
+            validated.append(data)
+        return validated
 
     async def query_metrics(args: MetricQuery) -> list[dict[str, object]]:
         def read():
@@ -69,5 +107,5 @@ def create_registry(
     registry.register(ToolSpec("query_metrics", "Query observed metrics in a bounded time window",
                                MetricQuery, query_metrics))
     registry.register(ToolSpec("search_runbooks", "Retrieve runbook evidence for the scoped service",
-                               RunbookQuery, search))
+                               RunbookQuery, validated_search))
     return registry
