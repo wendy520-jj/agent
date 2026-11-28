@@ -169,7 +169,7 @@ def test_cancel_blocks_claim_or_late_completion(setup, running):
 
 
 def test_no_database_write_lock_during_handler(setup):
-    path, tasks, _, _ = setup
+    path, tasks, _, task = setup
 
     def handler(_):
         with get_connection(path) as connection:
@@ -178,6 +178,11 @@ def test_no_database_write_lock_during_handler(setup):
         return {"read": True}
 
     assert Worker(tasks, handler).run_once()
+    result = tasks.get(task["id"])
+    assert result["status"] == "succeeded"
+    assert result["result"] == {"read": True}
+    assert result["steps"][0]["status"] == "succeeded"
+    assert result["steps"][0]["result"] == {"read": True}
 
 
 def test_actual_process_exit_after_claim_can_be_recovered(setup):
