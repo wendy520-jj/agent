@@ -12,6 +12,7 @@ from app.core.config import DATABASE_PATH
 from app.monitor.detector import DetectionResult, DetectionRule, DetectionState, evaluate_sample
 from app.monitor.simulator import MetricSample
 from app.persistence.database import get_connection
+from app.tasks.service import enqueue_investigation
 
 
 def incident_fingerprint(service: str, metric: str, rule_id: str) -> str:
@@ -111,6 +112,7 @@ class IncidentService:
                      observed_at, observed_at, rule.consecutive_abnormal_count,
                      datetime.now(UTC).isoformat()),
                 )
+                enqueue_investigation(connection, incident_id, datetime.now(UTC).isoformat())
                 pending_since = None
                 action = "created"
             elif detection.transition == "confirmed_recovery":

@@ -74,7 +74,31 @@ CREATE TABLE IF NOT EXISTS incident_evidence (
     incident_id TEXT PRIMARY KEY REFERENCES incidents(id),
     evidence_json TEXT NOT NULL
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_tasks_incident ON tasks(incident_id);
+
+CREATE TABLE IF NOT EXISTS task_steps (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    task_id TEXT NOT NULL REFERENCES tasks(id),
+    attempt INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    status TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    finished_at TEXT,
+    result_json TEXT,
+    error_code TEXT,
+    UNIQUE(task_id, attempt, name)
+);
 """
+
+
+# Additive, restart-safe upgrades for the pre-existing tasks table.
+TASK_COLUMNS = {
+    "available_at": "TEXT",
+    "lease_token": "TEXT",
+    "lease_expires_at": "TEXT",
+    "max_attempts": "INTEGER NOT NULL DEFAULT 3 CHECK (max_attempts >= 1)",
+}
 
 
 def connect(database_path: Path = DATABASE_PATH) -> sqlite3.Connection:
@@ -91,7 +115,16 @@ def initialize_database(database_path: Path = DATABASE_PATH) -> None:
     with get_connection(database_path) as connection:
         # Additive upgrade for Stage 1 databases. Fail atomically if legacy
         # unresolved incidents conflict with the new uniqueness constraint.
-        connection.executescript("BEGIN IMMEDIATE;\n" + SCHEMA + "\nCOMMIT;")
+        connection.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
+        columns = {row["name"] for row in connection.execute("PRAGMA table_info(tasks)")}
+        for name, definition in TASK_COLUMNS.items():
+            if name not in columns:
+                connection.execute(f"ALTER TABLE tasks ADD COLUMN {name} {definition}")
+        connection.execute(
+            "UPDATE tasks SET status = 'queued', error_code = 'legacy_unleased_task' "
+            "WHERE status = 'pending' OR (status = 'running' "
+            "AND (lease_token IS NULL OR lease_expires_at IS NULL))"
+        )
 
 
 @contextmanager
