@@ -53,6 +53,7 @@ class InferenceError(Exception):
         self.code = code
         self.retryable = retryable
         self.request_id: str | None = None
+        self.record = None
 
 
 class Citation(BaseModel):
@@ -78,6 +79,7 @@ class ProviderReply(BaseModel):
     text: str
     usage: Usage | None = None
     finish_reason: str | None = None
+    provider_model: str | None = None
 
 
 class CompatibleProvider:
@@ -115,12 +117,14 @@ class CompatibleProvider:
         except (ValueError, KeyError, IndexError, TypeError, ValidationError) as error:
             raise InferenceError("invalid_provider_output") from error
         # Even truncated responses can have incurred token usage.
-        return ProviderReply(text=text, usage=usage, finish_reason=choice.get("finish_reason"))
+        return ProviderReply(text=text, usage=usage, finish_reason=choice.get("finish_reason"),
+                             provider_model=payload.get("model"))
 
 
 class CallRecord(BaseModel):
     request_id: str
     model: str
+    provider_model: str | None = None
     task_id: str | None = None
     status: Literal["succeeded", "failed", "cancelled"] = "failed"
     error_code: str | None = None
@@ -180,6 +184,7 @@ class InferenceManager:
                         else:
                             record.input_tokens = (record.input_tokens or 0) + reply.usage.prompt_tokens
                             record.output_tokens = (record.output_tokens or 0) + reply.usage.completion_tokens
+                        record.provider_model = reply.provider_model
                         if reply.finish_reason == "length":
                             raise InferenceError("truncated_output")
                         parsed = None
@@ -196,10 +201,12 @@ class InferenceManager:
             record.error_code = "total_timeout"
             failure = InferenceError("total_timeout", True)
             failure.request_id = record.request_id
+            failure.record = record
             raise failure from error
         except InferenceError as error:
             record.error_code = error.code
             error.request_id = record.request_id
+            error.record = record
             raise
         except asyncio.CancelledError:
             record.status = "cancelled"
@@ -211,6 +218,7 @@ class InferenceManager:
             record.usage_complete = False
             failure = InferenceError("provider_error")
             failure.request_id = record.request_id
+            failure.record = record
             raise failure from error
         finally:
             record.latency_ms = (perf_counter() - start) * 1000

@@ -79,6 +79,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A5 快照为 `versions/005-stage2-a5/`，包含工具框架、模型调用管理及限时摘要模式。
 - A6 快照为 `versions/006-stage2-a6/`，包含手册、检索器、引用校验及实际评估报告。
 - A6 输出校验补强快照为 `versions/007-stage2-a6-output-validation/`，在工具返回前验证来源与语料快照一致。
+- A7 验证准备快照为 `versions/008-stage2-a7-smoke-prep/`，仅包含真实调用前的 smoke 工具与准备报告，真实验证尚待服务资源。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -305,3 +306,22 @@ BM25 在先过滤 service 后的候选段落中计算，标题和正文一起索
 进入 LangGraph 实现前，先明确真实服务 endpoint、model、密钥来源、价格和小额调用预算。优先复用用户已经可用的本地或远程服务。若尚无可用服务，先说明缺少的资源，避免把 Mock 当作真实验证，也不自动下载模型或产生费用。
 
 先使用一份固定事件和真实检索段落做一次受限调用，检查 HTTP 协议、模型名、输出 schema、引用出处、缺失证据表达、实际耗时和 Provider 可获得的 Token。必要时再用证据不足样例检查是否会把候选原因写成确定原因。保留原始输入输出与脱敏元数据，人工检查结论是否被指标和手册共同支持。正常响应本身不证明诊断正确；不符合时记录失败并优先修正适配或提示模板。根据实测调整调用时限及 Worker 租约预算后再扩大动态调查。本机自部署、负载与性能实验仍在 A9。
+
+## A7 验证准备，等待真实服务
+
+2026-11-28 检查时，当前进程没有 AIOPS_LLM 配置，项目无 .env，127.0.0.1 的8080、11434、1234端口未能建立连接。未据此推断其他端口或服务一定不可用。需提供服务 endpoint、model、密钥的本地配置方式、价格及本次试调用预算，才能继续真实验证。当前没有安装 LangGraph 或进入动态图实现。
+
+`app/inference/smoke.py` 准备一个明确标为手工模拟数据的固定故障样例，并实际检索手册。它与后续真实模型调用分开，默认模式不会访问配置的推理服务：
+
+```powershell
+# 仅准备输入，不调用模型。已有输出文件会拒绝覆盖，请选择新的文件名。
+.\.venv\Scripts\python.exe -B -m app.inference.smoke --output reports/a7-next-prepared.json
+# 仅在服务、密钥、价格和本次费用预算确认后，显式执行一次真实调用。
+.\.venv\Scripts\python.exe -B -m app.inference.smoke --execute --output reports/a7-real-smoke-001.json
+```
+
+真实模式复用 Inference Manager，强制关闭重试、输出上限256 Token，一次运行最多一个请求。请求超时仍可能在服务端产生费用，次数和输出上限不等于服务商账单硬限制。调用配置保留时排除 api_key，禁止把真实密钥提交到 Git 或对话。
+
+报告保存固定输入、手册来源与哈希、原始输出、配置及 Provider 返回的模型标识（若提供）、Token、耗时和引用校验。即使输出不是合法 JSON，能拿到的原始文本也会保留。错误响应保留脱敏错误码和调用记录，不保存凭据或 Provider 错误正文。报告区分 `technical_checks_passed` 与始终待人工审查的 `diagnosis_quality`。至少一条实际检索来源的有效引文是 smoke 技术检查要求；正确 JSON 和有效出处仍不能证明诊断结论正确。
+
+已保存 `reports/a7-smoke-prepared.json`，其状态为 prepared_only、executed=false，没有真实模型结果。新增6项测试全部使用 HTTP Mock 或不联网的准备命令。全量回归138项通过，保留1条现有依赖警告。A7 尚待真实调用和人工检查后继续 LangGraph。准备工具未改变数据库结构；可通过 `versions/007-stage2-a6-output-validation/` 回退本轮代码。
