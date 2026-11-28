@@ -37,7 +37,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 
 ## 当前进度与文件说明
 
-当前完成阶段1基础后端、阶段2 A2 检测器、A3 事件持久化及 A4 任务服务与单机 Worker。支持手动触发检测、查询事件、任务排队、步骤记录、有限重试、租约过期回收及取消。Worker 首个步骤收集只读证据，LangGraph 调查将在后续阶段接入。
+当前完成阶段1基础后端、阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker，以及 A5 只读工具框架和 Inference Manager。默认 Worker 仍收集只读证据，可显式选择模型摘要模式。A6 真实手册检索、A7 LangGraph 动态调查将在后续阶段接入。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -48,12 +48,17 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 | `app/monitor/incidents.py` | `IncidentService.process_sample()` 在一个事务中保存检测进度、创建/更新/恢复事件；`list_incidents()` 查询事件和最近证据。 |
 | `app/tasks/service.py` | 任务入队、原子领取、租约、结果提交、取消和步骤查询。 |
 | `app/worker.py` | 独立单机 Worker 入口，收集只读证据并推进任务状态。 |
+| `app/tools/registry.py` | 工具白名单、参数与输出校验、service 权限范围、超时、统一结果和调用日志。 |
+| `app/tools/investigation.py` | 指标时间窗查询和手册检索接口；检索实现将在 A6 提供。 |
+| `app/inference/manager.py` | 模型配置、单 Provider、调用总预算、并发限制、有限重试、输出检查、Token/延迟/成本记录。 |
+| `app/api/infrastructure.py` | 工具执行和模型摘要 API，使用服务端创建的工具权限上下文。 |
 | `app/persistence/database.py` | SQLite 连接、事务和增量建表脚本，已有事件、检测状态、最近证据及预留任务表。 |
 | `app/**/__init__.py` | Python 包标识及简短模块说明。 |
 | `tests/test_stage1.py` | 三项阶段1 API、参数校验和临时 SQLite 持久化测试。 |
 | `tests/test_detector.py` | 26 项参数化检测用例，覆盖阈值、连续计数、恢复、分组、重复、乱序和固定种子回放。 |
 | `tests/test_incidents.py` | 事件生命周期、回放去重、跨实例恢复、并发、数据库约束、旧库升级和故障回滚测试。 |
 | `tests/test_tasks.py` | 任务/事件事务、任务去重、Worker、竞争领取、重试上限、取消、子进程中断恢复、API 和旧任务表升级。 |
+| `tests/test_tools.py`、`tests/test_inference.py` | 工具权限/错误分类、模型接口 HTTP Mock、并发/超时/取消、Token/费用和 Worker 租约回归测试。 |
 | `pyproject.toml` | 项目元数据、Python 版本、运行/测试依赖、pytest 和打包配置。 |
 | `.gitignore` | 排除虚拟环境、缓存、环境变量文件和运行数据库。 |
 | `README.md` | 项目状态、启动命令、接口和文件说明。 |
@@ -66,6 +71,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A3 快照为 `versions/002-stage2-a3/`，包含事件持久化和新增数据库测试。
 - A4 快照为 `versions/003-stage2-a4/`，包含任务服务、独立 Worker、检测 API 和任务查询 API。
 - A4 测试补强快照为 `versions/004-stage2-a4-test-fix/`，补充执行成功与结果断言。
+- A5 快照为 `versions/005-stage2-a5/`，包含工具框架、模型调用管理及限时摘要模式。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -148,7 +154,7 @@ Worker 独立运行，API 不会偷偷启动线程或执行调查：
 
 每次领取在短写事务中完成；执行步骤期间释放写锁。租约默认30秒，进程退出后，新 Worker 等待租约过期再回收。提交检查状态、尝试次数、领取令牌和租约，旧 Worker 的迟到结果被拒绝。取消会使领取令牌失效，无法强制终止已经运行的 Python 函数。当前步骤只读，可安全重跑；租约不能保证外部副作用只发生一次。后续工具阶段需要独立幂等保护，接入长耗时调用时也需要补充超时/续租设计。
 
-A5 接入模型调用前必须验收调用时限与租约的关系：无续租时，领取后等待并发名额、所有调用超时、有限重试、退避以及提交结果的总预算应小于租约，并预留余量。超过此预算的流程应实现受领取令牌保护的续租，并明确续租失败后停止调度和丢弃迟到结果。测试需覆盖正常调用不误过期、调用超时、重试耗尽、续租失败（若采用）及旧令牌拒绝。当前 A4 尚未实现续租或模型调用超时。
+A5 接入模型调用前必须验收调用时限与租约的关系：无续租时，领取后等待并发名额、所有调用超时、有限重试、退避以及提交结果的总预算应小于租约，并预留余量。超过此预算的流程应实现受领取令牌保护的续租，并明确续租失败后停止调度和丢弃迟到结果。A5 采用总超时策略，具体预算和限制见下文；当前没有续租。
 
 默认任务保存 `kind=evidence_snapshot` 结果，包含实际事件与最近检测证据。它尚不作根因诊断。读取到已恢复事件时，快照中会保留其最新状态。
 
@@ -186,3 +192,58 @@ SELECT incident_id, COUNT(*) FROM tasks GROUP BY incident_id HAVING COUNT(*) > 1
 升级失败时保留数据库及错误，重新使用 A3 代码。需要撤销已成功升级后的数据变更时，停止所有写入，先备份当前库，再用上面的恢复命令将源改为 `data/aiops.pre-a4.sqlite3`，以 `versions/002-stage2-a3/` 代码启动并明确指定恢复的数据库路径。恢复会丢失备份后的更改，应确认后操作。Git 回退只能恢复代码，数据库必须独立备份和恢复。
 
 2026-11-28 A4 全量回归：64项通过，1条现有测试依赖弃用警告。包含正常执行、有限重试、领取竞争、过期令牌拒绝、单独子进程领取后退出再恢复、命令行执行以及 API 闭环测试。
+
+## A5 工具和统一模型调用
+
+### 工具执行
+
+`ToolRegistry.execute(name, parameters, context)` 的上下文由调用方后端按事件 service 创建，包含允许的工具名。模型参数不能增加权限。两个工具均只读：
+
+| 工具 | 参数 | 返回 |
+| --- | --- | --- |
+| `query_metrics` | service、metric、带时区的 start/end、limit（1～500） | 时间窗内采样，包含可追踪的数据库 ID，排除 scenario_id。 |
+| `search_runbooks` | service、query、top_k（1～5） | 通过注入的异步检索函数返回带来源的段落；默认返回 empty，A6 再接入真实手册。 |
+
+工具参数禁止额外字段和反转时间窗。查询使用参数化 SQL、`query_only` 连接设置，时间边界转 UTC；当前指标采集使用 UTC ISO 字符串。旧库若混用其他时间格式，需先规范化再依赖 SQL 字符串时间比较。
+
+统一结果包含 request_id、tool、status（success/empty/error）、items、error_code、latency_ms。错误区分未知工具、权限不足、service 越界、无效参数、异常工具输出、超时和执行失败；不直接返回底层异常文本。默认每工具最多等待2秒，无自动重试。取消协程不保证终止已在后台线程运行的 SQLite 只读查询，故只读工具不可执行修复。
+
+API `POST /api/v1/services/{service}/tools/{name}` 接收 `{"parameters": {...}}`，响应中的错误码映射到404、403、422、504或502。路径中的 service 是本地单用户演示的权限范围；当前没有登录鉴权或租户隔离。A7 调用工具时应由任务绑定的事件决定 service。
+
+### Inference Manager
+
+`InferenceManager.generate(prompt, max_tokens, output_model, task_id)` 只通过一个 `CompatibleProvider` 适配 chat-completions HTTP 服务。请求总超时覆盖并发排队、所有尝试和退避。配置在启动时读取，Provider 本身不重试，避免重试次数相乘。
+
+默认单次尝试4秒、最多重试1次、退避0.2秒、总超时12秒、单进程单 Manager 并发1。只重试网络/连接超时及429、500、502、503、504；401、异常响应、空文本、截断和输出 schema 错误直接失败。取消和超时均释放并发名额。API 与 Worker 是不同进程，限制不是跨进程全局限流。
+
+每次请求生成 `llm_call` JSON 日志，记录 request_id、可选 task_id、模型、状态、尝试次数、排队及总耗时、已知 Token 数和估算成本。`tool_call` 日志记录工具、状态、耗时和错误码。日志不记录 prompt、生成文本、API key 或响应错误正文。Worker 成功的摘要结果及调用记录会写入任务结果；失败调用记录目前保留在标准日志，持久化完整 Trace 后续实现。
+
+Token 以 Provider 返回的 usage 为准，缺失时记 null，不用字符数伪造。价格默认未知；只有 usage 完整且输入/输出单价均配置时，按每百万 Token 美元价估算成本。重试可能已产生费用但拿不到 usage，标记 usage_complete=false、保留已知 Token，整次请求成本为 null。价格是运行配置，必须在真实服务启用前核实币种和当时价格。0美元单价也必须明确配置，不能据默认值推断本地成本。
+
+### 配置与入口
+
+默认地址为 `http://127.0.0.1:8080/v1/chat/completions`，默认模型名 `local-model`。启动不会自动调用、安装或下载模型。全部100项测试通过进程内 HTTP Mock 运行；真实服务兼容性和生成质量尚待 A9 实测。
+
+支持环境变量 `AIOPS_LLM_ENDPOINT`、`MODEL`、`API_KEY`、`ATTEMPT_TIMEOUT`、`TOTAL_TIMEOUT`、`RETRIES`、`CONCURRENCY`、`BACKOFF`、`INPUT_USD_PER_MILLION`、`OUTPUT_USD_PER_MILLION`，每个变量都必须带 `AIOPS_LLM_` 前缀。使用当前进程环境，不自动读取 .env。密钥单独存储，URL 禁止嵌入凭据或 query 参数。不跟随重定向，不自动使用系统代理。
+
+`POST /api/v1/inference/summary` 接收 prompt 和可选 max_tokens（1～1024），要求模型返回 `observations` 和 `missing_evidence` 两个字符串列表。成功返回内容、校验后的 JSON 和调用记录；失败返回脱敏错误码和 request_id。该接口也会访问配置的服务，启动真实/收费服务前需确认配置和预算。
+
+当模型服务已由用户准备好时，可显式运行摘要模式：
+
+```powershell
+.\.venv\Scripts\python.exe -m app.worker --model-summary --once
+```
+
+摘要模式通过相同工具接口获取证据，再调用统一模型管理器，保存 `kind=model_evidence_summary`。它按固定步骤汇总观测和缺失证据，尚未动态选择工具；A7 会替换为 LangGraph 调查。当前手册工具默认 empty，模型不能据此虚构手册来源。
+
+### 超时和租约验收
+
+摘要模式默认租约45秒、handler 总预算20秒，内部模型总预算12秒，另为两个工具各预留2秒。构造时要求模型预算不超过 handler 预算减4秒，租约必须严格大于 handler 预算加10秒。10秒余量用于线程中的 SQLite 读操作返回及结果入库。普通只读 Worker 保持30秒租约。
+
+外层异步超时限制整个摘要流程。SQLite 线程被取消后仍可能等待操作返回，操作系统调度也可能造成额外延迟；最后提交仍需通过租约和令牌检查，迟到结果会被拒绝。模型错误不再触发 Worker 额外自动重试，防止两层重试放大调用量；进程中断后的租约回收仍可能重新执行模型请求，因此重跑可能增加真实调用费用。
+
+测试覆盖并发排队、退避、单次和总调用超时、handler 超时、取消释放名额、正常任务提交及过期结果拒绝。将来加入多步调查时，必须重新核算整段预算；若无法在预算内完成，应先实现续租并验证续租失败的行为。
+
+A5 没有数据库 schema 变更；回退代码可以使用 `versions/004-stage2-a4-test-fix/`。已有数据库备份和恢复说明仍适用。httpx 已在开发环境中安装，本次仅将其声明移到运行依赖，没有安装或升级依赖。
+
+2026-11-28 A5 全量测试结果：100项通过，1条现有 Starlette/httpx 弃用警告。模型 Token 数和费用计算用测试夹具验证，不能作为真实模型的性能或业务效果数据。

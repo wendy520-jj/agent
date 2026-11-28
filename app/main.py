@@ -2,6 +2,9 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
+import logging
+
+import httpx
 
 from fastapi import FastAPI, HTTPException, Query
 
@@ -11,12 +14,18 @@ from app.monitor.simulator import MetricSample
 from app.monitor.incidents import IncidentService
 from app.persistence.database import get_connection, initialize_database
 from app.tasks.service import TaskService
+from app.api.infrastructure import router as infrastructure_router
+from app.inference.manager import CompatibleProvider, InferenceManager, ModelConfig
+from app.tools.investigation import create_registry
 
 
 FaultScenario = Literal["orders_error_rate", "database_connections", "downstream_timeout"]
 
 
-def create_app(database_path: Path = DATABASE_PATH) -> FastAPI:
+def create_app(
+    database_path: Path = DATABASE_PATH, model_config: ModelConfig | None = None,
+    model_transport: httpx.AsyncBaseTransport | None = None,
+) -> FastAPI:
     simulator = MetricSimulator()
     incidents = IncidentService(database_path)
     tasks = TaskService(database_path)
@@ -24,7 +33,12 @@ def create_app(database_path: Path = DATABASE_PATH) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         initialize_database(database_path)
-        yield
+        logging.basicConfig(level=logging.INFO)
+        config = model_config if model_config is not None else ModelConfig.from_env()
+        async with httpx.AsyncClient(transport=model_transport, trust_env=False) as client:
+            application.state.inference = InferenceManager(CompatibleProvider(config, client))
+            application.state.tools = create_registry(database_path)
+            yield
 
     application = FastAPI(
         title="AI SRE Agent",
@@ -32,6 +46,7 @@ def create_app(database_path: Path = DATABASE_PATH) -> FastAPI:
         description="A local, simulated enterprise operations agent prototype.",
         lifespan=lifespan,
     )
+    application.include_router(infrastructure_router)
 
     @application.get("/health", tags=["system"])
     def health() -> dict[str, str]:
