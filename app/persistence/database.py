@@ -51,6 +51,29 @@ CREATE TABLE IF NOT EXISTS tasks (
 
 CREATE INDEX IF NOT EXISTS idx_tasks_status_created
     ON tasks(status, created_at);
+
+-- resolved_at is the canonical active/historical boundary, regardless of status.
+CREATE UNIQUE INDEX IF NOT EXISTS uq_incidents_active_fingerprint
+    ON incidents(fingerprint) WHERE resolved_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS detector_states (
+    fingerprint TEXT PRIMARY KEY,
+    service TEXT NOT NULL,
+    metric TEXT NOT NULL,
+    rule_id TEXT NOT NULL,
+    rule_json TEXT NOT NULL,
+    abnormal INTEGER NOT NULL CHECK (abnormal IN (0, 1)),
+    abnormal_count INTEGER NOT NULL CHECK (abnormal_count >= 0),
+    recovery_count INTEGER NOT NULL CHECK (recovery_count >= 0),
+    last_observed_at TEXT NOT NULL,
+    pending_since TEXT,
+    UNIQUE(service, metric, rule_id)
+);
+
+CREATE TABLE IF NOT EXISTS incident_evidence (
+    incident_id TEXT PRIMARY KEY REFERENCES incidents(id),
+    evidence_json TEXT NOT NULL
+);
 """
 
 
@@ -66,7 +89,9 @@ def initialize_database(database_path: Path = DATABASE_PATH) -> None:
     if database_path == DATABASE_PATH:
         ensure_data_dir()
     with get_connection(database_path) as connection:
-        connection.executescript(SCHEMA)
+        # Additive upgrade for Stage 1 databases. Fail atomically if legacy
+        # unresolved incidents conflict with the new uniqueness constraint.
+        connection.executescript("BEGIN IMMEDIATE;\n" + SCHEMA + "\nCOMMIT;")
 
 
 @contextmanager
