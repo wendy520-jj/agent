@@ -39,7 +39,7 @@ def test_metrics_tool_uses_scoped_time_window_and_hides_labels(tmp_path):
         denied = ToolContext("orders", frozenset())
         assert (await registry.execute("query_metrics", args, denied)).error_code == "permission_denied"
         assert registry.schemas(denied) == []
-        assert len(registry.schemas(context)) == 2
+        assert {s["name"] for s in registry.schemas(context)} == READ_TOOLS
     asyncio.run(run())
 
 

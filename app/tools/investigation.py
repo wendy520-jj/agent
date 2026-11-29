@@ -4,6 +4,7 @@ from datetime import UTC
 from dataclasses import asdict
 from pathlib import Path
 from typing import Literal
+from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
@@ -12,7 +13,7 @@ from app.tools.registry import InvalidToolOutput, ToolRegistry, ToolSpec
 from app.rag.retrieval import RunbookRetriever
 
 
-READ_TOOLS = frozenset({"query_metrics", "search_runbooks"})
+READ_TOOLS = frozenset({"query_metrics", "search_runbooks", "query_dependency_metrics", "query_metric_baseline"})
 
 
 class MetricQuery(BaseModel):
@@ -35,6 +36,48 @@ class RunbookQuery(BaseModel):
     service: str = Field(min_length=1, max_length=50, pattern=r"\S")
     query: str = Field(min_length=1, max_length=200, pattern=r"\S")
     top_k: int = Field(default=3, ge=1, le=5, strict=True)
+
+
+class BaselineQuery(MetricQuery):
+    alert_at: AwareDatetime
+
+    @model_validator(mode="after")
+    def historical_only(self):
+        if self.end >= self.alert_at:
+            raise ValueError("Reference window must end before the alert")
+        return self
+
+
+class DependencyQuery(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    service: str = Field(min_length=1, max_length=50, pattern=r"\S")
+    start: AwareDatetime
+    end: AwareDatetime
+    limit: int = Field(default=100, ge=1, le=500, strict=True)
+
+    @model_validator(mode="after")
+    def ordered_window(self):
+        if self.start > self.end:
+            raise ValueError("Start must not exceed end")
+        return self
+
+
+class DependencyObservation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    observation_id: UUID
+    service: str
+    metric: Literal["dependency_latency_ms", "dependency_timeout_count"]
+    value: float = Field(strict=True, ge=0, allow_inf_nan=False)
+    unit: Literal["ms", "count"]
+    observed_at: AwareDatetime
+    source_kind: Literal["simulated_observation", "measured_observation"]
+
+    @model_validator(mode="after")
+    def matching_unit_and_count(self):
+        expected = "ms" if self.metric == "dependency_latency_ms" else "count"
+        if self.unit != expected or (expected == "count" and not self.value.is_integer()):
+            raise ValueError("Dependency unit/count mismatch")
+        return self
 
 
 class RunbookHit(BaseModel):
@@ -61,6 +104,7 @@ def create_registry(
     database_path: Path,
     search: Callable[[RunbookQuery], Awaitable[list[dict[str, object]]]] | None = None,
     retriever: RunbookRetriever | None = None,
+    *, dependency_query: Callable[[DependencyQuery], Awaitable[list[dict[str, object]]]] | None = None,
 ) -> ToolRegistry:
     registry = ToolRegistry()
     authoritative = retriever if retriever is not None else RunbookRetriever.from_directory()
@@ -104,8 +148,57 @@ def create_registry(
         # SQLite operation returns; no write is permitted in this handler.
         return await asyncio.to_thread(read)
 
+    async def query_dependency_metrics(args: DependencyQuery) -> list[dict[str, object]]:
+        # No real dependency adapter exists yet. Default is explicitly NO DATA,
+        # never infer dependency metrics from scenario names or order latency.
+        if dependency_query is None:
+            return []
+        items = await dependency_query(args)
+        if not isinstance(items, list) or len(items) > args.limit:
+            raise InvalidToolOutput("Invalid dependency result count")
+        validated, seen = [], set()
+        for item in items:
+            row = DependencyObservation.model_validate(item)
+            if (row.service != args.service or not args.start <= row.observed_at <= args.end
+                    or row.observation_id in seen):
+                raise InvalidToolOutput("Dependency observation outside query or duplicated")
+            seen.add(row.observation_id)
+            validated.append(row.model_dump(mode="json"))
+        return validated
+
+    async def query_metric_baseline(args: BaselineQuery) -> list[dict[str, object]]:
+        def read():
+            if not database_path.is_file():
+                return []
+            with get_connection(database_path) as connection:
+                connection.execute("PRAGMA query_only = ON")
+                rows = connection.execute(
+                    "SELECT value, observed_at FROM metric_samples WHERE service = ? AND metric = ? "
+                    "AND observed_at >= ? AND observed_at <= ? ORDER BY observed_at DESC, id DESC LIMIT ?",
+                    (args.service, args.metric, args.start.astimezone(UTC).isoformat(),
+                     args.end.astimezone(UTC).isoformat(), args.limit),
+                ).fetchall()
+            if not rows:
+                return []
+            # A historical comparison is not proof this window was healthy.
+            from math import isfinite
+            from app.investigation.inputs import METRIC_UNITS
+            values = [r["value"] for r in rows]
+            if any(type(v) not in (int, float) or not isfinite(v) or v < 0 for v in values):
+                raise InvalidToolOutput("Invalid historical observation")
+            return [{"service": args.service, "metric": args.metric, "unit": METRIC_UNITS[args.metric],
+                     "sample_count": len(values), "mean": sum(values) / len(values),
+                     "min": min(values), "max": max(values),
+                     "first_observed_at": rows[-1]["observed_at"], "last_observed_at": rows[0]["observed_at"],
+                     "reference_kind": "historical_reference_not_verified_healthy"}]
+        return await asyncio.to_thread(read)
+
     registry.register(ToolSpec("query_metrics", "Query observed metrics in a bounded time window",
                                MetricQuery, query_metrics))
     registry.register(ToolSpec("search_runbooks", "Retrieve runbook evidence for the scoped service",
                                RunbookQuery, validated_search))
+    registry.register(ToolSpec("query_dependency_metrics", "Query dependency observations; empty means no data",
+                               DependencyQuery, query_dependency_metrics))
+    registry.register(ToolSpec("query_metric_baseline", "Read historical reference observations before the alert; not verified healthy",
+                               BaselineQuery, query_metric_baseline))
     return registry
