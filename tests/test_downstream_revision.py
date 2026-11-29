@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from app.inference.downstream_revision import Diagnosis, METRIC_VALUES, assess, prepare, run_revision
 from app.inference.manager import ModelConfig
+from app.inference.downstream_scoring_v3 import frozen_retriever
 
 
 PARENT = Path(__file__).resolve().parents[1] / "reports/a7-deepseek-20261129"
@@ -93,10 +94,14 @@ def test_prompt_preserves_all_original_evidence_without_labeling_it_missing():
 
 
 @pytest.mark.parametrize("mode", ["valid", "bad_json", "wrong_quote", "timeout"])
-def test_one_request_budget_and_history_preservation(tmp_path, mode):
+def test_one_request_budget_and_history_preservation(tmp_path, mode, monkeypatch):
     parent, directory = tmp_path / "parent", tmp_path / "revision"
     copytree(PARENT, parent)
     before = {p.name: p.read_bytes() for p in parent.iterdir() if p.is_file()}
+    # This test replays v2: bind it to the source revision that v2 actually saw.
+    # Current-corpus revision mismatch remains a failure in separate v3 tests.
+    historical = frozen_retriever(json.loads(before["downstream-timeout.json"])["evidence"])
+    monkeypatch.setattr("app.inference.downstream_revision.RunbookRetriever.from_directory", lambda: historical)
     calls = []
 
     def reply(request):

@@ -1,4 +1,5 @@
 import json
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -6,7 +7,7 @@ from pydantic import ValidationError
 
 from app.inference.downstream_contract_v3 import DiagnosisV3, FactV3, format_example, prepare_v3
 from app.inference.downstream_offline_review import inspect_numeric_content, overall_pass, review_saved
-from app.rag.retrieval import RunbookRetriever
+from app.inference.downstream_scoring_v3 import frozen_retriever
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +78,7 @@ def test_saved_v2_is_reviewed_without_repair_or_substituting_quotes():
         "reviewed_summary": body["diagnosis_summary"],
         "content_scores": {"numeric_accuracy_passed": True, "wording_consistency_passed": True},
         "basis": "人工内容判断明确与结构分开，仅在此回归中固定为真以验证整体不会误通过。",
-    }, RunbookRetriever.from_directory())
+    }, frozen_retriever(original["evidence"]))
     assert not report["original_v2_structure"]["passed"]
     assert len(report["original_v2_structure"]["issues"]) == 5
     assert report["content_scores"]["numeric_accuracy_passed"]
@@ -86,8 +87,20 @@ def test_saved_v2_is_reviewed_without_repair_or_substituting_quotes():
     claims = report["claim_citation_review"]
     assert claims[0]["available_support"]["source_id"] == "orders-downstream#signals"
     assert all(not row["original_quote_applicable"] for row in claims)
-    assert all(row["gap"] == "缺少支持该结论的手册引用" for row in claims[1:])
+    assert claims[1]["observation_sources"] == {"dependency_span_latency_ms": 1420, "dependency_timeout_count": 12}
+    assert claims[1]["support_found"]
+    assert claims[2]["input_gap_sources"] == ["dependency internals", "full trace"]
+    assert all(row["support_found"] for row in claims)
     assert all(not row["applied_to_saved_answer"] for row in claims)
     assert report["real_api_calls"] == 0
     assert original_path.read_bytes() == original_bytes
     assert saved_path.read_bytes() == saved_bytes
+    # Newly suggested methods must actually be in the saved retrieval too.
+    absent_original, absent_saved = deepcopy(original), deepcopy(saved)
+    absent_original["evidence"]["runbooks"] = [r for r in original["evidence"]["runbooks"]
+                                              if r["source_id"] != "orders-downstream#checks"]
+    absent_saved["evidence"] = absent_original["evidence"]
+    with pytest.raises(ValueError, match="method support is unavailable"):
+        review_saved(absent_original, absent_saved, {
+            "reviewed_summary": body["diagnosis_summary"],
+        }, frozen_retriever(absent_original["evidence"]))

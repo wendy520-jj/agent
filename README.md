@@ -84,6 +84,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 真实验证快照为 `versions/009-stage2-a7-deepseek-validation/`，保存兼容参数、预算脚本、四次真实响应及人工审查结果。
 - A7 下游单次修订快照为 `versions/010-stage2-a7-downstream-v2/`，保存分维度评分、一次重跑及严格输出失败，原历史不覆盖。
 - A7 离线契约快照为 `versions/011-stage2-a7-offline-contract/`，新增数字/单位契约与逐结论引文审查，不调用真实模型。
+- A7 证据职责修订快照为 `versions/012-stage2-a7-evidence-scoring/`，区分观测事实与手册方法，补充 v3 来源检查并删除手册中的模拟中心值。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -381,3 +382,32 @@ v2仍引用“只有订单总延迟高”“没有依赖明细时”的条件句
 输出目录已存在时拒绝覆盖。当前结果见`reports/a7-downstream-offline-v3/offline-review.json`和`.md`，新提示见`prepared-prompt-v3.json`。保存v2回答的内容检查为数值5/5正确，原结构5处类型错误，引用语义支持不足，整体不通过。
 
 新增9项离线测试，全量回归166项通过，1条现有依赖警告。API调用0次、费用0元，累计账本未改变。本轮不修改数据库或运行依赖。代码回退可用010快照，全部历史请求、回答和评分仍保留。
+
+## A7 v3.1 评分契约：观测与手册的职责
+
+本节修正上一轮把“手册不含本次具体数值”当作支持不足的判定。旧 v2 请求、回答、评分、费用账本及旧 v3 离线报告不覆盖。新增报告位于 `reports/a7-v3-evidence-contract/`，并明确区分历史回答复核与尚未发生的 v3 真实调用。
+
+`downstream_contract_v3.py` 的 `ConclusionV3` 按 observation、candidate、method、limitation 逐条记录结论，包含观测 ID、手册引用、缺失证据 ID 和 gaps。候选通过 candidate_index 对应候选列表。数值仍必须是 JSON number，单位独立；手册不需要提供本次回放的具体数值或阈值。
+
+`downstream_scoring_v3.assess_v3()` 分层检查：
+
+- 结构：使用实际 v3.1 schema，字符串数值、布尔数值、错误单位不接受，也不强制转换。
+- 事实：期望数值来自当前输入，单位来自输入字段契约（ratio/ms/count）；核对 ID、数值、单位、重复与完整覆盖，不读取故障场景中心值作为答案。
+- 引用关系：候选只能引用已报告且核对正确的事实；逐结论检查观测 ID、unavailable 缺失项、手册来源/service/修订号/正文/原文引文，以及事实、候选和缺失项的覆盖。
+- 语义：有效来源不代表结论成立。人工逐条复核支持程度、条件适用性、因果关联缺口，并核对摘要是否遗漏或增加独立结论。人工结果绑定完整回答和输入的哈希；修改回答或证据后不能沿用旧判定。未完成复核时整体不能通过。
+
+观测事实可以没有手册引用。排查方法须有适用手册支持；没有则记录方法依据缺口，不能仅靠承认缺口整体通过。缺少因果关联是可如实报告的诊断限制，不把任何 gaps 字段非空一律视为失败；最终仍须人工判断结论是否与证据强度一致。
+
+两个现行手册均升级为 revision=2，删除正常/故障模拟中心值和未落实的初始观察线，保留真实检测规则对应的恢复阈值。手册描述方法，不泄露模拟场景的数值答案。历史复核通过 `frozen_retriever()` 使用保存请求中的 revision=1 正文，核对内嵌正文哈希；历史文件哈希和 Git 记录是另一层留存依据。现行语料与旧引用版本不一致仍应拒绝，不关闭版本检查。
+
+离线复跑（必须使用新的输出目录）：
+
+```powershell
+.\.venv\Scripts\python.exe -B -m app.inference.downstream_scoring_v3 --output reports/a7-v3-evidence-contract-next
+.\.venv\Scripts\python.exe -B -m app.rag.evaluate --output reports/a7-v3-evidence-contract-next/retrieval.json
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+```
+
+本轮固定12条检索用例的 Top-3 命中10/10、平均 Recall@3=1.0000、Top-1命中10/10、空结果正确2/2。与旧语料的 Top-1 9/10 分开保留，仅描述同一小型自编用例集，不推断通用能力提升。全量离线回归200项通过，保留1条既有依赖弃用警告。测试中的人工判定是受控夹具，不是模型实验结果；v3 尚无真实模型输出。
+
+本轮API调用0次、费用0元，无依赖安装或数据库变更。新的 v3 提示保留原观测、只刷新检索语料；真实调用仍等待用户审查决定。将来如获准调用，必须继续累计原账本与 v2 追加账本的费用，不重置20元总预算。回退可用提交 `ebca049` 或011快照；费用记录与历史评分必须继续保留。
