@@ -25,6 +25,7 @@ class ModelConfig(BaseModel):
     backoff: float = Field(default=0.2, ge=0, allow_inf_nan=False)
     thinking_mode: Literal["enabled", "disabled"] | None = None
     json_output: bool = False
+    max_output_tokens_limit: int = Field(default=1024, ge=1, le=8192, strict=True)
     input_usd_per_million: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     output_usd_per_million: float | None = Field(default=None, ge=0, allow_inf_nan=False)
 
@@ -41,10 +42,10 @@ class ModelConfig(BaseModel):
         values = {}
         for name in ("endpoint", "model", "api_key", "attempt_timeout", "total_timeout",
                      "retries", "concurrency", "backoff", "thinking_mode", "json_output",
-                     "input_usd_per_million", "output_usd_per_million"):
+                     "input_usd_per_million", "output_usd_per_million", "max_output_tokens_limit"):
             value = os.getenv("AIOPS_LLM_" + name.upper())
             if value is not None:
-                if name in ("retries", "concurrency"):
+                if name in ("retries", "concurrency", "max_output_tokens_limit"):
                     value = int(value)
                 values[name] = value
         return cls(**values)
@@ -176,8 +177,8 @@ class InferenceManager:
     ) -> InferenceResult:
         if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 16000:
             raise ValueError("Prompt must contain between 1 and 16000 characters")
-        if type(max_tokens) is not int or not 1 <= max_tokens <= 1024:
-            raise ValueError("max_tokens must be between 1 and 1024")
+        if type(max_tokens) is not int or not 1 <= max_tokens <= self.config.max_output_tokens_limit:
+            raise ValueError("max_tokens exceeds the configured output limit")
         record = CallRecord(request_id=str(uuid4()), model=self.config.model, task_id=task_id)
         start = perf_counter()
         acquired = False
