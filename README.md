@@ -83,6 +83,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 验证准备快照为 `versions/008-stage2-a7-smoke-prep/`，仅包含真实调用前的 smoke 工具与准备报告，真实验证尚待服务资源。
 - A7 真实验证快照为 `versions/009-stage2-a7-deepseek-validation/`，保存兼容参数、预算脚本、四次真实响应及人工审查结果。
 - A7 下游单次修订快照为 `versions/010-stage2-a7-downstream-v2/`，保存分维度评分、一次重跑及严格输出失败，原历史不覆盖。
+- A7 离线契约快照为 `versions/011-stage2-a7-offline-contract/`，新增数字/单位契约与逐结论引文审查，不调用真实模型。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -362,3 +363,21 @@ ModelConfig 新增可选 thinking_mode 和 json_output，并支持环境变量 A
 v2仍引用“只有订单总延迟高”“没有依赖明细时”的条件句，未明确解释它在已有补充依赖观测下的适用性，引用语义继续判不足。来源与引文存在校验通过不改变这一判断。新旧人工复核、schema错误位置和费用均见 `reports/a7-downstream-revision-v2/comparison-v2.json` 与 `.md`，原始v2请求/回答单独保存。
 
 后补3项离线断言固定拒绝字符串/布尔数值，最终全量回归157项通过，保留1条既有测试依赖警告。本轮数据库和运行依赖均未变。回退代码可用009快照；原账本和新增费用记录必须一起保留。该单例对比同时改变提示词与输出结构，不构成模型整体能力提升的证明。
+
+## A7 v3 离线格式与引文审查
+
+`app/inference/downstream_contract_v3.py`新增实际v3 schema与相匹配的提示词示例。value必须为JSON数字，unit独立且按字段校验：错误率ratio、耗时ms、连接数和次数count。例如`{"evidence_id":"metrics.latency_ms","value":1500,"unit":"ms"}`合法，`"value":"1500 ms"`被拒绝。生成提示词前使用DiagnosisV3验证格式示例，防止示例与schema脱节。旧v2契约和生成记录保留，当前v3提示仅离线准备，尚未接到真实调用入口。
+
+`app/inference/downstream_offline_review.py`只读取保存的v2输出，不读取密钥、不联网、不改写历史。数值内容检查只辨认本例明确的数值表达，保留原值，绝不构建强制转换后的合格输出。结构仍使用原v2 schema判定；新v3兼容性另外报告，不用新增unit要求追溯改变旧评分。整体通过要求结构、数值内容、诊断文字和引用支持全部通过。
+
+逐结论核对发现signals段落可以支持“订单错误率及总延迟升高时提出下游超时候选”的较窄子命题，但无法直接替代对补充依赖观测及确诊限制的论证。对“1420ms、12次进一步支持候选”和“缺完整链路限制确诊”的具体推论，现有手册没有足够明确的支撑，报告记为“缺少支持该结论的手册引用”。原回答中的limits引文没有替换，引用支持依然不通过。v3可用citation_gaps显式承认缺口，不能将承认缺口算作引用合格。
+
+复核入口：
+
+```powershell
+.\.venv\Scripts\python.exe -B -m app.inference.downstream_offline_review --output reports/a7-downstream-offline-v3-next
+```
+
+输出目录已存在时拒绝覆盖。当前结果见`reports/a7-downstream-offline-v3/offline-review.json`和`.md`，新提示见`prepared-prompt-v3.json`。保存v2回答的内容检查为数值5/5正确，原结构5处类型错误，引用语义支持不足，整体不通过。
+
+新增9项离线测试，全量回归166项通过，1条现有依赖警告。API调用0次、费用0元，累计账本未改变。本轮不修改数据库或运行依赖。代码回退可用010快照，全部历史请求、回答和评分仍保留。
