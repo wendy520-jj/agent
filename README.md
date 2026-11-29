@@ -37,7 +37,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 
 ## 当前进度与文件说明
 
-当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。默认 Worker 仍收集只读证据，可显式选择模型摘要模式。A7 LangGraph 动态调查将在后续阶段接入。
+当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。A7 的 DeepSeek 真实接口验证已完成，发现一项证据利用不足问题；LangGraph 动态图仍待后续实现。默认 Worker 收集只读证据，可显式选择模型摘要模式。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -55,6 +55,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 | `app/rag/evaluate.py`、`evaluation_cases.json` | 固定12条人工标注查询和可复跑的检索评估入口。 |
 | `reports/a6-retrieval.json`、`.md` | 实际逐查询检索结果、得分、指标分母和语料/用例哈希。 |
 | `app/inference/manager.py` | 模型配置、单 Provider、调用总预算、并发限制、有限重试、输出检查、Token/延迟/成本记录。 |
+| `app/inference/deepseek_validation.py` | 本轮 DeepSeek 四次请求验证入口，记录人民币预算预留、用量、费用估算和失败停止状态。 |
 | `app/api/infrastructure.py` | 工具执行和模型摘要 API，使用服务端创建的工具权限上下文。 |
 | `app/persistence/database.py` | SQLite 连接、事务和增量建表脚本，已有事件、检测状态、最近证据及预留任务表。 |
 | `app/**/__init__.py` | Python 包标识及简短模块说明。 |
@@ -80,6 +81,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A6 快照为 `versions/006-stage2-a6/`，包含手册、检索器、引用校验及实际评估报告。
 - A6 输出校验补强快照为 `versions/007-stage2-a6-output-validation/`，在工具返回前验证来源与语料快照一致。
 - A7 验证准备快照为 `versions/008-stage2-a7-smoke-prep/`，仅包含真实调用前的 smoke 工具与准备报告，真实验证尚待服务资源。
+- A7 真实验证快照为 `versions/009-stage2-a7-deepseek-validation/`，保存兼容参数、预算脚本、四次真实响应及人工审查结果。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -325,3 +327,23 @@ BM25 在先过滤 service 后的候选段落中计算，标题和正文一起索
 报告保存固定输入、手册来源与哈希、原始输出、配置及 Provider 返回的模型标识（若提供）、Token、耗时和引用校验。即使输出不是合法 JSON，能拿到的原始文本也会保留。错误响应保留脱敏错误码和调用记录，不保存凭据或 Provider 错误正文。报告区分 `technical_checks_passed` 与始终待人工审查的 `diagnosis_quality`。至少一条实际检索来源的有效引文是 smoke 技术检查要求；正确 JSON 和有效出处仍不能证明诊断结论正确。
 
 已保存 `reports/a7-smoke-prepared.json`，其状态为 prepared_only、executed=false，没有真实模型结果。新增6项测试全部使用 HTTP Mock 或不联网的准备命令。全量回归138项通过，保留1条现有依赖警告。A7 尚待真实调用和人工检查后继续 LangGraph。准备工具未改变数据库结构；可通过 `versions/007-stage2-a6-output-validation/` 回退本轮代码。
+
+## A7 DeepSeek 真实验证结果（2026-11-29）
+
+用户配置并授权使用 `https://api.deepseek.com/chat/completions`、`deepseek-flash`，本轮总预算20元人民币。已确认三个 AIOPS_LLM 用户级变量可读取，仅输出密钥是否存在。真实调用读取密钥但不将其写入报告、日志或源码。
+
+核对了 [官方 Chat Completions 接口](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/)、[思考模式](https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/)、[JSON模式](https://api-docs.deepseek.com/zh-cn/guides/json_mode/)和[价格页](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。请求显式设置 `thinking.type=disabled`、`response_format.type=json_object`，关闭所有自动重试；首次输出上限256 Token，随后三例各512 Token。API返回的模型标识是deepseek-flash，不能据此独立确认精确权重版本。
+
+ModelConfig 新增可选 thinking_mode 和 json_output，并支持环境变量 AIOPS_LLM_THINKING_MODE、AIOPS_LLM_JSON_OUTPUT；未显式配置时保留原来的兼容请求格式。usage 和 CallRecord 保留缓存命中/未命中的 Token。现有 estimated_cost_usd 仍保持美元语义，人民币估算单独保存在验证报告。
+
+验证入口 `python -m app.inference.deepseek_validation --phase smoke` 只执行一次；人工检查首次结果后，`--phase cases --smoke-reviewed` 执行数据库压力、下游超时和证据不足三例。当前账本已记录四次请求，重复执行会被拒绝，不应删除账本绕过限制。真实请求发生在沙箱外，测试仍全部使用离线 Mock。
+
+每次发请求前，按官方1M上下文向上取2^20 Token、全缓存未命中的高峰价格和对应输出上限作保守人民币预留。flash 当前高峰单价为输入缓存命中0.04、未命中2、输出8元/百万Token；周末价格减半。实际用量返回后按高峰估算更新预算账本，报告同时给出本次周末价估算。用量未知时保留全部预留并停止；预算不足、四次上限、同案例重跑和未知中断状态也会阻止新请求。预留基于查询当日官方价格与接口长度约束，并非服务商账单硬限额。
+
+已完成4次真实生成请求、0次自动重试。输入3617 Token、输出323 Token，均取得完整usage。按本次周末价格估算共 ¥0.004909，高峰价格上界估算 ¥0.009818。账单实扣金额未查询，不将估算金额描述为精确扣费。报告目录为 `reports/a7-deepseek-20261129/`，其中 `ledger.json` 保存累计预算，四份案例JSON保存实际prompt、原始模型回答、脱敏配置、Token、延迟和引用出处，`manual-review.json`及`review.md`保存内容审查。
+
+四例均通过响应结构与引用出处检查。smoke约707ms，数据库压力约1291ms，下游超时约842ms，证据不足约778ms。这四次短请求不能代替A9的性能与并发实验。业务观测均为手写模拟数据，下游案例额外的依赖耗时1420ms、超时12次也明确标为补充回放，不能描述成真实监控或MetricSimulator已经提供的能力。
+
+人工审查认为三例在本次样例上符合预期。下游案例虽正确复述依赖耗时和超时次数，却仍说“无直接证据”，并引用“没有依赖明细时”的条件语句，显示对已有证据利用不足。该案例标为needs_improvement，不算诊断正确。后续图调查需区分已有观测与仍缺证据，并检查引用的条件是否适用。当前结果尚不证明动态Agent能力，也不构成正式诊断准确率。
+
+最终全量回归144项通过，保留1条现有Starlette/httpx弃用警告。新增6项DeepSeek兼容性、缓存计数、人民币预算、四次上限、失败停止与人工检查门槛测试，全部Mock。本轮没有安装依赖、下载模型或修改数据库结构。代码回退可用008快照，已产生的真实请求记录与费用账本应保留，不能随代码回退丢弃。

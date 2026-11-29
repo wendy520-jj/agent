@@ -48,13 +48,14 @@ def prepare_case(retriever: RunbookRetriever) -> dict[str, object]:
 async def execute_case(
     prepared: dict[str, object], retriever: RunbookRetriever, config: ModelConfig,
     transport: httpx.AsyncBaseTransport | None = None,
+    max_tokens: int = 256,
 ) -> dict[str, object]:
     # One request only, even if normal application settings enable retries.
     config = config.model_copy(update={"retries": 0})
     report = {
         **prepared, "executed": True, "configured_model": config.model,
         "config": config.model_dump(mode="json", exclude={"api_key"}),
-        "output_token_limit": 256, "retry_limit": 0,
+        "output_token_limit": max_tokens, "retry_limit": 0,
         "technical_checks_passed": False, "diagnosis_quality": "pending_manual_review",
         "raw_output": None, "parsed": None, "call_record": None,
         "citation_checks": [], "error_code": None,
@@ -63,7 +64,7 @@ async def execute_case(
         manager = InferenceManager(CompatibleProvider(config, client))
         try:
             # Keep raw text if the JSON/schema check fails, for real debugging.
-            output = await manager.generate(prepared["prompt"], max_tokens=256)
+            output = await manager.generate(prepared["prompt"], max_tokens=max_tokens)
         except InferenceError as error:
             report["error_code"] = error.code
             report["request_id"] = error.request_id

@@ -23,6 +23,8 @@ class ModelConfig(BaseModel):
     retries: int = Field(default=1, ge=0, le=2, strict=True)
     concurrency: int = Field(default=1, ge=1, le=4, strict=True)
     backoff: float = Field(default=0.2, ge=0, allow_inf_nan=False)
+    thinking_mode: Literal["enabled", "disabled"] | None = None
+    json_output: bool = False
     input_usd_per_million: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     output_usd_per_million: float | None = Field(default=None, ge=0, allow_inf_nan=False)
 
@@ -38,7 +40,8 @@ class ModelConfig(BaseModel):
         # Environment is read only on application/Worker startup, never from model output.
         values = {}
         for name in ("endpoint", "model", "api_key", "attempt_timeout", "total_timeout",
-                     "retries", "concurrency", "backoff", "input_usd_per_million", "output_usd_per_million"):
+                     "retries", "concurrency", "backoff", "thinking_mode", "json_output",
+                     "input_usd_per_million", "output_usd_per_million"):
             value = os.getenv("AIOPS_LLM_" + name.upper())
             if value is not None:
                 if name in ("retries", "concurrency"):
@@ -73,6 +76,17 @@ class Usage(BaseModel):
     model_config = ConfigDict(extra="ignore")
     prompt_tokens: int = Field(ge=0, strict=True)
     completion_tokens: int = Field(ge=0, strict=True)
+    prompt_cache_hit_tokens: int | None = Field(default=None, ge=0, strict=True)
+    prompt_cache_miss_tokens: int | None = Field(default=None, ge=0, strict=True)
+
+    @model_validator(mode="after")
+    def validate_cache_counts(self):
+        hit, miss = self.prompt_cache_hit_tokens, self.prompt_cache_miss_tokens
+        if any(value is not None and value > self.prompt_tokens for value in (hit, miss)):
+            raise ValueError("Cache counts exceed prompt token count")
+        if hit is not None and miss is not None and hit + miss != self.prompt_tokens:
+            raise ValueError("Cache counts must sum to prompt token count")
+        return self
 
 
 class ProviderReply(BaseModel):
@@ -93,11 +107,16 @@ class CompatibleProvider:
         headers = {}
         if self.config.api_key.get_secret_value():
             headers["Authorization"] = "Bearer " + self.config.api_key.get_secret_value()
+        body = {"model": self.config.model, "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": max_tokens, "temperature": 0}
+        if self.config.thinking_mode is not None:
+            body["thinking"] = {"type": self.config.thinking_mode}
+        if self.config.json_output:
+            body["response_format"] = {"type": "json_object"}
         try:
             response = await self.client.post(
                 self.config.endpoint, headers=headers,
-                json={"model": self.config.model, "messages": [{"role": "user", "content": prompt}],
-                      "max_tokens": max_tokens, "temperature": 0},
+                json=body,
                 timeout=self.config.attempt_timeout, follow_redirects=False,
             )
         except httpx.TimeoutException as error:
@@ -133,6 +152,8 @@ class CallRecord(BaseModel):
     queue_ms: float = 0
     input_tokens: int | None = None
     output_tokens: int | None = None
+    cache_hit_tokens: int | None = None
+    cache_miss_tokens: int | None = None
     usage_complete: bool = True
     estimated_cost_usd: float | None = None
 
@@ -184,6 +205,10 @@ class InferenceManager:
                         else:
                             record.input_tokens = (record.input_tokens or 0) + reply.usage.prompt_tokens
                             record.output_tokens = (record.output_tokens or 0) + reply.usage.completion_tokens
+                            if reply.usage.prompt_cache_hit_tokens is not None:
+                                record.cache_hit_tokens = (record.cache_hit_tokens or 0) + reply.usage.prompt_cache_hit_tokens
+                            if reply.usage.prompt_cache_miss_tokens is not None:
+                                record.cache_miss_tokens = (record.cache_miss_tokens or 0) + reply.usage.prompt_cache_miss_tokens
                         record.provider_model = reply.provider_model
                         if reply.finish_reason == "length":
                             raise InferenceError("truncated_output")
