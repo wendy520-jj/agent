@@ -1,0 +1,387 @@
+{
+  "task_status": "failed",
+  "task_error": "invalid_report_evidence",
+  "tool_calls": 2,
+  "stop_reason": "invalid_report_evidence",
+  "calls": [
+    {
+      "index": 1,
+      "kind": "planning",
+      "latency_ms": 12929.228099994361,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 2085,
+        "total_tokens": 2124,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "metric": "error_rate",
+          "lookback_minutes": 5
+        },
+        "notes": [
+          "准备查询异常率。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 2,
+      "kind": "planning",
+      "latency_ms": 8363.439399981871,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 2582,
+        "total_tokens": 2676,
+        "prompt_tokens_details": {
+          "cached_tokens": 1731
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_dependency_metrics",
+        "parameters": {
+          "start": "2026-11-29T00:00:00+00:00",
+          "end": "2026-11-29T00:00:00+00:00",
+          "limit": 100
+        },
+        "notes": [
+          "查询依赖指标的观测值。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 3,
+      "kind": "planning",
+      "latency_ms": 6337.087900028564,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 2770,
+        "total_tokens": 2790,
+        "prompt_tokens_details": {
+          "cached_tokens": 1994
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "finish",
+        "tool": null,
+        "parameters": {},
+        "notes": [
+          "证据仍不完整，待人工复核。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 4,
+      "kind": "report",
+      "latency_ms": 29273.007399984635,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 937,
+        "prompt_tokens": 1455,
+        "total_tokens": 2392,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false
+    }
+  ],
+  "diagnosis_generated": true,
+  "remote_calls": 0,
+  "api_cost_usd": 0,
+  "overall_passed": false,
+  "manual_semantics": "pending",
+  "report_checks": {
+    "structure_passed": true,
+    "parsed": {
+      "summary": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+      "facts": [
+        {
+          "evidence_id": "alert:0",
+          "value": 0.18,
+          "unit": "ratio"
+        },
+        {
+          "evidence_id": "alert:1",
+          "value": 1500.0,
+          "unit": "ms"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        }
+      ],
+      "conclusions": [
+        {
+          "conclusion_id": "observation",
+          "kind": "observation",
+          "statement": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+          "evidence_ids": [],
+          "citations": [],
+          "gaps": [
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy"
+          ]
+        },
+        {
+          "conclusion_id": "candidate",
+          "kind": "candidate",
+          "statement": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+          "evidence_ids": [],
+          "citations": [],
+          "gaps": [
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy"
+          ]
+        },
+        {
+          "conclusion_id": "method",
+          "kind": "method",
+          "statement": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+          "evidence_ids": [],
+          "citations": [],
+          "gaps": [
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy"
+          ]
+        },
+        {
+          "conclusion_id": "limitation",
+          "kind": "limitation",
+          "statement": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+          "evidence_ids": [],
+          "citations": [],
+          "gaps": [
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy",
+            "Historical reference not verified healthy"
+          ]
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "evidence_id": "alert:0",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:1",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": false,
+        "runbook_required": false
+      }
+    ],
+    "coverage": {
+      "reported": 3,
+      "available": 6,
+      "initial_complete": true
+    },
+    "conclusion_checks": [
+      {
+        "conclusion_id": "observation",
+        "kind": "observation",
+        "evidence_ids": [],
+        "gaps": [
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy"
+        ],
+        "issues": [
+          "missing_observation_support"
+        ],
+        "integrity_passed": false
+      },
+      {
+        "conclusion_id": "candidate",
+        "kind": "candidate",
+        "evidence_ids": [],
+        "gaps": [
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy"
+        ],
+        "issues": [
+          "missing_observation_support",
+          "candidate_has_no_measurement"
+        ],
+        "integrity_passed": false
+      },
+      {
+        "conclusion_id": "method",
+        "kind": "method",
+        "evidence_ids": [],
+        "gaps": [
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy"
+        ],
+        "issues": [],
+        "integrity_passed": true
+      },
+      {
+        "conclusion_id": "limitation",
+        "kind": "limitation",
+        "evidence_ids": [],
+        "gaps": [
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy",
+          "Historical reference not verified healthy"
+        ],
+        "issues": [],
+        "integrity_passed": true
+      }
+    ],
+    "unique_conclusion_ids": true,
+    "citation_checks": [],
+    "citation_count": 0,
+    "citation_semantic_score": {
+      "supported": null,
+      "total": 0,
+      "empty_is_not_accuracy": true
+    },
+    "integrity_passed": false,
+    "source_snapshot_valid": true,
+    "method_support_complete": false,
+    "review_binding_sha256": "c8e31fc7726234f5732ae2165cfb47a1892488c1b13c1b99d9cff11ce5d022cc",
+    "review_complete": false,
+    "conclusion_semantic_passed": false,
+    "citation_semantic_passed": false,
+    "overall_passed": false,
+    "review_status": "needs_evidence"
+  },
+  "not_verified": [
+    "manual_semantics"
+  ]
+}

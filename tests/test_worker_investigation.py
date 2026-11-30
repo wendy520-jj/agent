@@ -70,6 +70,19 @@ def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, m
         prompt = body["messages"][0]["content"]
         if "\nDiagnosis evidence: " in prompt:
             answer = report_mode_reply(prompt)
+            # This positive Mock obeys the requested local generation contract;
+            # separate tests replay malformed responses and require rejection.
+            schema = body.get("response_format", {}).get("json_schema", {}).get("schema", {})
+            slots = schema.get("properties", {}).get("conclusions", {}).get("prefixItems", [])
+            if slots:
+                by_kind = {c["kind"]: c for c in answer["conclusions"]}
+                by_kind["candidate"] = {"conclusion_id": "C1", "kind": "candidate",
+                    "statement": "依赖调用异常是待确认候选，仍缺调用链证据。",
+                    "evidence_ids": [f["evidence_id"] for f in answer["facts"]], "citations": [], "gaps": []}
+                answer["conclusions"] = [by_kind[s["properties"]["kind"]["const"]] for s in slots]
+                for conclusion, slot in zip(answer["conclusions"], slots):
+                    allowed = slot["properties"]["gaps"]["items"]["enum"]
+                    conclusion["gaps"] = [allowed[0]]
         else:
             planning = json.loads(prompt.split("\nPlanning input: ", 1)[1])
             if not planning["tool_evidence"]:
@@ -94,6 +107,7 @@ def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, m
     result = task["result"]
     assert result["execution_mode"] == "http_mock_only"
     assert result["diagnosis_report"]["checks"]["structure_passed"]
+    assert result["diagnosis_report"]["generation_contract_checks"]["passed"]
     assert result["diagnosis_report"]["checks"]["overall_passed"] is False
     assert result["approval_granted"] is False
     assert len([s for s in task["steps"] if s["name"].startswith("investigation_event_")]) == len(result["graph_state"]["trace"])

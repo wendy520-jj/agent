@@ -1,0 +1,57 @@
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+_________ test_response_model_alias_must_match[wrong-model-ordinary] __________
+tests\test_local_probe.py:172: in test_response_model_alias_must_match
+    assert failing["status"] == "failed"
+E   AssertionError: assert 'succeeded' == 'failed'
+E     
+E     - failed
+E     + succeeded
+________ test_response_model_alias_must_match[wrong-model-stream-late] ________
+tests\test_local_probe.py:172: in test_response_model_alias_must_match
+    assert failing["status"] == "failed"
+E   AssertionError: assert 'succeeded' == 'failed'
+E     
+E     - failed
+E     + succeeded
+_______ test_response_model_alias_must_match[wrong-model-stream-usage] ________
+tests\test_local_probe.py:172: in test_response_model_alias_must_match
+    assert failing["status"] == "failed"
+E   AssertionError: assert 'succeeded' == 'failed'
+E     
+E     - failed
+E     + succeeded
+________ test_response_model_alias_must_match[missing-model-ordinary] _________
+tests\test_local_probe.py:172: in test_response_model_alias_must_match
+    assert failing["status"] == "failed"
+E   AssertionError: assert 'succeeded' == 'failed'
+E     
+E     - failed
+E     + succeeded
+_______ test_response_model_alias_must_match[missing-model-stream-late] _______
+tests\test_local_probe.py:172: in test_response_model_alias_must_match
+    assert failing["status"] == "failed"
+E   AssertionError: assert 'succeeded' == 'failed'
+E     
+E     - failed
+E     + succeeded
+______ test_response_model_alias_must_match[missing-model-stream-usage] _______
+tests\test_local_probe.py:172: in test_response_model_alias_must_match
+    assert failing["status"] == "failed"
+E   AssertionError: assert 'succeeded' == 'failed'
+E     
+E     - failed
+E     + succeeded
+___________ test_stream_length_cannot_be_overwritten_by_later_stop ____________
+tests\test_local_probe.py:197: in test_stream_length_cannot_be_overwritten_by_later_stop
+    assert not report["passed"]
+E   assert not True
+=========================== short test summary info ===========================
+FAILED tests/test_local_probe.py::test_response_model_alias_must_match[wrong-model-ordinary]
+FAILED tests/test_local_probe.py::test_response_model_alias_must_match[wrong-model-stream-late]
+FAILED tests/test_local_probe.py::test_response_model_alias_must_match[wrong-model-stream-usage]
+FAILED tests/test_local_probe.py::test_response_model_alias_must_match[missing-model-ordinary]
+FAILED tests/test_local_probe.py::test_response_model_alias_must_match[missing-model-stream-late]
+FAILED tests/test_local_probe.py::test_response_model_alias_must_match[missing-model-stream-usage]
+FAILED tests/test_local_probe.py::test_stream_length_cannot_be_overwritten_by_later_stop
+7 failed, 19 deselected in 0.41s

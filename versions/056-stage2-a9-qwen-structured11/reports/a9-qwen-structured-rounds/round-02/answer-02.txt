@@ -1,0 +1,1 @@
+{"action":"call_tool","tool":"query_dependency_metrics","parameters":{"start": "2026-11-29T00:00:00+00:00", "end": "2026-11-29T00:00:00+00:00", "limit": 100}, "notes": ["查询依赖指标的观测值。"]}

@@ -1,0 +1,29 @@
+{
+  "initial_alert_matches_saved_input": true,
+  "first_turn_has_no_investigation_evidence_or_labels": true,
+  "all_model_aliases_match": true,
+  "all_finish_stop": true,
+  "decision_schema_passed": true,
+  "executed_tool_requests": 2,
+  "successful_tool_requests": 2,
+  "server_windows_strictly_before_alert": true,
+  "server_lookback_minutes": [
+    10,
+    30
+  ],
+  "historical_means": [
+    0.009999999999999998,
+    0.009999999999999998
+  ],
+  "usage": {
+    "input_tokens": 4410,
+    "output_tokens": 214
+  },
+  "task_succeeded": false,
+  "diagnosis_generated": false,
+  "stop_reason": "tool_budget_exhausted",
+  "overall_rule": "task_succeeded AND diagnosis_generated AND report.checks.overall_passed",
+  "remote_model_calls": 0,
+  "api_fee_usd": 0,
+  "overall_passed": false
+}

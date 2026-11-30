@@ -1,0 +1,18 @@
+{
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_deepseek_local.py",
+    "tests/test_diagnosis_report.py",
+    "tests/test_completed_query_planning.py",
+    "tests/test_worker_investigation.py"
+  ],
+  "exit_code": 0,
+  "seconds": 14.27454860007856,
+  "ran_after_round05_started_due_command_order_error": true
+}

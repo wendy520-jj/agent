@@ -1,0 +1,94 @@
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+_ test_conflicting_values_at_one_timestamp_cannot_count_as_healthy_evidence[0.18] _
+
+recovered_case = namespace(path=WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-76/test_conflicting_values_at_one...6, 56, 34, 444993, tzinfo=datetime.timezone.utc), recovery=<app.recovery.RecoveryService object at 0x00000244EB607380>)
+other_value = 0.18
+
+    @pytest.mark.parametrize('other_value',[0.18,0.04])
+    def test_conflicting_values_at_one_timestamp_cannot_count_as_healthy_evidence(recovered_case,other_value):
+        c=recovered_case
+        collect(c,0.01,1);collect(c,other_value,1);collect(c,0.02,2)
+        result=verify(c)
+>       assert result['status']=='pending'
+E       AssertionError: assert 'verified' == 'pending'
+E         
+E         - pending
+E         + verified
+
+tests\test_recovery.py:295: AssertionError
+_ test_conflicting_values_at_one_timestamp_cannot_count_as_healthy_evidence[0.04] _
+
+recovered_case = namespace(path=WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-76/test_conflicting_values_at_one...6, 56, 34, 851892, tzinfo=datetime.timezone.utc), recovery=<app.recovery.RecoveryService object at 0x00000244EBB18B90>)
+other_value = 0.04
+
+    @pytest.mark.parametrize('other_value',[0.18,0.04])
+    def test_conflicting_values_at_one_timestamp_cannot_count_as_healthy_evidence(recovered_case,other_value):
+        c=recovered_case
+        collect(c,0.01,1);collect(c,other_value,1);collect(c,0.02,2)
+        result=verify(c)
+>       assert result['status']=='pending'
+E       AssertionError: assert 'verified' == 'pending'
+E         
+E         - pending
+E         + verified
+
+tests\test_recovery.py:295: AssertionError
+_ test_conflicting_timestamp_breaks_streak_but_two_new_clean_points_can_recover _
+
+recovered_case = namespace(path=WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-76/test_conflicting_timestamp_bre... 6, 56, 35, 19352, tzinfo=datetime.timezone.utc), recovery=<app.recovery.RecoveryService object at 0x00000244EBB19590>)
+
+    def test_conflicting_timestamp_breaks_streak_but_two_new_clean_points_can_recover(recovered_case):
+        c=recovered_case
+        collect(c,0.01,1)
+        conflict_ids=[collect(c,0.01,2),collect(c,0.18,2)]
+        first=collect(c,0.02,3)
+>       assert verify(c)['status']=='pending' and record_count(c)==0
+E       AssertionError: assert ('verified' == 'pending'
+E         
+E         - pending
+E         + verified)
+
+tests\test_recovery.py:304: AssertionError
+___ test_equivalent_utc_timestamps_with_different_offsets_are_one_conflict ____
+
+recovered_case = namespace(path=WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-76/test_equivalent_utc_timestamps...6, 56, 35, 191990, tzinfo=datetime.timezone.utc), recovery=<app.recovery.RecoveryService object at 0x00000244EBAD55B0>)
+
+    def test_equivalent_utc_timestamps_with_different_offsets_are_one_conflict(recovered_case):
+        from datetime import timezone
+        c=recovered_case
+        collect(c,0.01,1,offset=timezone(timedelta(hours=8)))
+        collect(c,0.18,1,offset=timezone(timedelta(hours=-5)))
+        collect(c,0.02,2)
+>       assert verify(c)['status']=='pending' and record_count(c)==0
+E       AssertionError: assert ('verified' == 'pending'
+E         
+E         - pending
+E         + verified)
+
+tests\test_recovery.py:318: AssertionError
+_ test_natural_duplicate_policy_is_preserved_even_when_independent_verification_rejects_conflict _
+
+recovered_case = namespace(path=WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-76/test_natural_duplicate_policy_...6, 56, 35, 344501, tzinfo=datetime.timezone.utc), recovery=<app.recovery.RecoveryService object at 0x00000244EBAD5CD0>)
+
+    def test_natural_duplicate_policy_is_preserved_even_when_independent_verification_rejects_conflict(recovered_case):
+        c=recovered_case;service=IncidentService(c.path)
+        for value,second in ((0.01,1),(0.18,1),(0.02,2)):
+            collect(c,value,second)
+            update=service.process_sample(MetricSample('orders','error_rate',value,c.boundary+timedelta(seconds=second)))
+        assert update.action=='resolved'
+        resolved=service.list_incidents('orders')[0]['resolved_at']
+>       assert verify(c)['status']=='pending' and record_count(c)==0
+E       AssertionError: assert ('verified' == 'pending'
+E         
+E         - pending
+E         + verified)
+
+tests\test_recovery.py:338: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_recovery.py::test_conflicting_values_at_one_timestamp_cannot_count_as_healthy_evidence[0.18]
+FAILED tests/test_recovery.py::test_conflicting_values_at_one_timestamp_cannot_count_as_healthy_evidence[0.04]
+FAILED tests/test_recovery.py::test_conflicting_timestamp_breaks_streak_but_two_new_clean_points_can_recover
+FAILED tests/test_recovery.py::test_equivalent_utc_timestamps_with_different_offsets_are_one_conflict
+FAILED tests/test_recovery.py::test_natural_duplicate_policy_is_preserved_even_when_independent_verification_rejects_conflict
+5 failed, 25 deselected in 1.76s

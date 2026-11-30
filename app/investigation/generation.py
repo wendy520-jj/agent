@@ -36,5 +36,30 @@ def report_generation_schema(catalogue, original):
         candidate = deepcopy(branches[1])
         candidate["properties"]["gaps"]["items"] = {"enum": [g for g in gaps if g != "尚未完成根因确认"]}
         schema["properties"]["conclusions"] = {"type": "array", "prefixItems": [method, candidate],
-            "items": {"$ref": "#/$defs/ReportConclusion"}, "minItems": 2, "maxItems": 3}
+            "minItems": 2, "maxItems": 2}
     return schema
+
+
+def generation_contract_issues(body, schema):
+    """Check our finite local slots, not an implementation of JSON Schema."""
+    issues = []
+    prefix = schema["properties"]["conclusions"].get("prefixItems", [])
+    if prefix:
+        if len(body["conclusions"]) != len(prefix):
+            issues.append("conclusion_slot_count_mismatch")
+        for index, expected in enumerate(prefix):
+            if index < len(body["conclusions"]) and body["conclusions"][index]["kind"] != expected["properties"]["kind"]["const"]:
+                issues.append(f"conclusion_role_mismatch:{index}")
+    allowed_facts = [option["const"] for option in schema["$defs"]["ReportFact"]["anyOf"]]
+    for index, fact in enumerate(body["facts"]):
+        if fact not in allowed_facts:
+            issues.append(f"fact_slot_mismatch:{index}")
+    branches = schema["$defs"]["ReportConclusion"]["anyOf"]
+    for index, conclusion in enumerate(body["conclusions"]):
+        branch = next(b for b in branches if b["properties"]["kind"]["const"] == conclusion["kind"])
+        allowed_gaps = branch["properties"]["gaps"]["items"]["enum"]
+        if prefix and index < len(prefix):
+            allowed_gaps = prefix[index]["properties"]["gaps"]["items"]["enum"]
+        if any(gap not in allowed_gaps for gap in conclusion["gaps"]):
+            issues.append(f"gap_slot_mismatch:{index}")
+    return issues

@@ -17,6 +17,7 @@ from copy import deepcopy
 from app.investigation.report import evidence_catalogue, local_report_prompt
 from app.investigation.report import DiagnosisDraft, ReportFact
 from app.investigation.generation import report_generation_schema
+from app.investigation.generation import generation_contract_issues
 
 
 def frozen():
@@ -61,10 +62,22 @@ def test_actual_handbook_schema_requires_method_candidate_and_real_source_ids():
     assert catalogue["runbooks"]
     schema = report_generation_schema(catalogue, DiagnosisDraft.model_json_schema())
     prefix = schema["properties"]["conclusions"]["prefixItems"]
+    assert "items" not in schema["properties"]["conclusions"]
+    assert schema["properties"]["conclusions"]["maxItems"] == 2
     assert [b["properties"]["kind"]["const"] for b in prefix] == ["method", "candidate"]
     assert prefix[0]["properties"]["citations"]["minItems"] == 1
     assert "尚未完成根因确认" not in prefix[1]["properties"]["gaps"]["items"]["enum"]
     assert schema["$defs"]["Citation"]["properties"]["source_id"]["enum"] == [r["source_id"] for r in catalogue["runbooks"]]
+
+
+def test_saved_runtime_tuple_mismatch_is_rejected_without_rewriting():
+    path = Path("reports/a9-qwen-structured-rounds/round-10/case/diagnosis.json")
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    body = DiagnosisDraft.model_validate_json(saved["raw_output"]).model_dump()
+    before = deepcopy(body)
+    schema = report_generation_schema(saved["catalogue"], DiagnosisDraft.model_json_schema())
+    assert "conclusion_role_mismatch:1" in generation_contract_issues(body, schema)
+    assert body == before
 
 
 def test_ignoring_generation_schema_still_rejects_duplicate_at_execution(tmp_path):

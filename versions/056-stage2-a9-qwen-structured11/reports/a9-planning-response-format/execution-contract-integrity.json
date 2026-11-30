@@ -1,0 +1,34 @@
+{
+  "changed_class_methods_only": [
+    "InvestigationGraph._prompt",
+    "InvestigationGraph._local_planning_input"
+  ],
+  "unchanged_class_methods": [
+    "InvestigationDecision.action_fields",
+    "InvestigationGraph.__init__",
+    "InvestigationGraph._stop",
+    "InvestigationGraph._prepare_model",
+    "InvestigationGraph._context",
+    "InvestigationGraph._local_action_context",
+    "InvestigationGraph._checkpoint",
+    "InvestigationGraph._plan",
+    "InvestigationGraph._prepare_tool",
+    "InvestigationGraph._execute_tool",
+    "InvestigationGraph._route_model",
+    "InvestigationGraph._route_plan",
+    "InvestigationGraph._route_tool",
+    "InvestigationGraph.run"
+  ],
+  "unchanged_runtime_validation_scoring_files": {
+    "app/inference/local_probe.py": true,
+    "app/inference/local_investigation.py": true,
+    "app/inference/manager.py": true,
+    "app/investigation/report.py": true,
+    "app/tools/investigation.py": true,
+    "app/tools/registry.py": true,
+    "app/worker.py": true
+  },
+  "decision_schema_unchanged": true,
+  "local_action_context_unchanged": true,
+  "dedup_unchanged": true
+}

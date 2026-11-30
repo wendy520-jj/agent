@@ -247,6 +247,13 @@ async def generate_report(manager: InferenceManager, state: dict, retriever: Run
         result["error_code"] = "report_completion_unconfirmed"
         return result
     result["checks"] = assess_report(response.text, result["catalogue"], retriever)
+    if constrained and result["checks"]["structure_passed"]:
+        from app.investigation.generation import generation_contract_issues
+        issues = generation_contract_issues(result["checks"]["parsed"], schema)
+        result["generation_contract_checks"] = {"passed": not issues, "issues": issues}
+        if issues:
+            result["error_code"] = "generation_contract_mismatch"
+            return result
     if not result["checks"]["structure_passed"]:
         result["error_code"] = "invalid_report_structure"
     elif not result["checks"]["integrity_passed"]:
