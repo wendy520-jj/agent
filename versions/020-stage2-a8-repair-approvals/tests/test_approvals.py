@@ -1,0 +1,269 @@
+import json
+import sqlite3
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from uuid import uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import ValidationError
+
+from app.approvals import ApprovalConflict, ApprovalService, RepairDecision, RepairProposal
+from app.inference.manager import ModelConfig
+from app.investigation.report import assess_report, evidence_catalogue
+from app.investigation.reviews import ReviewService, ReviewSubmission
+from app.main import create_app
+from app.monitor.incidents import IncidentService
+from app.monitor.simulator import MetricSample
+from app.persistence.database import get_connection, initialize_database
+from app.rag.retrieval import RunbookRetriever
+from app.tasks.service import TaskService
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def setup(tmp_path):
+    path = tmp_path/'approval.sqlite3'; initialize_database(path)
+    incidents = IncidentService(path)
+    at = datetime(2026,11,29,tzinfo=UTC)
+    for offset in (-1,0): incidents.process_sample(MetricSample('orders','error_rate',0.18,at+timedelta(seconds=offset)))
+    tasks = TaskService(path); claim = tasks.claim(step_name='investigate')
+    result = json.loads((ROOT/'reports/a7-diagnosis-draft/demo/no-data.json').read_text(encoding='utf-8'))['task_api']['result']
+    result.update(task_id=claim.task_id,attempt=claim.attempt)
+    result['graph_state']['initial_alert']['event_id'] = claim.incident_id
+    artifact = result['diagnosis_report']; artifact['catalogue'] = evidence_catalogue(result['graph_state'])
+    artifact['checks'] = assess_report(artifact['raw_output'],artifact['catalogue'],RunbookRetriever.from_directory())
+    assert tasks.finish(claim,result)
+    review_service = ReviewService(path)
+    body = review_service.prepare(claim.task_id)['submission_template']
+    body['review']['reviewer'] = 'controlled-test-fixture'
+    for verdict in [body['review']['summary'],*body['review']['conclusions'].values(),*body['review']['citations'].values()]:
+        verdict.update(supported=True,rationale='Controlled fixture; not independent human judgment.')
+    review = review_service.submit(claim.task_id,ReviewSubmission.model_validate(body),operator='controlled-test-fixture')
+    clock = [datetime.now(UTC)]
+    service = ApprovalService(path,clock=lambda:clock[0])
+    proposal = RepairProposal(request_id=uuid4(),task_id=claim.task_id,review_id=review['id'],expected_attempt=claim.attempt,
+                              action='simulate_restart_service',parameters={'service':'orders'},reason='Controlled simulation request, not a diagnosed root cause.')
+    return path,service,proposal,clock,body
+
+
+def propose(setup):
+    return setup[1].propose(setup[2],operator='local-test-operator')
+
+
+def decision(request, value='approve'):
+    return RepairDecision(decision_id=uuid4(),request_id=request['id'],request_sha256=request['request_sha256'],
+                          decision=value,reason='Controlled local decision; no execution.')
+
+
+def test_proposal_pending_and_separate_approval_never_executes_or_changes_task(setup):
+    path,service,proposal,_,_ = setup
+    original = TaskService(path).get(str(proposal.task_id))
+    request = propose(setup)
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='pending'
+    record = service.decide(decision(request),operator='local-test-operator')
+    assert record['decision']=='approve'
+    view = service.list(str(proposal.task_id))
+    assert view['items'][0]['effective_status']=='approved'
+    assert view['simulation_only'] and not view['execution_available']
+    assert TaskService(path).get(str(proposal.task_id))==original
+    with get_connection(path) as connection: assert connection.execute('SELECT status FROM incidents').fetchone()[0]=='open'
+
+
+def test_request_and_decision_idempotency_do_not_extend_expiry(setup):
+    _,service,proposal,clock,_ = setup
+    request = propose(setup)
+    verdict = decision(request)
+    receipt = service.decide(verdict,operator='local-test-operator')
+    clock[0] += timedelta(hours=1)
+    assert propose(setup)==request
+    assert service.decide(verdict,operator='local-test-operator')==receipt
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='expired'
+
+
+def test_same_id_different_content_or_actor_is_conflict(setup):
+    _,service,proposal,_,_ = setup
+    request = propose(setup)
+    for changed in (proposal.model_copy(update={'reason':'different'}),proposal.model_copy(update={'task_id':uuid4()})):
+        with pytest.raises(ApprovalConflict): service.propose(changed,operator='local-test-operator')
+    with pytest.raises(ApprovalConflict): service.propose(proposal,operator='other-actor')
+    verdict = decision(request); service.decide(verdict,operator='local-test-operator')
+    with pytest.raises(ApprovalConflict): service.decide(verdict.model_copy(update={'decision':'reject'}),operator='local-test-operator')
+
+
+def test_concurrent_same_proposal_creates_one_and_terminal_decision_cannot_flip(setup):
+    _,service,proposal,_,_ = setup
+    with ThreadPoolExecutor(max_workers=2) as pool: receipts=list(pool.map(lambda _:propose(setup),range(2)))
+    assert receipts[0]==receipts[1]
+    def attempt(value):
+        try: return service.decide(decision(receipts[0],value),operator='local-test-operator')['decision']
+        except ApprovalConflict: return 'conflict'
+    with ThreadPoolExecutor(max_workers=2) as pool: outcomes=list(pool.map(attempt,['approve','reject']))
+    assert outcomes.count('conflict')==1
+    assert len(service.list(str(proposal.task_id))['items'])==1
+
+
+@pytest.mark.parametrize('mutation',['attempt','review','service'])
+def test_proposal_must_match_latest_review_attempt_and_service(setup,mutation):
+    _,service,proposal,_,_ = setup
+    data=proposal.model_dump(mode='json')
+    if mutation=='attempt': data['expected_attempt']+=1
+    elif mutation=='review': data['review_id']=str(uuid4())
+    else:data['parameters']['service']='payments'
+    with pytest.raises(ApprovalConflict): service.propose(RepairProposal.model_validate(data),operator='local-test-operator')
+    assert service.list(str(proposal.task_id))['items']==[]
+
+
+@pytest.mark.parametrize('mutation',['shell','host','action','approval_flag','string_attempt'])
+def test_only_typed_simulation_action_is_accepted(setup,mutation):
+    data=setup[2].model_dump(mode='json')
+    if mutation in ('shell','host'): data['parameters'][mutation]='untrusted'
+    elif mutation=='action':data['action']='restart_real_database'
+    elif mutation=='approval_flag':data['approved']=True
+    else:data['expected_attempt']='1'
+    with pytest.raises(ValidationError):RepairProposal.model_validate(data)
+
+
+def test_latest_failed_review_blocks_using_an_older_passed_review(setup):
+    path,service,proposal,_,body=setup
+    body=deepcopy(body);body['review_id']=str(uuid4());body['review']['summary']['supported']=False
+    ReviewService(path).submit(str(proposal.task_id),ReviewSubmission.model_validate(body),operator='controlled-test-fixture')
+    with pytest.raises(ApprovalConflict):propose(setup)
+    assert service.list(str(proposal.task_id))['items']==[]
+
+
+@pytest.mark.parametrize('change',['task','incident','detector','evidence','review','runbook'])
+def test_context_changes_make_pending_and_approved_requests_stale(setup,change,monkeypatch):
+    path,service,proposal,_,body=setup
+    request=propose(setup);service.decide(decision(request),operator='local-test-operator')
+    if change=='runbook':monkeypatch.setattr(RunbookRetriever,'from_directory',lambda:RunbookRetriever(()))
+    elif change=='review':
+        body=deepcopy(body);body['review_id']=str(uuid4())
+        ReviewService(path).submit(str(proposal.task_id),ReviewSubmission.model_validate(body),operator='controlled-test-fixture')
+    else:
+        with get_connection(path) as connection:
+            sql={'task':"UPDATE tasks SET status='cancelled'",'incident':"UPDATE incidents SET resolved_at='2026-11-30T00:00:00+00:00'",
+                 'detector':"UPDATE detector_states SET recovery_count=recovery_count+1",'evidence':"UPDATE incident_evidence SET evidence_json='{}'"}[change]
+            connection.execute(sql)
+    item=service.list(str(proposal.task_id))['items'][0]
+    assert item['effective_status']=='stale' and item['decision_record']['decision']=='approve'
+    assert not item['execution_available']
+
+
+def test_approval_rejects_wrong_plan_hash_expiry_and_changed_context(setup):
+    _,service,proposal,clock,_=setup
+    request=propose(setup)
+    with pytest.raises(ApprovalConflict):service.decide(decision(request).model_copy(update={'request_sha256':'0'*64}),operator='local-test-operator')
+    clock[0]=datetime.fromisoformat(request['expires_at'])
+    with pytest.raises(ApprovalConflict):service.decide(decision(request),operator='local-test-operator')
+    # Rejection can be recorded even for an expired request; it cannot enable execution.
+    service.decide(decision(request,'reject'),operator='local-test-operator')
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='rejected'
+
+
+def test_new_review_before_decision_prevents_old_request_approval(setup):
+    path,service,proposal,_,body=setup
+    request=propose(setup);body=deepcopy(body);body['review_id']=str(uuid4())
+    ReviewService(path).submit(str(proposal.task_id),ReviewSubmission.model_validate(body),operator='controlled-test-fixture')
+    with pytest.raises(ApprovalConflict):service.decide(decision(request),operator='local-test-operator')
+
+
+def test_prepare_and_decision_races_are_rechecked_inside_transaction(setup,monkeypatch):
+    path,service,proposal,_,_=setup
+    original=service._context
+    def raced(*args):
+        value=original(*args)
+        with get_connection(path) as connection:connection.execute('UPDATE detector_states SET recovery_count=recovery_count+1')
+        return value
+    monkeypatch.setattr(service,'_context',raced)
+    with pytest.raises(ApprovalConflict):propose(setup)
+    monkeypatch.setattr(service,'_context',original)
+    request=propose(setup)
+    monkeypatch.setattr(service,'_context',raced)
+    with pytest.raises(ApprovalConflict):service.decide(decision(request),operator='local-test-operator')
+    assert service.list(str(proposal.task_id))['items'][0]['decision_record'] is None
+
+
+def test_failed_decision_write_rolls_back_and_all_rows_are_immutable(setup):
+    path,service,proposal,_,_=setup
+    request=propose(setup)
+    with get_connection(path) as connection:connection.execute("CREATE TRIGGER fail_decision BEFORE INSERT ON repair_decisions BEGIN SELECT RAISE(ABORT,'fail'); END")
+    with pytest.raises(sqlite3.IntegrityError):service.decide(decision(request),operator='local-test-operator')
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='pending'
+    with get_connection(path) as connection:connection.execute('DROP TRIGGER fail_decision')
+    service.decide(decision(request),operator='local-test-operator')
+    for table in ('repair_requests','repair_decisions'):
+        for sql in (f'DELETE FROM {table}',f'UPDATE {table} SET reason=reason'):
+            with pytest.raises(sqlite3.IntegrityError):
+                with get_connection(path) as connection:connection.execute(sql)
+
+
+def test_api_is_read_only_and_cli_does_not_execute(setup,tmp_path):
+    path,service,proposal,_,_=setup
+    payload=tmp_path/'proposal.json';payload.write_text(proposal.model_dump_json(),encoding='utf-8')
+    command=[sys.executable,'-X','utf8','-B','-m','app.approvals','--database',str(path)]
+    result=subprocess.run(command+['propose','--file',str(payload),'--operator','local-test-operator'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',timeout=15)
+    assert result.returncode==0,result.stderr
+    request=json.loads(result.stdout);payload.write_text(decision(request).model_dump_json(),encoding='utf-8')
+    result=subprocess.run(command+['decide','--file',str(payload),'--operator','local-test-operator'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',timeout=15)
+    assert result.returncode==0 and json.loads(result.stdout)['decision']=='approve'
+    with TestClient(create_app(path,model_config=ModelConfig())) as api:
+        route=f'/api/v1/tasks/{proposal.task_id}/repair-requests'
+        assert api.get(route).json()['execution_available'] is False
+        assert api.post(route,json={}).status_code==405
+        assert api.get('/api/v1/tasks/missing/repair-requests').status_code==404
+
+
+def test_additive_upgrade_late_failure_and_backup_restore(setup,tmp_path,monkeypatch):
+    path,service,proposal,_,_=setup
+    task_before=TaskService(path).get(str(proposal.task_id))
+    with get_connection(path) as connection:
+        connection.execute('DROP TABLE repair_decisions');connection.execute('DROP TABLE repair_requests')
+    backup=tmp_path/'pre-approvals.sqlite3'
+    with sqlite3.connect(path) as source,sqlite3.connect(backup) as target:source.backup(target)
+    from app.persistence import database
+    old=database.TASK_COLUMNS
+    monkeypatch.setattr(database,'TASK_COLUMNS',{**old,'invalid_column':'NOT VALID SQL !'})
+    with pytest.raises(sqlite3.DatabaseError):initialize_database(path)
+    with get_connection(path) as connection:assert connection.execute("SELECT name FROM sqlite_master WHERE name='repair_requests'").fetchone() is None
+    monkeypatch.setattr(database,'TASK_COLUMNS',old)
+    initialize_database(path);initialize_database(path)
+    assert service.list(str(proposal.task_id))['items']==[]
+    propose(setup)
+    with sqlite3.connect(backup) as source,sqlite3.connect(path) as target:source.backup(target)
+    assert TaskService(path).get(str(proposal.task_id))==task_before
+    with get_connection(path) as connection:assert connection.execute("SELECT name FROM sqlite_master WHERE name='repair_requests'").fetchone() is None
+
+
+def test_failed_proposal_insert_leaves_no_partial_record(setup):
+    path,service,proposal,_,_=setup
+    with get_connection(path) as connection:
+        connection.execute("CREATE TRIGGER fail_request BEFORE INSERT ON repair_requests BEGIN SELECT RAISE(ABORT,'failed'); END")
+    with pytest.raises(sqlite3.IntegrityError):propose(setup)
+    assert service.list(str(proposal.task_id))['items']==[]
+
+
+def test_agent_tool_registry_cannot_propose_approve_or_execute_repair(setup):
+    path,service,proposal,_,_=setup
+    with TestClient(create_app(path,model_config=ModelConfig())) as api:
+        for tool in ('simulate_restart_service','approve_repair','propose_repair'):
+            response=api.post(f'/api/v1/services/orders/tools/{tool}',json={'parameters':{'service':'orders'}})
+            assert response.status_code==404
+    assert service.list(str(proposal.task_id))['items']==[]
+
+
+def test_actual_mock_worker_approval_demo_keeps_everything_simulated():
+    from app.approval_demo import demonstrate
+    from app.investigation.review_demo import run_demo
+    data=run_demo(on_reviewed=demonstrate)
+    assert data['real_model_api_calls']==0 and data['incident_status']=='open'
+    extension=data['extension']
+    assert extension['pending']['items'][0]['effective_status']=='pending'
+    assert [x['effective_status'] for x in extension['current_api']['items']]==['approved','rejected']
+    assert [x['effective_status'] for x in extension['future_clock_view']['items']]==['expired','rejected']
+    assert extension['repair_executions']==0 and extension['original_task_unchanged']

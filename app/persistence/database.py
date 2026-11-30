@@ -132,6 +132,42 @@ CREATE TRIGGER IF NOT EXISTS notification_records_no_update
 CREATE TRIGGER IF NOT EXISTS notification_records_no_delete
     BEFORE DELETE ON notification_records BEGIN
     SELECT RAISE(ABORT, 'notification records are append-only'); END;
+
+CREATE TABLE IF NOT EXISTS repair_requests (
+    id TEXT PRIMARY KEY,
+    task_id TEXT NOT NULL REFERENCES tasks(id),
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    review_id TEXT NOT NULL REFERENCES diagnosis_reviews(id),
+    attempt INTEGER NOT NULL CHECK (attempt >= 1),
+    action TEXT NOT NULL CHECK (action = 'simulate_restart_service'),
+    parameters_json TEXT NOT NULL,
+    requested_by TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    context_sha256 TEXT NOT NULL,
+    corpus_sha256 TEXT NOT NULL,
+    request_sha256 TEXT NOT NULL,
+    submission_sha256 TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_repair_requests_task ON repair_requests(task_id);
+CREATE TABLE IF NOT EXISTS repair_decisions (
+    id TEXT PRIMARY KEY,
+    request_id TEXT NOT NULL UNIQUE REFERENCES repair_requests(id),
+    decision TEXT NOT NULL CHECK (decision IN ('approve', 'reject')),
+    decided_by TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    submission_sha256 TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS repair_requests_no_update BEFORE UPDATE ON repair_requests BEGIN
+    SELECT RAISE(ABORT, 'repair requests are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS repair_requests_no_delete BEFORE DELETE ON repair_requests BEGIN
+    SELECT RAISE(ABORT, 'repair requests are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS repair_decisions_no_update BEFORE UPDATE ON repair_decisions BEGIN
+    SELECT RAISE(ABORT, 'repair decisions are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS repair_decisions_no_delete BEFORE DELETE ON repair_decisions BEGIN
+    SELECT RAISE(ABORT, 'repair decisions are immutable'); END;
 """
 
 

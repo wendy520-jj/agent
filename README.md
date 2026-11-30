@@ -92,6 +92,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 诊断草稿快照为 `versions/017-stage2-a7-diagnosis-draft/`，包含可选Mock报告阶段、当前证据目录、逐结论引用与独立复核门禁，不包含审批或修复。
 - A7 复核记录快照为 `versions/018-stage2-a7-review-records/`，包含本机复核CLI、SQLite追加记录、幂等/竞态保护及只读查询API，复核不构成修复审批。
 - A8 本地通知快照为 `versions/019-stage2-a8-local-notifications/`，包含任务完成同事务的通知记账、去重和只读通知查询，没有外部投递或修复审批。
+- A8 模拟修复审批快照为 `versions/020-stage2-a8-repair-approvals/`，包含具体动作提案、独立批准/拒绝、15分钟时效、上下文绑定和只读查询；不含执行器。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -533,3 +534,23 @@ Graph Runtime context提供不进入prompt/JSON的进度回调和task_id。模�
 新增26项离线测试，全量372项通过（35.88秒）；演示实际产生1条recorded通知、外部投递false、复核前后通知不变。首轮测试自身共享字典导致1失败/94通过的问题已修正，失败摘要保留。通知插入异常按既有终态存储失败路径暴露，任务完成事务回滚，没有新增自动finalize重试；租约到期后的整任务重试不是节点级恢复，也不代表未来付费模型的全局预算已解决。
 
 没有新依赖、真实模型API调用或新费用，原82份报告及预算账本字节不变，019快照保留当前完整版本。未实现外部消息投递、审批或模拟修复，当前功能分支供用户审查，不合并main。
+
+
+## A8 模拟修复审批单（不执行）
+
+`app/approvals.py`提供本机RepairProposal/RepairDecision与ApprovalService。首版仅允许simulate_restart_service，参数只有同事件service；不接受真实重启、shell、主机或自批字段。提案要求最新匹配的诊断复核通过当前证据检查，但复核通过并不证明重启是正确动作；操作员必须独立填写具体动作理由。
+
+审批单绑定任务/attempt、最新review、事件/证据/检测进度和知识库快照，默认有效15分钟。approve前事务外重新检查，再在短事务内校验未变化且未到期；reject可拒绝已过期单。相同幂等ID同内容重试返回原收据，不续期；不同内容冲突。每单只有一条终态决定，旧记录不可覆盖。新复核或事件状态变化使旧单stale，到期显示expired，不能只看原决定中的approve。
+
+新增GET `/api/v1/tasks/{task_id}/repair-requests`，没有HTTP写入接口或模型工具。写入仅由可信本机CLI发起，身份标签不是认证。查询execution_available始终false；未实现执行消费、撤销、动作幂等锁或恢复验证，原Task.result、通知和Incident不修改。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.approvals --database <已升级演示库> propose --file <提案JSON> --operator <本机标签>
+.\.venv\Scripts\python.exe -X utf8 -B -m app.approvals --database <已升级演示库> decide --file <独立决定JSON> --operator <本机标签>
+.\.venv\Scripts\python.exe -X utf8 -B -m app.approvals --database <已升级演示库> list --task-id <任务UUID>
+.\.venv\Scripts\python.exe -X utf8 -B -m app.approval_demo --output reports/a8-repair-approvals/demo-next
+```
+
+新增repair_requests/repair_decisions两表及外键、索引和不可改写触发器。部署前停止写入，用SQLite backup API备份，再执行原initialize_database；旧记录不重写，重复升级安全，失败整事务回滚。代码可回退f62d001/019并保留新表；若恢复升级前库，先备份新增数据、确认数据损失，再以backup API恢复。具体步骤在 `reports/a8-repair-approvals/review.md`。本轮只在临时数据库验证，未升级运行库。
+
+新增28项离线测试，全量400项通过（41.35秒）。实际临时Worker演示生成两张单，受控批准/拒绝后为approved/rejected，推进16分钟为expired/rejected；原任务不变、事件open、修复执行0次。所有演示复核/审批都是标明的测试夹具，不是真人授权或模型效果数据。没有真实模型调用、新费用或依赖安装，原90份报告与预算账本字节不变。020快照保留当前完整版本，功能分支等待验收，不合并main。

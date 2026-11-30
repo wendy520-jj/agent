@@ -24,7 +24,7 @@ from app.worker import Worker
 from app.notifications import NotificationService
 
 
-def run_demo() -> dict:
+def run_demo(*, on_reviewed=None) -> dict:
     records = json.loads(Path('tests/fixtures/a7_observation_records.json').read_text(encoding='utf-8'))
     with TemporaryDirectory(prefix='aiops-review-demo-') as temporary:
         path = Path(temporary) / 'demo.sqlite3'
@@ -72,12 +72,15 @@ def run_demo() -> dict:
             notifications = api.get(f'/api/v1/tasks/{task_id}/notifications').json()
         assert before == final and len(history['items']) == 2 and not history['approval_granted']
         assert not first['assessment']['overall_passed'] and second['assessment']['overall_passed']
-        return {'mode': 'controlled_mock_and_review_fixture_not_human_assessment', 'real_model_api_calls': 0,
+        data = {'mode': 'controlled_mock_and_review_fixture_not_human_assessment', 'real_model_api_calls': 0,
                 'model_requests': requests, 'prepare': prepared, 'first_receipt': first, 'repeat_receipt': replay,
                 'second_receipt': second, 'history_api': history, 'task_api': final,
                 'notification_before_review': notification_before_review, 'notifications_api': notifications,
                 'original_task_unchanged': before == final,
                 'incident_status': incidents.list_incidents(records['service'])[0]['status']}
+        if on_reviewed is not None:
+            data['extension'] = on_reviewed(path, task_id)
+        return data
 
 
 def main():
