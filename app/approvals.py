@@ -271,8 +271,9 @@ class ApprovalService:
             items.append(item)
         return {'task_id':task_id,'items':items,'knowledge_publication':publication,
                 'knowledge_files_available':corpus is not None,
+                'execution_availability_scope':'http_endpoint',
                 'simulation_only':True,'execution_available':False,
-                'notice':'A local approval record is not execution or recovery. OS account is the trust boundary.'}
+                'notice':'No HTTP execution route. The local simulation CLI rechecks authorization transactionally; approval is not recovery. OS account is the trust boundary.'}
 
 
 def main():

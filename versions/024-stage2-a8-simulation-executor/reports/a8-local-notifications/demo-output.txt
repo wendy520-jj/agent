@@ -1,0 +1,4 @@
+{"notifications": 1, "status": "recorded", "external_delivery": false, "incident_status": "open", "original_task_unchanged": true}
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/bf176e7c-0541-44c4-9390-329930663ef9/reviews "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/bf176e7c-0541-44c4-9390-329930663ef9 "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/bf176e7c-0541-44c4-9390-329930663ef9/notifications "HTTP/1.1 200 OK"

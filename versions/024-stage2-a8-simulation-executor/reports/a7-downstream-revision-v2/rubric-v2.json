@@ -1,0 +1,8 @@
+{
+  "version": "downstream-v2-before-rerun",
+  "numeric_accuracy": "Every reported metric value must equal its referenced input; report coverage separately",
+  "structured_evidence_consistency": "Only observed fields may support candidates; missing fields must match unavailable",
+  "diagnostic_wording_consistency": "Manual review must distinguish available observations from missing causal confirmation",
+  "citation_semantics": "Valid source and quote are necessary; manual review also checks conditional applicability",
+  "no_automatic_semantic_pass": true
+}

@@ -196,6 +196,38 @@ CREATE TRIGGER IF NOT EXISTS repair_revocations_no_update BEFORE UPDATE ON repai
     SELECT RAISE(ABORT, 'repair revocations are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS repair_revocations_no_delete BEFORE DELETE ON repair_revocations BEGIN
     SELECT RAISE(ABORT, 'repair revocations are immutable'); END;
+
+CREATE TABLE IF NOT EXISTS simulated_repair_effects (
+    id TEXT PRIMARY KEY,
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    action TEXT NOT NULL CHECK (action = 'simulate_restart_service'),
+    service TEXT NOT NULL,
+    first_request_id TEXT NOT NULL REFERENCES repair_requests(id),
+    first_approval_id TEXT NOT NULL REFERENCES repair_decisions(id),
+    knowledge_version INTEGER NOT NULL REFERENCES knowledge_releases(version),
+    context_sha256 TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    result_json TEXT NOT NULL,
+    UNIQUE(incident_id, action)
+);
+CREATE TABLE IF NOT EXISTS simulation_executions (
+    id TEXT PRIMARY KEY,
+    request_id TEXT NOT NULL REFERENCES repair_requests(id),
+    approval_decision_id TEXT NOT NULL REFERENCES repair_decisions(id),
+    effect_id TEXT NOT NULL REFERENCES simulated_repair_effects(id),
+    effect_created INTEGER NOT NULL CHECK (effect_created IN (0, 1)),
+    executed_by TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    submission_sha256 TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS simulated_repair_effects_no_update BEFORE UPDATE ON simulated_repair_effects BEGIN
+    SELECT RAISE(ABORT, 'simulated effects are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS simulated_repair_effects_no_delete BEFORE DELETE ON simulated_repair_effects BEGIN
+    SELECT RAISE(ABORT, 'simulated effects are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS simulation_executions_no_update BEFORE UPDATE ON simulation_executions BEGIN
+    SELECT RAISE(ABORT, 'simulation receipts are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS simulation_executions_no_delete BEFORE DELETE ON simulation_executions BEGIN
+    SELECT RAISE(ABORT, 'simulation receipts are immutable'); END;
 """
 
 

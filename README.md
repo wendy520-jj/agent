@@ -96,6 +96,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A8 发布版本校验修复快照为 `versions/021-stage2-a8-knowledge-release-fence/`，用SQLite递增发布版本防止批准竞态及A→B→A复活，旧单不补绑。
 - A8 发布校验重放快照为 `versions/022-stage2-a8-knowledge-release-replay/`，以实际临时Worker演示发布竞态拒批及回滚后新旧单差异，不接执行器。
 - A8 审批撤销快照为 `versions/023-stage2-a8-approval-revocation/`，追加不可改写撤销记录，保留原批准，旧单不可恢复，仍无执行器。
+- A8 最小模拟执行快照为 `versions/024-stage2-a8-simulation-executor/`，本机CLI同事务复查授权、按事件/动作去重效果，事件保持open，不含恢复验证。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -605,3 +606,22 @@ GET任务repair-requests返回revocation_record，撤销后的effective_status�
 新增14项离线用例，最终专项50项通过（15.05秒）、全量422项通过（50.82秒），无警告。首轮49项通过附1条测试UUID变体构造的序列化警告，原输出保留；改为实际schema校验后重新专项及全量验证。记录见reports/a8-approval-revocation/。
 
 新增表/触发器采用既有单事务初始化，旧记录不重写，重复升级与晚期失败回滚已在临时库验证；部署前停止写入并用SQLite backup API备份。旧版bb4c579不识别撤销，不能退回旧版继续授权；恢复旧备份可能丢失撤销，必须先恢复完整撤销/发布审计并复核再开放。详细失败恢复办法见该目录review.md。本轮未升级运行库，无新依赖、模型调用、费用或执行器，原114份报告与预算账本保持字节不变。完整快照023，功能分支供验收。
+
+
+## A8 最小模拟执行器（CLI限定）
+
+基于d38562e新增app/simulation.py。SimulationCommand只提供execution_id、request_id、精确批准ID与请求哈希；动作/参数从批准单读取并再次校验，仅允许同服务simulate_restart_service。事务外手册只读预检只能否决；BEGIN IMMEDIATE内依次复查approve、撤销、到期、SQLite发布版本、任务/attempt/事件/最新复核/检测上下文及已发布快照中的事实和语义复核，然后同事务写模拟效果及执行收据，无模型/网络/事务内文件读取。
+
+simulated_repair_effects以UNIQUE(incident_id,action)防止跨审批单重复效果，simulated_restart_generation=1是本步SQLite模拟状态，不是真重启。simulation_executions分开保存执行收据。同ID重试复用收据，但仍重新验证当前授权；撤销/过期/失效后不能凭旧收据或已有结果绕过。多张有效单可留下多条收据，但同事件同动作永远只关联一份效果。效果或收据写入失败整事务回滚。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.simulation --database <已升级演示库> execute --file <SimulationCommand JSON路径> --operator <本机标签>
+.\.venv\Scripts\python.exe -X utf8 -B -m app.simulation_demo --output reports/a8-simulation-executor/demo-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_simulation.py tests/test_approvals.py
+```
+
+执行器只由本机CLI调用，不注册Agent工具或HTTP执行接口。只读审批API原execution_available=false明确限定为http_endpoint范围，不是CLI授权结论。身份仍由本机OS与数据库权限约束，没有扩展企业认证或真实运维适配器。
+
+新增30项执行器离线用例，最终审批/执行专项80项通过（21.72秒）、全量452项通过（60.09秒）。真实CLI演示退出码0/0/0/2：首次执行、同ID重试、另一有效单去重执行、原单撤销后拒绝重试；效果1份、收据2条，事件open、原任务/指标未变，恢复未验证。原25项、78项/450项和最终80项/452项输出分开保留。所有复核/审批为受控夹具，不是真人授权或模型效果实验。
+
+本步新增两表/不可改写触发器，旧数据不回填；部署前停止写入并用SQLite backup API备份，原initialize_database可重复升级，DDL失败整事务回滚。回退d38562e时停用执行CLI并保留效果/收据、发布/撤销完整账本。旧备份丢失效果可能导致再次模拟，不能直接恢复旧库就开放执行；详细升级和失败恢复说明见reports/a8-simulation-executor/review.md。本轮只操作临时库，未升级运行库；原126份报告/预算账本字节不变，无新依赖、真实模型调用或费用。024快照保留当前版本，止于模拟执行，恢复验证尚未开始。
