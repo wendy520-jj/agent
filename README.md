@@ -37,7 +37,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 
 ## 当前进度与文件说明
 
-当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。A7 已增加中性初始告警与后续证据查询的离线边界；此前v3.1真实单例的引用条件及部分候选依据仍未通过。LangGraph 动态图仍待后续实现。默认 Worker 收集只读证据，可显式选择固定工具执行后的模型摘要模式。
+当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。A7 已有中性输入及最小LangGraph离线调查循环，仅用HTTP Mock验证动态路径，尚未接入Worker或真实模型；此前v3.1真实单例仍未通过。默认 Worker 继续原有只读证据收集，可显式选择固定工具后摘要模式。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -87,6 +87,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 证据职责修订快照为 `versions/012-stage2-a7-evidence-scoring/`，区分观测事实与手册方法，补充 v3 来源检查并删除手册中的模拟中心值。
 - A7 v3.1 单次真实验证快照为 `versions/013-stage2-a7-v3-real-validation/`，保存长度/预算预检、4096输出限额、一次响应原文与分层复核。
 - A7 去答案泄漏快照为 `versions/014-stage2-a7-neutral-input/`，包含中性初始告警、后续依赖/历史查询与有数据/无数据离线样例，不调用模型。
+- A7 最小动态图快照为 `versions/015-stage2-a7-minimal-langgraph/`，包含LangGraph只读循环、受控Mock决策、预算/权限/时间边界、18项新增测试及依赖清单，不接Worker或真实模型。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -441,3 +442,15 @@ Worker保留服务端原始事件快照，但模型摘要改用InitialAlert投�
 离线样例：`reports/a7-neutral-input/found.json`与`no-data.json`。两者初始输入完全相同；前者显式查询后得到依赖记录和历史统计，后者四次查询均无数据。详细泄漏位置、实现边界及复跑命令见该目录的review.md。输入不含标签不等于模型已学会诊断，也没有消除小模拟器数值模式与故障的固有相关性。
 
 本轮新增28项离线测试，全量238项通过，保留1条现有依赖弃用警告。没有真实模型调用、依赖安装、数据库结构或运行数据库变更，累计费用账本未改变；历史真实调用结果不改判。回退可用727c70c或013快照，下一步仍等待用户验收。
+
+## A7 最小 LangGraph 离线调查循环
+
+本步安装并固定[LangGraph 1.2.24](https://pypi.org/project/langgraph/1.2.24/)，新增 `app/investigation/graph.py` 与 `graph_demo.py`。图包含prepare_model、plan、prepare_tool、execute_tool，通过条件边循环；统一复用Inference Manager和ToolRegistry，没有引入第二套模型客户端或工具执行器。模型决策字段经Pydantic校验，首次事件数据只有InitialAlert，查询后的证据才进入下一轮prompt。
+
+默认5次逻辑模型尝试、4次工具执行、20秒总时限，另外限制递归和重复参数请求。prepare节点在await前记录started，保留中断时的计数；基线alert_at绑定可信事件状态，跨服务、非只读工具和篡改时间请求被拒绝。结束只记needs_review，不自动判诊断正确。LangSmith云Tracing关闭，Trace保留在本地状态中；没有checkpointer或进程恢复能力。
+
+同一中性告警在实际LangGraph中，通过受控HTTP Mock得到两条路径：有依赖数据→查询历史参考；无依赖数据→查询手册。两者均3次Mock模型请求、2次工具查询后待人工检查，状态和所有Mock请求见 `reports/a7-minimal-langgraph/demo/`。Mock策略不是模型能力实验，响应不提供usage，不编造Token与成本数据。真实模型API调用0次，预算账本不变。
+
+本次新增24个依赖包，未替换原有版本，pip check通过；安装预检/结果及完整测试记录在 `reports/a7-minimal-langgraph/`。`requirements-dev.lock`固定当前Windows/Python 3.13.4验证组合，复现安装可用 `python -m pip install -c requirements-dev.lock -e ".[dev]"`。全量256项通过（新增18项）；原测试依赖警告因新增httpx2后TestClient选择其兼容路径而未再出现。
+
+离线运行：`python -B -m app.investigation.graph_demo --output reports/a7-minimal-langgraph/demo-next`；无真实执行开关，已存在目录拒绝覆盖。Worker与FastAPI仍使用原实现，没有接新图；没有数据库迁移。详细架构、限制、依赖回退与学习自查见该目录的review.md。代码可回退1f52733/014快照，下一步等待用户验收，并随本轮提交主动提供脱敏审查ZIP。
