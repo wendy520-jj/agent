@@ -1,11 +1,14 @@
-"""Bounded read-only LangGraph loop. No Worker integration or diagnosis grading."""
+"""Bounded read-only LangGraph loop with optional fenced progress callbacks."""
 
 import asyncio
 import json
 from copy import deepcopy
+from dataclasses import dataclass
+from collections.abc import Awaitable, Callable
 from typing import Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.runtime import Runtime
 from langsmith import tracing_context
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
@@ -54,6 +57,13 @@ class InvestigationState(TypedDict):
     notes: list[str]
 
 
+@dataclass(frozen=True)
+class InvestigationContext:
+    # Runtime-only dependencies: never enter model prompts or serializable state.
+    task_id: str | None = None
+    checkpoint: Callable[[InvestigationState], Awaitable[bool]] | None = None
+
+
 class InvestigationGraph:
     def __init__(self, manager: InferenceManager, registry: ToolRegistry,
                  limits: GraphLimits | None = None, allowed_tools: frozenset[str] = READ_TOOLS):
@@ -64,7 +74,7 @@ class InvestigationGraph:
         self.manager, self.registry = manager, registry
         self.limits = limits or GraphLimits()
         self.allowed_tools = allowed_tools
-        builder = StateGraph(InvestigationState)
+        builder = StateGraph(InvestigationState, context_schema=InvestigationContext)
         builder.add_node("prepare_model", self._prepare_model)
         builder.add_node("plan", self._plan)
         builder.add_node("prepare_tool", self._prepare_tool)
@@ -107,10 +117,26 @@ class InvestigationGraph:
         # data; no test fixture, truth label, runbook or dependency values.
         return instructions + initial_prompt(alert)
 
-    async def _plan(self, state: InvestigationState) -> dict:
+    @staticmethod
+    async def _checkpoint(state: InvestigationState, context: InvestigationContext) -> str | None:
+        if context.checkpoint is None:
+            return None
+        try:
+            if not await context.checkpoint(deepcopy(state)):
+                return "task_ownership_lost"
+        except Exception:
+            # Fail closed before another external call. Do not expose storage
+            # exceptions or credentials in model-visible evidence.
+            return "progress_persistence_failed"
+        return None
+
+    async def _plan(self, state: InvestigationState, runtime: Runtime[InvestigationContext]) -> dict:
+        failure = await self._checkpoint(state, runtime.context)
+        if failure:
+            return self._stop("failed", failure)
         try:
             result = await self.manager.generate(self._prompt(state), max_tokens=512,
-                                                 output_model=InvestigationDecision)
+                                                 output_model=InvestigationDecision, task_id=runtime.context.task_id)
         except InferenceError as error:
             return {**self._stop("failed", error.code), "trace": state["trace"] + [{
                 "node": "plan", "event": "model_failed", "error_code": error.code,
@@ -152,7 +178,10 @@ class InvestigationGraph:
                 "seen_requests": state["seen_requests"] + [signature],
                 "trace": state["trace"] + [{"node": "prepare_tool", "event": "tool_started", **request}]}
 
-    async def _execute_tool(self, state: InvestigationState) -> dict:
+    async def _execute_tool(self, state: InvestigationState, runtime: Runtime[InvestigationContext]) -> dict:
+        failure = await self._checkpoint(state, runtime.context)
+        if failure:
+            return self._stop("failed", failure)
         request = state["pending_request"]
         result = await self.registry.execute(request["tool"], request["parameters"], self._context(state))
         evidence = tool_evidence(result)
@@ -172,21 +201,30 @@ class InvestigationGraph:
     def _route_tool(state: InvestigationState) -> str:
         return "execute" if state["status"] == "running" else "end"
 
-    async def run(self, alert: InitialAlert) -> InvestigationState:
+    async def run(self, alert: InitialAlert, *, task_id: str | None = None,
+                  checkpoint: Callable[[InvestigationState], Awaitable[bool]] | None = None) -> InvestigationState:
         # Copy through the strict contract: no private ground truth is accepted.
         alert = InitialAlert.model_validate_json(alert.model_dump_json())
         latest: InvestigationState = {"initial_alert": alert.model_dump(mode="json"), "evidence": [],
             "trace": [], "model_calls": 0, "tool_calls": 0, "seen_requests": [], "decision": None,
             "pending_request": None, "status": "running", "stop_reason": None, "notes": []}
+        context = InvestigationContext(task_id=task_id, checkpoint=checkpoint)
         try:
             # Do not send model prompts or tool evidence to LangSmith. Local
-            # trace remains in state. No checkpoint/resume claim in this step.
+            # trace stays local; the optional callback can store snapshots.
+            # This is not a LangGraph checkpointer or node-level resume.
             with tracing_context(enabled=False):
                 async with asyncio.timeout(self.limits.timeout_seconds):
                     async for update in self.compiled.astream(latest, stream_mode="values",
-                            config={"recursion_limit": 4 * self.limits.max_model_calls + 6}):
+                            context=context, config={"recursion_limit": 4 * self.limits.max_model_calls + 6}):
                         latest = deepcopy(update)
         except TimeoutError:
             latest.update(self._stop("failed", "total_timeout"))
             latest["trace"].append({"event": "graph_deadline", "usage_may_be_incomplete": True})
+        # Final snapshot uses the same ownership guard. It is not a LangGraph
+        # checkpointer and never authorizes resume after process termination.
+        failure = await self._checkpoint(latest, context)
+        if failure:
+            latest["trace"].append({"event": "final_checkpoint_rejected", "previous_stop_reason": latest["stop_reason"]})
+            latest.update(self._stop("failed", failure))
         return latest

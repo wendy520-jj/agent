@@ -80,9 +80,11 @@ class TaskService:
             task["steps"].append(step)
         return task
 
-    def claim(self, lease_seconds: int = 30) -> TaskClaim | None:
+    def claim(self, lease_seconds: int = 30, *, step_name: str = "collect_evidence") -> TaskClaim | None:
         if type(lease_seconds) is not int or lease_seconds < 1:
             raise ValueError("Lease duration must be a positive integer")
+        if step_name not in ("collect_evidence", "investigate"):
+            raise ValueError("Unsupported worker step")
         with get_connection(self.database_path) as connection:
             connection.execute("BEGIN IMMEDIATE")
             now = self._now()
@@ -118,14 +120,58 @@ class TaskService:
             attempt = row["attempt"] + 1
             connection.execute(
                 "UPDATE tasks SET status = 'running', attempt = ?, updated_at = ?, lease_token = ?, "
-                "lease_expires_at = ? WHERE id = ?",
+                "lease_expires_at = ?, result_json = NULL WHERE id = ?",
                 (attempt, stamp, token, (now + timedelta(seconds=lease_seconds)).isoformat(), row["id"]),
             )
             connection.execute(
                 "INSERT INTO task_steps(task_id, attempt, name, status, started_at) "
-                "VALUES (?, ?, 'collect_evidence', 'running', ?)", (row["id"], attempt, stamp),
+                "VALUES (?, ?, ?, 'running', ?)", (row["id"], attempt, step_name, stamp),
             )
             return TaskClaim(row["id"], row["incident_id"], attempt, token)
+
+    def save_progress(self, claim: TaskClaim, result: dict, events: list[dict]) -> bool:
+        """Short fenced transaction; persisted trace entries are append-only.
+
+        The progress snapshot survives in task_steps when a lease expires. A
+        later claim clears only tasks.result_json for the new attempt.
+        """
+        if len(events) > 64 or any(not isinstance(event, dict) for event in events):
+            raise ValueError("Invalid investigation trace")
+        result_json = json.dumps(result, ensure_ascii=False, allow_nan=False, sort_keys=True)
+        event_json = [json.dumps(event, ensure_ascii=False, allow_nan=False, sort_keys=True) for event in events]
+        with get_connection(self.database_path) as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            stamp = self._now().isoformat()
+            owned = connection.execute(
+                "SELECT id FROM tasks WHERE id=? AND status='running' AND lease_token=? "
+                "AND attempt=? AND lease_expires_at>?", (claim.task_id, claim.token, claim.attempt, stamp),
+            ).fetchone()
+            if owned is None:
+                return False
+            existing = connection.execute(
+                "SELECT name,result_json FROM task_steps WHERE task_id=? AND attempt=? "
+                "AND name GLOB 'investigation_event_*' ORDER BY name", (claim.task_id, claim.attempt),
+            ).fetchall()
+            if len(existing) > len(events) or any(
+                row["name"] != f"investigation_event_{index:03d}" or row["result_json"] != event_json[index]
+                for index, row in enumerate(existing)
+            ):
+                raise ValueError("Persisted investigation events cannot be rewritten")
+            for index in range(len(existing), len(events)):
+                connection.execute(
+                    "INSERT INTO task_steps(task_id,attempt,name,status,started_at,finished_at,result_json) "
+                    "VALUES (?,?,?,'recorded',?,?,?)",
+                    (claim.task_id, claim.attempt, f"investigation_event_{index:03d}", stamp, stamp, event_json[index]),
+                )
+            connection.execute(
+                "INSERT INTO task_steps(task_id,attempt,name,status,started_at,result_json) "
+                "VALUES (?,?,'investigation_progress','running',?,?) "
+                "ON CONFLICT(task_id,attempt,name) DO UPDATE SET result_json=excluded.result_json",
+                (claim.task_id, claim.attempt, stamp, result_json),
+            )
+            connection.execute("UPDATE tasks SET updated_at=?, result_json=? WHERE id=?",
+                               (stamp, result_json, claim.task_id))
+            return True
 
     def finish(
         self, claim: TaskClaim, result: dict[str, object] | None = None,

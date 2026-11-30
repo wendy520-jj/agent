@@ -6,7 +6,7 @@ import json
 import logging
 from math import isfinite
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from datetime import datetime
 
@@ -16,10 +16,11 @@ from app.core.config import DATABASE_PATH
 from app.persistence.database import get_connection, initialize_database
 from app.tasks.service import TaskClaim, TaskService
 from app.inference.manager import CompatibleProvider, InferenceError, InferenceManager, ModelConfig, ModelSummary
-from app.tools.investigation import READ_TOOLS, create_registry
+from app.tools.investigation import READ_TOOLS, DependencyQuery, create_registry
 from app.tools.registry import ToolContext
 from app.rag.retrieval import RunbookRetriever
 from app.investigation.inputs import InitialAlert, build_initial_alert, summary_prompt
+from app.investigation.graph import GraphLimits, InvestigationGraph
 
 
 logger = logging.getLogger(__name__)
@@ -27,6 +28,13 @@ logger = logging.getLogger(__name__)
 
 class RetryableTaskError(Exception):
     """A transient handler failure that is safe to retry."""
+
+
+class InvestigationTaskError(Exception):
+    def __init__(self, result: dict):
+        self.result = result
+        self.code = result["graph_state"]["stop_reason"] or "investigation_incomplete"
+        super().__init__(self.code)
 
 
 class Worker:
@@ -37,11 +45,24 @@ class Worker:
         model_config: ModelConfig | None = None,
         model_transport: httpx.AsyncBaseTransport | None = None,
         handler_budget: float = 20,
+        graph_mode: bool = False,
+        graph_limits: GraphLimits | None = None,
+        dependency_query: Callable[[DependencyQuery], Awaitable[list[dict[str, object]]]] | None = None,
     ) -> None:
         self.tasks = tasks
+        if graph_mode:
+            if model_config is None or not isinstance(model_transport, httpx.MockTransport):
+                raise ValueError("This integration step requires a model config and HTTP Mock transport")
+            if model_config.retries != 0:
+                raise ValueError("Graph mode requires retries=0")
+            graph_limits = graph_limits or GraphLimits(timeout_seconds=15)
+            if graph_limits.timeout_seconds > handler_budget - 4:
+                raise ValueError("Reserve time for initial snapshot and progress outside the graph budget")
+        elif graph_limits is not None or dependency_query is not None:
+            raise ValueError("Graph options require graph_mode")
         if model_config is not None:
             if handler is not None:
-                raise ValueError("Use a custom handler or the model summary, not both")
+                raise ValueError("Use a custom handler or a model-backed mode, not both")
             if not isfinite(handler_budget) or handler_budget <= 4 or model_config.total_timeout > handler_budget - 4:
                 raise ValueError("Reserve time for tools outside the model-call budget")
             # Reserve bounded SQLite waits, executor shutdown and result commit.
@@ -50,7 +71,10 @@ class Worker:
         self.model_config = model_config
         self.model_transport = model_transport
         self.handler_budget = handler_budget
-        default_handler = self.summarize_evidence if model_config is not None else self.collect_evidence
+        self.graph_mode, self.graph_limits = graph_mode, graph_limits
+        self.dependency_query = dependency_query
+        default_handler = self.investigate if graph_mode else (
+            self.summarize_evidence if model_config is not None else self.collect_evidence)
         self.handler = handler if handler is not None else default_handler
         self.lease_seconds = lease_seconds
         self.retry_delay = retry_delay
@@ -123,8 +147,37 @@ class Worker:
                     "corpus_sha256": retriever.corpus_sha256,
                     "tool_calls": [metrics.model_dump(), runbooks.model_dump()]}
 
+    @staticmethod
+    def _investigation_result(claim: TaskClaim, state: dict, *, partial: bool) -> dict:
+        return {"kind": "graph_investigation", "task_id": claim.task_id, "attempt": claim.attempt,
+                "partial": partial, "graph_state": state, "review_status": "needs_review",
+                "diagnosis_quality": "not_evaluated", "approval_granted": False,
+                "execution_mode": "http_mock_only"}
+
+    def investigate(self, claim: TaskClaim) -> dict:
+        return asyncio.run(self._investigate(claim))
+
+    async def _investigate(self, claim: TaskClaim) -> dict:
+        async with asyncio.timeout(self.handler_budget):
+            snapshot = await asyncio.to_thread(self.collect_evidence, claim)
+            alert = InitialAlert.model_validate(snapshot["initial_alert"])
+            registry = create_registry(self.tasks.database_path, dependency_query=self.dependency_query)
+
+            async def checkpoint(state):
+                result = self._investigation_result(claim, state, partial=True)
+                return await asyncio.to_thread(self.tasks.save_progress, claim, result, state["trace"])
+
+            async with httpx.AsyncClient(transport=self.model_transport, trust_env=False) as client:
+                manager = InferenceManager(CompatibleProvider(self.model_config, client))
+                graph = InvestigationGraph(manager, registry, limits=self.graph_limits)
+                state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
+            result = self._investigation_result(claim, state, partial=False)
+            if state["status"] != "needs_review":
+                raise InvestigationTaskError(result)
+            return result
+
     def run_once(self) -> bool:
-        claim = self.tasks.claim(self.lease_seconds)
+        claim = self.tasks.claim(self.lease_seconds, step_name="investigate" if self.graph_mode else "collect_evidence")
         if claim is None:
             return False
         try:
@@ -133,6 +186,12 @@ class Worker:
             if not isinstance(result, dict):
                 raise ValueError("Handler must return a dictionary")
             json.dumps(result, allow_nan=False)
+        except InvestigationTaskError as error:
+            # No automatic graph retry for model/tool errors or exhausted
+            # budgets. Persist partial evidence; stale/cancelled owners cannot
+            # overwrite another attempt because finish uses the same fence.
+            if not self.tasks.finish(claim, result=error.result, error_code=error.code):
+                logger.warning("Discarded stale investigation for task %s", claim.task_id)
         except RetryableTaskError:
             logger.warning("Transient failure for task %s attempt %s", claim.task_id, claim.attempt)
             self.tasks.finish(claim, error_code="transient_error", retryable=True,
@@ -141,7 +200,14 @@ class Worker:
             # Provider retries already occurred within the bounded manager call.
             self.tasks.finish(claim, error_code=error.code)
         except TimeoutError:
-            self.tasks.finish(claim, error_code="handler_timeout")
+            # Graph checkpoints remain in task_steps if the outer deadline
+            # wins. Preserve its last partial result instead of clearing it.
+            partial = None
+            if self.graph_mode:
+                current = self.tasks.get(claim.task_id)
+                if current["attempt"] == claim.attempt:
+                    partial = current["result"]
+            self.tasks.finish(claim, result=partial, error_code="handler_timeout")
         except Exception:
             logger.exception("Task %s attempt %s failed", claim.task_id, claim.attempt)
             self.tasks.finish(claim, error_code="handler_error")
@@ -155,13 +221,26 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=DATABASE_PATH)
     parser.add_argument("--once", action="store_true", help="Execute at most one ready task")
-    parser.add_argument("--model-summary", action="store_true", help="Call the configured model service")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--model-summary", action="store_true", help="Call the configured model service")
+    mode.add_argument("--graph-mock", action="store_true", help="Run the graph with offline Mock decisions only")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     initialize_database(args.database)
-    worker = Worker(TaskService(args.database),
-                    model_config=ModelConfig.from_env() if args.model_summary else None,
-                    lease_seconds=45 if args.model_summary else 30)
+    config, transport = None, None
+    if args.graph_mock:
+        from app.investigation.graph_demo import mock_decision
+        config = ModelConfig(endpoint="https://mock.invalid/chat/completions", model="offline-mock",
+                             retries=0, attempt_timeout=1, total_timeout=2)
+        def response(request):
+            body = json.loads(request.content)
+            decision = mock_decision(body["messages"][0]["content"])
+            return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(decision)}, "finish_reason": "stop"}]})
+        transport = httpx.MockTransport(response)
+    elif args.model_summary:
+        config = ModelConfig.from_env()
+    worker = Worker(TaskService(args.database), model_config=config, model_transport=transport,
+                    graph_mode=args.graph_mock, lease_seconds=45 if config is not None else 30)
     if args.once:
         worker.run_once()
         return

@@ -37,7 +37,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 
 ## 当前进度与文件说明
 
-当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。A7 已有中性输入及最小LangGraph离线调查循环，仅用HTTP Mock验证动态路径，尚未接入Worker或真实模型；此前v3.1真实单例仍未通过。默认 Worker 继续原有只读证据收集，可显式选择固定工具后摘要模式。
+当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。A7 已将中性输入和LangGraph接入单机Worker的独立Mock模式，支持进度/Trace持久化、任务API查询与整任务重试，尚未开放真实多轮模型调查；此前v3.1真实单例仍未通过。默认 Worker 保持只读证据收集，可显式选择固定工具后摘要或图Mock模式。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -88,6 +88,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 v3.1 单次真实验证快照为 `versions/013-stage2-a7-v3-real-validation/`，保存长度/预算预检、4096输出限额、一次响应原文与分层复核。
 - A7 去答案泄漏快照为 `versions/014-stage2-a7-neutral-input/`，包含中性初始告警、后续依赖/历史查询与有数据/无数据离线样例，不调用模型。
 - A7 最小动态图快照为 `versions/015-stage2-a7-minimal-langgraph/`，包含LangGraph只读循环、受控Mock决策、预算/权限/时间边界、18项新增测试及依赖清单，不接Worker或真实模型。
+- A7 Worker接图快照为 `versions/016-stage2-a7-worker-investigation/`，包含Mock调查任务、租约保护的进度/Trace保存、API查询及进程中断重试，没有真实模型或节点级resume。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -453,4 +454,16 @@ Worker保留服务端原始事件快照，但模型摘要改用InitialAlert投�
 
 本次新增24个依赖包，未替换原有版本，pip check通过；安装预检/结果及完整测试记录在 `reports/a7-minimal-langgraph/`。`requirements-dev.lock`固定当前Windows/Python 3.13.4验证组合，复现安装可用 `python -m pip install -c requirements-dev.lock -e ".[dev]"`。全量256项通过（新增18项）；原测试依赖警告因新增httpx2后TestClient选择其兼容路径而未再出现。
 
-离线运行：`python -B -m app.investigation.graph_demo --output reports/a7-minimal-langgraph/demo-next`；无真实执行开关，已存在目录拒绝覆盖。Worker与FastAPI仍使用原实现，没有接新图；没有数据库迁移。详细架构、限制、依赖回退与学习自查见该目录的review.md。代码可回退1f52733/014快照，下一步等待用户验收，并随本轮提交主动提供脱敏审查ZIP。
+离线运行：`python -B -m app.investigation.graph_demo --output reports/a7-minimal-langgraph/demo-next`；无真实执行开关，已存在目录拒绝覆盖。此015阶段尚未接Worker；没有数据库迁移。详细架构、限制、依赖回退与学习自查见该目录的review.md。代码可回退1f52733/014快照。
+
+## A7 Worker接入调查图（Mock阶段）
+
+新增 `Worker(graph_mode=True, model_transport=httpx.MockTransport(...))` 和 `--graph-mock`。该模式复用TaskService领取任务和Inference Manager执行真实LangGraph，先构造InitialAlert，再动态查询只读证据。默认图15秒、handler 20秒、CLI租约45秒，配置不兼容会在领取前拒绝。图模式只接受HTTP Mock，CLI不读取真实模型配置；旧默认Worker和--model-summary模式继续保留。
+
+Graph Runtime context提供不进入prompt/JSON的进度回调和task_id。模型、工具调用前及结束时，TaskService.save_progress通过短事务校验任务状态、attempt、lease token和有效期，再保存tasks.result_json与task_steps。外部调用期间不持有写锁；运行中GET任务接口可看到partial快照，Trace前缀不能缩短或改写。新attempt清空当前result，旧attempt快照保存在steps。
+
+任务执行succeeded只表示调查循环正常结束，结果仍needs_review、diagnosis_quality=not_evaluated、approval_granted=false，事件不关闭。错误/预算耗尽保存最终记录并failed，不自动再请求模型。取消或失去租约后不能开启下一外部调用，也不能用旧claim覆盖新状态；在途调用仍可能完成。进程中断后是租约驱动的整任务重试，未实现LangGraph checkpointer或节点级续跑。
+
+离线演示：`python -B -m app.investigation.worker_demo --output reports/a7-worker-investigation/demo-next`，自动使用临时SQLite及进程内任务API；已有输出目录拒绝覆盖。两条演示均3次Mock请求、2次工具查询、12条steps，Task执行成功而Incident仍open。每次Mock请求可读到已落库进度，详见该目录demo与review.md。
+
+新增20项Worker集成测试，最终全量276项通过；测试实际终止一个等待Mock的子进程，再验证快照保留和新attempt重试。没有新依赖、DDL迁移、运行数据库变更或真实模型调用，原报告和累计模型预算不变。代码可回退096fa4b/015快照，当前快照为 `versions/016-stage2-a7-worker-investigation/`；本步先供用户验收，下一步尚未开始。
