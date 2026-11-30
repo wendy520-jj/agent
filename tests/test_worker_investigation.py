@@ -28,6 +28,72 @@ from app.worker import Worker
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def local_options():
+    from app.inference.local_investigation import local_investigation_config, graph_limits
+    return dict(graph_mode=True, report_mode=True, local_graph=True,
+                model_config=local_investigation_config(), graph_limits=graph_limits(),
+                handler_budget=110, lease_seconds=135)
+
+
+@pytest.mark.parametrize("change", ["endpoint", "key", "alias", "concurrency", "model-timeout",
+                                   "handler", "lease", "no-opt-in"])
+def test_local_graph_rejects_unsafe_config_before_claim(setup, change):
+    _, tasks, _, task, _ = setup
+    options = local_options()
+    if change in {"endpoint", "key", "alias", "concurrency", "model-timeout"}:
+        fields = options["model_config"].model_dump()
+        fields.update({"endpoint": {"endpoint": "https://example.com/v1/chat/completions"},
+            "key": {"api_key": "test-secret"}, "alias": {"model": "different-model"},
+            "concurrency": {"concurrency": 2}, "model-timeout": {"total_timeout": 65}}[change])
+        options["model_config"] = ModelConfig(**fields)
+    else:
+        options.update({"handler": {"handler_budget": 100}, "lease": {"lease_seconds": 120},
+                        "no-opt-in": {"local_graph": False}}[change])
+    with pytest.raises(ValueError):
+        Worker(tasks, **options)
+    assert tasks.get(task["id"])["status"] == "queued"
+
+
+def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, monkeypatch):
+    from app.inference.local_probe import BASE_URL, MODEL_ALIAS
+    from app.investigation.report_mock import report_mode_reply
+    _, tasks, _, task, records = setup
+    monkeypatch.setenv("AIOPS_LLM_ENDPOINT", "https://unwanted.example/chat/completions")
+    monkeypatch.setenv("AIOPS_LLM_API_KEY", "unwanted-secret")
+    calls = []
+    def reply(request):
+        assert str(request.url) == BASE_URL + "/v1/chat/completions"
+        assert "authorization" not in request.headers
+        body = json.loads(request.content)
+        assert body["model"] == MODEL_ALIAS
+        calls.append(body)
+        prompt = body["messages"][0]["content"]
+        if "\nDiagnosis evidence: " in prompt:
+            answer = report_mode_reply(prompt)
+        elif "Tool results: " not in prompt:
+            answer = mock_decision(prompt)
+        elif len(json.loads(prompt.split("Tool results: ", 1)[1].split("\n", 1)[0])) == 1:
+            answer = {"action": "call_tool", "tool": "search_runbooks", "parameters": {"query": "错误率 延迟 排查"}}
+        else:
+            answer = {"action": "finish", "notes": ["待人工复核"]}
+        return httpx.Response(200, json={"model": MODEL_ALIAS, "choices": [{"message": {
+            "content": json.dumps(answer)}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 100, "completion_tokens": 20}})
+    async def dependencies(query):
+        return records["dependency_observations"]
+    worker = Worker(tasks, **local_options(), model_transport=httpx.MockTransport(reply), dependency_query=dependencies)
+    assert worker.run_once()
+    task = tasks.get(task["id"])
+    assert task["status"] == "succeeded"
+    assert len(calls) == 4
+    result = task["result"]
+    assert result["execution_mode"] == "http_mock_only"
+    assert result["diagnosis_report"]["checks"]["structure_passed"]
+    assert result["diagnosis_report"]["checks"]["overall_passed"] is False
+    assert result["approval_granted"] is False
+    assert len([s for s in task["steps"] if s["name"].startswith("investigation_event_")]) == len(result["graph_state"]["trace"])
+
+
 @pytest.fixture
 def setup(tmp_path):
     records = json.loads((ROOT / "tests/fixtures/a7_observation_records.json").read_text(encoding="utf-8"))

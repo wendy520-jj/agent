@@ -25,7 +25,7 @@ PROMPT = "请用一句简短的中文说明：CPU使用率升高是否足以确�
 class LocalRuntime(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     threads: int = Field(default=6, ge=1, le=6, strict=True)
-    context: int = Field(default=2048, ge=512, le=4096, strict=True)
+    context: int = Field(default=2048, ge=512, le=8192, strict=True)
 
     def command(self, server: Path, model: Path) -> list[str]:
         return [str(server), "--model", str(model), "--alias", MODEL_ALIAS,
@@ -52,9 +52,16 @@ class LocalProbeProvider(CompatibleProvider):
 
     async def complete(self, prompt: str, max_tokens: int):
         reply = await super().complete(prompt, max_tokens)
+        code = None
         if reply.provider_model != self.config.model:
-            error = InferenceError("model_alias_mismatch")
+            code = "model_alias_mismatch"
+        elif reply.finish_reason not in ("stop", "length"):
+            code = "completion_unconfirmed"
+        # length is rejected by InferenceManager, which also retains its usage.
+        if code:
+            error = InferenceError(code)
             error.raw_output = reply.text
+            error.finish_reason = reply.finish_reason
             raise error
         return reply
 
@@ -107,6 +114,8 @@ async def stream_probe(client: httpx.AsyncClient, config: ModelConfig) -> dict:
                         if text is not None and not isinstance(text, str):
                             raise ValueError("invalid_sse_text")
                         if text:
+                            if "stop" in record["finish_reasons"]:
+                                raise InferenceError("stream_content_after_stop")
                             if record["first_text_ms"] is None:
                                 record["first_text_ms"] = (perf_counter() - start) * 1000
                             record["text"] += text
@@ -170,6 +179,7 @@ async def run_probe(output: Path, transport: httpx.AsyncBaseTransport | None = N
                 report["ordinary"].update(status="succeeded", result=result.model_dump(mode="json"))
             except InferenceError as error:
                 report["ordinary"].update(error_code=error.code, raw_output=error.raw_output,
+                                          finish_reason=error.finish_reason,
                                           record=error.record.model_dump(mode="json") if error.record else None)
             report["streaming"] = await stream_probe(client, config)
     except (httpx.HTTPError, ValueError):

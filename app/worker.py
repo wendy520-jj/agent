@@ -16,6 +16,7 @@ from app.core.config import DATABASE_PATH
 from app.persistence.database import get_connection, initialize_database
 from app.tasks.service import TaskClaim, TaskService
 from app.inference.manager import CompatibleProvider, InferenceError, InferenceManager, ModelConfig, ModelSummary
+from app.inference.local_probe import MODEL_ALIAS, LocalProbeProvider, require_local
 from app.tools.investigation import READ_TOOLS, DependencyQuery, create_registry
 from app.tools.registry import ToolContext
 from app.rag.retrieval import RunbookRetriever
@@ -50,16 +51,30 @@ class Worker:
         graph_limits: GraphLimits | None = None,
         dependency_query: Callable[[DependencyQuery], Awaitable[list[dict[str, object]]]] | None = None,
         report_mode: bool = False,
+        local_graph: bool = False,
     ) -> None:
         self.tasks = tasks
         if report_mode and not graph_mode:
             raise ValueError("Report mode requires graph_mode")
+        if local_graph and not graph_mode:
+            raise ValueError("Local graph requires graph_mode")
         if graph_mode:
-            if model_config is None or not isinstance(model_transport, httpx.MockTransport):
+            if local_graph:
+                if model_config is None:
+                    raise ValueError("Local graph requires explicit configuration")
+                require_local(model_config)
+                if model_config.model != MODEL_ALIAS or model_config.concurrency != 1:
+                    raise ValueError("Local graph requires the fixed model alias and concurrency=1")
+                if model_transport is not None and not isinstance(model_transport, (httpx.AsyncHTTPTransport, httpx.MockTransport)):
+                    raise ValueError("Local graph requires a local HTTP or offline Mock transport")
+            elif model_config is None or not isinstance(model_transport, httpx.MockTransport):
                 raise ValueError("This integration step requires a model config and HTTP Mock transport")
             if model_config.retries != 0:
                 raise ValueError("Graph mode requires retries=0")
             graph_limits = graph_limits or GraphLimits(timeout_seconds=12 if report_mode else 15)
+            if local_graph and (model_config.attempt_timeout > model_config.total_timeout
+                                or model_config.total_timeout > graph_limits.timeout_seconds):
+                raise ValueError("Local model attempt/total budget must fit the graph deadline")
             if graph_limits.timeout_seconds > handler_budget - 4:
                 raise ValueError("Reserve time for initial snapshot and progress outside the graph budget")
             if report_mode and (model_config.max_output_tokens_limit < OUTPUT_TOKENS
@@ -81,6 +96,7 @@ class Worker:
         self.graph_mode, self.graph_limits = graph_mode, graph_limits
         self.dependency_query = dependency_query
         self.report_mode = report_mode
+        self.local_graph = local_graph
         default_handler = self.investigate if graph_mode else (
             self.summarize_evidence if model_config is not None else self.collect_evidence)
         self.handler = handler if handler is not None else default_handler
@@ -155,12 +171,12 @@ class Worker:
                     "corpus_sha256": retriever.corpus_sha256,
                     "tool_calls": [metrics.model_dump(), runbooks.model_dump()]}
 
-    @staticmethod
-    def _investigation_result(claim: TaskClaim, state: dict, *, partial: bool) -> dict:
+    def _investigation_result(self, claim: TaskClaim, state: dict, *, partial: bool) -> dict:
         return {"kind": "graph_investigation", "task_id": claim.task_id, "attempt": claim.attempt,
                 "partial": partial, "graph_state": state, "review_status": "needs_review",
                 "diagnosis_quality": "not_evaluated", "approval_granted": False,
-                "execution_mode": "http_mock_only"}
+                "execution_mode": "local_cpu_model" if self.local_graph and not isinstance(
+                    self.model_transport, httpx.MockTransport) else "http_mock_only"}
 
     def investigate(self, claim: TaskClaim) -> dict:
         return asyncio.run(self._investigate(claim))
@@ -177,7 +193,8 @@ class Worker:
                 return await asyncio.to_thread(self.tasks.save_progress, claim, result, state["trace"])
 
             async with httpx.AsyncClient(transport=self.model_transport, trust_env=False) as client:
-                manager = InferenceManager(CompatibleProvider(self.model_config, client))
+                provider = LocalProbeProvider if self.local_graph else CompatibleProvider
+                manager = InferenceManager(provider(self.model_config, client))
                 graph = InvestigationGraph(manager, registry, limits=self.graph_limits)
                 state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
                 result = self._investigation_result(claim, state, partial=False)

@@ -148,6 +148,48 @@ def test_unavailable_service_writes_failure_report(tmp_path):
     assert "streaming" not in report
 
 
+@pytest.mark.parametrize("reason", [None, "", "tool_calls", "content_filter", "unknown", "stop"])
+def test_ordinary_requires_confirmed_stop(tmp_path, reason):
+    async def handler(request):
+        if request.method == "GET":
+            return httpx.Response(200, json={"status": "ok"})
+        if json.loads(request.content).get("stream"):
+            return httpx.Response(200, text=sse(delta("ok", "stop"), "[DONE]"))
+        return httpx.Response(200, json={"model": MODEL_ALIAS, "choices": [{
+            "message": {"content": "partial"}, "finish_reason": reason}],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 1}})
+    report = asyncio.run(run_probe(tmp_path / "finish", httpx.MockTransport(handler)))
+    assert report["passed"] is (reason == "stop")
+    ordinary = report["ordinary"]
+    if reason != "stop":
+        assert ordinary["status"] == "failed"
+        assert ordinary["error_code"] == "completion_unconfirmed"
+        assert ordinary["record"]["status"] == "failed"
+        assert ordinary["raw_output"] == "partial"
+        assert ordinary["finish_reason"] == reason
+
+
+@pytest.mark.parametrize("tail", ["unexpected body", " ", ""], ids=["body", "whitespace-body", "usage-only"])
+def test_stream_rejects_body_after_stop_but_allows_usage(tail):
+    async def run():
+        chunks = [delta("complete", "stop")]
+        if tail:
+            chunks.append(delta(tail))
+        chunks += [{"choices": [], "usage": {"prompt_tokens": 20, "completion_tokens": 1}}, "[DONE]"]
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(
+                200, text=sse(*chunks)))) as client:
+            result = await stream_probe(client, local_config())
+        assert result["status"] == ("failed" if tail else "succeeded")
+        assert result["text"] == "complete"
+        if tail:
+            assert result["error_code"] == "stream_content_after_stop"
+            assert tail in result["raw_lines"][-1]
+        else:
+            assert result["done"]
+            assert result["usage"]["completion_tokens"] == 1
+    asyncio.run(run())
+
+
 @pytest.mark.parametrize("location", ["ordinary", "stream-late", "stream-usage"])
 @pytest.mark.parametrize("returned_model", ["different-model", None], ids=["wrong-model", "missing-model"])
 def test_response_model_alias_must_match(tmp_path, location, returned_model):

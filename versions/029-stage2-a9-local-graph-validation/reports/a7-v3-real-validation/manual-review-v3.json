@@ -1,0 +1,84 @@
+{
+  "reviewer": "Codex assistant, using the explicit manual-review rubric; not an independent human reviewer",
+  "user_human_review_status": "pending",
+  "binding_sha256": "c618f5f45741d3ae71da5893cf5c1028a8f2d309bfab313c02356b48f6b673f3",
+  "summary_consistency_passed": true,
+  "summary_rationale": "摘要区分了候选与确诊，承认已有依赖观测和仍缺证据；数据库不能排除是保守限制，不等于C2用24正向支持压力的推断正确。",
+  "conclusions": {
+    "F1": {
+      "supported": true,
+      "rationale": "错误率0.18 ratio与输入观测一致；不需要手册复述该数值。"
+    },
+    "F2": {
+      "supported": true,
+      "rationale": "订单总延迟1500 ms与输入一致；不证明下游根因。"
+    },
+    "F3": {
+      "supported": true,
+      "rationale": "数据库连接数24 count与输入一致；这一事实本身不证明连接压力。"
+    },
+    "F4": {
+      "supported": true,
+      "rationale": "1420 ms来自明确标为手工补充回放的观测，不是MetricSimulator或真实trace。"
+    },
+    "F5": {
+      "supported": true,
+      "rationale": "12次来自补充回放观测，不需要手册包含具体次数。"
+    },
+    "C1": {
+      "supported": true,
+      "rationale": "仅列候选，并明确仍需时间窗、请求关联、基线和内部状态；没有确认因果。耗时接近是数值比较，不视为同一请求的证明。"
+    },
+    "C2": {
+      "supported": false,
+      "rationale": "同现与连接数24不能正向支持连接压力；缺少基线、上限和等待证据时只能保留待排查的其他可能，不能把24当作压力信号。问题是观测与推断之间缺少依据，不是手册未给出24的阈值。"
+    },
+    "M1": {
+      "supported": true,
+      "rationale": "checks原文支持检查依赖耗时、超时次数、状态并关联请求；输出建议追加关联，不是否认已有观测。"
+    },
+    "M2": {
+      "supported": true,
+      "rationale": "signals原文支持基线/规则比较和不能单值确诊的方法。"
+    },
+    "L1": {
+      "supported": true,
+      "rationale": "限定本例，输入unavailable确实列出两项缺失；现有证据未确认因果，可以保留其他原因。不可泛化为所有故障都必须有完整trace才能确诊。"
+    }
+  },
+  "citation_semantics": [
+    {
+      "location": "citations[0]",
+      "source_id": "orders-downstream#signals",
+      "provenance_passed": true,
+      "applicable": true,
+      "rationale": "支持错误率与总延迟异常时考虑候选的方法，不证明故障事实或因果。"
+    },
+    {
+      "location": "citations[1]",
+      "source_id": "orders-downstream#limits",
+      "provenance_passed": true,
+      "applicable": false,
+      "rationale": "引文前提是只有订单指标/没有依赖明细，本例已有补充依赖耗时和超时次数。不能直接用此条件句支撑本例，保留原引文，不替换。"
+    },
+    {
+      "location": "conclusions[M1].runbook_citations[0]",
+      "source_id": "orders-downstream#checks",
+      "provenance_passed": true,
+      "applicable": true,
+      "rationale": "与追加检查和请求关联的方法结论对应。"
+    },
+    {
+      "location": "conclusions[M2].runbook_citations[0]",
+      "source_id": "orders-downstream#signals",
+      "provenance_passed": true,
+      "applicable": true,
+      "rationale": "与比较基线/规则并限制单值确诊的方法对应。"
+    }
+  ],
+  "citation_gap_review": "无需手册给出24的具体阈值；应承认缺少基线/连接池证据。原回答citation_gaps对问题的归因仍不准确。",
+  "raw_output_sha256": "90a21faae334a3b4c2e7dda0cdd913a93d9e65e3ba61c56d22e58dcdf5c9963f",
+  "original_request_response_sha256": "a986b01671a3804e726f50e5c2e5079be143f2a64062e389c421a1d2bf1cae40",
+  "overall_passed": false,
+  "no_additional_requests": true
+}

@@ -694,3 +694,21 @@ simulated_repair_effects以UNIQUE(incident_id,action)防止跨审批单重复效
 流式新增finish_reasons保存所有终止原因，首个非stop原因保持失败状态。length之后即使继续收到stop、usage及[DONE]，仍返回truncated_output，保留partial文本、Token和原始行，整体passed=false。别名校验只是核对服务自报字段，不是模型权重身份的密码学证明。
 
 本轮仅使用HTTP Mock和临时库运行回归，没有启动本地模型或调用远程API，不重写此前真实运行和评分。完整快照028；修复前反例、测试输出及配置保留检查见reports/a9-probe-response-integrity/review.md。停在探针验收点，尚未接入真实Agent。
+
+## A9 结束校验与一次真实本机调查
+
+本机普通响应只有stop可成功；length继续由InferenceManager按截断拒绝并记录usage，其余结束原因由LocalProbeProvider拒绝。流式stop所在事件的正文可以接收，但后续事件再出现非空正文（包括空格）即失败；尾部usage及[DONE]仍接受，旧截断和别名检查保持生效。
+
+Worker新增显式local_graph模式，必须使用独立的固定回环地址/模型别名、空Key、concurrency=1、retries=0。默认图仍只允许Mock，不读取或改写DeepSeek环境。实际调用经LocalProbeProvider→InferenceManager→LangGraph，使用原只读工具与持久化/租约栅栏，不开放执行器。
+
+一次真实调查命令（先在另一个终端按下列配置启动独立服务；输出目录不能存在）：
+
+```powershell
+.\.runtime\llama-b12774\llama-server.exe --model .runtime\qwen2.5-0.5b-instruct-q4_k_m.gguf --alias aiops-local-qwen05 --host 127.0.0.1 --port 18080 --n-gpu-layers 0 --threads 6 --threads-batch 6 --ctx-size 8192 --parallel 1 --batch-size 128 --ubatch-size 128
+.\.venv\Scripts\python.exe -X utf8 -B -m app.inference.local_investigation --output reports/a9-local-graph-validation/run-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_local_probe.py tests/test_local_investigation.py tests/test_worker_investigation.py tests/test_investigation_graph.py tests/test_diagnosis_report.py tests/test_inference.py
+```
+
+单调用attempt/total=40/45秒，图60秒，报告最多45秒，handler110秒，lease135秒；预留5秒外围预算与25秒租约余量，无续租。图内最多3次规划、2次工具，另最多1次报告；60秒图总时限包含模型、工具和进度保存，不保证所有上限次数都执行。规划输出512 Token、报告2048，context8192。使用临时SQLite，退出后导出Trace和任务结果，再清理临时库。
+
+本轮只跑一次真实模型调查：3次本地生成、2次工具尝试，均因历史窗口end等于alert_at被拒绝，第三次请求触及工具预算；任务failed，未进入报告阶段，没有可声称的成功诊断。模型把初始告警值称为基线及“已查询到”缺乏支持。输入/输出共4151/438 Token，API费用0，模型服务已停止；未调用远程API、未修改DeepSeek配置。最终专项151项、全量534项通过。完整证据和逐项复核见reports/a9-local-graph-validation/review.md，快照029；A9真实诊断验收仍未通过，暂缓A10。
