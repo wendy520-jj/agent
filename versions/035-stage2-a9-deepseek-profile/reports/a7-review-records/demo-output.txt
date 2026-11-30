@@ -1,0 +1,3 @@
+{"reviews": 2, "original_task_unchanged": true, "repair_approved": false, "incident_status": "open"}
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/01e06caf-bf99-4667-8d19-b5fab90ea82a/reviews "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/01e06caf-bf99-4667-8d19-b5fab90ea82a "HTTP/1.1 200 OK"

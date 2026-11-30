@@ -16,7 +16,7 @@ from app.core.config import DATABASE_PATH
 from app.persistence.database import get_connection, initialize_database
 from app.tasks.service import TaskClaim, TaskService
 from app.inference.manager import CompatibleProvider, InferenceError, InferenceManager, ModelConfig, ModelSummary
-from app.inference.local_probe import MODEL_ALIAS, LocalProbeProvider, require_local
+from app.inference.local_probe import MODEL_ALIAS, LOCAL_MODEL_ALIASES, LocalProbeProvider, require_local
 from app.tools.investigation import READ_TOOLS, DependencyQuery, create_registry
 from app.tools.registry import ToolContext
 from app.rag.retrieval import RunbookRetriever
@@ -63,7 +63,7 @@ class Worker:
                 if model_config is None:
                     raise ValueError("Local graph requires explicit configuration")
                 require_local(model_config)
-                if model_config.model != MODEL_ALIAS or model_config.concurrency != 1:
+                if model_config.model not in LOCAL_MODEL_ALIASES or model_config.concurrency != 1:
                     raise ValueError("Local graph requires the fixed model alias and concurrency=1")
                 if model_transport is not None and not isinstance(model_transport, (httpx.AsyncHTTPTransport, httpx.MockTransport)):
                     raise ValueError("Local graph requires a local HTTP or offline Mock transport")

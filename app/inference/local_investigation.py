@@ -13,7 +13,7 @@ from time import perf_counter
 
 import httpx
 
-from app.inference.local_probe import BASE_URL, MODEL_ALIAS, LocalRuntime
+from app.inference.local_probe import BASE_URL, MODEL_ALIAS, DEEPSEEK_ALIAS, LOCAL_MODEL_ALIASES, LocalRuntime
 from app.inference.manager import ModelConfig
 from app.investigation.graph import GraphLimits
 from app.investigation.inputs import build_initial_alert
@@ -30,8 +30,10 @@ HANDLER_SECONDS = 110
 LEASE_SECONDS = 135
 
 
-def local_investigation_config() -> ModelConfig:
-    return ModelConfig(endpoint=BASE_URL + "/v1/chat/completions", model=MODEL_ALIAS,
+def local_investigation_config(*, model: str = MODEL_ALIAS) -> ModelConfig:
+    if model not in LOCAL_MODEL_ALIASES:
+        raise ValueError("Unknown local model profile")
+    return ModelConfig(endpoint=BASE_URL + "/v1/chat/completions", model=model,
                        attempt_timeout=40, total_timeout=45, retries=0, concurrency=1,
                        max_output_tokens_limit=2048, json_output=True,
                        input_usd_per_million=0, output_usd_per_million=0)
@@ -44,7 +46,10 @@ def graph_limits() -> GraphLimits:
 class LocalRecordingTransport(httpx.AsyncHTTPTransport):
     """Capture bodies only; fixed destination and four total generation requests."""
 
-    def __init__(self, output: Path, *, inner: httpx.AsyncBaseTransport | None = None):
+    def __init__(self, output: Path, *, inner: httpx.AsyncBaseTransport | None = None, model: str = MODEL_ALIAS):
+        if model not in LOCAL_MODEL_ALIASES:
+            raise ValueError("Unknown local model profile")
+        self.model = model
         super().__init__(retries=0, trust_env=False)
         self.output, self.inner, self.calls = output, inner, []
         self._save()
@@ -54,7 +59,7 @@ class LocalRecordingTransport(httpx.AsyncHTTPTransport):
                 or "authorization" in request.headers or len(self.calls) >= 4):
             raise httpx.TransportError("Local request boundary rejected")
         body = json.loads(await request.aread())
-        if body.get("model") != MODEL_ALIAS or body.get("stream") or not 1 <= body.get("max_tokens", 0) <= 2048:
+        if body.get("model") != self.model or body.get("stream") or not 1 <= body.get("max_tokens", 0) <= 2048:
             raise httpx.TransportError("Local model request rejected")
         call = {"index": len(self.calls) + 1, "request": body, "http_status": None,
                 "raw_response": None, "error_type": None, "latency_ms": None}
@@ -84,9 +89,9 @@ class LocalRecordingTransport(httpx.AsyncHTTPTransport):
         await super().aclose()
 
 
-def run_local_investigation(output: Path, records: dict) -> dict:
+def run_local_investigation(output: Path, records: dict, *, model: str = MODEL_ALIAS) -> dict:
     output.mkdir(parents=True, exist_ok=False)
-    config, limits = local_investigation_config(), graph_limits()
+    config, limits = local_investigation_config(model=model), graph_limits()
     budgets = {"model_attempt_seconds": config.attempt_timeout, "model_total_seconds": config.total_timeout,
         "graph_seconds": GRAPH_SECONDS, "report_seconds": config.total_timeout,
         "handler_seconds": HANDLER_SECONDS, "lease_seconds": LEASE_SECONDS,
@@ -102,7 +107,7 @@ def run_local_investigation(output: Path, records: dict) -> dict:
         "server_limit": 100, "original_baseline_validation_preserved": True}
     (output / "budgets.json").write_text(json.dumps(budgets, indent=2) + "\n", encoding="utf-8")
     (output / "config.json").write_text(json.dumps(config.model_dump(mode="json", exclude={"api_key"}), indent=2) + "\n", encoding="utf-8")
-    transport = LocalRecordingTransport(output / "model-calls.json")
+    transport = LocalRecordingTransport(output / "model-calls.json", model=model)
     with TemporaryDirectory(prefix="aiops-local-graph-") as temp:
         path = Path(temp) / "one-investigation.sqlite3"
         initialize_database(path)
@@ -153,8 +158,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--records", type=Path, default=Path(__file__).resolve().parents[2] / "tests/fixtures/a7_observation_records.json")
+    parser.add_argument("--profile", choices=["qwen", "deepseek"], default="qwen")
     args = parser.parse_args()
-    outcome = run_local_investigation(args.output, json.loads(args.records.read_text(encoding="utf-8")))
+    outcome = run_local_investigation(args.output, json.loads(args.records.read_text(encoding="utf-8")),
+        model=DEEPSEEK_ALIAS if args.profile == "deepseek" else MODEL_ALIAS)
     print(json.dumps({"task_status": outcome["task"]["status"], "error_code": outcome["task"]["error_code"],
         "local_generation_calls": outcome["local_generation_calls"], "diagnosis_generated": outcome["diagnosis_generated"],
         "business_diagnosis_passed": False, "remote_model_calls": 0}))
