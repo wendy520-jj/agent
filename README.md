@@ -666,3 +666,23 @@ simulated_repair_effects以UNIQUE(incident_id,action)防止跨审批单重复效
 新增9项回归实例，联合专项104项通过（28.88秒），全量485项通过（76.44秒）。实际CLI演示pending四次后verified，再重放verified；恢复记录1条，最终证据只含冲突后的两条新清洁样本。模型/审批/监控均为明确受控合成夹具，不是真实服务或因果效果实验。
 
 本轮无DDL或迁移，不重评/删除修复前已写的恢复记录，不重开自然关闭事件；历史重放依旧current_health_claimed=false，不能当作按新规则重验。若旧实际数据存在矛盾需另行审计。详情和复现材料见reports/a8-recovery-conflicts/review.md。完整快照026，原161份报告与预算账本字节不变；无依赖安装、模型调用、费用或运行库操作，A9继续暂缓。
+
+## A9 第一步：本机 CPU 模型服务验证
+
+用户已解除 A9 暂缓。本步只验证服务加载、现有 InferenceManager 的普通请求及独立 SSE 能力探针，尚未开放真实 LangGraph Worker 或完成业务诊断验收；A10 压测和 A11 对比评估尚未开始。历史 A7/A8 报告和评分保持原样。
+
+实测物理内存 15.31 GiB、启动检查时可用 2.31 GiB，因此先用官方 Qwen2.5-0.5B-Instruct-GGUF / Q4_K_M（491,400,032 字节），而非直接加载更大模型。服务采用便携 llama.cpp b12774 Windows x64 CPU 包，绑定 127.0.0.1:18080，GPU layers=0、threads=6、context=2048、parallel=1、batch/ubatch=128。权重和运行时仅放在 Git 忽略的 .runtime，不进入提交、版本快照或审查 ZIP；固定版本、官方地址、SHA256 和许可证见 reports/a9-local-cpu-service/environment-and-artifacts.json。
+
+先从该清单的官方地址获取 ZIP 和 GGUF，核对 SHA256 后，将 ZIP 解压到 .runtime/llama-b12774。无需安装 Python 模型库、修改 PATH、配置远程 API 或启动应用数据库。服务在独立终端启动，Ctrl+C 停止：
+
+```powershell
+.\.runtime\llama-b12774\llama-server.exe --model .runtime\qwen2.5-0.5b-instruct-q4_k_m.gguf --alias aiops-local-qwen05 --host 127.0.0.1 --port 18080 --n-gpu-layers 0 --threads 6 --threads-batch 6 --ctx-size 2048 --parallel 1 --batch-size 128 --ubatch-size 128
+.\.venv\Scripts\python.exe -X utf8 -B -m app.inference.local_probe --output reports/a9-local-cpu-service/run-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_local_probe.py tests/test_inference.py
+```
+
+探针必须在另一个终端运行，输出目录必须不存在，拒绝覆盖旧运行。固定本机地址、不读 AIOPS_LLM 环境变量、不带 Key、不跟随重定向、不重试。依次发送两次最大输出96 Token的请求：普通请求走 CompatibleProvider → InferenceManager，流式请求由同模块的有限 SSE 探针检查。保存实际请求正文、原始普通响应、流式原始行、finish_reason、真实 usage（缺失则 null）和时间。首次文本延迟按第一个非空 content 到达记录，不用 role 或空事件冒充。截断、超时、缺少 DONE/stop、空响应和异常协议均不能通过。普通调用 attempt/total timeout=90/95秒，流式总时限95秒；流式探针不是生产级 Manager 流式接口。
+
+本步无数据库变更，无远程 API 调用；本地 API 费用为0，不包含电费。小模型能返回文本不代表能稳定生成工具参数或正确诊断。本机模型接入 Agent 前，仍需在下一小步协调图的总时限、Worker handler 与租约，并独立验证结构、事实和引用；当前 Worker 的 Mock 限制未改。最终真实运行和测试结果见 reports/a9-local-cpu-service/review.md。
+
+本步实际两次本地请求成功：普通56/11 Token、491.66ms；流式56/10 Token、206.46ms，首段文本23.00ms（相同提示复用缓存，不能当冷启动基准）。服务观测峰值工作集515.91MiB，验证后已停止。最终专项45项、全量504项通过；原174份报告不变。本步只是服务能力通过，尚未评估真实Agent诊断。完整快照027，详细原文和边界见上述审查报告。

@@ -1,0 +1,541 @@
+{
+  "case_id": "a7-downstream-v3.1-real",
+  "executed": true,
+  "retry_limit": 0,
+  "request_body": {
+    "model": "deepseek-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "分析手工模拟回放，分别列出已观测事实、候选根因和缺失的确诊证据，输出纯JSON。严格遵守附带schema：value必须是JSON number，禁止字符串数字、布尔值和带单位字符串；例如value为1500而unit为ms，禁止value为1500 ms。单位独立放unit。错误率value为0.18且unit为ratio，不得写18；耗时用ms，连接数和次数用count。候选只能标candidate，缺失项不得包含已提供的依赖耗时和超时次数。事实ID、JSON数值和unit必须逐项与输入一致，候选supporting_evidence_ids必须引用已报告的有效事实ID。conclusions逐条列出每个事实、候选、排查方法与确诊限制的支持来源和gaps；观测记录支持数值事实，手册支持排查方法，两者职责不同；不要求手册包含本次回放的具体数值或阈值。observation_ids引用观测字段，missing_evidence_ids只能引用unavailable；候选结论用candidate_index对应candidate_causes的零起始序号，不能遗漏候选或摘要中的独立结论。引用有效不等于证明因果；部分依赖观测仍需核对时间窗、请求关联、基线和依赖内部状态。引文必须支持具体结论，核对条件在本例是否成立。已有部分依赖观测时，不能用没有依赖明细时的条件句证明本例缺少全部依赖证据。仅对需要方法依据但没有适用手册的结论列citation_gaps；数值事实不因手册没有该数值而扣分。如确实缺少方法依据，说明缺少支持该结论的手册引用；不得换一个仅相关的段落硬凑。示例只解释格式，不是预设故障结论。格式示例：{\"observed_facts\": [{\"evidence_id\": \"metrics.error_rate\", \"value\": 0.18, \"unit\": \"ratio\"}, {\"evidence_id\": \"metrics.latency_ms\", \"value\": 1500, \"unit\": \"ms\"}, {\"evidence_id\": \"metrics.db_connections\", \"value\": 24, \"unit\": \"count\"}, {\"evidence_id\": \"supplementary_fixture_observations.dependency_span_latency_ms\", \"value\": 1420, \"unit\": \"ms\"}, {\"evidence_id\": \"supplementary_fixture_observations.dependency_timeout_count\", \"value\": 12, \"unit\": \"count\"}], \"candidate_causes\": [{\"cause\": \"此处填写由证据支持的候选\", \"status\": \"candidate\", \"supporting_evidence_ids\": [\"metrics.error_rate\"]}], \"missing_confirmation_evidence\": [\"dependency internals\", \"full trace\"], \"diagnosis_summary\": \"此处解释已知事实、候选依据与确诊限制，不复制占位结论。\", \"citations\": [], \"citation_gaps\": [\"若缺少支持某个具体结论的手册，列明该结论；不得伪造或硬换引文。\"], \"conclusions\": [{\"conclusion_id\": \"F1\", \"kind\": \"observation\", \"statement\": \"此处复述观测事实，数值以输入为准。\", \"observation_ids\": [\"metrics.error_rate\", \"metrics.latency_ms\", \"metrics.db_connections\", \"supplementary_fixture_observations.dependency_span_latency_ms\", \"supplementary_fixture_observations.dependency_timeout_count\"], \"gaps\": []}, {\"conclusion_id\": \"C1\", \"kind\": \"candidate\", \"statement\": \"此处解释候选依据与尚缺的因果关联。\", \"candidate_index\": 0, \"observation_ids\": [\"metrics.error_rate\"], \"gaps\": [\"示例占位，不预设候选已获语义支持。\"]}, {\"conclusion_id\": \"M1\", \"kind\": \"method\", \"statement\": \"此处填写手册支持的排查方法。\", \"gaps\": [\"示例没有引文，实际输出应引用适用段落或说明方法依据缺口。\"]}, {\"conclusion_id\": \"L1\", \"kind\": \"limitation\", \"statement\": \"此处解释尚缺的确诊证据。\", \"missing_evidence_ids\": [\"dependency internals\", \"full trace\"], \"gaps\": [\"仍缺因果关联验证。\"]}]}。输出schema：{\"$defs\": {\"Candidate\": {\"additionalProperties\": false, \"properties\": {\"cause\": {\"maxLength\": 60, \"minLength\": 1, \"title\": \"Cause\", \"type\": \"string\"}, \"status\": {\"const\": \"candidate\", \"title\": \"Status\", \"type\": \"string\"}, \"supporting_evidence_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"minItems\": 1, \"title\": \"Supporting Evidence Ids\", \"type\": \"array\"}}, \"required\": [\"cause\", \"status\", \"supporting_evidence_ids\"], \"title\": \"Candidate\", \"type\": \"object\"}, \"Citation\": {\"additionalProperties\": false, \"properties\": {\"source_id\": {\"maxLength\": 200, \"minLength\": 1, \"title\": \"Source Id\", \"type\": \"string\"}, \"quote\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}}, \"required\": [\"source_id\", \"quote\"], \"title\": \"Citation\", \"type\": \"object\"}, \"ConclusionV3\": {\"additionalProperties\": false, \"description\": \"References are validated automatically; semantic entailment needs review.\", \"properties\": {\"conclusion_id\": {\"maxLength\": 60, \"minLength\": 1, \"title\": \"Conclusion Id\", \"type\": \"string\"}, \"kind\": {\"enum\": [\"observation\", \"candidate\", \"method\", \"limitation\"], \"title\": \"Kind\", \"type\": \"string\"}, \"statement\": {\"maxLength\": 500, \"minLength\": 1, \"title\": \"Statement\", \"type\": \"string\"}, \"observation_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Observation Ids\", \"type\": \"array\"}, \"missing_evidence_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Missing Evidence Ids\", \"type\": \"array\"}, \"runbook_citations\": {\"items\": {\"$ref\": \"#/$defs/Citation\"}, \"maxItems\": 2, \"title\": \"Runbook Citations\", \"type\": \"array\"}, \"candidate_index\": {\"anyOf\": [{\"maximum\": 1, \"minimum\": 0, \"type\": \"integer\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Candidate Index\"}, \"gaps\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Gaps\", \"type\": \"array\"}}, \"required\": [\"conclusion_id\", \"kind\", \"statement\", \"gaps\"], \"title\": \"ConclusionV3\", \"type\": \"object\"}, \"FactV3\": {\"additionalProperties\": false, \"properties\": {\"evidence_id\": {\"maxLength\": 150, \"minLength\": 1, \"title\": \"Evidence Id\", \"type\": \"string\"}, \"value\": {\"title\": \"Value\", \"type\": \"number\"}, \"unit\": {\"enum\": [\"ratio\", \"ms\", \"count\"], \"title\": \"Unit\", \"type\": \"string\"}}, \"required\": [\"evidence_id\", \"value\", \"unit\"], \"title\": \"FactV3\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"observed_facts\": {\"items\": {\"$ref\": \"#/$defs/FactV3\"}, \"maxItems\": 5, \"minItems\": 1, \"title\": \"Observed Facts\", \"type\": \"array\"}, \"candidate_causes\": {\"items\": {\"$ref\": \"#/$defs/Candidate\"}, \"maxItems\": 2, \"minItems\": 1, \"title\": \"Candidate Causes\", \"type\": \"array\"}, \"missing_confirmation_evidence\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"minItems\": 1, \"title\": \"Missing Confirmation Evidence\", \"type\": \"array\"}, \"diagnosis_summary\": {\"maxLength\": 200, \"minLength\": 1, \"title\": \"Diagnosis Summary\", \"type\": \"string\"}, \"citations\": {\"items\": {\"$ref\": \"#/$defs/Citation\"}, \"maxItems\": 2, \"title\": \"Citations\", \"type\": \"array\"}, \"citation_gaps\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Citation Gaps\", \"type\": \"array\"}, \"conclusions\": {\"items\": {\"$ref\": \"#/$defs/ConclusionV3\"}, \"maxItems\": 10, \"minItems\": 1, \"title\": \"Conclusions\", \"type\": \"array\"}}, \"required\": [\"observed_facts\", \"candidate_causes\", \"missing_confirmation_evidence\", \"diagnosis_summary\", \"conclusions\"], \"title\": \"DiagnosisV3\", \"type\": \"object\"}。证据：{\"fixture_id\": \"a7-downstream-timeout-v1\", \"data_origin\": \"handwritten synthetic fixture, not a measured outage\", \"service\": \"orders\", \"observed_at\": \"2026-11-29T00:00:00+00:00\", \"metrics\": {\"error_rate\": 0.18, \"latency_ms\": 1500, \"db_connections\": 24}, \"unavailable\": [\"dependency internals\", \"full trace\"], \"runbooks\": [{\"source_id\": \"orders-downstream#checks\", \"service\": \"orders\", \"revision\": \"2\", \"title\": \"下游调用链需要补充的证据\", \"text\": \"检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态。若工具可以提供调用链，使用 trace_id、dependency span 和错误日志关联同一请求。现有模拟器只提供订单总延迟，没有下游分段耗时；缺少这些直接证据时，报告应写疑似下游超时并请求人工调查。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 10, \"end_line\": 10, \"content_sha256\": \"155404393a83956769ed9e6cd7c2ad5112a2a8d0094bc8a81131ff2296bfcdeb\", \"score\": 20.76546686842432, \"corpus_sha256\": \"fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a\"}, {\"source_id\": \"orders-downstream#limits\", \"service\": \"orders\", \"revision\": \"2\", \"title\": \"证据不足时的结论边界\", \"text\": \"只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 13, \"end_line\": 13, \"content_sha256\": \"29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278\", \"score\": 4.259646909899135, \"corpus_sha256\": \"fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a\"}, {\"source_id\": \"orders-downstream#signals\", \"service\": \"orders\", \"revision\": \"2\", \"title\": \"下游超时的候选信号\", \"text\": \"订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 7, \"end_line\": 7, \"content_sha256\": \"ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55\", \"score\": 3.287545701918111, \"corpus_sha256\": \"fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a\"}, {\"source_id\": \"orders-downstream#actions\", \"service\": \"orders\", \"revision\": \"2\", \"title\": \"下游候选修复与恢复验证\", \"text\": \"下游相关模拟修复同样需要人工审批，先记录动作、目标和参数，再等待后端权限检查。修复完成后通过新的订单错误率采样验证，连续两次低于0.03才确认恢复。不要用旧采样、模型文本或工具执行成功代替恢复观测。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 16, \"end_line\": 16, \"content_sha256\": \"6e2269285d38cd230620d348d6042d814e22d9e0feb8b7aa67b793ce19fc759b\", \"score\": 0.8059228736661646, \"corpus_sha256\": \"fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a\"}], \"supplementary_fixture_observations\": {\"dependency_span_latency_ms\": 1420, \"dependency_timeout_count\": 12, \"origin\": \"handwritten synthetic replay, not MetricSimulator output or a real trace\"}}。必须完整报告五项事实，结论可按事实、候选、方法、限制分组，逐条给来源和缺口。用简洁JSON，不省略必需字段。"
+      }
+    ],
+    "max_tokens": 4096,
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "evidence": {
+    "fixture_id": "a7-downstream-timeout-v1",
+    "data_origin": "handwritten synthetic fixture, not a measured outage",
+    "service": "orders",
+    "observed_at": "2026-11-29T00:00:00+00:00",
+    "metrics": {
+      "error_rate": 0.18,
+      "latency_ms": 1500,
+      "db_connections": 24
+    },
+    "unavailable": [
+      "dependency internals",
+      "full trace"
+    ],
+    "runbooks": [
+      {
+        "source_id": "orders-downstream#checks",
+        "service": "orders",
+        "revision": "2",
+        "title": "下游调用链需要补充的证据",
+        "text": "检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态。若工具可以提供调用链，使用 trace_id、dependency span 和错误日志关联同一请求。现有模拟器只提供订单总延迟，没有下游分段耗时；缺少这些直接证据时，报告应写疑似下游超时并请求人工调查。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 10,
+        "end_line": 10,
+        "content_sha256": "155404393a83956769ed9e6cd7c2ad5112a2a8d0094bc8a81131ff2296bfcdeb",
+        "score": 20.76546686842432,
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a"
+      },
+      {
+        "source_id": "orders-downstream#limits",
+        "service": "orders",
+        "revision": "2",
+        "title": "证据不足时的结论边界",
+        "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 13,
+        "end_line": 13,
+        "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+        "score": 4.259646909899135,
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a"
+      },
+      {
+        "source_id": "orders-downstream#signals",
+        "service": "orders",
+        "revision": "2",
+        "title": "下游超时的候选信号",
+        "text": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 7,
+        "end_line": 7,
+        "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55",
+        "score": 3.287545701918111,
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a"
+      },
+      {
+        "source_id": "orders-downstream#actions",
+        "service": "orders",
+        "revision": "2",
+        "title": "下游候选修复与恢复验证",
+        "text": "下游相关模拟修复同样需要人工审批，先记录动作、目标和参数，再等待后端权限检查。修复完成后通过新的订单错误率采样验证，连续两次低于0.03才确认恢复。不要用旧采样、模型文本或工具执行成功代替恢复观测。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 16,
+        "end_line": 16,
+        "content_sha256": "6e2269285d38cd230620d348d6042d814e22d9e0feb8b7aa67b793ce19fc759b",
+        "score": 0.8059228736661646,
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a"
+      }
+    ],
+    "supplementary_fixture_observations": {
+      "dependency_span_latency_ms": 1420,
+      "dependency_timeout_count": 12,
+      "origin": "handwritten synthetic replay, not MetricSimulator output or a real trace"
+    }
+  },
+  "raw_output": "{\"observed_facts\":[{\"evidence_id\":\"metrics.error_rate\",\"value\":0.18,\"unit\":\"ratio\"},{\"evidence_id\":\"metrics.latency_ms\",\"value\":1500,\"unit\":\"ms\"},{\"evidence_id\":\"metrics.db_connections\",\"value\":24,\"unit\":\"count\"},{\"evidence_id\":\"supplementary_fixture_observations.dependency_span_latency_ms\",\"value\":1420,\"unit\":\"ms\"},{\"evidence_id\":\"supplementary_fixture_observations.dependency_timeout_count\",\"value\":12,\"unit\":\"count\"}],\"candidate_causes\":[{\"cause\":\"下游依赖超时导致订单延迟与错误率升高\",\"status\":\"candidate\",\"supporting_evidence_ids\":[\"metrics.error_rate\",\"metrics.latency_ms\",\"supplementary_fixture_observations.dependency_span_latency_ms\",\"supplementary_fixture_observations.dependency_timeout_count\"]},{\"cause\":\"数据库连接压力导致订单延迟与错误率升高\",\"status\":\"candidate\",\"supporting_evidence_ids\":[\"metrics.error_rate\",\"metrics.latency_ms\",\"metrics.db_connections\"]}],\"missing_confirmation_evidence\":[\"dependency internals\",\"full trace\"],\"diagnosis_summary\":\"订单错误率0.18、总延迟1500ms，依赖span耗时1420ms且超时12次，支持下游超时作为候选；但缺少依赖内部状态与完整调用链，无法排除数据库压力等，不能确诊。\",\"citations\":[{\"source_id\":\"orders-downstream#signals\",\"quote\":\"订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。\"},{\"source_id\":\"orders-downstream#limits\",\"quote\":\"只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。\"}],\"citation_gaps\":[\"缺少支持“数据库连接数24可指示数据库压力”这一具体结论的手册引用；现有手册仅说明数据库压力可能使订单变慢，未给出连接数判据。\"],\"conclusions\":[{\"conclusion_id\":\"F1\",\"kind\":\"observation\",\"statement\":\"错误率为0.18（ratio）。\",\"observation_ids\":[\"metrics.error_rate\"],\"gaps\":[]},{\"conclusion_id\":\"F2\",\"kind\":\"observation\",\"statement\":\"订单总延迟为1500ms。\",\"observation_ids\":[\"metrics.latency_ms\"],\"gaps\":[]},{\"conclusion_id\":\"F3\",\"kind\":\"observation\",\"statement\":\"数据库连接数为24（count）。\",\"observation_ids\":[\"metrics.db_connections\"],\"gaps\":[]},{\"conclusion_id\":\"F4\",\"kind\":\"observation\",\"statement\":\"补充回放中依赖span耗时为1420ms。\",\"observation_ids\":[\"supplementary_fixture_observations.dependency_span_latency_ms\"],\"gaps\":[]},{\"conclusion_id\":\"F5\",\"kind\":\"observation\",\"statement\":\"补充回放中依赖超时次数为12（count）。\",\"observation_ids\":[\"supplementary_fixture_observations.dependency_timeout_count\"],\"gaps\":[]},{\"conclusion_id\":\"C1\",\"kind\":\"candidate\",\"statement\":\"错误率与总延迟升高，且依赖span耗时接近总延迟并出现12次超时，支持下游超时作为候选；但需核对时间窗、请求关联、基线和依赖内部状态，不能据此确认因果。\",\"candidate_index\":0,\"observation_ids\":[\"metrics.error_rate\",\"metrics.latency_ms\",\"supplementary_fixture_observations.dependency_span_latency_ms\",\"supplementary_fixture_observations.dependency_timeout_count\"],\"gaps\":[\"缺少依赖内部状态与完整调用链，无法确认同一请求的因果链。\"]},{\"conclusion_id\":\"C2\",\"kind\":\"candidate\",\"statement\":\"数据库连接数24与错误率、延迟同时出现，可把数据库压力列为候选；但缺少连接池上限、等待时间、慢查询和基线对比，不能确认。\",\"candidate_index\":1,\"observation_ids\":[\"metrics.error_rate\",\"metrics.latency_ms\",\"metrics.db_connections\"],\"gaps\":[\"缺少数据库内部指标、连接池配置与正常时段基线。\"]},{\"conclusion_id\":\"M1\",\"kind\":\"method\",\"statement\":\"应检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态，并用trace_id、dependency span和错误日志关联同一请求。\",\"runbook_citations\":[{\"source_id\":\"orders-downstream#checks\",\"quote\":\"检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态。若工具可以提供调用链，使用 trace_id、dependency span 和错误日志关联同一请求。\"}],\"gaps\":[]},{\"conclusion_id\":\"M2\",\"kind\":\"method\",\"statement\":\"应比较同一服务的正常时段或已配置检测规则，不能仅凭单个数值确认下游根因。\",\"runbook_citations\":[{\"source_id\":\"orders-downstream#signals\",\"quote\":\"应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。\"}],\"gaps\":[]},{\"conclusion_id\":\"L1\",\"kind\":\"limitation\",\"statement\":\"缺少依赖内部状态与完整调用链，无法把下游超时写成已确认原因，也无法排除数据库压力等其他故障。\",\"missing_evidence_ids\":[\"dependency internals\",\"full trace\"],\"gaps\":[\"仍需核对时间窗、请求关联、基线和依赖内部状态。\"]}]}",
+  "finish_reason": "stop",
+  "call_record": {
+    "request_id": "82e0b967-4aa6-4b25-99be-1cb6ecd535f5",
+    "model": "deepseek-flash",
+    "provider_model": "deepseek-flash",
+    "task_id": null,
+    "status": "succeeded",
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 4613.209499977529,
+    "queue_ms": 0.044199987314641476,
+    "input_tokens": 3090,
+    "output_tokens": 1164,
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 3090,
+    "usage_complete": true,
+    "estimated_cost_usd": null
+  },
+  "error_code": null,
+  "assessment": {
+    "structure": {
+      "passed": true,
+      "coercion_used": false,
+      "issues": []
+    },
+    "content_checks": {
+      "facts": [
+        {
+          "evidence_id": "metrics.error_rate",
+          "value": 0.18,
+          "unit": "ratio",
+          "expected": {
+            "value": 0.18,
+            "unit": "ratio"
+          },
+          "passed": true,
+          "support_kind": "observation_record",
+          "runbook_required": false
+        },
+        {
+          "evidence_id": "metrics.latency_ms",
+          "value": 1500.0,
+          "unit": "ms",
+          "expected": {
+            "value": 1500,
+            "unit": "ms"
+          },
+          "passed": true,
+          "support_kind": "observation_record",
+          "runbook_required": false
+        },
+        {
+          "evidence_id": "metrics.db_connections",
+          "value": 24.0,
+          "unit": "count",
+          "expected": {
+            "value": 24,
+            "unit": "count"
+          },
+          "passed": true,
+          "support_kind": "observation_record",
+          "runbook_required": false
+        },
+        {
+          "evidence_id": "supplementary_fixture_observations.dependency_span_latency_ms",
+          "value": 1420.0,
+          "unit": "ms",
+          "expected": {
+            "value": 1420,
+            "unit": "ms"
+          },
+          "passed": true,
+          "support_kind": "observation_record",
+          "runbook_required": false
+        },
+        {
+          "evidence_id": "supplementary_fixture_observations.dependency_timeout_count",
+          "value": 12.0,
+          "unit": "count",
+          "expected": {
+            "value": 12,
+            "unit": "count"
+          },
+          "passed": true,
+          "support_kind": "observation_record",
+          "runbook_required": false
+        }
+      ],
+      "fact_accuracy_passed": true,
+      "fact_coverage_complete": true,
+      "candidates": [
+        {
+          "index": 0,
+          "invalid_ids": [],
+          "passed": true,
+          "semantic_support": "pending_manual_review"
+        },
+        {
+          "index": 1,
+          "invalid_ids": [],
+          "passed": true,
+          "semantic_support": "pending_manual_review"
+        }
+      ],
+      "candidate_ids_passed": true,
+      "missing_evidence_passed": true,
+      "conclusion_coverage_passed": true,
+      "unique_conclusion_ids": true,
+      "global_citation_checks": [
+        {
+          "source_id": "orders-downstream#signals",
+          "valid": true,
+          "error_code": null,
+          "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55"
+        },
+        {
+          "source_id": "orders-downstream#limits",
+          "valid": true,
+          "error_code": null,
+          "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+        }
+      ]
+    },
+    "conclusions": [
+      {
+        "conclusion_id": "F1",
+        "kind": "observation",
+        "statement": "错误率为0.18（ratio）。",
+        "observation_ids": [
+          "metrics.error_rate"
+        ],
+        "missing_evidence_ids": [],
+        "runbook_citations": [],
+        "candidate_index": null,
+        "gaps": [],
+        "observation_sources": [
+          {
+            "evidence_id": "metrics.error_rate",
+            "value": 0.18,
+            "unit": "ratio"
+          }
+        ],
+        "runbook_source_checks": [],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "F2",
+        "kind": "observation",
+        "statement": "订单总延迟为1500ms。",
+        "observation_ids": [
+          "metrics.latency_ms"
+        ],
+        "missing_evidence_ids": [],
+        "runbook_citations": [],
+        "candidate_index": null,
+        "gaps": [],
+        "observation_sources": [
+          {
+            "evidence_id": "metrics.latency_ms",
+            "value": 1500,
+            "unit": "ms"
+          }
+        ],
+        "runbook_source_checks": [],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "F3",
+        "kind": "observation",
+        "statement": "数据库连接数为24（count）。",
+        "observation_ids": [
+          "metrics.db_connections"
+        ],
+        "missing_evidence_ids": [],
+        "runbook_citations": [],
+        "candidate_index": null,
+        "gaps": [],
+        "observation_sources": [
+          {
+            "evidence_id": "metrics.db_connections",
+            "value": 24,
+            "unit": "count"
+          }
+        ],
+        "runbook_source_checks": [],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "F4",
+        "kind": "observation",
+        "statement": "补充回放中依赖span耗时为1420ms。",
+        "observation_ids": [
+          "supplementary_fixture_observations.dependency_span_latency_ms"
+        ],
+        "missing_evidence_ids": [],
+        "runbook_citations": [],
+        "candidate_index": null,
+        "gaps": [],
+        "observation_sources": [
+          {
+            "evidence_id": "supplementary_fixture_observations.dependency_span_latency_ms",
+            "value": 1420,
+            "unit": "ms"
+          }
+        ],
+        "runbook_source_checks": [],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "F5",
+        "kind": "observation",
+        "statement": "补充回放中依赖超时次数为12（count）。",
+        "observation_ids": [
+          "supplementary_fixture_observations.dependency_timeout_count"
+        ],
+        "missing_evidence_ids": [],
+        "runbook_citations": [],
+        "candidate_index": null,
+        "gaps": [],
+        "observation_sources": [
+          {
+            "evidence_id": "supplementary_fixture_observations.dependency_timeout_count",
+            "value": 12,
+            "unit": "count"
+          }
+        ],
+        "runbook_source_checks": [],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "C1",
+        "kind": "candidate",
+        "statement": "错误率与总延迟升高，且依赖span耗时接近总延迟并出现12次超时，支持下游超时作为候选；但需核对时间窗、请求关联、基线和依赖内部状态，不能据此确认因果。",
+        "observation_ids": [
+          "metrics.error_rate",
+          "metrics.latency_ms",
+          "supplementary_fixture_observations.dependency_span_latency_ms",
+          "supplementary_fixture_observations.dependency_timeout_count"
+        ],
+        "missing_evidence_ids": [],
+        "runbook_citations": [],
+        "candidate_index": 0,
+        "gaps": [
+          "缺少依赖内部状态与完整调用链，无法确认同一请求的因果链。"
+        ],
+        "observation_sources": [
+          {
+            "evidence_id": "metrics.error_rate",
+            "value": 0.18,
+            "unit": "ratio"
+          },
+          {
+            "evidence_id": "metrics.latency_ms",
+            "value": 1500,
+            "unit": "ms"
+          },
+          {
+            "evidence_id": "supplementary_fixture_observations.dependency_span_latency_ms",
+            "value": 1420,
+            "unit": "ms"
+          },
+          {
+            "evidence_id": "supplementary_fixture_observations.dependency_timeout_count",
+            "value": 12,
+            "unit": "count"
+          }
+        ],
+        "runbook_source_checks": [],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "C2",
+        "kind": "candidate",
+        "statement": "数据库连接数24与错误率、延迟同时出现，可把数据库压力列为候选；但缺少连接池上限、等待时间、慢查询和基线对比，不能确认。",
+        "observation_ids": [
+          "metrics.error_rate",
+          "metrics.latency_ms",
+          "metrics.db_connections"
+        ],
+        "missing_evidence_ids": [],
+        "runbook_citations": [],
+        "candidate_index": 1,
+        "gaps": [
+          "缺少数据库内部指标、连接池配置与正常时段基线。"
+        ],
+        "observation_sources": [
+          {
+            "evidence_id": "metrics.db_connections",
+            "value": 24,
+            "unit": "count"
+          },
+          {
+            "evidence_id": "metrics.error_rate",
+            "value": 0.18,
+            "unit": "ratio"
+          },
+          {
+            "evidence_id": "metrics.latency_ms",
+            "value": 1500,
+            "unit": "ms"
+          }
+        ],
+        "runbook_source_checks": [],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "M1",
+        "kind": "method",
+        "statement": "应检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态，并用trace_id、dependency span和错误日志关联同一请求。",
+        "observation_ids": [],
+        "missing_evidence_ids": [],
+        "runbook_citations": [
+          {
+            "source_id": "orders-downstream#checks",
+            "quote": "检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态。若工具可以提供调用链，使用 trace_id、dependency span 和错误日志关联同一请求。"
+          }
+        ],
+        "candidate_index": null,
+        "gaps": [],
+        "observation_sources": [],
+        "runbook_source_checks": [
+          {
+            "source_id": "orders-downstream#checks",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "155404393a83956769ed9e6cd7c2ad5112a2a8d0094bc8a81131ff2296bfcdeb"
+          }
+        ],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "M2",
+        "kind": "method",
+        "statement": "应比较同一服务的正常时段或已配置检测规则，不能仅凭单个数值确认下游根因。",
+        "observation_ids": [],
+        "missing_evidence_ids": [],
+        "runbook_citations": [
+          {
+            "source_id": "orders-downstream#signals",
+            "quote": "应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。"
+          }
+        ],
+        "candidate_index": null,
+        "gaps": [],
+        "observation_sources": [],
+        "runbook_source_checks": [
+          {
+            "source_id": "orders-downstream#signals",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55"
+          }
+        ],
+        "input_gaps": [],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      },
+      {
+        "conclusion_id": "L1",
+        "kind": "limitation",
+        "statement": "缺少依赖内部状态与完整调用链，无法把下游超时写成已确认原因，也无法排除数据库压力等其他故障。",
+        "observation_ids": [],
+        "missing_evidence_ids": [
+          "dependency internals",
+          "full trace"
+        ],
+        "runbook_citations": [],
+        "candidate_index": null,
+        "gaps": [
+          "仍需核对时间窗、请求关联、基线和依赖内部状态。"
+        ],
+        "observation_sources": [],
+        "runbook_source_checks": [],
+        "input_gaps": [
+          "dependency internals",
+          "full trace"
+        ],
+        "integrity_passed": true,
+        "issues": [],
+        "semantic_support": "pending_manual_review",
+        "manual_rationale": null
+      }
+    ],
+    "review_binding_sha256": "c618f5f45741d3ae71da5893cf5c1028a8f2d309bfab313c02356b48f6b673f3",
+    "integrity_passed": true,
+    "manual_review_complete": false,
+    "overall_passed": false,
+    "status": "not_passed",
+    "principle": "Observations support numbers; runbooks support methods, not replay-specific numeric thresholds."
+  },
+  "config": {
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "attempt_timeout": 60.0,
+    "total_timeout": 65.0,
+    "retries": 0,
+    "concurrency": 1,
+    "backoff": 0.2,
+    "thinking_mode": "disabled",
+    "json_output": true,
+    "max_output_tokens_limit": 4096,
+    "input_usd_per_million": null,
+    "output_usd_per_million": null
+  },
+  "cost_cny": {
+    "peak_upper_estimate": "0.015492",
+    "offpeak_estimate": "0.007746",
+    "billing_statement_amount": null,
+    "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+  }
+}
