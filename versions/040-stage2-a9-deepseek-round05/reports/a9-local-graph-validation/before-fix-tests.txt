@@ -1,0 +1,78 @@
+FFFFF.FF.                                                                [100%]
+================================== FAILURES ===================================
+_________________ test_ordinary_requires_confirmed_stop[None] _________________
+tests\test_local_probe.py:162: in test_ordinary_requires_confirmed_stop
+    assert report["passed"] is (reason == "stop")
+E   AssertionError: assert True is (None == 'stop')
+___________________ test_ordinary_requires_confirmed_stop[] ___________________
+tests\test_local_probe.py:162: in test_ordinary_requires_confirmed_stop
+    assert report["passed"] is (reason == "stop")
+E   AssertionError: assert True is ('' == 'stop'
+E     
+E     - stop)
+______________ test_ordinary_requires_confirmed_stop[tool_calls] ______________
+tests\test_local_probe.py:162: in test_ordinary_requires_confirmed_stop
+    assert report["passed"] is (reason == "stop")
+E   AssertionError: assert True is ('tool_calls' == 'stop'
+E     
+E     - stop
+E     + tool_calls)
+____________ test_ordinary_requires_confirmed_stop[content_filter] ____________
+tests\test_local_probe.py:162: in test_ordinary_requires_confirmed_stop
+    assert report["passed"] is (reason == "stop")
+E   AssertionError: assert True is ('content_filter' == 'stop'
+E     
+E     - stop
+E     + content_filter)
+_______________ test_ordinary_requires_confirmed_stop[unknown] ________________
+tests\test_local_probe.py:162: in test_ordinary_requires_confirmed_stop
+    assert report["passed"] is (reason == "stop")
+E   AssertionError: assert True is ('unknown' == 'stop'
+E     
+E     - stop
+E     + unknown)
+_________ test_stream_rejects_body_after_stop_but_allows_usage[body] __________
+tests\test_local_probe.py:190: in test_stream_rejects_body_after_stop_but_allows_usage
+    asyncio.run(run())
+C:\Program Files\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_local_probe.py:182: in run
+    assert result["status"] == ("failed" if tail else "succeeded")
+E   AssertionError: assert 'succeeded' == 'failed'
+E     
+E     - failed
+E     + succeeded
+____ test_stream_rejects_body_after_stop_but_allows_usage[whitespace-body] ____
+tests\test_local_probe.py:190: in test_stream_rejects_body_after_stop_but_allows_usage
+    asyncio.run(run())
+C:\Program Files\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_local_probe.py:182: in run
+    assert result["status"] == ("failed" if tail else "succeeded")
+E   AssertionError: assert 'succeeded' == 'failed'
+E     
+E     - failed
+E     + succeeded
+=========================== short test summary info ===========================
+FAILED tests/test_local_probe.py::test_ordinary_requires_confirmed_stop[None]
+FAILED tests/test_local_probe.py::test_ordinary_requires_confirmed_stop[] - A...
+FAILED tests/test_local_probe.py::test_ordinary_requires_confirmed_stop[tool_calls]
+FAILED tests/test_local_probe.py::test_ordinary_requires_confirmed_stop[content_filter]
+FAILED tests/test_local_probe.py::test_ordinary_requires_confirmed_stop[unknown]
+FAILED tests/test_local_probe.py::test_stream_rejects_body_after_stop_but_allows_usage[body]
+FAILED tests/test_local_probe.py::test_stream_rejects_body_after_stop_but_allows_usage[whitespace-body]
+7 failed, 2 passed, 26 deselected in 0.54s

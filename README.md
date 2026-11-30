@@ -770,3 +770,10 @@ Worker新增显式local_graph模式，必须使用独立的固定回环地址/�
 本轮同案例仅运行一次：首轮结构与历史参数合法，实际查询 error_rate/5min，得到历史均值约0.01；第二轮再次选择相同查询并填入服务端字段service，被原参数校验以invalid_history_parameters拦截，未到去重判断。任务failed、事件open、无诊断；finish、诊断事实和引用均未验证，不能声称完整调查成功。
 
 专项101项、全量583项通过。2次本机生成，输入4371/输出85 Token，远程调用0、API费用0，服务已停止；DeepSeek配置及371份旧报告保持不变。详见reports/a9-planning-response-format/review.md，完整快照034。A10继续暂缓。
+
+
+## A9 DeepSeek CPU：五轮实测未通过
+
+保留原Qwen默认，仅以独立deepseek profile运行已校验的DeepSeek-R1-Distill-Qwen-1.5B Q4_K_M。五轮均失败：前两轮首请求超时，后三轮提前finish、没有工具调用，诊断原文被原Schema拒绝；第五轮仍复制非法事实字段且将18%错误率称为low。不能声称解决动态调查或重复查询。最终专项82项、全量586项通过；这属于工程回归通过，模型验收未通过。
+
+共8次本机请求，6次完整响应已知输入9275/输出1252 Token；另外2次超时统计未知。远程模型调用0、API费用0；模型进程峰值约1.89GiB，全部自有服务停止。原配置和410份旧报告保留，快照035～040逐轮可回溯。第5轮测试命令文件名错误及随后补跑也如实保留。详见reports/a9-deepseek-cpu/review.md；达到5轮上限停止，A10暂缓。

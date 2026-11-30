@@ -1,0 +1,35 @@
+{
+  "source_second_request_exactly_reused": true,
+  "frozen_point": "after first successful historical query, before second planning preparation",
+  "frozen_tool_calls": 1,
+  "frozen_model_calls": 1,
+  "remaining_tool_calls": 1,
+  "same_frozen_state_for_both": true,
+  "only_changed_json_path": "tool_evidence[0].query_parameters",
+  "removed_fields": {
+    "service": "orders",
+    "start": "2026-11-28T23:50:00Z",
+    "end": "2026-11-28T23:59:59.999999Z",
+    "limit": 100,
+    "alert_at": "2026-11-29T00:00:00+00:00"
+  },
+  "preserved_alert_tool_values_sources_actions_and_quota": true,
+  "same_request_fields_except_prompt": true,
+  "actual_model_requests_per_arm": {
+    "control": 1,
+    "without_server_parameters": 1
+  },
+  "tool_executions": 0,
+  "graph_continuations": 0,
+  "model_config_equal_source": true,
+  "group_order": [
+    "control",
+    "without_server_parameters"
+  ],
+  "single_sample_per_arm": true,
+  "source_files": {
+    "model-calls.json": "bafbcff2f6050e81126719124fae6bcf00bc39fe6befbe85486a6e87f622e623",
+    "outcome.json": "0a207f484ed9d3312531d894e426383f7a93ee916006bc516244861d0043178f"
+  },
+  "saved_proposal_checks_match_current_rules_after_json_roundtrip": true
+}

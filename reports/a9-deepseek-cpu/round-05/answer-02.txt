@@ -1,0 +1,39 @@
+{
+  "summary": "This report documents the performance of a service during a specific alert period.",
+  "facts": [
+    {
+      "evidence_id": "alert:0",
+      "value": 0.18,
+      "unit": "ratio",
+      "kind": "measurement",
+      "metric": "error_rate",
+      "observed_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "evidence_id": "alert:1",
+      "value": 1500.0,
+      "unit": "ms",
+      "kind": "measurement",
+      "metric": "latency_ms",
+      "observed_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count",
+      "kind": "measurement",
+      "metric": "db_connections",
+      "observed_at": "2026-11-29T00:00:00Z"
+    }
+  ],
+  "conclusions": [
+    {
+      "conclusion_id": "c1",
+      "kind": "observation",
+      "statement": "The service demonstrated a low error rate of 18% during the alert period.",
+      "evidence_ids": ["alert:0", "alert:1", "alert:2"],
+      "citations": [],
+      "gaps": []
+    }
+  ]
+}

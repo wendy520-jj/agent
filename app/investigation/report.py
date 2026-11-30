@@ -182,8 +182,14 @@ def source_snapshot_valid(catalogue: dict, retriever: RunbookRetriever) -> bool:
     return True
 
 
-def report_prompt(catalogue: dict) -> str:
-    return ("根据调查证据生成诊断草稿，输出符合schema的JSON。facts逐项用evidence_id引用实际值，value为JSON数字，单位独立；"
+def report_prompt(catalogue: dict, *, explicit_shape: bool = False) -> str:
+    shape = ("回答的根对象直接包含summary、facts、conclusions三个字段，不要用DiagnosisDraft或任何类名包装。"
+             "facts每项仅包含evidence_id、value、unit，不复制输入中的kind、metric、observed_at。"
+             "conclusions每项必须含conclusion_id、kind、statement、evidence_ids、citations、gaps。"
+             "不得把schema的$defs路径当引文；只能引用输入runbooks中的真实手册来源，查不到就citations=[]并明确缺口。"
+             "service的error_rate是服务观测，不代表告警检测器识别错误率。"
+             if explicit_shape else "")
+    return (shape + "根据调查证据生成诊断草稿，输出符合schema的JSON。facts逐项用evidence_id引用实际值，value为JSON数字，单位独立；"
             "覆盖初始告警事实，不得编造未查询的观测。观测记录支持数值事实，手册支持排查方法；不要求手册复述本次数值阈值。"
             "conclusions逐条区分observation/candidate/method/limitation，列出evidence_ids、citations及gaps。"
             "所有引文必须对应具体结论并满足其条件；已有部分依赖观测不能说完全没有。历史参考不是健康证明。"
@@ -199,7 +205,10 @@ async def generate_report(manager: InferenceManager, state: dict, retriever: Run
         result["catalogue"] = evidence_catalogue(state)
         if not source_snapshot_valid(result["catalogue"], retriever):
             raise ValueError("Evidence source snapshot changed")
-        result["request_prompt"] = report_prompt(result["catalogue"])
+        # Scoped presentation for the explicitly selected local model. The
+        # original schema and all evidence/semantic checks remain unchanged.
+        from app.inference.local_probe import DEEPSEEK_ALIAS
+        result["request_prompt"] = report_prompt(result["catalogue"], explicit_shape=manager.config.model == DEEPSEEK_ALIAS)
         response = await manager.generate(result["request_prompt"], max_tokens=OUTPUT_TOKENS, task_id=task_id)
     except ValueError:
         result["error_code"] = "report_input_rejected"
