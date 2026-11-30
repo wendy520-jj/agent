@@ -1,0 +1,15 @@
+diff --git a/app/investigation/graph.py b/app/investigation/graph.py
+index 8018abe..6a042cd 100644
+--- a/app/investigation/graph.py
++++ b/app/investigation/graph.py
+@@ -176,6 +176,10 @@ class InvestigationGraph:
+                 "finish仍须符合Decision schema，notes总结事实与缺口，不代表确诊或批准。\n"
+                 "【动作说明，不是回答模板】available_tools只列可选工具名称，参数按Available tools定义填写。"
+                 "uncompleted_history_parameters只列尚可选的历史查询参数；completed_queries是已完成查询。"
++                "query_metric_baseline的parameters只允许metric和lookback_minutes两个字段；"
++                "service、start、end、alert_at、limit由服务端填写，禁止放入该工具的parameters。"
++                "tool_evidence中的query_parameters是已执行查询的服务端审计信息，不是新请求模板；"
++                "已完成的metric与lookback_minutes组合不可再选，仍可选择其他组合、其他工具或finish。"
+                 "这些列表、证据和next_action_instruction属于输入，不能整项复制成回答字段。"
+                 "finish_allowed表示仍可选择结束；工具额度为0时必须finish。\n"
+                 "【回答格式】只返回一个Decision JSON对象。顶层只允许action、tool、parameters、notes。"

@@ -1,0 +1,18 @@
+{
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_completed_query_planning.py",
+    "tests/test_planning_input.py",
+    "tests/test_history_lookback.py",
+    "tests/test_worker_investigation.py",
+    "tests/test_deepseek_local.py"
+  ],
+  "exit_code": 0,
+  "seconds": 11.887314099934883
+}

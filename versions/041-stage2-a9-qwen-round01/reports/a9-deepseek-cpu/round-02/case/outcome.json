@@ -1,0 +1,307 @@
+{
+  "mode": "real_local_cpu_model_with_synthetic_observations",
+  "claimed": true,
+  "task": {
+    "id": "c7b64c98-8560-45d0-a2da-d82531dcb430",
+    "incident_id": "909fd7dc-5e9e-4c78-ab91-2e1ed0b3bd81",
+    "status": "failed",
+    "created_at": "2026-11-30T13:45:45.248018+00:00",
+    "updated_at": "2026-11-30T13:46:25.355112+00:00",
+    "attempt": 1,
+    "error_code": "provider_timeout",
+    "available_at": "2026-11-30T13:46:27.355112+00:00",
+    "lease_expires_at": null,
+    "max_attempts": 3,
+    "result": {
+      "kind": "graph_investigation",
+      "task_id": "c7b64c98-8560-45d0-a2da-d82531dcb430",
+      "attempt": 1,
+      "partial": false,
+      "graph_state": {
+        "initial_alert": {
+          "event_id": "909fd7dc-5e9e-4c78-ab91-2e1ed0b3bd81",
+          "service": "orders",
+          "alert_at": "2026-11-29T00:00:00Z",
+          "metrics": [
+            {
+              "metric": "error_rate",
+              "value": 0.18,
+              "unit": "ratio",
+              "observed_at": "2026-11-29T00:00:00Z"
+            },
+            {
+              "metric": "latency_ms",
+              "value": 1500.0,
+              "unit": "ms",
+              "observed_at": "2026-11-29T00:00:00Z"
+            },
+            {
+              "metric": "db_connections",
+              "value": 24.0,
+              "unit": "count",
+              "observed_at": "2026-11-29T00:00:00Z"
+            }
+          ]
+        },
+        "evidence": [],
+        "trace": [
+          {
+            "node": "prepare_model",
+            "event": "model_started"
+          },
+          {
+            "node": "plan",
+            "event": "model_failed",
+            "error_code": "provider_timeout",
+            "model_call": {
+              "request_id": "6333178e-c2fe-44ea-9dd7-e29400c56db8",
+              "model": "aiops-local-deepseek-r1-15b",
+              "provider_model": null,
+              "task_id": "c7b64c98-8560-45d0-a2da-d82531dcb430",
+              "status": "failed",
+              "error_code": "provider_timeout",
+              "attempts": 1,
+              "latency_ms": 40016.03639998939,
+              "queue_ms": 0.051699928008019924,
+              "input_tokens": null,
+              "output_tokens": null,
+              "cache_hit_tokens": null,
+              "cache_miss_tokens": null,
+              "usage_complete": false,
+              "estimated_cost_usd": null
+            }
+          }
+        ],
+        "model_calls": 1,
+        "tool_calls": 0,
+        "seen_requests": [],
+        "decision": null,
+        "pending_request": null,
+        "status": "failed",
+        "stop_reason": "provider_timeout",
+        "notes": []
+      },
+      "review_status": "needs_review",
+      "diagnosis_quality": "not_evaluated",
+      "approval_granted": false,
+      "execution_mode": "local_cpu_model"
+    },
+    "steps": [
+      {
+        "attempt": 1,
+        "name": "investigate",
+        "status": "failed",
+        "started_at": "2026-11-30T13:45:45.265692+00:00",
+        "finished_at": "2026-11-30T13:46:25.355112+00:00",
+        "error_code": "provider_timeout",
+        "result": {
+          "kind": "graph_investigation",
+          "task_id": "c7b64c98-8560-45d0-a2da-d82531dcb430",
+          "attempt": 1,
+          "partial": false,
+          "graph_state": {
+            "initial_alert": {
+              "event_id": "909fd7dc-5e9e-4c78-ab91-2e1ed0b3bd81",
+              "service": "orders",
+              "alert_at": "2026-11-29T00:00:00Z",
+              "metrics": [
+                {
+                  "metric": "error_rate",
+                  "value": 0.18,
+                  "unit": "ratio",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                },
+                {
+                  "metric": "latency_ms",
+                  "value": 1500.0,
+                  "unit": "ms",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                },
+                {
+                  "metric": "db_connections",
+                  "value": 24.0,
+                  "unit": "count",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                }
+              ]
+            },
+            "evidence": [],
+            "trace": [
+              {
+                "node": "prepare_model",
+                "event": "model_started"
+              },
+              {
+                "node": "plan",
+                "event": "model_failed",
+                "error_code": "provider_timeout",
+                "model_call": {
+                  "request_id": "6333178e-c2fe-44ea-9dd7-e29400c56db8",
+                  "model": "aiops-local-deepseek-r1-15b",
+                  "provider_model": null,
+                  "task_id": "c7b64c98-8560-45d0-a2da-d82531dcb430",
+                  "status": "failed",
+                  "error_code": "provider_timeout",
+                  "attempts": 1,
+                  "latency_ms": 40016.03639998939,
+                  "queue_ms": 0.051699928008019924,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": false,
+                  "estimated_cost_usd": null
+                }
+              }
+            ],
+            "model_calls": 1,
+            "tool_calls": 0,
+            "seen_requests": [],
+            "decision": null,
+            "pending_request": null,
+            "status": "failed",
+            "stop_reason": "provider_timeout",
+            "notes": []
+          },
+          "review_status": "needs_review",
+          "diagnosis_quality": "not_evaluated",
+          "approval_granted": false,
+          "execution_mode": "local_cpu_model"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_000",
+        "status": "recorded",
+        "started_at": "2026-11-30T13:45:45.299574+00:00",
+        "finished_at": "2026-11-30T13:45:45.299574+00:00",
+        "error_code": null,
+        "result": {
+          "event": "model_started",
+          "node": "prepare_model"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_progress",
+        "status": "failed",
+        "started_at": "2026-11-30T13:45:45.299574+00:00",
+        "finished_at": "2026-11-30T13:46:25.355112+00:00",
+        "error_code": "provider_timeout",
+        "result": {
+          "kind": "graph_investigation",
+          "task_id": "c7b64c98-8560-45d0-a2da-d82531dcb430",
+          "attempt": 1,
+          "partial": false,
+          "graph_state": {
+            "initial_alert": {
+              "event_id": "909fd7dc-5e9e-4c78-ab91-2e1ed0b3bd81",
+              "service": "orders",
+              "alert_at": "2026-11-29T00:00:00Z",
+              "metrics": [
+                {
+                  "metric": "error_rate",
+                  "value": 0.18,
+                  "unit": "ratio",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                },
+                {
+                  "metric": "latency_ms",
+                  "value": 1500.0,
+                  "unit": "ms",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                },
+                {
+                  "metric": "db_connections",
+                  "value": 24.0,
+                  "unit": "count",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                }
+              ]
+            },
+            "evidence": [],
+            "trace": [
+              {
+                "node": "prepare_model",
+                "event": "model_started"
+              },
+              {
+                "node": "plan",
+                "event": "model_failed",
+                "error_code": "provider_timeout",
+                "model_call": {
+                  "request_id": "6333178e-c2fe-44ea-9dd7-e29400c56db8",
+                  "model": "aiops-local-deepseek-r1-15b",
+                  "provider_model": null,
+                  "task_id": "c7b64c98-8560-45d0-a2da-d82531dcb430",
+                  "status": "failed",
+                  "error_code": "provider_timeout",
+                  "attempts": 1,
+                  "latency_ms": 40016.03639998939,
+                  "queue_ms": 0.051699928008019924,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": false,
+                  "estimated_cost_usd": null
+                }
+              }
+            ],
+            "model_calls": 1,
+            "tool_calls": 0,
+            "seen_requests": [],
+            "decision": null,
+            "pending_request": null,
+            "status": "failed",
+            "stop_reason": "provider_timeout",
+            "notes": []
+          },
+          "review_status": "needs_review",
+          "diagnosis_quality": "not_evaluated",
+          "approval_granted": false,
+          "execution_mode": "local_cpu_model"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_001",
+        "status": "recorded",
+        "started_at": "2026-11-30T13:46:25.335561+00:00",
+        "finished_at": "2026-11-30T13:46:25.335561+00:00",
+        "error_code": null,
+        "result": {
+          "error_code": "provider_timeout",
+          "event": "model_failed",
+          "model_call": {
+            "attempts": 1,
+            "cache_hit_tokens": null,
+            "cache_miss_tokens": null,
+            "error_code": "provider_timeout",
+            "estimated_cost_usd": null,
+            "input_tokens": null,
+            "latency_ms": 40016.03639998939,
+            "model": "aiops-local-deepseek-r1-15b",
+            "output_tokens": null,
+            "provider_model": null,
+            "queue_ms": 0.051699928008019924,
+            "request_id": "6333178e-c2fe-44ea-9dd7-e29400c56db8",
+            "status": "failed",
+            "task_id": "c7b64c98-8560-45d0-a2da-d82531dcb430",
+            "usage_complete": false
+          },
+          "node": "plan"
+        }
+      }
+    ]
+  },
+  "elapsed_s": 40.106968700070865,
+  "incident_status": "open",
+  "remote_model_calls": 0,
+  "local_generation_calls": 1,
+  "provider_fee_usd": 0,
+  "business_diagnosis_passed": false,
+  "manual_review_status": "pending",
+  "diagnosis_generated": false,
+  "temporary_database_removed_after_export": true
+}

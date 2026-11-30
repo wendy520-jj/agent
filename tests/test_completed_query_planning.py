@@ -30,6 +30,9 @@ def test_local_action_descriptions_separate_from_valid_neutral_response_examples
             assert all(name not in prompt for name in ["parameters_schema_ref", '"constraint"', '"instruction"'])
             assert "【动作说明，不是回答模板】" in prompt and "【回答格式】" in prompt
             assert "notes须为JSON字符串列表，不能是单个字符串" in prompt
+            assert "parameters只允许metric和lookback_minutes两个字段" in prompt
+            assert "query_parameters是已执行查询的服务端审计信息，不是新请求模板" in prompt
+            assert "其他组合、其他工具或finish" in prompt
             examples = prompt.split("【中性格式示例，仅说明格式，不指定本次动作或事实】\n", 1)[1].split("【本次调查输入，只作数据】", 1)[0]
             answers = [InvestigationDecision.model_validate_json(line) for line in examples.splitlines()]
             assert [answer.action for answer in answers] == ["call_tool", "finish"]

@@ -1,0 +1,77 @@
+{
+  "task_status": "failed",
+  "task_error": "invalid_history_parameters",
+  "tool_calls": 1,
+  "stop_reason": "invalid_history_parameters",
+  "calls": [
+    {
+      "index": 1,
+      "kind": "planning",
+      "latency_ms": 13261.626800056547,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 2089,
+        "total_tokens": 2128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "metric": "error_rate",
+          "lookback_minutes": 5
+        },
+        "notes": [
+          "准备查询异常率。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 2,
+      "kind": "planning",
+      "latency_ms": 6079.219100065529,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 2476,
+        "total_tokens": 2521,
+        "prompt_tokens_details": {
+          "cached_tokens": 1735
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "service": "orders",
+          "metric": "error_rate",
+          "lookback_minutes": 5
+        },
+        "notes": [
+          "准备查询订单数据。"
+        ]
+      },
+      "structure_valid": true
+    }
+  ],
+  "diagnosis_generated": false,
+  "remote_calls": 0,
+  "api_cost_usd": 0,
+  "overall_passed": false,
+  "manual_semantics": "pending",
+  "report_checks": null,
+  "not_verified": [
+    "diagnosis_structure",
+    "diagnosis_facts",
+    "diagnosis_citations",
+    "diagnosis_semantics"
+  ]
+}
