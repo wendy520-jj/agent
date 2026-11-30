@@ -1,0 +1,4 @@
+{"versions": [1, 2, 3], "decision_count_after_race": 0, "final_statuses": ["stale", "approved"], "real_model_api_calls": 0, "repair_executions": 0}
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/7624a9e3-5e45-44de-99bd-e3276d9bbf2c/reviews "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/7624a9e3-5e45-44de-99bd-e3276d9bbf2c "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/7624a9e3-5e45-44de-99bd-e3276d9bbf2c/notifications "HTTP/1.1 200 OK"

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_recovery.py",
+    "-k",
+    "conflict or natural_duplicate_policy"
+  ],
+  "exit_code": 1,
+  "purpose": "Reproduce the known timestamp-conflict bug before changing recovery code."
+}

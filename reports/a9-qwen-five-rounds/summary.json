@@ -1,0 +1,50 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "error": "invalid_history_parameters",
+      "calls": 2,
+      "tool_attempts": 1,
+      "report": false,
+      "service_stopped": true
+    },
+    {
+      "round": 2,
+      "error": "repeated_tool_request",
+      "calls": 2,
+      "tool_attempts": 1,
+      "report": false,
+      "service_stopped": true
+    },
+    {
+      "round": 3,
+      "error": "repeated_tool_request",
+      "calls": 2,
+      "tool_attempts": 1,
+      "report": false,
+      "service_stopped": true
+    },
+    {
+      "round": 4,
+      "error": "repeated_tool_request",
+      "calls": 2,
+      "tool_attempts": 1,
+      "report": false,
+      "service_stopped": true
+    },
+    {
+      "round": 5,
+      "error": "tool_budget_exhausted",
+      "calls": 3,
+      "tool_attempts": 2,
+      "report": false,
+      "service_stopped": true
+    }
+  ],
+  "input_tokens": 25557,
+  "output_tokens": 535,
+  "remote_calls": 0,
+  "api_fee": 0,
+  "overall_passed": false,
+  "no_sixth_round": true
+}

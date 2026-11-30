@@ -67,6 +67,8 @@ def test_frozen_completed_query_excluded_but_other_queries_and_finish_remain(tmp
             assert len(done) == 1 and done[0]["model_parameters"] == {"metric": "error_rate", "lookback_minutes": 10}
             assert "query_metric_baseline" not in payload["unqueried_tools"]
             assert "search_runbooks" in payload["unqueried_tools"]
+            assert payload["next_history_choices"]["error_rate"] == [5, 30]
+            assert payload["next_history_choices"]["latency_ms"] == [5, 10, 30]
             assert done[0]["status"] == "success" and done[0]["do_not_repeat"]
             choices = payload["uncompleted_history_parameters"]
             assert len(choices) == 14

@@ -1,0 +1,95 @@
+{
+  "task_status": "failed",
+  "task_error": "invalid_report_structure",
+  "tool_calls": 0,
+  "stop_reason": "invalid_report_structure",
+  "calls": [
+    {
+      "index": 1,
+      "kind": "planning",
+      "latency_ms": 19011.04689994827,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 1978,
+        "total_tokens": 2004,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "finish",
+        "tool": null,
+        "parameters": {},
+        "notes": [
+          "证据仍不完整，待人工复核。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 2,
+      "kind": "report",
+      "latency_ms": 25275.606899987906,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 401,
+        "prompt_tokens": 1075,
+        "total_tokens": 1476,
+        "prompt_tokens_details": {
+          "cached_tokens": 2
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false
+    }
+  ],
+  "diagnosis_generated": true,
+  "remote_calls": 0,
+  "api_cost_usd": 0,
+  "overall_passed": false,
+  "manual_semantics": "pending",
+  "report_checks": {
+    "structure_passed": false,
+    "issues": [
+      {
+        "type": "missing",
+        "loc": [
+          "summary"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "facts"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "conclusions"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "DiagnosisDraft"
+        ],
+        "msg": "Extra inputs are not permitted"
+      }
+    ],
+    "overall_passed": false,
+    "review_status": "invalid_structure",
+    "parsed": null
+  },
+  "not_verified": [
+    "formal_fact_checks",
+    "formal_citation_checks",
+    "diagnosis_semantics"
+  ]
+}
