@@ -97,6 +97,9 @@ def run_local_investigation(output: Path, records: dict) -> dict:
         "max_planning_calls": limits.max_model_calls, "max_tool_calls": limits.max_tool_calls,
         "max_total_generation_calls": 4, "retries": 0,
         "graph_deadline_includes_model_and_tools": True, "lease_renewal": False}
+    budgets["history_query_contract"] = {"model_parameters": ["metric", "lookback_minutes"],
+        "lookback_minutes_choices": [5, 10, 30], "server_end_offset_microseconds": -1,
+        "server_limit": 100, "original_baseline_validation_preserved": True}
     (output / "budgets.json").write_text(json.dumps(budgets, indent=2) + "\n", encoding="utf-8")
     (output / "config.json").write_text(json.dumps(config.model_dump(mode="json", exclude={"api_key"}), indent=2) + "\n", encoding="utf-8")
     transport = LocalRecordingTransport(output / "model-calls.json")

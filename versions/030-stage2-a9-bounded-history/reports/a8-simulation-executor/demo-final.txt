@@ -1,0 +1,4 @@
+{"effects": 1, "receipts": 2, "incident_status": "open", "recovery_verified": false, "real_model_api_calls": 0}
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/496c472f-be95-4585-aa98-b998ab441c78/reviews "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/496c472f-be95-4585-aa98-b998ab441c78 "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/496c472f-be95-4585-aa98-b998ab441c78/notifications "HTTP/1.1 200 OK"

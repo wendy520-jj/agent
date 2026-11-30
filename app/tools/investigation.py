@@ -1,12 +1,12 @@
 import asyncio
 from collections.abc import Awaitable, Callable
-from datetime import UTC
+from datetime import UTC, datetime, timedelta
 from dataclasses import asdict
 from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.persistence.database import get_connection
 from app.tools.registry import InvalidToolOutput, ToolRegistry, ToolSpec
@@ -46,6 +46,27 @@ class BaselineQuery(MetricQuery):
         if self.end >= self.alert_at:
             raise ValueError("Reference window must end before the alert")
         return self
+
+
+class BaselineLookbackQuery(BaseModel):
+    """Model-facing selection only; service, timestamps and limit are trusted."""
+    model_config = ConfigDict(extra="forbid", strict=True)
+    metric: Literal["cpu_percent", "memory_percent", "latency_ms", "error_rate", "db_connections"]
+    lookback_minutes: Literal[5, 10, 30] = Field(description="Integer minutes before the alert: 5, 10 or 30")
+
+    @field_validator("lookback_minutes", mode="before")
+    @classmethod
+    def integer_choice(cls, value):
+        if type(value) is not int:
+            raise ValueError("Lookback must be an integer choice")
+        return value
+
+
+def baseline_from_lookback(parameters: dict, *, service: str, alert_at: datetime) -> BaselineQuery:
+    selection = BaselineLookbackQuery.model_validate(parameters)
+    return BaselineQuery(service=service, metric=selection.metric,
+                         start=alert_at - timedelta(minutes=selection.lookback_minutes),
+                         end=alert_at - timedelta(microseconds=1), alert_at=alert_at, limit=100)
 
 
 class DependencyQuery(BaseModel):

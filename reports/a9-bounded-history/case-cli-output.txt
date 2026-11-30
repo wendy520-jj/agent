@@ -1,0 +1,1 @@
+{"task_status": "failed", "error_code": "tool_budget_exhausted", "local_generation_calls": 3, "diagnosis_generated": false, "business_diagnosis_passed": false, "remote_model_calls": 0}

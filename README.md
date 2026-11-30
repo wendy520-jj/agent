@@ -712,3 +712,18 @@ Worker新增显式local_graph模式，必须使用独立的固定回环地址/�
 单调用attempt/total=40/45秒，图60秒，报告最多45秒，handler110秒，lease135秒；预留5秒外围预算与25秒租约余量，无续租。图内最多3次规划、2次工具，另最多1次报告；60秒图总时限包含模型、工具和进度保存，不保证所有上限次数都执行。规划输出512 Token、报告2048，context8192。使用临时SQLite，退出后导出Trace和任务结果，再清理临时库。
 
 本轮只跑一次真实模型调查：3次本地生成、2次工具尝试，均因历史窗口end等于alert_at被拒绝，第三次请求触及工具预算；任务failed，未进入报告阶段，没有可声称的成功诊断。模型把初始告警值称为基线及“已查询到”缺乏支持。输入/输出共4151/438 Token，API费用0，模型服务已停止；未调用远程API、未修改DeepSeek配置。最终专项151项、全量534项通过。完整证据和逐项复核见reports/a9-local-graph-validation/review.md，快照029；A9真实诊断验收仍未通过，暂缓A10。
+
+## A9 本机历史查询：模型选范围，服务端算时间
+
+基于68d4d0d，本机图给query_metric_baseline展示的参数仅为metric与lookback_minutes（严格整数5/10/30）。BaselineLookbackQuery拒绝时间、service、limit等额外字段；baseline_from_lookback从受信告警时间T生成[T-N分钟,T-1微秒]，固定当前服务及limit100，再通过原BaselineQuery和原SQL工具执行。通用Registry/API和非本机图仍使用原契约。Trace保留模型原始选择及实际执行窗口，重复查询检查在窗口展开后进行。
+
+预算仍为3次规划、2次工具、最多另1次报告，attempt/total40/45秒、graph60秒、handler110秒、lease135秒。没有提高额度、续租、增加模型或更改评分。按上一节相同命令启动8192上下文本机服务后，用新的输出目录复跑：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.inference.local_investigation --output reports/a9-bounded-history/run-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_history_lookback.py tests/test_local_probe.py tests/test_local_investigation.py tests/test_worker_investigation.py tests/test_investigation_graph.py tests/test_diagnosis_report.py tests/test_inference.py tests/test_tools.py
+```
+
+本轮同一组中性告警观测仅真实重跑一次；新建事件/任务UUID，旧记录不覆盖。两次基线查询从原0/2成功变为本例2/2成功，分别回看10/30分钟，实际均值0.009999999999999998（约0.01）。但模型仍将查询结果表述为0.18并声称未发现数据，第三次请求触及原工具额度，任务failed，未生成诊断报告。新旧Trace、原文、原评分和独立复核在reports/a9-bounded-history/comparison及comparison.json中可逐项对照。
+
+本次3次本地生成共输入4410、输出214 Token，API费用0；没有远程模型调用、DeepSeek配置变化或数据库结构变化。新增21项回归，专项182项、全量555项通过。快照030及详细审查报告reports/a9-bounded-history/review.md保留本轮交付；本例证明参数构造修复，不证明诊断成功或一般性能提升，A10继续暂缓。

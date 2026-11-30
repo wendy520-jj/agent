@@ -195,7 +195,7 @@ class Worker:
             async with httpx.AsyncClient(transport=self.model_transport, trust_env=False) as client:
                 provider = LocalProbeProvider if self.local_graph else CompatibleProvider
                 manager = InferenceManager(provider(self.model_config, client))
-                graph = InvestigationGraph(manager, registry, limits=self.graph_limits)
+                graph = InvestigationGraph(manager, registry, limits=self.graph_limits, history_lookback=self.local_graph)
                 state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
                 result = self._investigation_result(claim, state, partial=False)
                 if state["status"] != "needs_review":
