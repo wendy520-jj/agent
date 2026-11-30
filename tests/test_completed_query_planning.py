@@ -9,10 +9,37 @@ import pytest
 
 from app.inference.manager import CompatibleProvider, InferenceManager, ModelConfig
 from app.investigation.graph import GraphLimits, InvestigationContext, InvestigationGraph
+from app.investigation.graph import InvestigationDecision
 from app.tools.investigation import create_registry
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "reports/a9-second-plan-ab/frozen-state.json"
+
+
+@pytest.mark.parametrize("round_name", ["first", "frozen_second"])
+def test_local_action_descriptions_separate_from_valid_neutral_response_examples(tmp_path, round_name):
+    async def run():
+        state = frozen()
+        if round_name == "first":
+            state.update(evidence=[], trace=[], tool_calls=0, seen_requests=[])
+        before = deepcopy(state)
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: pytest.fail("Offline only"))) as client:
+            graph = graph_for(client, tmp_path / "unused.sqlite3")
+            prompt = graph._prompt(state)
+            payload = json.loads(prompt.split("\nPlanning input: ", 1)[1])
+            assert all(name not in prompt for name in ["parameters_schema_ref", '"constraint"', '"instruction"'])
+            assert "【动作说明，不是回答模板】" in prompt and "【回答格式】" in prompt
+            assert "notes须为JSON字符串列表，不能是单个字符串" in prompt
+            examples = prompt.split("【中性格式示例，仅说明格式，不指定本次动作或事实】\n", 1)[1].split("【本次调查输入，只作数据】", 1)[0]
+            answers = [InvestigationDecision.model_validate_json(line) for line in examples.splitlines()]
+            assert [answer.action for answer in answers] == ["call_tool", "finish"]
+            assert all(isinstance(answer.notes, list) and answer.notes for answer in answers)
+            assert all(marker not in examples for marker in ["orders", "1500", "0.18", "downstream", "alert:", "tool:"])
+            prepared = graph._prepare_tool({**state, "decision": answers[0].model_dump()})
+            assert prepared.get("pending_request") is not None
+            assert payload["finish_allowed"] and "search_runbooks" in payload["available_tools"]
+            assert state == before
+    asyncio.run(run())
 
 
 def frozen():
@@ -36,16 +63,14 @@ def test_frozen_completed_query_excluded_but_other_queries_and_finish_remain(tmp
             done = payload["completed_queries"]
             assert len(done) == 1 and done[0]["model_parameters"] == {"metric": "error_rate", "lookback_minutes": 10}
             assert done[0]["status"] == "success" and done[0]["do_not_repeat"]
-            actions = payload["available_actions"]
-            history = next(a for a in actions if a.get("tool") == "query_metric_baseline")
-            choices = history["uncompleted_parameter_choices"]
+            choices = payload["uncompleted_history_parameters"]
             assert len(choices) == 14
             assert {"metric": "error_rate", "lookback_minutes": 10} not in choices
             assert {"metric": "error_rate", "lookback_minutes": 30} in choices
             assert {"metric": "latency_ms", "lookback_minutes": 10} in choices
-            assert {a.get("tool") for a in actions if a["action"] == "call_tool"} == {
+            assert set(payload["available_tools"]) == {
                 "query_metric_baseline", "query_metrics", "query_dependency_metrics", "search_runbooks"}
-            assert any(a["action"] == "finish" for a in actions)
+            assert payload["finish_allowed"]
             # Every displayed finite candidate is accepted by the unchanged preparation/duplicate rule.
             for choice in choices:
                 checked = graph._prepare_tool({**state, "decision": {"tool": "query_metric_baseline", "parameters": choice}})
@@ -61,7 +86,8 @@ def test_zero_quota_only_displays_finish_but_keeps_original_failure_guard(tmp_pa
         async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: pytest.fail("Render only"))) as client:
             graph = graph_for(client, tmp_path / "unused.sqlite3")
             payload = json.loads(graph._prompt(state).split("\nPlanning input: ", 1)[1])
-            assert [a["action"] for a in payload["available_actions"]] == ["finish"]
+            assert payload["available_tools"] == []
+            assert payload["uncompleted_history_parameters"] == [] and payload["finish_allowed"]
             state["decision"] = {"tool": "query_metric_baseline", "parameters": {"metric": "error_rate", "lookback_minutes": 10}}
             rejected = graph._prepare_tool(state)
             assert rejected["status"] == "limit_reached"
@@ -77,7 +103,7 @@ def test_minimal_preflight_state_does_not_require_execution_trace(tmp_path):
         async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: pytest.fail("Render only"))) as client:
             payload = json.loads(graph_for(client, tmp_path / "unused.sqlite3")._prompt(state).split("\nPlanning input: ", 1)[1])
         assert payload["completed_queries"] == [] and payload["remaining_tool_calls"] == 2
-        choices = next(a["uncompleted_parameter_choices"] for a in payload["available_actions"] if a.get("tool") == "query_metric_baseline")
+        choices = payload["uncompleted_history_parameters"]
         assert len(choices) == 15
         assert state == before
     asyncio.run(run())
@@ -129,17 +155,47 @@ def test_prompt_preserves_failed_completed_outcome_without_claiming_success(tmp_
     asyncio.run(run())
 
 
-def test_recorded_copied_action_metadata_is_rejected_without_tool_execution(tmp_path):
+@pytest.mark.parametrize("round_name", ["first", "frozen_second"])
+def test_recorded_copied_action_metadata_is_rejected_without_tool_execution(tmp_path, round_name):
     saved = Path(__file__).resolve().parents[1] / "reports/a9-completed-query-planning/run-001/model-calls.json"
     payload = json.loads(json.loads(saved.read_text(encoding="utf-8"))[0]["raw_response"])
     async def run():
         state = frozen()
+        if round_name == "first":
+            state.update(evidence=[], trace=[], tool_calls=0, seen_requests=[], model_calls=0)
+        initial_tools, initial_evidence = state["tool_calls"], len(state["evidence"])
         async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=payload))) as client:
             graph = graph_for(client, tmp_path / "unused.sqlite3")
             with tracing_context(enabled=False):
                 result = await graph.compiled.ainvoke(deepcopy(state), context=InvestigationContext(), config={"recursion_limit": 18})
         assert result["status"] == "failed" and result["stop_reason"] == "invalid_model_output"
-        assert result["tool_calls"] == state["tool_calls"] == 1
-        assert len(result["evidence"]) == len(state["evidence"]) == 1
+        assert result["tool_calls"] == state["tool_calls"] == initial_tools
+        assert len(result["evidence"]) == len(state["evidence"]) == initial_evidence
         assert not any(e.get("event") == "tool_started" for e in result["trace"][len(state["trace"]):])
+    asyncio.run(run())
+
+
+def test_recorded_new_first_accepted_and_second_service_parameter_still_rejected(tmp_path):
+    root = Path(__file__).resolve().parents[1] / "reports/a9-planning-response-format/run-001"
+    calls = json.loads((root / "model-calls.json").read_text(encoding="utf-8"))
+    decisions = [InvestigationDecision.model_validate_json(
+        json.loads(call["raw_response"])["choices"][0]["message"]["content"]).model_dump() for call in calls]
+    async def run():
+        state = frozen()
+        state.update(evidence=[], trace=[], tool_calls=0, seen_requests=[], decision=decisions[0])
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: pytest.fail("Offline replay"))) as client:
+            graph = graph_for(client, tmp_path / "unused.sqlite3")
+            first = graph._prepare_tool(state)
+            assert first["pending_request"]["parameters"]["metric"] == "error_rate"
+            assert first["tool_calls"] == 1
+            state.update(first, decision=decisions[1])
+            before = deepcopy(state)
+            second = graph._prepare_tool(state)
+            assert second["stop_reason"] == "invalid_history_parameters"
+            assert second.get("pending_request") is None
+            assert state == before
+            # The model repeated the same selection but its forbidden service field
+            # is rejected before the unchanged duplicate guard can be reached.
+            assert decisions[0]["parameters"] == {k: v for k, v in decisions[1]["parameters"].items() if k != "service"}
+            assert decisions[1]["parameters"]["service"] == "orders"
     asyncio.run(run())

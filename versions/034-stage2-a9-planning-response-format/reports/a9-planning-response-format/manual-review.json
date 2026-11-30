@@ -1,0 +1,14 @@
+{
+  "first_decision_valid": true,
+  "first_tool_executed": true,
+  "second_decision_schema_valid": true,
+  "second_tool_parameters_valid": false,
+  "second_actual_choice": "query_metric_baseline error_rate 5min + forbidden service",
+  "duplicate_intent_observed": true,
+  "duplicate_guard_not_reached": true,
+  "historical_reference_is_not_health_proof": true,
+  "no_diagnosis_generated": true,
+  "facts_citations_semantics": "not_verified_no_report",
+  "overall_passed": false,
+  "no_failure_reclassified": true
+}

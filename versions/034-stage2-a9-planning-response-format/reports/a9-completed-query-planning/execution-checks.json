@@ -1,0 +1,44 @@
+{
+  "real_model_calls": 1,
+  "valid_planning_decisions": 0,
+  "raw_first_intended_tool": "search_runbooks",
+  "first_actual_tool_executed": false,
+  "second_planning_call_exists": false,
+  "second_actual_choice": null,
+  "second_step_status": "not_reached_due_first_round_invalid_model_output",
+  "tool_calls": 0,
+  "copied_schema_ref": true,
+  "copied_constraint": true,
+  "copied_finish_instruction_as_string_notes": true,
+  "decision_schema_issues": [
+    {
+      "type": "list_type",
+      "loc": [
+        "notes"
+      ],
+      "msg": "Input should be a valid array"
+    },
+    {
+      "type": "extra_forbidden",
+      "loc": [
+        "parameters_schema_ref"
+      ],
+      "msg": "Extra inputs are not permitted"
+    },
+    {
+      "type": "extra_forbidden",
+      "loc": [
+        "constraint"
+      ],
+      "msg": "Extra inputs are not permitted"
+    }
+  ],
+  "diagnosis_generated": false,
+  "task_succeeded": false,
+  "overall_passed": false,
+  "input_tokens": 1933,
+  "output_tokens": 82,
+  "remote_model_calls": 0,
+  "api_fee_usd": 0,
+  "overall_rule": "task_succeeded AND diagnosis_generated AND report.checks.overall_passed"
+}

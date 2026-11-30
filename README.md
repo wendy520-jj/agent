@@ -761,3 +761,12 @@ Worker新增显式local_graph模式，必须使用独立的固定回环地址/�
 实测未通过：第一条原始回答意图search_runbooks，但复制了动作视图中的parameters_schema_ref/constraint，并把notes写成字符串，被原Decision结构校验拒绝；工具执行0，没有第二步，没有诊断报告。不能把冻结Mock的成功路径当作真实模型已解决重复问题。该动作呈现版本尚未通过A9真实验收。
 
 最后专项161项、全量579项通过；仅1次真实本地生成，输入1933、输出82 Token，远程调用0、API费用0，服务已停止。原模型、配置和DeepSeek变量保持不变。快照033及完整证据见reports/a9-completed-query-planning/review.md；同案例复跑仍使用既有local_investigation CLI并选择新输出目录，A10继续暂缓。
+
+
+## A9 本机规划：动作说明与回答格式分离
+
+针对上一轮首条回答复制 parameters_schema_ref/constraint 且将 notes 写成字符串的问题，只调整本机规划输入：可选工具名称、未完成历史参数与回答格式分区，提供中性 notes 列表示例。Decision、参数校验、去重、模型和预算保持不变，原非法回答在首轮与冻结第二轮回放仍被拒绝。
+
+本轮同案例仅运行一次：首轮结构与历史参数合法，实际查询 error_rate/5min，得到历史均值约0.01；第二轮再次选择相同查询并填入服务端字段service，被原参数校验以invalid_history_parameters拦截，未到去重判断。任务failed、事件open、无诊断；finish、诊断事实和引用均未验证，不能声称完整调查成功。
+
+专项101项、全量583项通过。2次本机生成，输入4371/输出85 Token，远程调用0、API费用0，服务已停止；DeepSeek配置及371份旧报告保持不变。详见reports/a9-planning-response-format/review.md，完整快照034。A10继续暂缓。
