@@ -17,6 +17,7 @@ from app.tasks.service import TaskService
 from app.api.infrastructure import router as infrastructure_router
 from app.inference.manager import CompatibleProvider, InferenceManager, ModelConfig
 from app.tools.investigation import create_registry
+from app.investigation.reviews import ReviewService
 
 
 FaultScenario = Literal["orders_error_rate", "database_connections", "downstream_timeout"]
@@ -29,6 +30,7 @@ def create_app(
     simulator = MetricSimulator()
     incidents = IncidentService(database_path)
     tasks = TaskService(database_path)
+    reviews = ReviewService(database_path)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -146,6 +148,13 @@ def create_app(
             raise HTTPException(status_code=404, detail=str(error)) from error
         except ValueError as error:
             raise HTTPException(status_code=409, detail=str(error)) from error
+
+    @application.get("/api/v1/tasks/{task_id}/reviews", tags=["tasks"])
+    def list_reviews(task_id: str) -> dict[str, object]:
+        try:
+            return reviews.list(task_id)
+        except LookupError as error:
+            raise HTTPException(status_code=404, detail=str(error)) from error
 
     return application
 

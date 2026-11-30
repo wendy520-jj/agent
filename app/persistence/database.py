@@ -89,6 +89,28 @@ CREATE TABLE IF NOT EXISTS task_steps (
     error_code TEXT,
     UNIQUE(task_id, attempt, name)
 );
+
+-- Local operator review is independent of task execution and repair approval.
+CREATE TABLE IF NOT EXISTS diagnosis_reviews (
+    id TEXT PRIMARY KEY,
+    task_id TEXT NOT NULL REFERENCES tasks(id),
+    attempt INTEGER NOT NULL CHECK (attempt >= 1),
+    report_binding_sha256 TEXT NOT NULL,
+    task_result_sha256 TEXT NOT NULL,
+    submission_sha256 TEXT NOT NULL,
+    reviewer TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    review_json TEXT NOT NULL,
+    assessment_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_diagnosis_reviews_task
+    ON diagnosis_reviews(task_id, created_at, id);
+CREATE TRIGGER IF NOT EXISTS diagnosis_reviews_no_update
+    BEFORE UPDATE ON diagnosis_reviews BEGIN
+    SELECT RAISE(ABORT, 'diagnosis reviews are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS diagnosis_reviews_no_delete
+    BEFORE DELETE ON diagnosis_reviews BEGIN
+    SELECT RAISE(ABORT, 'diagnosis reviews are append-only'); END;
 """
 
 

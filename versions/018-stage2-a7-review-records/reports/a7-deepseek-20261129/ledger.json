@@ -1,0 +1,61 @@
+{
+  "budget_cny": "20",
+  "accounted_upper_cny": "0.009818",
+  "calls": [
+    {
+      "case": "smoke",
+      "state": "completed",
+      "reserved_cny": "2.0992",
+      "started_at": "2026-11-29T09:07:02.993830+00:00",
+      "technical_checks_passed": true,
+      "error_code": null,
+      "accounted_upper_cny": "0.001628",
+      "input_tokens": 526,
+      "output_tokens": 72,
+      "latency_ms": 707.4547000229359,
+      "usage_complete": true
+    },
+    {
+      "case": "database-pressure",
+      "state": "completed",
+      "reserved_cny": "2.101248",
+      "started_at": "2026-11-29T09:07:46.392950+00:00",
+      "technical_checks_passed": true,
+      "error_code": null,
+      "accounted_upper_cny": "0.002698",
+      "input_tokens": 1021,
+      "output_tokens": 82,
+      "latency_ms": 1290.7749000005424,
+      "usage_complete": true
+    },
+    {
+      "case": "downstream-timeout",
+      "state": "completed",
+      "reserved_cny": "2.101248",
+      "started_at": "2026-11-29T09:07:48.050164+00:00",
+      "technical_checks_passed": true,
+      "error_code": null,
+      "accounted_upper_cny": "0.002842",
+      "input_tokens": 1057,
+      "output_tokens": 91,
+      "latency_ms": 842.0362999895588,
+      "usage_complete": true
+    },
+    {
+      "case": "insufficient-evidence",
+      "state": "completed",
+      "reserved_cny": "2.101248",
+      "started_at": "2026-11-29T09:07:49.198571+00:00",
+      "technical_checks_passed": true,
+      "error_code": null,
+      "accounted_upper_cny": "0.00265",
+      "input_tokens": 1013,
+      "output_tokens": 78,
+      "latency_ms": 777.9429999645799,
+      "usage_complete": true
+    }
+  ],
+  "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "price_checked": "2026-11-29",
+  "pricing_note": "CNY per million tokens; reserve peak all-miss; estimates are not a billing statement"
+}

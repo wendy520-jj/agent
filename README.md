@@ -90,6 +90,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 最小动态图快照为 `versions/015-stage2-a7-minimal-langgraph/`，包含LangGraph只读循环、受控Mock决策、预算/权限/时间边界、18项新增测试及依赖清单，不接Worker或真实模型。
 - A7 Worker接图快照为 `versions/016-stage2-a7-worker-investigation/`，包含Mock调查任务、租约保护的进度/Trace保存、API查询及进程中断重试，没有真实模型或节点级resume。
 - A7 诊断草稿快照为 `versions/017-stage2-a7-diagnosis-draft/`，包含可选Mock报告阶段、当前证据目录、逐结论引用与独立复核门禁，不包含审批或修复。
+- A7 复核记录快照为 `versions/018-stage2-a7-review-records/`，包含本机复核CLI、SQLite追加记录、幂等/竞态保护及只读查询API，复核不构成修复审批。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -492,3 +493,24 @@ Graph Runtime context提供不进入prompt/JSON的进度回调和task_id。模�
 报告模式默认图12秒、模型总超时2秒、handler20秒、租约45秒，重试0；配置在领取任务前检查组合时限与2048输出上限。2048只是本步Mock配置，不保证未来真实回答足够，真实调用前仍须完整长度和累计预算预检。截断原文保留并标记truncated_output，不当作普通格式错误，不自动重试。HTTP错误正文和请求凭据不进入报告。
 
 本轮新增38项测试，全量314项通过（28.69秒），真实输出与详细限制见 `reports/a7-diagnosis-draft/`。没有安装依赖、DDL迁移或运行数据库变更；原63份报告和预算账本字节不变。旧v3评分代码与历史结果仅保留用于复核，不用本轮新评分器覆盖旧分数。回退代码到1255a5a/016快照，停止Worker后保留数据库与全部历史记录；不需要数据库降级。节点级恢复、真实模型动态诊断、复核API、审批和修复仍未实现。
+
+
+## A7 本机诊断复核持久化
+
+`app/investigation/reviews.py`将ReportReview接入本机CLI。prepare导出supported=null的待填模板，操作员独立填写摘要、每条结论与每次引文的判定和理由；submit重新检查任务/事件、attempt、当前草稿与证据及手册，再在短事务中比较任务快照并追加diagnosis_reviews记录。同一review_id相同内容重试返回原收据，不同内容拒绝；更正需新ID追加，UPDATE/DELETE触发器保护普通业务写入。
+
+新增只读 `GET /api/v1/tasks/{task_id}/reviews`，没有HTTP复核写入接口、模型工具或身份认证系统。本机OS账户及文件权限是信任边界，CLI reviewer只是匹配的身份标签。复核记录独立于原Task结果：Task.result中的原始needs_review与checks保持不变，新的复核视图单独查询，approval_granted始终false，Incident不关闭。历史判定scope只涵盖保存的报告和证据，不代表后来知识库仍适用。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.investigation.reviews --database <已升级演示库路径> --task-id <任务UUID> prepare
+# 将输出中的submission_template对象单独保存并独立填写，不直接提交整个prepare输出
+.\.venv\Scripts\python.exe -X utf8 -B -m app.investigation.reviews --database <已升级演示库路径> --task-id <任务UUID> submit --file <已填写JSON路径> --reviewer <操作员标签>
+.\.venv\Scripts\python.exe -X utf8 -B -m app.investigation.reviews --database <已升级演示库路径> --task-id <任务UUID> list
+.\.venv\Scripts\python.exe -X utf8 -B -m app.investigation.review_demo --output reports/a7-review-records/demo-next
+```
+
+数据库有新增表、索引与触发器，使用原initialize_database的单事务增量建表；部署前停止写入并使用SQLite backup API备份。旧数据无需重写，重复初始化安全，失败全部回滚。代码回退63f5b81/017快照可忽略新表；需恢复旧库时先保留新数据备份、确认数据损失后再用backup API恢复，不能靠Git恢复数据库。详细升级/失败恢复办法及临时数据库验证见 `reports/a7-review-records/review.md`。本轮没有对用户运行库执行升级或恢复。
+
+本轮新增32项离线测试，全量346项通过（32.68秒）；覆盖并发幂等、旧任务/报告拒收、事实再校验、提交竞态、追加历史、只读API、CLI、不持有长写锁、重复升级、DDL失败回滚及备份恢复。首轮345项和最终346项输出分开留存；演示prepare模板共享引用的问题已修复并新增回归，旧演示不覆盖。最终演示的两组复核是受控夹具，不是独立人工评估或真实诊断准确率结果。
+
+没有新依赖或真实模型调用，本轮费用0元，原71份报告与费用账本保持字节不变。完整快照为018，当前仍是供审查的功能分支；未实现通知、修复审批与模拟修复，不合并main。
