@@ -91,6 +91,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 Worker接图快照为 `versions/016-stage2-a7-worker-investigation/`，包含Mock调查任务、租约保护的进度/Trace保存、API查询及进程中断重试，没有真实模型或节点级resume。
 - A7 诊断草稿快照为 `versions/017-stage2-a7-diagnosis-draft/`，包含可选Mock报告阶段、当前证据目录、逐结论引用与独立复核门禁，不包含审批或修复。
 - A7 复核记录快照为 `versions/018-stage2-a7-review-records/`，包含本机复核CLI、SQLite追加记录、幂等/竞态保护及只读查询API，复核不构成修复审批。
+- A8 本地通知快照为 `versions/019-stage2-a8-local-notifications/`，包含任务完成同事务的通知记账、去重和只读通知查询，没有外部投递或修复审批。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -514,3 +515,21 @@ Graph Runtime context提供不进入prompt/JSON的进度回调和task_id。模�
 本轮新增32项离线测试，全量346项通过（32.68秒）；覆盖并发幂等、旧任务/报告拒收、事实再校验、提交竞态、追加历史、只读API、CLI、不持有长写锁、重复升级、DDL失败回滚及备份恢复。首轮345项和最终346项输出分开留存；演示prepare模板共享引用的问题已修复并新增回归，旧演示不覆盖。最终演示的两组复核是受控夹具，不是独立人工评估或真实诊断准确率结果。
 
 没有新依赖或真实模型调用，本轮费用0元，原71份报告与费用账本保持字节不变。完整快照为018，当前仍是供审查的功能分支；未实现通知、修复审批与模拟修复，不合并main。
+
+
+## A8 本地通知记录
+
+`app/notifications.py`为新完成的结构化报告生成最小通知payload；`TaskService.finish`在同一SQLite事务内完成租约校验、任务/steps更新和通知插入。通知写入失败会回滚任务完成，重复/并发finish和过期claim不能重复记账。没有报告的原Worker模式及失败任务不生成该通知。
+
+新增只读 `GET /api/v1/tasks/{task_id}/notifications?limit=50`，limit为1—100。通知channel=local_record、status=recorded，只表示本地记账，没有真实投递。固定标记needs_review与approval_granted=false；模型摘要是未信任文本，不执行为指令。通知只存任务关联、摘要、结果/证据绑定哈希，不能替代原报告或当前复核视图。后续复核不会覆盖生成时快照，Incident仍open。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.notification_demo --output reports/a8-local-notifications/demo-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+```
+
+新增notification_records表、索引和不可更新/删除触发器，不回填旧任务通知。部署前停止写入并用SQLite backup API备份，再执行原initialize_database；重复初始化安全，迁移失败整事务回滚。旧代码661e03e/018快照可忽略新表；确需恢复旧库时，先备份当前新记录、确认数据损失，再以backup API恢复，Git不能回退数据库。本轮仅在临时库验证升级及恢复，没有升级用户运行库。详细步骤见 `reports/a8-local-notifications/review.md`。
+
+新增26项离线测试，全量372项通过（35.88秒）；演示实际产生1条recorded通知、外部投递false、复核前后通知不变。首轮测试自身共享字典导致1失败/94通过的问题已修正，失败摘要保留。通知插入异常按既有终态存储失败路径暴露，任务完成事务回滚，没有新增自动finalize重试；租约到期后的整任务重试不是节点级恢复，也不代表未来付费模型的全局预算已解决。
+
+没有新依赖、真实模型API调用或新费用，原82份报告及预算账本字节不变，019快照保留当前完整版本。未实现外部消息投递、审批或模拟修复，当前功能分支供用户审查，不合并main。

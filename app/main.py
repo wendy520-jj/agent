@@ -18,6 +18,7 @@ from app.api.infrastructure import router as infrastructure_router
 from app.inference.manager import CompatibleProvider, InferenceManager, ModelConfig
 from app.tools.investigation import create_registry
 from app.investigation.reviews import ReviewService
+from app.notifications import NotificationService
 
 
 FaultScenario = Literal["orders_error_rate", "database_connections", "downstream_timeout"]
@@ -31,6 +32,7 @@ def create_app(
     incidents = IncidentService(database_path)
     tasks = TaskService(database_path)
     reviews = ReviewService(database_path)
+    notifications = NotificationService(database_path)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -153,6 +155,13 @@ def create_app(
     def list_reviews(task_id: str) -> dict[str, object]:
         try:
             return reviews.list(task_id)
+        except LookupError as error:
+            raise HTTPException(status_code=404, detail=str(error)) from error
+
+    @application.get("/api/v1/tasks/{task_id}/notifications", tags=["tasks"])
+    def list_notifications(task_id: str, limit: int = Query(default=50, ge=1, le=100)) -> dict[str, object]:
+        try:
+            return notifications.list(task_id, limit)
         except LookupError as error:
             raise HTTPException(status_code=404, detail=str(error)) from error
 

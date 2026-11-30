@@ -111,6 +111,27 @@ CREATE TRIGGER IF NOT EXISTS diagnosis_reviews_no_update
 CREATE TRIGGER IF NOT EXISTS diagnosis_reviews_no_delete
     BEFORE DELETE ON diagnosis_reviews BEGIN
     SELECT RAISE(ABORT, 'diagnosis reviews are append-only'); END;
+
+CREATE TABLE IF NOT EXISTS notification_records (
+    id TEXT PRIMARY KEY,
+    task_id TEXT NOT NULL REFERENCES tasks(id),
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    attempt INTEGER NOT NULL CHECK (attempt >= 1),
+    kind TEXT NOT NULL CHECK (kind = 'diagnosis_draft'),
+    channel TEXT NOT NULL CHECK (channel = 'local_record'),
+    status TEXT NOT NULL CHECK (status = 'recorded'),
+    created_at TEXT NOT NULL,
+    payload_sha256 TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    UNIQUE(task_id, attempt, kind)
+);
+CREATE INDEX IF NOT EXISTS idx_notification_records_task ON notification_records(task_id);
+CREATE TRIGGER IF NOT EXISTS notification_records_no_update
+    BEFORE UPDATE ON notification_records BEGIN
+    SELECT RAISE(ABORT, 'notification records are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS notification_records_no_delete
+    BEFORE DELETE ON notification_records BEGIN
+    SELECT RAISE(ABORT, 'notification records are append-only'); END;
 """
 
 

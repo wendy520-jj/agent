@@ -21,6 +21,7 @@ from app.monitor.simulator import MetricSample
 from app.persistence.database import get_connection, initialize_database
 from app.tasks.service import TaskService
 from app.worker import Worker
+from app.notifications import NotificationService
 
 
 def run_demo() -> dict:
@@ -48,6 +49,7 @@ def run_demo() -> dict:
         assert Worker(tasks, graph_mode=True, report_mode=True, model_config=config,
                       model_transport=httpx.MockTransport(response), lease_seconds=45).run_once()
         before = tasks.get(task_id)
+        notification_before_review = NotificationService(path).list(task_id)
         service = ReviewService(path)
         prepared = service.prepare(task_id)
         body = deepcopy(prepared['submission_template'])
@@ -67,11 +69,13 @@ def run_demo() -> dict:
         with TestClient(create_app(path, model_config=config)) as api:
             history = api.get(f'/api/v1/tasks/{task_id}/reviews').json()
             final = api.get(f'/api/v1/tasks/{task_id}').json()
+            notifications = api.get(f'/api/v1/tasks/{task_id}/notifications').json()
         assert before == final and len(history['items']) == 2 and not history['approval_granted']
         assert not first['assessment']['overall_passed'] and second['assessment']['overall_passed']
         return {'mode': 'controlled_mock_and_review_fixture_not_human_assessment', 'real_model_api_calls': 0,
                 'model_requests': requests, 'prepare': prepared, 'first_receipt': first, 'repeat_receipt': replay,
                 'second_receipt': second, 'history_api': history, 'task_api': final,
+                'notification_before_review': notification_before_review, 'notifications_api': notifications,
                 'original_task_unchanged': before == final,
                 'incident_status': incidents.list_incidents(records['service'])[0]['status']}
 

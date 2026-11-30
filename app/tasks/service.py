@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from app.core.config import DATABASE_PATH
 from app.persistence.database import get_connection
+from app.notifications import draft_notification, record_notification
 
 
 def utc_now() -> datetime:
@@ -180,6 +181,8 @@ class TaskService:
         if type(retry_delay) is not int or retry_delay < 0:
             raise ValueError("Retry delay must be a nonnegative integer")
         result_json = json.dumps(result, ensure_ascii=False, allow_nan=False) if result is not None else None
+        notification = draft_notification(result, task_id=claim.task_id, incident_id=claim.incident_id,
+                                          attempt=claim.attempt) if error_code is None else None
         with get_connection(self.database_path) as connection:
             connection.execute("BEGIN IMMEDIATE")
             now = self._now()
@@ -190,6 +193,8 @@ class TaskService:
                 (claim.task_id, claim.token, claim.attempt, stamp),
             ).fetchone()
             if row is None:
+                return False
+            if row['incident_id'] != claim.incident_id:
                 return False
             status = "succeeded"
             if error_code is not None:
@@ -206,6 +211,8 @@ class TaskService:
                 ("succeeded" if error_code is None else "failed", stamp, result_json, error_code,
                  claim.task_id, claim.attempt),
             )
+            if notification is not None:
+                record_notification(connection, notification, stamp)
             return True
 
     def cancel(self, task_id: str) -> dict[str, object]:
