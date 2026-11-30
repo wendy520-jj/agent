@@ -1,0 +1,17 @@
+diff --git a/app/investigation/graph.py b/app/investigation/graph.py
+index 164277e..8018abe 100644
+--- a/app/investigation/graph.py
++++ b/app/investigation/graph.py
+@@ -163,7 +163,11 @@ class InvestigationGraph:
+             "uncompleted_history_parameters": next((a["uncompleted_parameter_choices"] for a in available_actions
+                 if a.get("tool") == "query_metric_baseline"), []), "finish_allowed": True,
+             "next_action_instruction": ("工具额度为0。请使用finish，在notes总结已有证据及缺口，不再请求工具。"
+-                if remaining == 0 else "completed_queries已执行，不能重复选择。只为补充缺口选择available_tools中的其他查询，"
++                if remaining == 0 else "已完成查询数为0，completed_queries为空；尚未查询任何调查工具。"
++                    "available_tools只表示可选能力，不表示已调用；不得声称已查所有工具。"
++                    "可选择工具补充证据，也可finish并如实说明尚无工具证据及缺口。"
++                if not completed_queries else
++                    "completed_queries只列已执行查询，不能重复选择。只为补充缺口选择available_tools中的其他查询，"
+                     "也可直接finish总结已有证据及缺口；不要把已查参数或证据编号当成新请求。")}
+         return ("告警观测与调查工具证据分开记录；告警值不是历史均值，历史参考也不是健康证明。"
+                 "按evidence_id注明事实来源、数值和单位，不把告警值写成查询结果。available表示查到数据；"

@@ -103,6 +103,9 @@ def test_minimal_preflight_state_does_not_require_execution_trace(tmp_path):
         async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: pytest.fail("Render only"))) as client:
             payload = json.loads(graph_for(client, tmp_path / "unused.sqlite3")._prompt(state).split("\nPlanning input: ", 1)[1])
         assert payload["completed_queries"] == [] and payload["remaining_tool_calls"] == 2
+        assert "已完成查询数为0" in payload["next_action_instruction"]
+        assert "不表示已调用" in payload["next_action_instruction"]
+        assert "也可finish" in payload["next_action_instruction"]
         choices = payload["uncompleted_history_parameters"]
         assert len(choices) == 15
         assert state == before
