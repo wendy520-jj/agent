@@ -24,4 +24,9 @@ def report_generation_schema(catalogue, original):
     if catalogue["runbooks"]:
         schema["$defs"]["Citation"]["properties"]["source_id"] = {"enum": [r["source_id"] for r in catalogue["runbooks"]]}
     schema["$defs"]["ReportConclusion"] = {"anyOf": branches}
+    if catalogue["runbooks"]:
+        method = deepcopy(branches[2])
+        method["properties"]["citations"]["minItems"] = 1
+        schema["properties"]["conclusions"] = {"type": "array", "prefixItems": [method],
+            "items": {"$ref": "#/$defs/ReportConclusion"}, "minItems": 1, "maxItems": 4}
     return schema

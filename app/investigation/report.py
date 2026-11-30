@@ -205,6 +205,8 @@ def local_report_prompt(catalogue: dict) -> str:
     view = {"service": catalogue["service"], "facts": facts, "runbooks": catalogue["runbooks"],
             "tool_outcomes": catalogue["tool_outcomes"]}
     return ("只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。"
+        "如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。"
+        "已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。"
         "每条observation和candidate必须在evidence_ids列出实际支持它的观测ID。"
         "候选不能写成确诊，历史参考不代表健康；手册只支持排查方法。"
         "没有手册则明确缺少手册支持，不伪造引文；引文只能来自实际runbooks。"

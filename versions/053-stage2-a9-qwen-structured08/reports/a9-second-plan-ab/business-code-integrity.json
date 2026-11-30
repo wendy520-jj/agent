@@ -1,0 +1,9 @@
+{
+  "app/investigation/graph.py": true,
+  "app/investigation/report.py": true,
+  "app/tools/investigation.py": true,
+  "app/inference/manager.py": true,
+  "app/inference/local_investigation.py": true,
+  "app/inference/local_probe.py": true,
+  "app/worker.py": true
+}

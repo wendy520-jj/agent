@@ -1,0 +1,148 @@
+{
+  "task_status": "failed",
+  "task_error": "invalid_report_structure",
+  "tool_calls": 0,
+  "stop_reason": "invalid_report_structure",
+  "calls": [
+    {
+      "index": 1,
+      "kind": "planning",
+      "latency_ms": 18176.26930004917,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 1979,
+        "total_tokens": 2005,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "finish",
+        "tool": null,
+        "parameters": {},
+        "notes": [
+          "证据仍不完整，待人工复核。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 2,
+      "kind": "report",
+      "latency_ms": 24736.331399995834,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 348,
+        "prompt_tokens": 1199,
+        "total_tokens": 1547,
+        "prompt_tokens_details": {
+          "cached_tokens": 2
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false
+    }
+  ],
+  "diagnosis_generated": true,
+  "remote_calls": 0,
+  "api_cost_usd": 0,
+  "overall_passed": false,
+  "manual_semantics": "pending",
+  "report_checks": {
+    "structure_passed": false,
+    "issues": [
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          0,
+          "kind"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          0,
+          "metric"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          0,
+          "observed_at"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          1,
+          "kind"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          1,
+          "metric"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          1,
+          "observed_at"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          2,
+          "kind"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          2,
+          "metric"
+        ],
+        "msg": "Extra inputs are not permitted"
+      },
+      {
+        "type": "extra_forbidden",
+        "loc": [
+          "facts",
+          2,
+          "observed_at"
+        ],
+        "msg": "Extra inputs are not permitted"
+      }
+    ],
+    "overall_passed": false,
+    "review_status": "invalid_structure",
+    "parsed": null
+  },
+  "not_verified": [
+    "formal_fact_checks",
+    "formal_citation_checks",
+    "diagnosis_semantics"
+  ]
+}

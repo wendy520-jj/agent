@@ -1,0 +1,6 @@
+{
+  "base_commit": "a4333ab",
+  "method": "IncidentService.process_sample",
+  "ast_unchanged": true,
+  "note": "Existing natural recovery tests also passed in the full suite."
+}

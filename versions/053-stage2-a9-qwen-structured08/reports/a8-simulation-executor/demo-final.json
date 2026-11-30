@@ -1,0 +1,5 @@
+{
+  "command": "python -X utf8 -B -m app.simulation_demo --output reports/a8-simulation-executor/demo-final",
+  "exit_code": 0,
+  "elapsed_seconds": 5.62
+}

@@ -1,0 +1,6 @@
+{
+  "base_commit": "567c578",
+  "method": "IncidentService.process_sample",
+  "ast_unchanged": true,
+  "detector_file_unchanged": true
+}
