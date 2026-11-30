@@ -686,3 +686,11 @@ simulated_repair_effects以UNIQUE(incident_id,action)防止跨审批单重复效
 本步无数据库变更，无远程 API 调用；本地 API 费用为0，不包含电费。小模型能返回文本不代表能稳定生成工具参数或正确诊断。本机模型接入 Agent 前，仍需在下一小步协调图的总时限、Worker handler 与租约，并独立验证结构、事实和引用；当前 Worker 的 Mock 限制未改。最终真实运行和测试结果见 reports/a9-local-cpu-service/review.md。
 
 本步实际两次本地请求成功：普通56/11 Token、491.66ms；流式56/10 Token、206.46ms，首段文本23.00ms（相同提示复用缓存，不能当冷启动基准）。服务观测峰值工作集515.91MiB，验证后已停止。最终专项45项、全量504项通过；原174份报告不变。本步只是服务能力通过，尚未评估真实Agent诊断。完整快照027，详细原文和边界见上述审查报告。
+
+## A9 探针修正：响应别名与截断判定
+
+基于e5dc031，本机普通请求使用LocalProbeProvider（继承CompatibleProvider）校验响应model必须严格等于请求别名；空值或不匹配返回model_alias_mismatch，Manager记录失败，原始响应仍保存。通用Provider和DeepSeek配置未改。流式每个JSON数据事件（包括最后的usage事件）都检查别名；不靠只检查第一个分块来放行整个流。
+
+流式新增finish_reasons保存所有终止原因，首个非stop原因保持失败状态。length之后即使继续收到stop、usage及[DONE]，仍返回truncated_output，保留partial文本、Token和原始行，整体passed=false。别名校验只是核对服务自报字段，不是模型权重身份的密码学证明。
+
+本轮仅使用HTTP Mock和临时库运行回归，没有启动本地模型或调用远程API，不重写此前真实运行和评分。完整快照028；修复前反例、测试输出及配置保留检查见reports/a9-probe-response-integrity/review.md。停在探针验收点，尚未接入真实Agent。

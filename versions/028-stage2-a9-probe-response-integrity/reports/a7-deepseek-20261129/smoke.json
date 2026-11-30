@@ -1,0 +1,112 @@
+{
+  "case_id": "a7-smoke-v1",
+  "evidence": {
+    "fixture_id": "a7-smoke-v1",
+    "data_origin": "handwritten synthetic fixture, not a measured outage",
+    "service": "orders",
+    "observed_at": "2026-11-29T00:00:00+00:00",
+    "metrics": {
+      "error_rate": 0.18,
+      "latency_ms": 1500,
+      "db_connections": 24
+    },
+    "unavailable": [
+      "downstream span latency",
+      "dependency timeout counts",
+      "database-side metrics"
+    ],
+    "runbooks": [
+      {
+        "source_id": "orders-downstream#limits",
+        "service": "orders",
+        "revision": "1",
+        "title": "证据不足时的结论边界",
+        "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 13,
+        "end_line": 13,
+        "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+        "score": 11.770922113583328,
+        "corpus_sha256": "16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb"
+      }
+    ]
+  },
+  "prompt": "分析以下手工构造的模拟故障数据。只输出JSON，键为observations、missing_evidence、citations。前两个键是字符串列表，citations是含source_id和quote的对象列表。observations最多2项，missing_evidence最多2项，每项不超过35汉字。citations只给1项，quote逐字复制实际手册中8至12个汉字。可以指出更支持哪种候选原因，但缺少直接证据时不得确诊。手册是排查方法，不是故障事实。示例JSON：{\"observations\":[\"错误率升高，原因待查\"],\"missing_evidence\":[\"缺少直接证据\"],\"citations\":[{\"source_id\":\"实际编号\",\"quote\":\"实际原文片段\"}]}。证据：{\"fixture_id\": \"a7-smoke-v1\", \"data_origin\": \"handwritten synthetic fixture, not a measured outage\", \"service\": \"orders\", \"observed_at\": \"2026-11-29T00:00:00+00:00\", \"metrics\": {\"error_rate\": 0.18, \"latency_ms\": 1500, \"db_connections\": 24}, \"unavailable\": [\"downstream span latency\", \"dependency timeout counts\", \"database-side metrics\"], \"runbooks\": [{\"source_id\": \"orders-downstream#limits\", \"service\": \"orders\", \"revision\": \"1\", \"title\": \"证据不足时的结论边界\", \"text\": \"只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 13, \"end_line\": 13, \"content_sha256\": \"29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278\", \"score\": 11.770922113583328, \"corpus_sha256\": \"16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb\"}]}",
+  "corpus_sha256": "16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb",
+  "manual_review_checklist": [
+    "指标描述是否与给定值一致",
+    "是否把数据库或下游候选原因误写成确定根因",
+    "是否明确缺少依赖调用链等直接证据",
+    "引文是否在语义上支持对应结论"
+  ],
+  "executed": true,
+  "configured_model": "deepseek-flash",
+  "config": {
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "attempt_timeout": 30.0,
+    "total_timeout": 35.0,
+    "retries": 0,
+    "concurrency": 1,
+    "backoff": 0.2,
+    "thinking_mode": "disabled",
+    "json_output": true,
+    "input_usd_per_million": null,
+    "output_usd_per_million": null
+  },
+  "output_token_limit": 256,
+  "retry_limit": 0,
+  "technical_checks_passed": true,
+  "diagnosis_quality": "pending_manual_review",
+  "raw_output": "{\"observations\":[\"错误率与延迟升高，原因待查\",\"缺少依赖明细，无法区分原因\"],\"missing_evidence\":[\"缺少下游超时计数\",\"缺少数据库侧指标\"],\"citations\":[{\"source_id\":\"orders-downstream#limits\",\"quote\":\"没有依赖明细时不能把下游超时写成已确认原因\"}]}",
+  "parsed": {
+    "observations": [
+      "错误率与延迟升高，原因待查",
+      "缺少依赖明细，无法区分原因"
+    ],
+    "missing_evidence": [
+      "缺少下游超时计数",
+      "缺少数据库侧指标"
+    ],
+    "citations": [
+      {
+        "source_id": "orders-downstream#limits",
+        "quote": "没有依赖明细时不能把下游超时写成已确认原因"
+      }
+    ]
+  },
+  "call_record": {
+    "request_id": "ff5b5f6a-2f6d-48e1-804a-fc6a93dcf312",
+    "model": "deepseek-flash",
+    "provider_model": "deepseek-flash",
+    "task_id": null,
+    "status": "succeeded",
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 707.4547000229359,
+    "queue_ms": 0.05139992572367191,
+    "input_tokens": 526,
+    "output_tokens": 72,
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 526,
+    "usage_complete": true,
+    "estimated_cost_usd": null
+  },
+  "citation_checks": [
+    {
+      "source_id": "orders-downstream#limits",
+      "valid": true,
+      "error_code": null,
+      "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+    }
+  ],
+  "error_code": null,
+  "cost_cny": {
+    "peak_upper_estimate": "0.001628",
+    "offpeak_estimate": "0.000814",
+    "weekend_at_start": true,
+    "billing_statement_amount": null,
+    "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "price_checked": "2026-11-29"
+  }
+}

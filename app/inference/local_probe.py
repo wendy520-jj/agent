@@ -47,6 +47,18 @@ def require_local(config: ModelConfig) -> None:
         raise ValueError("Probe requires the fixed loopback endpoint, no key and no retries")
 
 
+class LocalProbeProvider(CompatibleProvider):
+    """Alias guard scoped to the probe, without changing the remote provider."""
+
+    async def complete(self, prompt: str, max_tokens: int):
+        reply = await super().complete(prompt, max_tokens)
+        if reply.provider_model != self.config.model:
+            error = InferenceError("model_alias_mismatch")
+            error.raw_output = reply.text
+            raise error
+        return reply
+
+
 async def stream_probe(client: httpx.AsyncClient, config: ModelConfig) -> dict:
     """Strictly bounded SSE read, measuring first nonempty text, never first event."""
     require_local(config)
@@ -54,7 +66,7 @@ async def stream_probe(client: httpx.AsyncClient, config: ModelConfig) -> dict:
             "temperature": 0, "max_tokens": 96, "stream": True,
             "stream_options": {"include_usage": True}}
     record = {"request": body, "raw_lines": [], "text": "", "usage": None,
-              "first_text_ms": None, "finish_reason": None, "done": False,
+              "first_text_ms": None, "finish_reason": None, "finish_reasons": [], "done": False,
               "status": "failed", "error_code": None}
     start = perf_counter()
     try:
@@ -81,6 +93,9 @@ async def stream_probe(client: httpx.AsyncClient, config: ModelConfig) -> dict:
                     payload = json.loads(data)
                     if not isinstance(payload, dict) or payload.get("error"):
                         raise ValueError("invalid_sse_payload")
+                    # Validate every data event, including trailing usage events.
+                    if payload.get("model") != config.model:
+                        raise InferenceError("model_alias_mismatch")
                     if payload.get("usage") is not None:
                         record["usage"] = Usage.model_validate(payload["usage"]).model_dump(mode="json")
                     choices = payload.get("choices", [])
@@ -96,12 +111,23 @@ async def stream_probe(client: httpx.AsyncClient, config: ModelConfig) -> dict:
                                 record["first_text_ms"] = (perf_counter() - start) * 1000
                             record["text"] += text
                         if choice.get("finish_reason") is not None:
-                            record["finish_reason"] = choice["finish_reason"]
+                            reason = choice["finish_reason"]
+                            if not isinstance(reason, str):
+                                raise ValueError("invalid_finish_reason")
+                            record["finish_reasons"].append(reason)
+                            # Keep the first unsuccessful terminal reason sticky;
+                            # retain later events/usage without turning it into stop.
+                            if record["finish_reason"] in (None, "stop"):
+                                record["finish_reason"] = reason
+                if "length" in record["finish_reasons"]:
+                    raise InferenceError("truncated_output")
                 if not record["done"] or not record["text"].strip():
                     raise ValueError("incomplete_stream")
                 if record["finish_reason"] != "stop":
                     raise ValueError("stream_not_stopped")
                 record["status"] = "succeeded"
+    except InferenceError as error:
+        record["error_code"] = error.code
     except TimeoutError:
         record["error_code"] = "stream_total_timeout"
     except httpx.HTTPError:
@@ -140,7 +166,7 @@ async def run_probe(output: Path, transport: httpx.AsyncBaseTransport | None = N
             if health.status_code != 200:
                 raise ValueError("local_server_not_ready")
             try:
-                result = await InferenceManager(CompatibleProvider(config, client)).generate(PROMPT, max_tokens=96)
+                result = await InferenceManager(LocalProbeProvider(config, client)).generate(PROMPT, max_tokens=96)
                 report["ordinary"].update(status="succeeded", result=result.model_dump(mode="json"))
             except InferenceError as error:
                 report["ordinary"].update(error_code=error.code, raw_output=error.raw_output,

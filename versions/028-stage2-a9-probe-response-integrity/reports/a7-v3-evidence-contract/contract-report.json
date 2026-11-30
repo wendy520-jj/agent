@@ -1,0 +1,49 @@
+{
+  "protocol": "evidence-roles-v3.1",
+  "real_api_calls": 0,
+  "cost_cny": "0",
+  "v3_model_output": null,
+  "v3_model_passed": null,
+  "historical_inputs_sha256": {
+    "reports/a7-deepseek-20261129/downstream-timeout.json": "217b9f8a0d85579bdf00b4ed4ad15e0b8bd83468f56e80970c1da417d111ef98",
+    "reports/a7-downstream-revision-v2/request-response-v2.json": "9c6497c90cb981f4237104377f22fc57ff86d6ea2f328ee8d8550704c7a7437a",
+    "reports/a7-downstream-revision-v2/comparison-v2.json": "c7cbc8371880e8ec7727c7c458894a00bebcf73b5490293844f0d38925ab0881"
+  },
+  "historical_scores_modified": false,
+  "source_refresh": {
+    "observations_changed": false,
+    "query": "下游超时 依赖调用耗时 超时次数 trace_id dependency span",
+    "top_k": 5,
+    "current_corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+    "retrieved": [
+      {
+        "source_id": "orders-downstream#checks",
+        "revision": "2",
+        "content_sha256": "155404393a83956769ed9e6cd7c2ad5112a2a8d0094bc8a81131ff2296bfcdeb"
+      },
+      {
+        "source_id": "orders-downstream#limits",
+        "revision": "2",
+        "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+      },
+      {
+        "source_id": "orders-downstream#signals",
+        "revision": "2",
+        "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55"
+      },
+      {
+        "source_id": "orders-downstream#actions",
+        "revision": "2",
+        "content_sha256": "6e2269285d38cd230620d348d6042d814e22d9e0feb8b7aa67b793ce19fc759b"
+      }
+    ]
+  },
+  "contract": {
+    "observations": "Verify IDs, exact numeric values and field-defined units against input, never handbook thresholds.",
+    "candidates": "Support IDs must reference valid reported facts; each candidate has a conclusion record.",
+    "methods": "Require applicable retrieved handbook quote or explicitly record an unresolved method support gap.",
+    "conclusions": "Record observation sources, handbook method sources, missing input and inference gaps separately.",
+    "semantics": "Source integrity is not entailment. Human review is bound to exact diagnosis AND evidence, including summary coverage.",
+    "overall": "Requires structure, fact accuracy/coverage, valid references, conclusion coverage and completed semantic review."
+  }
+}
