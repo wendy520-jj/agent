@@ -123,7 +123,9 @@ class InvestigationGraph:
             + " Available tools: " + json.dumps(schemas, ensure_ascii=False) + "\n"
         )
         if self.history_lookback:
-            objective = ("本次调查目标是同时收集业务观测与可引用的手册排查方法，二者不能互相替代。"
+            objective = ("请优先寻找服务相关、可引用的手册排查方法，再按证据缺口选择调查工具。"
+                         "这不是预设根因；仍可选择任意合法只读工具或finish，并如实报告查不到的证据。"
+                         "本次调查目标是同时收集业务观测与可引用的手册排查方法，二者不能互相替代。"
                          "初始告警已经提供业务观测；工具预算有限，按证据类型缺口选择工具，"
                          "避免把全部额度用于同类历史参考。查不到证据就如实保留缺口，不编造。\n")
             return objective + instructions + self._local_planning_input(state, alert)

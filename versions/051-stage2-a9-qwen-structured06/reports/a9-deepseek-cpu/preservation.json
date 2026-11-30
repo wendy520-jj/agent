@@ -1,0 +1,11 @@
+{
+  "historical_files_unchanged": 410,
+  "deepseek_process_user_system_config_unchanged": true,
+  "graph_changed_methods": [
+    "InvestigationGraph._local_planning_input"
+  ],
+  "decision_schema_dedup_tool_execution_unchanged": true,
+  "report_schema_and_assess_report_unchanged": true,
+  "original_qwen_default_preserved": true,
+  "no_database_migration": true
+}

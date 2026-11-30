@@ -1,0 +1,44 @@
+{
+  "DiagnosisDraft": {
+    "summary": "The system failed to correctly identify the alert in the event data, resulting in a 18% error rate in detecting the alert.",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "kind": "measurement",
+        "metric": "error_rate",
+        "value": 0.18,
+        "unit": "ratio",
+        "observed_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "evidence_id": "alert:1",
+        "kind": "measurement",
+        "metric": "latency_ms",
+        "value": 1500.0,
+        "unit": "ms",
+        "observed_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "evidence_id": "alert:2",
+        "kind": "measurement",
+        "metric": "db_connections",
+        "value": 24.0,
+        "unit": "count",
+        "observed_at": "2026-11-29T00:00:00Z"
+      }
+    ],
+    "conclusions": [
+      {
+        "evidence_ids": ["alert:0", "alert:1", "alert:2"],
+        "citations": [
+          "#/$defs/ReportFact/evidence_id:alert:0",
+          "#/$defs/ReportFact/evidence_id:alert:1",
+          "#/$defs/ReportFact/evidence_id:alert:2"
+        ],
+        "gaps": [
+          "The error rate is 18% but the system did not specify which alert was detected."
+        ]
+      }
+    ]
+  }
+}

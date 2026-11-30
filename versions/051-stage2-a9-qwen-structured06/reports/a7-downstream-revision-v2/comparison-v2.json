@@ -1,0 +1,130 @@
+{
+  "rubric_version": "downstream-v2-before-rerun",
+  "reviewer": "Codex manual inspection; no LLM judge request",
+  "same_input_evidence": true,
+  "original_historical_rating_preserved": {
+    "case": "downstream-timeout",
+    "technical_checks_passed": true,
+    "citation_provenance_valid": true,
+    "input_tokens": 1057,
+    "output_tokens": 91,
+    "latency_ms": 842.0362999895588,
+    "offpeak_estimate_cny": "0.001421",
+    "peak_upper_estimate_cny": "0.002842",
+    "assessment": "needs_improvement",
+    "metrics_faithful": false,
+    "semantic_support": false,
+    "notes": "观察正确复述依赖耗时1420ms和超时12次，但缺失证据列表又说无直接证据，与已给观测不一致。引用没有依赖明细时不能确诊的条件语句，未说明当前已有部分依赖明细。应区分已有直接观测与仍缺完整调用链，而非一概说无直接证据。"
+  },
+  "old_assessment_under_split_rubric": {
+    "numeric_value_accuracy": {
+      "passed": true,
+      "correct_reported_values": 4,
+      "reported_values": 4,
+      "coverage": 4,
+      "available": 5,
+      "basis": "18%对应原始0.18、1500ms、1420ms、12次均复述正确；未复述db_connections=24单独计覆盖。原metrics_faithful=false保留，但不再用它混合表示证据表述问题。"
+    },
+    "diagnostic_wording_consistency": {
+      "passed": false,
+      "finding": "needs_clarification",
+      "basis": "已复述依赖观测，却笼统说无直接证据；仅为候选和不能确诊本身合理。"
+    },
+    "citation_semantics": {
+      "passed": false,
+      "basis": "条件适用性未解释，不能据出处有效就判语义支持成立。"
+    }
+  },
+  "new_assessment_under_split_rubric": {
+    "strict_output_schema": {
+      "passed": false,
+      "issues": [
+        {
+          "type": "float_type",
+          "loc": [
+            "observed_facts",
+            0,
+            "value"
+          ],
+          "msg": "Input should be a valid number"
+        },
+        {
+          "type": "float_type",
+          "loc": [
+            "observed_facts",
+            1,
+            "value"
+          ],
+          "msg": "Input should be a valid number"
+        },
+        {
+          "type": "float_type",
+          "loc": [
+            "observed_facts",
+            2,
+            "value"
+          ],
+          "msg": "Input should be a valid number"
+        },
+        {
+          "type": "float_type",
+          "loc": [
+            "observed_facts",
+            3,
+            "value"
+          ],
+          "msg": "Input should be a valid number"
+        },
+        {
+          "type": "float_type",
+          "loc": [
+            "observed_facts",
+            4,
+            "value"
+          ],
+          "msg": "Input should be a valid number"
+        }
+      ],
+      "type_coercion_used": false
+    },
+    "numeric_value_accuracy": {
+      "passed": true,
+      "correct_reported_values": 5,
+      "reported_values": 5,
+      "coverage": 5,
+      "available": 5,
+      "basis": "人工逐项核对原始字符串表达的0.18、1500 ms、24、1420 ms、12，数值和单位忠实；这是内容对照，不改变JSON数值字段类型失败的判定。"
+    },
+    "diagnostic_wording_consistency": {
+      "passed": true,
+      "basis": "承认已有依赖观测，给出candidate并明确仍缺依赖内部状态和完整因果链，没有把这些观测说成完全不存在；仅针对本例文字的人工判定。"
+    },
+    "citation_provenance": {
+      "passed": true,
+      "checks": [
+        {
+          "source_id": "orders-downstream#limits",
+          "valid": true,
+          "error_code": null,
+          "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+        }
+      ]
+    },
+    "citation_semantics": {
+      "passed": false,
+      "basis": "仍引用只有订单总延迟或错误率、没有依赖明细的条件句；本例已有补充依赖观测，引用没有直接说明缺完整调用链如何限制因果确认。"
+    },
+    "overall_passed": false
+  },
+  "prompt_design_issue": "v2要求value保留原始单位，却未明确JSON value必须是纯number、单位由字段语义表达，存在歧义。schema未放宽，未追加请求。",
+  "real_requests_this_revision": 1,
+  "automatic_retries": 0,
+  "request_input_tokens": 1097,
+  "request_output_tokens": 339,
+  "request_latency_ms": 1990.829800022766,
+  "revision_offpeak_estimate_cny": "0.002453",
+  "cumulative_offpeak_estimate_cny": "0.007362",
+  "cumulative_peak_upper_estimate_cny": "0.014724",
+  "billing_statement_amount": null,
+  "limitation": "提示词和输出结构均变化，一例重复调用不是统计意义上的提升实验。分维度评分规则已在调用前写入rubric-v2.json，原始评分与报告未覆盖。"
+}

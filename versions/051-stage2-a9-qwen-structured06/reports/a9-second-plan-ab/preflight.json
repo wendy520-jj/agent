@@ -1,0 +1,19 @@
+{
+  "mode": "Formatting/tokenization only; no generation",
+  "groups": {
+    "control": {
+      "input_token_preflight": 1819,
+      "output_cap": 512,
+      "context": 8192,
+      "fits": true,
+      "prompt_sha256": "de50e0aad2ed59f9bb768bedaf7621a2326771a228352af7cfa26c7f47c9ac84"
+    },
+    "without_server_parameters": {
+      "input_token_preflight": 1717,
+      "output_cap": 512,
+      "context": 8192,
+      "fits": true,
+      "prompt_sha256": "78b776f7033169b20ff89d5d8c007910f65aedd108449238e312285cbaf44b2c"
+    }
+  }
+}

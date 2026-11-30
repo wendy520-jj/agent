@@ -18,6 +18,10 @@ def report_generation_schema(catalogue, original):
             properties["evidence_ids"]["minItems"] = 1
         if kind in {"candidate", "limitation"}:
             properties["gaps"]["minItems"] = 1
+        if not catalogue["runbooks"]:
+            properties["citations"]["maxItems"] = 0
         branches.append(branch)
+    if catalogue["runbooks"]:
+        schema["$defs"]["Citation"]["properties"]["source_id"] = {"enum": [r["source_id"] for r in catalogue["runbooks"]]}
     schema["$defs"]["ReportConclusion"] = {"anyOf": branches}
     return schema
