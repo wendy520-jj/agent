@@ -77,12 +77,17 @@ def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, m
             if slots:
                 by_kind = {c["kind"]: c for c in answer["conclusions"]}
                 by_kind["candidate"] = {"conclusion_id": "C1", "kind": "candidate",
-                    "statement": "依赖调用异常是待确认候选，仍缺调用链证据。",
+                    "statement": "可能存在依赖调用异常，仍缺调用链证据。",
                     "evidence_ids": [f["evidence_id"] for f in answer["facts"]], "citations": [], "gaps": []}
                 answer["conclusions"] = [by_kind[s["properties"]["kind"]["const"]] for s in slots]
                 for conclusion, slot in zip(answer["conclusions"], slots):
                     allowed = slot["properties"]["gaps"]["items"]["enum"]
                     conclusion["gaps"] = [allowed[0]]
+                    source_ids = slot["properties"]["citations"]["items"].get("properties", {}).get("source_id", {}).get("enum")
+                    if source_ids:
+                        evidence = json.loads(prompt.split("\nDiagnosis evidence: ")[1])
+                        source = next(r for r in evidence["runbooks"] if r["source_id"] in source_ids)
+                        conclusion["citations"] = [{"source_id": source["source_id"], "quote": source["text"]}]
         else:
             planning = json.loads(prompt.split("\nPlanning input: ", 1)[1])
             if not planning["tool_evidence"]:

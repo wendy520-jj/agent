@@ -1,0 +1,334 @@
+{
+  "round": 4,
+  "source_commit": "9c3e92c1f10e0b22ece3b44e99d3d5cb01c998a4",
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+    "--alias",
+    "aiops-local-deepseek-r1-15b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128",
+    "--reasoning-format",
+    "deepseek",
+    "--reasoning",
+    "off",
+    "--reasoning-budget",
+    "0"
+  ],
+  "model_sha256": "1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",
+  "model_bytes": 1117320800,
+  "remote_calls": 0,
+  "api_fee": 0,
+  "samples": [
+    {
+      "elapsed_s": 0.01,
+      "system_available_gib": 4.241,
+      "working_set_mib": 1838.49,
+      "peak_working_set_mib": 1838.49
+    },
+    {
+      "elapsed_s": 1.01,
+      "system_available_gib": 4.188,
+      "working_set_mib": 1838.49,
+      "peak_working_set_mib": 1838.49
+    },
+    {
+      "elapsed_s": 2.01,
+      "system_available_gib": 4.18,
+      "working_set_mib": 1838.49,
+      "peak_working_set_mib": 1838.49
+    },
+    {
+      "elapsed_s": 3.01,
+      "system_available_gib": 4.15,
+      "working_set_mib": 1858.12,
+      "peak_working_set_mib": 1858.12
+    },
+    {
+      "elapsed_s": 4.01,
+      "system_available_gib": 4.144,
+      "working_set_mib": 1858.27,
+      "peak_working_set_mib": 1858.27
+    },
+    {
+      "elapsed_s": 5.01,
+      "system_available_gib": 4.116,
+      "working_set_mib": 1858.49,
+      "peak_working_set_mib": 1858.49
+    },
+    {
+      "elapsed_s": 6.01,
+      "system_available_gib": 4.116,
+      "working_set_mib": 1858.56,
+      "peak_working_set_mib": 1858.56
+    },
+    {
+      "elapsed_s": 7.01,
+      "system_available_gib": 4.12,
+      "working_set_mib": 1858.64,
+      "peak_working_set_mib": 1858.64
+    },
+    {
+      "elapsed_s": 8.01,
+      "system_available_gib": 4.123,
+      "working_set_mib": 1858.67,
+      "peak_working_set_mib": 1858.67
+    },
+    {
+      "elapsed_s": 9.01,
+      "system_available_gib": 4.123,
+      "working_set_mib": 1858.88,
+      "peak_working_set_mib": 1858.88
+    },
+    {
+      "elapsed_s": 10.01,
+      "system_available_gib": 4.127,
+      "working_set_mib": 1859.02,
+      "peak_working_set_mib": 1859.02
+    },
+    {
+      "elapsed_s": 11.01,
+      "system_available_gib": 4.121,
+      "working_set_mib": 1859.36,
+      "peak_working_set_mib": 1859.36
+    },
+    {
+      "elapsed_s": 12.02,
+      "system_available_gib": 4.136,
+      "working_set_mib": 1859.36,
+      "peak_working_set_mib": 1859.36
+    },
+    {
+      "elapsed_s": 13.02,
+      "system_available_gib": 4.134,
+      "working_set_mib": 1859.54,
+      "peak_working_set_mib": 1859.54
+    },
+    {
+      "elapsed_s": 14.02,
+      "system_available_gib": 4.134,
+      "working_set_mib": 1859.72,
+      "peak_working_set_mib": 1859.72
+    },
+    {
+      "elapsed_s": 15.02,
+      "system_available_gib": 4.134,
+      "working_set_mib": 1859.77,
+      "peak_working_set_mib": 1859.77
+    },
+    {
+      "elapsed_s": 16.02,
+      "system_available_gib": 4.133,
+      "working_set_mib": 1859.85,
+      "peak_working_set_mib": 1859.85
+    },
+    {
+      "elapsed_s": 17.02,
+      "system_available_gib": 4.141,
+      "working_set_mib": 1859.85,
+      "peak_working_set_mib": 1859.85
+    },
+    {
+      "elapsed_s": 18.02,
+      "system_available_gib": 4.158,
+      "working_set_mib": 1859.92,
+      "peak_working_set_mib": 1859.92
+    },
+    {
+      "elapsed_s": 19.02,
+      "system_available_gib": 4.151,
+      "working_set_mib": 1859.92,
+      "peak_working_set_mib": 1859.92
+    },
+    {
+      "elapsed_s": 20.02,
+      "system_available_gib": 4.147,
+      "working_set_mib": 1862.19,
+      "peak_working_set_mib": 1862.19
+    },
+    {
+      "elapsed_s": 21.02,
+      "system_available_gib": 4.149,
+      "working_set_mib": 1863.37,
+      "peak_working_set_mib": 1884.03
+    },
+    {
+      "elapsed_s": 22.02,
+      "system_available_gib": 4.111,
+      "working_set_mib": 1916.43,
+      "peak_working_set_mib": 1918.36
+    },
+    {
+      "elapsed_s": 23.02,
+      "system_available_gib": 4.108,
+      "working_set_mib": 1916.5,
+      "peak_working_set_mib": 1918.36
+    },
+    {
+      "elapsed_s": 24.02,
+      "system_available_gib": 4.11,
+      "working_set_mib": 1916.53,
+      "peak_working_set_mib": 1918.36
+    },
+    {
+      "elapsed_s": 25.02,
+      "system_available_gib": 4.11,
+      "working_set_mib": 1916.56,
+      "peak_working_set_mib": 1918.36
+    },
+    {
+      "elapsed_s": 26.02,
+      "system_available_gib": 4.108,
+      "working_set_mib": 1916.58,
+      "peak_working_set_mib": 1918.36
+    },
+    {
+      "elapsed_s": 27.02,
+      "system_available_gib": 4.114,
+      "working_set_mib": 1916.6,
+      "peak_working_set_mib": 1918.36
+    },
+    {
+      "elapsed_s": 28.02,
+      "system_available_gib": 4.111,
+      "working_set_mib": 1916.62,
+      "peak_working_set_mib": 1918.36
+    },
+    {
+      "elapsed_s": 29.02,
+      "system_available_gib": 4.113,
+      "working_set_mib": 1916.6,
+      "peak_working_set_mib": 1918.36
+    },
+    {
+      "elapsed_s": 30.02,
+      "system_available_gib": 4.108,
+      "working_set_mib": 1919.38,
+      "peak_working_set_mib": 1919.38
+    },
+    {
+      "elapsed_s": 31.02,
+      "system_available_gib": 4.106,
+      "working_set_mib": 1918.87,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 32.02,
+      "system_available_gib": 4.106,
+      "working_set_mib": 1918.91,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 33.02,
+      "system_available_gib": 4.107,
+      "working_set_mib": 1918.92,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 34.03,
+      "system_available_gib": 4.112,
+      "working_set_mib": 1918.94,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 35.03,
+      "system_available_gib": 4.116,
+      "working_set_mib": 1918.95,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 36.03,
+      "system_available_gib": 4.115,
+      "working_set_mib": 1918.96,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 37.03,
+      "system_available_gib": 4.113,
+      "working_set_mib": 1918.96,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 38.03,
+      "system_available_gib": 4.113,
+      "working_set_mib": 1918.96,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 39.03,
+      "system_available_gib": 4.106,
+      "working_set_mib": 1918.96,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 40.03,
+      "system_available_gib": 4.119,
+      "working_set_mib": 1918.96,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 41.03,
+      "system_available_gib": 4.109,
+      "working_set_mib": 1918.96,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 42.03,
+      "system_available_gib": 4.113,
+      "working_set_mib": 1918.97,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 43.03,
+      "system_available_gib": 4.114,
+      "working_set_mib": 1919.01,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 44.03,
+      "system_available_gib": 4.113,
+      "working_set_mib": 1919.02,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 45.03,
+      "system_available_gib": 4.113,
+      "working_set_mib": 1919.02,
+      "peak_working_set_mib": 1939.1
+    },
+    {
+      "elapsed_s": 46.03,
+      "system_available_gib": 4.113,
+      "working_set_mib": 1919.05,
+      "peak_working_set_mib": 1939.1
+    }
+  ],
+  "owned_server_stopped": true,
+  "available_gib_before_load": 6.022,
+  "source_hashes": {
+    "app/investigation/graph.py": "ad1954bd92648c3982bef7701092418b9922642218e46523676affb956ff7451",
+    "app/investigation/report.py": "54c36a6b7256c89114de128e3d8151cc7bc2f3e9b13de72dd1532204a6337fa0",
+    "app/inference/local_investigation.py": "fc6706c4f646d32b3278bcac29c4f783e2caa3ff3147c3a0e0ffc1cbc6170bf1",
+    "app/worker.py": "a2079772267eb977c51796b5c28f2d065f33f661c2cd97715aa689e5da01e7bb"
+  },
+  "preflight_input_tokens": 1962,
+  "case_exit": 2,
+  "elapsed_s": 47.03212869993877
+}

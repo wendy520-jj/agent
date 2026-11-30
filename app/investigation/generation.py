@@ -1,5 +1,6 @@
 """Ground local generation in observed facts; never supply diagnostic truths."""
 from copy import deepcopy
+import re
 
 
 def report_generation_schema(catalogue, original):
@@ -34,7 +35,14 @@ def report_generation_schema(catalogue, original):
         method = deepcopy(branches[2])
         method["properties"]["citations"]["minItems"] = 1
         candidate = deepcopy(branches[1])
+        candidate["properties"]["statement"]["pattern"] = "^(可能存在|疑似存在).{1,150}$"
         candidate["properties"]["gaps"]["items"] = {"enum": [g for g in gaps if g != "尚未完成根因确认"]}
+        signal_ids = [r["source_id"] for r in catalogue["runbooks"] if r["source_id"].endswith("#signals")]
+        if signal_ids:
+            citation = deepcopy(schema["$defs"]["Citation"])
+            citation["properties"]["source_id"] = {"enum": signal_ids}
+            candidate["properties"]["citations"]["items"] = citation
+            candidate["properties"]["citations"]["minItems"] = 1
         schema["properties"]["conclusions"] = {"type": "array", "prefixItems": [method, candidate],
             "minItems": 2, "maxItems": 2}
     return schema
@@ -60,6 +68,14 @@ def generation_contract_issues(body, schema):
         allowed_gaps = branch["properties"]["gaps"]["items"]["enum"]
         if prefix and index < len(prefix):
             allowed_gaps = prefix[index]["properties"]["gaps"]["items"]["enum"]
+            properties = prefix[index]["properties"]
+            pattern = properties["statement"].get("pattern")
+            if pattern and not re.fullmatch(pattern, conclusion["statement"]):
+                issues.append(f"candidate_statement_mismatch:{index}")
+            citation_schema = properties["citations"].get("items", {})
+            allowed_sources = citation_schema.get("properties", {}).get("source_id", {}).get("enum")
+            if allowed_sources and any(c["source_id"] not in allowed_sources for c in conclusion["citations"]):
+                issues.append(f"candidate_source_mismatch:{index}")
         if any(gap not in allowed_gaps for gap in conclusion["gaps"]):
             issues.append(f"gap_slot_mismatch:{index}")
     return issues

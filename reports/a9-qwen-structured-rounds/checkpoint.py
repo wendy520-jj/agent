@@ -52,7 +52,7 @@ subprocess.run(["git", "-c", "core.autocrlf=true", "-c", "core.safecrlf=false", 
 check = subprocess.run(["git", "diff", "--cached", "--check", "--", "app", "tests", "reports/a9-qwen-structured-rounds", "README.md"], capture_output=True)
 if check.returncode:
     issues = [line for line in check.stdout.decode().splitlines() if line and not line.startswith("+")]
-    assert all("/source.patch:" in line for line in issues), "Non-evidence whitespace errors"
+    assert all("/source.patch:" in line or ("round11-tests-before-" in line and ".txt:" in line) for line in issues), "Non-evidence whitespace errors"
 result = subprocess.run(["git", "commit", "-m", args.message], check=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
 print(result.stdout.splitlines()[0])
 print(json.dumps({"snapshot_files": len(files), "history_files_unchanged": len(history), "credential_scan_passed": True}))

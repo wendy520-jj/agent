@@ -1,0 +1,87 @@
+diff --git a/app/investigation/generation.py b/app/investigation/generation.py
+index c10c2fe..46fe80e 100644
+--- a/app/investigation/generation.py
++++ b/app/investigation/generation.py
+@@ -1,5 +1,6 @@
+ """Ground local generation in observed facts; never supply diagnostic truths."""
+ from copy import deepcopy
++import re
+ 
+ 
+ def report_generation_schema(catalogue, original):
+@@ -34,7 +35,47 @@ def report_generation_schema(catalogue, original):
+         method = deepcopy(branches[2])
+         method["properties"]["citations"]["minItems"] = 1
+         candidate = deepcopy(branches[1])
++        candidate["properties"]["statement"]["pattern"] = "^(可能存在|疑似存在).{1,150}$"
+         candidate["properties"]["gaps"]["items"] = {"enum": [g for g in gaps if g != "尚未完成根因确认"]}
++        signal_ids = [r["source_id"] for r in catalogue["runbooks"] if r["source_id"].endswith("#signals")]
++        if signal_ids:
++            citation = deepcopy(schema["$defs"]["Citation"])
++            citation["properties"]["source_id"] = {"enum": signal_ids}
++            candidate["properties"]["citations"]["items"] = citation
++            candidate["properties"]["citations"]["minItems"] = 1
+         schema["properties"]["conclusions"] = {"type": "array", "prefixItems": [method, candidate],
+-            "items": {"$ref": "#/$defs/ReportConclusion"}, "minItems": 2, "maxItems": 3}
++            "minItems": 2, "maxItems": 2}
+     return schema
++
++
++def generation_contract_issues(body, schema):
++    """Check our finite local slots, not an implementation of JSON Schema."""
++    issues = []
++    prefix = schema["properties"]["conclusions"].get("prefixItems", [])
++    if prefix:
++        if len(body["conclusions"]) != len(prefix):
++            issues.append("conclusion_slot_count_mismatch")
++        for index, expected in enumerate(prefix):
++            if index < len(body["conclusions"]) and body["conclusions"][index]["kind"] != expected["properties"]["kind"]["const"]:
++                issues.append(f"conclusion_role_mismatch:{index}")
++    allowed_facts = [option["const"] for option in schema["$defs"]["ReportFact"]["anyOf"]]
++    for index, fact in enumerate(body["facts"]):
++        if fact not in allowed_facts:
++            issues.append(f"fact_slot_mismatch:{index}")
++    branches = schema["$defs"]["ReportConclusion"]["anyOf"]
++    for index, conclusion in enumerate(body["conclusions"]):
++        branch = next(b for b in branches if b["properties"]["kind"]["const"] == conclusion["kind"])
++        allowed_gaps = branch["properties"]["gaps"]["items"]["enum"]
++        if prefix and index < len(prefix):
++            allowed_gaps = prefix[index]["properties"]["gaps"]["items"]["enum"]
++            properties = prefix[index]["properties"]
++            pattern = properties["statement"].get("pattern")
++            if pattern and not re.fullmatch(pattern, conclusion["statement"]):
++                issues.append(f"candidate_statement_mismatch:{index}")
++            citation_schema = properties["citations"].get("items", {})
++            allowed_sources = citation_schema.get("properties", {}).get("source_id", {}).get("enum")
++            if allowed_sources and any(c["source_id"] not in allowed_sources for c in conclusion["citations"]):
++                issues.append(f"candidate_source_mismatch:{index}")
++        if any(gap not in allowed_gaps for gap in conclusion["gaps"]):
++            issues.append(f"gap_slot_mismatch:{index}")
++    return issues
+diff --git a/app/investigation/report.py b/app/investigation/report.py
+index 72cf2f2..8bb4346 100644
+--- a/app/investigation/report.py
++++ b/app/investigation/report.py
+@@ -204,6 +204,8 @@ def local_report_prompt(catalogue: dict) -> str:
+               "metric": f["metric"], "kind": f["kind"]} for f in catalogue["facts"]]
+     view = {"service": catalogue["service"], "facts": facts, "runbooks": catalogue["runbooks"],
+             "tool_outcomes": catalogue["tool_outcomes"]}
++    view["handbook_roles"] = {r["source_id"]: ("候选信号依据" if r["source_id"].endswith("#signals") else
++        "排查方法" if r["source_id"].endswith("#checks") else "证据边界") for r in catalogue["runbooks"]}
+     return ("只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。"
+         "如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。"
+         "已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。"
+@@ -247,6 +249,13 @@ async def generate_report(manager: InferenceManager, state: dict, retriever: Run
+         result["error_code"] = "report_completion_unconfirmed"
+         return result
+     result["checks"] = assess_report(response.text, result["catalogue"], retriever)
++    if constrained and result["checks"]["structure_passed"]:
++        from app.investigation.generation import generation_contract_issues
++        issues = generation_contract_issues(result["checks"]["parsed"], schema)
++        result["generation_contract_checks"] = {"passed": not issues, "issues": issues}
++        if issues:
++            result["error_code"] = "generation_contract_mismatch"
++            return result
+     if not result["checks"]["structure_passed"]:
+         result["error_code"] = "invalid_report_structure"
+     elif not result["checks"]["integrity_passed"]:

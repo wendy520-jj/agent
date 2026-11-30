@@ -1,0 +1,6 @@
+{
+  "command": "python -B -m pytest -q -p no:cacheprovider",
+  "exit_code": 0,
+  "elapsed_seconds": 31.42,
+  "output_file": "offline-tests.txt"
+}

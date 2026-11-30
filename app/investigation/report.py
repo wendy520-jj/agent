@@ -204,6 +204,8 @@ def local_report_prompt(catalogue: dict) -> str:
               "metric": f["metric"], "kind": f["kind"]} for f in catalogue["facts"]]
     view = {"service": catalogue["service"], "facts": facts, "runbooks": catalogue["runbooks"],
             "tool_outcomes": catalogue["tool_outcomes"]}
+    view["handbook_roles"] = {r["source_id"]: ("候选信号依据" if r["source_id"].endswith("#signals") else
+        "排查方法" if r["source_id"].endswith("#checks") else "证据边界") for r in catalogue["runbooks"]}
     return ("只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。"
         "如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。"
         "已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。"

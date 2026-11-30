@@ -1,0 +1,1 @@
+第10轮原Worker成功并生成报告，但请求prefixItems要求method/candidate，响应实际method/observation，违反生成合同。现有llama.cpp对应源码未实现prefixItems，不能仅依赖strict=true。原业务评分代码未变、原响应不覆盖；观察条目实为方法措辞，人工语义不通过。用户另授权追加3轮，将离线补齐生成合同复核并使用运行时支持的元组表达，不篡改历史。

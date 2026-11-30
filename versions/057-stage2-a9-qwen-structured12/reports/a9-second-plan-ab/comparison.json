@@ -1,0 +1,59 @@
+{
+  "groups": {
+    "control": {
+      "input_tokens": 1819,
+      "output_tokens": 96,
+      "latency_ms": 13195.856400066987,
+      "attempts": 1,
+      "schema_passed": true,
+      "proposal": {
+        "action": "call_tool",
+        "parameters_valid": false,
+        "repeats_completed_request_exact": null,
+        "repeats_completed_baseline_choice": true,
+        "parameter_errors": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "service"
+            ],
+            "msg": "Extra inputs are not permitted"
+          },
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "tool"
+            ],
+            "msg": "Extra inputs are not permitted"
+          }
+        ],
+        "tool_executed": false
+      },
+      "prompt_file_sha256": "b934b6b9a856a85432c93c04920ce3ab5f65650ed661d6ea1f3254e8981eb2d2",
+      "prompt_text_utf8_sha256": "de50e0aad2ed59f9bb768bedaf7621a2326771a228352af7cfa26c7f47c9ac84"
+    },
+    "without_server_parameters": {
+      "input_tokens": 1717,
+      "output_tokens": 90,
+      "latency_ms": 3952.3742999881506,
+      "attempts": 1,
+      "schema_passed": true,
+      "proposal": {
+        "action": "call_tool",
+        "parameters_valid": true,
+        "repeats_completed_request_exact": true,
+        "repeats_completed_baseline_choice": true,
+        "parameter_errors": [],
+        "tool_executed": false
+      },
+      "prompt_file_sha256": "df45c81b6df37a79d8ceeb10083c7e44e48c915c0e79584d9c4bfa80b4d45b1f",
+      "prompt_text_utf8_sha256": "78b776f7033169b20ff89d5d8c007910f65aedd108449238e312285cbaf44b2c"
+    }
+  },
+  "input_tokens_total": 3536,
+  "output_tokens_total": 186,
+  "api_fee_usd": 0,
+  "remote_model_calls": 0,
+  "no_performance_or_task_success_claim": true,
+  "hash_note": "prompt_text_utf8 hashes actual decoded request content; prompt_file hashes Windows text file bytes (CRLF may differ)"
+}

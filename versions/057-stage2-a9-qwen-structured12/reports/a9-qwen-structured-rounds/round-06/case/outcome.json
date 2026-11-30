@@ -1,0 +1,879 @@
+{
+  "mode": "real_local_cpu_model_with_synthetic_observations",
+  "claimed": true,
+  "task": {
+    "id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+    "incident_id": "e82251bb-302a-4b63-a1ef-00d831396edb",
+    "status": "failed",
+    "created_at": "2026-11-30T14:29:10.456712+00:00",
+    "updated_at": "2026-11-30T14:29:33.794634+00:00",
+    "attempt": 1,
+    "error_code": "repeated_tool_request",
+    "available_at": "2026-11-30T14:29:35.794634+00:00",
+    "lease_expires_at": null,
+    "max_attempts": 3,
+    "result": {
+      "kind": "graph_investigation",
+      "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+      "attempt": 1,
+      "partial": false,
+      "graph_state": {
+        "initial_alert": {
+          "event_id": "e82251bb-302a-4b63-a1ef-00d831396edb",
+          "service": "orders",
+          "alert_at": "2026-11-29T00:00:00Z",
+          "metrics": [
+            {
+              "metric": "error_rate",
+              "value": 0.18,
+              "unit": "ratio",
+              "observed_at": "2026-11-29T00:00:00Z"
+            },
+            {
+              "metric": "latency_ms",
+              "value": 1500.0,
+              "unit": "ms",
+              "observed_at": "2026-11-29T00:00:00Z"
+            },
+            {
+              "metric": "db_connections",
+              "value": 24.0,
+              "unit": "count",
+              "observed_at": "2026-11-29T00:00:00Z"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "tool": "search_runbooks",
+            "status": "success",
+            "availability": "available",
+            "items": [
+              {
+                "source_id": "orders-database#signals",
+                "service": "orders",
+                "revision": "2",
+                "title": "数据库连接压力的观测信号",
+                "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+                "source_file": "runbooks/orders-database.md",
+                "start_line": 7,
+                "end_line": 7,
+                "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+                "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                "score": 1.205592073801107
+              },
+              {
+                "source_id": "orders-downstream#limits",
+                "service": "orders",
+                "revision": "2",
+                "title": "证据不足时的结论边界",
+                "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+                "source_file": "runbooks/orders-downstream.md",
+                "start_line": 13,
+                "end_line": 13,
+                "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+                "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                "score": 1.1745573554752546
+              }
+            ],
+            "error_code": null
+          }
+        ],
+        "trace": [
+          {
+            "node": "prepare_model",
+            "event": "model_started"
+          },
+          {
+            "node": "plan",
+            "event": "model_decision",
+            "decision": {
+              "action": "call_tool",
+              "tool": "search_runbooks",
+              "parameters": {
+                "query": "通用排查步骤"
+              },
+              "notes": [
+                "准备查询通用资料。"
+              ]
+            },
+            "model_call": {
+              "request_id": "5ec74f1c-7c88-47c6-ac91-a0b990dfcbd6",
+              "model": "aiops-local-qwen05",
+              "provider_model": "aiops-local-qwen05",
+              "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+              "status": "succeeded",
+              "error_code": null,
+              "attempts": 1,
+              "latency_ms": 13331.637799972668,
+              "queue_ms": 0.025999965146183968,
+              "input_tokens": 2190,
+              "output_tokens": 29,
+              "cache_hit_tokens": null,
+              "cache_miss_tokens": null,
+              "usage_complete": true,
+              "estimated_cost_usd": 0.0
+            }
+          },
+          {
+            "node": "prepare_tool",
+            "event": "tool_started",
+            "tool": "search_runbooks",
+            "parameters": {
+              "query": "通用排查步骤",
+              "service": "orders"
+            }
+          },
+          {
+            "node": "execute_tool",
+            "event": "tool_completed",
+            "request": {
+              "tool": "search_runbooks",
+              "parameters": {
+                "query": "通用排查步骤",
+                "service": "orders"
+              }
+            },
+            "result": {
+              "request_id": "8c3d33ef-8776-49ca-8f0d-ced1dd631262",
+              "tool": "search_runbooks",
+              "status": "success",
+              "items": [
+                {
+                  "source_id": "orders-database#signals",
+                  "service": "orders",
+                  "revision": "2",
+                  "title": "数据库连接压力的观测信号",
+                  "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+                  "source_file": "runbooks/orders-database.md",
+                  "start_line": 7,
+                  "end_line": 7,
+                  "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+                  "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                  "score": 1.205592073801107
+                },
+                {
+                  "source_id": "orders-downstream#limits",
+                  "service": "orders",
+                  "revision": "2",
+                  "title": "证据不足时的结论边界",
+                  "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+                  "source_file": "runbooks/orders-downstream.md",
+                  "start_line": 13,
+                  "end_line": 13,
+                  "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+                  "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                  "score": 1.1745573554752546
+                }
+              ],
+              "error_code": null,
+              "latency_ms": 0.7221000269055367
+            }
+          },
+          {
+            "node": "prepare_model",
+            "event": "model_started"
+          },
+          {
+            "node": "plan",
+            "event": "model_decision",
+            "decision": {
+              "action": "call_tool",
+              "tool": "search_runbooks",
+              "parameters": {
+                "query": "通用排查步骤"
+              },
+              "notes": [
+                "准备查询通用资料。"
+              ]
+            },
+            "model_call": {
+              "request_id": "53e4c3d6-989e-455c-be5d-0ed541e78e0a",
+              "model": "aiops-local-qwen05",
+              "provider_model": "aiops-local-qwen05",
+              "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+              "status": "succeeded",
+              "error_code": null,
+              "attempts": 1,
+              "latency_ms": 9897.094200016,
+              "queue_ms": 0.036199926398694515,
+              "input_tokens": 3133,
+              "output_tokens": 29,
+              "cache_hit_tokens": null,
+              "cache_miss_tokens": null,
+              "usage_complete": true,
+              "estimated_cost_usd": 0.0
+            }
+          }
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "seen_requests": [
+          "{\"parameters\": {\"query\": \"通用排查步骤\", \"service\": \"orders\"}, \"tool\": \"search_runbooks\"}"
+        ],
+        "decision": {
+          "action": "call_tool",
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "通用排查步骤"
+          },
+          "notes": [
+            "准备查询通用资料。"
+          ]
+        },
+        "pending_request": null,
+        "status": "limit_reached",
+        "stop_reason": "repeated_tool_request",
+        "notes": [
+          "准备查询通用资料。"
+        ]
+      },
+      "review_status": "needs_review",
+      "diagnosis_quality": "not_evaluated",
+      "approval_granted": false,
+      "execution_mode": "local_cpu_model"
+    },
+    "steps": [
+      {
+        "attempt": 1,
+        "name": "investigate",
+        "status": "failed",
+        "started_at": "2026-11-30T14:29:10.472539+00:00",
+        "finished_at": "2026-11-30T14:29:33.794634+00:00",
+        "error_code": "repeated_tool_request",
+        "result": {
+          "kind": "graph_investigation",
+          "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+          "attempt": 1,
+          "partial": false,
+          "graph_state": {
+            "initial_alert": {
+              "event_id": "e82251bb-302a-4b63-a1ef-00d831396edb",
+              "service": "orders",
+              "alert_at": "2026-11-29T00:00:00Z",
+              "metrics": [
+                {
+                  "metric": "error_rate",
+                  "value": 0.18,
+                  "unit": "ratio",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                },
+                {
+                  "metric": "latency_ms",
+                  "value": 1500.0,
+                  "unit": "ms",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                },
+                {
+                  "metric": "db_connections",
+                  "value": 24.0,
+                  "unit": "count",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "tool": "search_runbooks",
+                "status": "success",
+                "availability": "available",
+                "items": [
+                  {
+                    "source_id": "orders-database#signals",
+                    "service": "orders",
+                    "revision": "2",
+                    "title": "数据库连接压力的观测信号",
+                    "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+                    "source_file": "runbooks/orders-database.md",
+                    "start_line": 7,
+                    "end_line": 7,
+                    "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+                    "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                    "score": 1.205592073801107
+                  },
+                  {
+                    "source_id": "orders-downstream#limits",
+                    "service": "orders",
+                    "revision": "2",
+                    "title": "证据不足时的结论边界",
+                    "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+                    "source_file": "runbooks/orders-downstream.md",
+                    "start_line": 13,
+                    "end_line": 13,
+                    "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+                    "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                    "score": 1.1745573554752546
+                  }
+                ],
+                "error_code": null
+              }
+            ],
+            "trace": [
+              {
+                "node": "prepare_model",
+                "event": "model_started"
+              },
+              {
+                "node": "plan",
+                "event": "model_decision",
+                "decision": {
+                  "action": "call_tool",
+                  "tool": "search_runbooks",
+                  "parameters": {
+                    "query": "通用排查步骤"
+                  },
+                  "notes": [
+                    "准备查询通用资料。"
+                  ]
+                },
+                "model_call": {
+                  "request_id": "5ec74f1c-7c88-47c6-ac91-a0b990dfcbd6",
+                  "model": "aiops-local-qwen05",
+                  "provider_model": "aiops-local-qwen05",
+                  "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+                  "status": "succeeded",
+                  "error_code": null,
+                  "attempts": 1,
+                  "latency_ms": 13331.637799972668,
+                  "queue_ms": 0.025999965146183968,
+                  "input_tokens": 2190,
+                  "output_tokens": 29,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": true,
+                  "estimated_cost_usd": 0.0
+                }
+              },
+              {
+                "node": "prepare_tool",
+                "event": "tool_started",
+                "tool": "search_runbooks",
+                "parameters": {
+                  "query": "通用排查步骤",
+                  "service": "orders"
+                }
+              },
+              {
+                "node": "execute_tool",
+                "event": "tool_completed",
+                "request": {
+                  "tool": "search_runbooks",
+                  "parameters": {
+                    "query": "通用排查步骤",
+                    "service": "orders"
+                  }
+                },
+                "result": {
+                  "request_id": "8c3d33ef-8776-49ca-8f0d-ced1dd631262",
+                  "tool": "search_runbooks",
+                  "status": "success",
+                  "items": [
+                    {
+                      "source_id": "orders-database#signals",
+                      "service": "orders",
+                      "revision": "2",
+                      "title": "数据库连接压力的观测信号",
+                      "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+                      "source_file": "runbooks/orders-database.md",
+                      "start_line": 7,
+                      "end_line": 7,
+                      "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+                      "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                      "score": 1.205592073801107
+                    },
+                    {
+                      "source_id": "orders-downstream#limits",
+                      "service": "orders",
+                      "revision": "2",
+                      "title": "证据不足时的结论边界",
+                      "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+                      "source_file": "runbooks/orders-downstream.md",
+                      "start_line": 13,
+                      "end_line": 13,
+                      "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+                      "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                      "score": 1.1745573554752546
+                    }
+                  ],
+                  "error_code": null,
+                  "latency_ms": 0.7221000269055367
+                }
+              },
+              {
+                "node": "prepare_model",
+                "event": "model_started"
+              },
+              {
+                "node": "plan",
+                "event": "model_decision",
+                "decision": {
+                  "action": "call_tool",
+                  "tool": "search_runbooks",
+                  "parameters": {
+                    "query": "通用排查步骤"
+                  },
+                  "notes": [
+                    "准备查询通用资料。"
+                  ]
+                },
+                "model_call": {
+                  "request_id": "53e4c3d6-989e-455c-be5d-0ed541e78e0a",
+                  "model": "aiops-local-qwen05",
+                  "provider_model": "aiops-local-qwen05",
+                  "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+                  "status": "succeeded",
+                  "error_code": null,
+                  "attempts": 1,
+                  "latency_ms": 9897.094200016,
+                  "queue_ms": 0.036199926398694515,
+                  "input_tokens": 3133,
+                  "output_tokens": 29,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": true,
+                  "estimated_cost_usd": 0.0
+                }
+              }
+            ],
+            "model_calls": 2,
+            "tool_calls": 1,
+            "seen_requests": [
+              "{\"parameters\": {\"query\": \"通用排查步骤\", \"service\": \"orders\"}, \"tool\": \"search_runbooks\"}"
+            ],
+            "decision": {
+              "action": "call_tool",
+              "tool": "search_runbooks",
+              "parameters": {
+                "query": "通用排查步骤"
+              },
+              "notes": [
+                "准备查询通用资料。"
+              ]
+            },
+            "pending_request": null,
+            "status": "limit_reached",
+            "stop_reason": "repeated_tool_request",
+            "notes": [
+              "准备查询通用资料。"
+            ]
+          },
+          "review_status": "needs_review",
+          "diagnosis_quality": "not_evaluated",
+          "approval_granted": false,
+          "execution_mode": "local_cpu_model"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_000",
+        "status": "recorded",
+        "started_at": "2026-11-30T14:29:10.496084+00:00",
+        "finished_at": "2026-11-30T14:29:10.496084+00:00",
+        "error_code": null,
+        "result": {
+          "event": "model_started",
+          "node": "prepare_model"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_progress",
+        "status": "failed",
+        "started_at": "2026-11-30T14:29:10.496084+00:00",
+        "finished_at": "2026-11-30T14:29:33.794634+00:00",
+        "error_code": "repeated_tool_request",
+        "result": {
+          "kind": "graph_investigation",
+          "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+          "attempt": 1,
+          "partial": false,
+          "graph_state": {
+            "initial_alert": {
+              "event_id": "e82251bb-302a-4b63-a1ef-00d831396edb",
+              "service": "orders",
+              "alert_at": "2026-11-29T00:00:00Z",
+              "metrics": [
+                {
+                  "metric": "error_rate",
+                  "value": 0.18,
+                  "unit": "ratio",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                },
+                {
+                  "metric": "latency_ms",
+                  "value": 1500.0,
+                  "unit": "ms",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                },
+                {
+                  "metric": "db_connections",
+                  "value": 24.0,
+                  "unit": "count",
+                  "observed_at": "2026-11-29T00:00:00Z"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "tool": "search_runbooks",
+                "status": "success",
+                "availability": "available",
+                "items": [
+                  {
+                    "source_id": "orders-database#signals",
+                    "service": "orders",
+                    "revision": "2",
+                    "title": "数据库连接压力的观测信号",
+                    "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+                    "source_file": "runbooks/orders-database.md",
+                    "start_line": 7,
+                    "end_line": 7,
+                    "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+                    "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                    "score": 1.205592073801107
+                  },
+                  {
+                    "source_id": "orders-downstream#limits",
+                    "service": "orders",
+                    "revision": "2",
+                    "title": "证据不足时的结论边界",
+                    "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+                    "source_file": "runbooks/orders-downstream.md",
+                    "start_line": 13,
+                    "end_line": 13,
+                    "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+                    "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                    "score": 1.1745573554752546
+                  }
+                ],
+                "error_code": null
+              }
+            ],
+            "trace": [
+              {
+                "node": "prepare_model",
+                "event": "model_started"
+              },
+              {
+                "node": "plan",
+                "event": "model_decision",
+                "decision": {
+                  "action": "call_tool",
+                  "tool": "search_runbooks",
+                  "parameters": {
+                    "query": "通用排查步骤"
+                  },
+                  "notes": [
+                    "准备查询通用资料。"
+                  ]
+                },
+                "model_call": {
+                  "request_id": "5ec74f1c-7c88-47c6-ac91-a0b990dfcbd6",
+                  "model": "aiops-local-qwen05",
+                  "provider_model": "aiops-local-qwen05",
+                  "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+                  "status": "succeeded",
+                  "error_code": null,
+                  "attempts": 1,
+                  "latency_ms": 13331.637799972668,
+                  "queue_ms": 0.025999965146183968,
+                  "input_tokens": 2190,
+                  "output_tokens": 29,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": true,
+                  "estimated_cost_usd": 0.0
+                }
+              },
+              {
+                "node": "prepare_tool",
+                "event": "tool_started",
+                "tool": "search_runbooks",
+                "parameters": {
+                  "query": "通用排查步骤",
+                  "service": "orders"
+                }
+              },
+              {
+                "node": "execute_tool",
+                "event": "tool_completed",
+                "request": {
+                  "tool": "search_runbooks",
+                  "parameters": {
+                    "query": "通用排查步骤",
+                    "service": "orders"
+                  }
+                },
+                "result": {
+                  "request_id": "8c3d33ef-8776-49ca-8f0d-ced1dd631262",
+                  "tool": "search_runbooks",
+                  "status": "success",
+                  "items": [
+                    {
+                      "source_id": "orders-database#signals",
+                      "service": "orders",
+                      "revision": "2",
+                      "title": "数据库连接压力的观测信号",
+                      "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+                      "source_file": "runbooks/orders-database.md",
+                      "start_line": 7,
+                      "end_line": 7,
+                      "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+                      "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                      "score": 1.205592073801107
+                    },
+                    {
+                      "source_id": "orders-downstream#limits",
+                      "service": "orders",
+                      "revision": "2",
+                      "title": "证据不足时的结论边界",
+                      "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+                      "source_file": "runbooks/orders-downstream.md",
+                      "start_line": 13,
+                      "end_line": 13,
+                      "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+                      "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                      "score": 1.1745573554752546
+                    }
+                  ],
+                  "error_code": null,
+                  "latency_ms": 0.7221000269055367
+                }
+              },
+              {
+                "node": "prepare_model",
+                "event": "model_started"
+              },
+              {
+                "node": "plan",
+                "event": "model_decision",
+                "decision": {
+                  "action": "call_tool",
+                  "tool": "search_runbooks",
+                  "parameters": {
+                    "query": "通用排查步骤"
+                  },
+                  "notes": [
+                    "准备查询通用资料。"
+                  ]
+                },
+                "model_call": {
+                  "request_id": "53e4c3d6-989e-455c-be5d-0ed541e78e0a",
+                  "model": "aiops-local-qwen05",
+                  "provider_model": "aiops-local-qwen05",
+                  "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+                  "status": "succeeded",
+                  "error_code": null,
+                  "attempts": 1,
+                  "latency_ms": 9897.094200016,
+                  "queue_ms": 0.036199926398694515,
+                  "input_tokens": 3133,
+                  "output_tokens": 29,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": true,
+                  "estimated_cost_usd": 0.0
+                }
+              }
+            ],
+            "model_calls": 2,
+            "tool_calls": 1,
+            "seen_requests": [
+              "{\"parameters\": {\"query\": \"通用排查步骤\", \"service\": \"orders\"}, \"tool\": \"search_runbooks\"}"
+            ],
+            "decision": {
+              "action": "call_tool",
+              "tool": "search_runbooks",
+              "parameters": {
+                "query": "通用排查步骤"
+              },
+              "notes": [
+                "准备查询通用资料。"
+              ]
+            },
+            "pending_request": null,
+            "status": "limit_reached",
+            "stop_reason": "repeated_tool_request",
+            "notes": [
+              "准备查询通用资料。"
+            ]
+          },
+          "review_status": "needs_review",
+          "diagnosis_quality": "not_evaluated",
+          "approval_granted": false,
+          "execution_mode": "local_cpu_model"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_001",
+        "status": "recorded",
+        "started_at": "2026-11-30T14:29:23.848272+00:00",
+        "finished_at": "2026-11-30T14:29:23.848272+00:00",
+        "error_code": null,
+        "result": {
+          "decision": {
+            "action": "call_tool",
+            "notes": [
+              "准备查询通用资料。"
+            ],
+            "parameters": {
+              "query": "通用排查步骤"
+            },
+            "tool": "search_runbooks"
+          },
+          "event": "model_decision",
+          "model_call": {
+            "attempts": 1,
+            "cache_hit_tokens": null,
+            "cache_miss_tokens": null,
+            "error_code": null,
+            "estimated_cost_usd": 0.0,
+            "input_tokens": 2190,
+            "latency_ms": 13331.637799972668,
+            "model": "aiops-local-qwen05",
+            "output_tokens": 29,
+            "provider_model": "aiops-local-qwen05",
+            "queue_ms": 0.025999965146183968,
+            "request_id": "5ec74f1c-7c88-47c6-ac91-a0b990dfcbd6",
+            "status": "succeeded",
+            "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+            "usage_complete": true
+          },
+          "node": "plan"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_002",
+        "status": "recorded",
+        "started_at": "2026-11-30T14:29:23.848272+00:00",
+        "finished_at": "2026-11-30T14:29:23.848272+00:00",
+        "error_code": null,
+        "result": {
+          "event": "tool_started",
+          "node": "prepare_tool",
+          "parameters": {
+            "query": "通用排查步骤",
+            "service": "orders"
+          },
+          "tool": "search_runbooks"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_003",
+        "status": "recorded",
+        "started_at": "2026-11-30T14:29:23.861322+00:00",
+        "finished_at": "2026-11-30T14:29:23.861322+00:00",
+        "error_code": null,
+        "result": {
+          "event": "tool_completed",
+          "node": "execute_tool",
+          "request": {
+            "parameters": {
+              "query": "通用排查步骤",
+              "service": "orders"
+            },
+            "tool": "search_runbooks"
+          },
+          "result": {
+            "error_code": null,
+            "items": [
+              {
+                "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+                "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                "end_line": 7,
+                "revision": "2",
+                "score": 1.205592073801107,
+                "service": "orders",
+                "source_file": "runbooks/orders-database.md",
+                "source_id": "orders-database#signals",
+                "start_line": 7,
+                "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+                "title": "数据库连接压力的观测信号"
+              },
+              {
+                "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+                "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+                "end_line": 13,
+                "revision": "2",
+                "score": 1.1745573554752546,
+                "service": "orders",
+                "source_file": "runbooks/orders-downstream.md",
+                "source_id": "orders-downstream#limits",
+                "start_line": 13,
+                "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+                "title": "证据不足时的结论边界"
+              }
+            ],
+            "latency_ms": 0.7221000269055367,
+            "request_id": "8c3d33ef-8776-49ca-8f0d-ced1dd631262",
+            "status": "success",
+            "tool": "search_runbooks"
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_004",
+        "status": "recorded",
+        "started_at": "2026-11-30T14:29:23.861322+00:00",
+        "finished_at": "2026-11-30T14:29:23.861322+00:00",
+        "error_code": null,
+        "result": {
+          "event": "model_started",
+          "node": "prepare_model"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_005",
+        "status": "recorded",
+        "started_at": "2026-11-30T14:29:33.782644+00:00",
+        "finished_at": "2026-11-30T14:29:33.782644+00:00",
+        "error_code": null,
+        "result": {
+          "decision": {
+            "action": "call_tool",
+            "notes": [
+              "准备查询通用资料。"
+            ],
+            "parameters": {
+              "query": "通用排查步骤"
+            },
+            "tool": "search_runbooks"
+          },
+          "event": "model_decision",
+          "model_call": {
+            "attempts": 1,
+            "cache_hit_tokens": null,
+            "cache_miss_tokens": null,
+            "error_code": null,
+            "estimated_cost_usd": 0.0,
+            "input_tokens": 3133,
+            "latency_ms": 9897.094200016,
+            "model": "aiops-local-qwen05",
+            "output_tokens": 29,
+            "provider_model": "aiops-local-qwen05",
+            "queue_ms": 0.036199926398694515,
+            "request_id": "53e4c3d6-989e-455c-be5d-0ed541e78e0a",
+            "status": "succeeded",
+            "task_id": "d9bd3dd3-3d7d-47d0-83e0-411fd4eb3fbe",
+            "usage_complete": true
+          },
+          "node": "plan"
+        }
+      }
+    ]
+  },
+  "elapsed_s": 23.33468129998073,
+  "incident_status": "open",
+  "remote_model_calls": 0,
+  "local_generation_calls": 2,
+  "provider_fee_usd": 0,
+  "business_diagnosis_passed": false,
+  "manual_review_status": "pending",
+  "diagnosis_generated": false,
+  "temporary_database_removed_after_export": true
+}
