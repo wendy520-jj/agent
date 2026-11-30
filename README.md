@@ -727,3 +727,13 @@ Worker新增显式local_graph模式，必须使用独立的固定回环地址/�
 本轮同一组中性告警观测仅真实重跑一次；新建事件/任务UUID，旧记录不覆盖。两次基线查询从原0/2成功变为本例2/2成功，分别回看10/30分钟，实际均值0.009999999999999998（约0.01）。但模型仍将查询结果表述为0.18并声称未发现数据，第三次请求触及原工具额度，任务failed，未生成诊断报告。新旧Trace、原文、原评分和独立复核在reports/a9-bounded-history/comparison及comparison.json中可逐项对照。
 
 本次3次本地生成共输入4410、输出214 Token，API费用0；没有远程模型调用、DeepSeek配置变化或数据库结构变化。新增21项回归，专项182项、全量555项通过。快照030及详细审查报告reports/a9-bounded-history/review.md保留本轮交付；本例证明参数构造修复，不证明诊断成功或一般性能提升，A10继续暂缓。
+
+## A9 本机规划输入：区分告警、调查证据与剩余额度
+
+基于67e69e8，仅改变本机图的规划提示。Planning input把alert_observations和tool_evidence分开：告警事实使用alert:N，查询结果使用result:N状态编号，数值事实使用tool:N:M，手册继续使用source_id。每个结果附实际query_parameters、可获得的原始requested_parameters、状态/可用性、结果产生后的剩余额度；顶层remaining_tool_calls表示当前额度。缺少查询元数据明确标缺口，不编造。
+
+当前额度为0时提示模型用finish在notes总结已有证据及缺口，但不自动代它finish。提示投影不改原state、工具证据、报告目录、动作Schema或执行拦截。非本机图继续使用原提示；模型、预算、Worker、Provider、历史校验及评分文件均未改变。复跑命令沿用上一节，仅将输出目录换为reports/a9-planning-evidence/run-next。
+
+一次真实同观测重跑仍失败：第一基线查询成功，第二次模型请求加入禁止的service/tool字段，被原校验拒绝（invalid_history_parameters）。模型虽复述0.18及历史0.009999999999999998，仍混淆查询归属、把时间戳当观测值并称历史参考是健康证明。未出现finish，未达到零额度，也未生成诊断报告；不能声称本机模型或真实零额度路径通过。完整请求、规划原文、Trace、旧评分与独立复核见reports/a9-planning-evidence/review.md。
+
+本轮新增8项回归，专项190项、全量563项通过。仅2次真实本地生成，输入3279、输出239 Token，远程调用0、API费用0，服务已停止。offline-zero-quota.json只离线渲染旧Trace，明确不证明真实模型会finish。快照031保留当前版本，原267份报告与DeepSeek配置不变，A10继续暂缓。

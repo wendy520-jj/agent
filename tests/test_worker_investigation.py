@@ -70,12 +70,17 @@ def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, m
         prompt = body["messages"][0]["content"]
         if "\nDiagnosis evidence: " in prompt:
             answer = report_mode_reply(prompt)
-        elif "Tool results: " not in prompt:
-            answer = mock_decision(prompt)
-        elif len(json.loads(prompt.split("Tool results: ", 1)[1].split("\n", 1)[0])) == 1:
-            answer = {"action": "call_tool", "tool": "search_runbooks", "parameters": {"query": "错误率 延迟 排查"}}
         else:
-            answer = {"action": "finish", "notes": ["待人工复核"]}
+            planning = json.loads(prompt.split("\nPlanning input: ", 1)[1])
+            if not planning["tool_evidence"]:
+                alert = planning["alert_observations"]
+                answer = {"action": "call_tool", "tool": "query_dependency_metrics", "parameters": {
+                    "service": alert["service"], "start": alert["alert_at"], "end": alert["alert_at"]}}
+            elif len(planning["tool_evidence"]) == 1:
+                answer = {"action": "call_tool", "tool": "search_runbooks", "parameters": {"query": "错误率 延迟 排查"}}
+            else:
+                assert planning["remaining_tool_calls"] == 0
+                answer = {"action": "finish", "notes": ["待人工复核"]}
         return httpx.Response(200, json={"model": MODEL_ALIAS, "choices": [{"message": {
             "content": json.dumps(answer)}, "finish_reason": "stop"}],
             "usage": {"prompt_tokens": 100, "completion_tokens": 20}})

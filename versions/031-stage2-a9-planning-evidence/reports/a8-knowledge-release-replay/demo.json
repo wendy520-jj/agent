@@ -1,0 +1,11 @@
+{
+  "command": [
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "app.knowledge_release_demo"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.84
+}

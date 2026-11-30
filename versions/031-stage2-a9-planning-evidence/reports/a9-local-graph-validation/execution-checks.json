@@ -1,0 +1,26 @@
+{
+  "initial_alert_matches_saved_input": true,
+  "first_turn_has_no_tool_results": true,
+  "no_scenario_or_fixture_fields_in_prompts": true,
+  "all_http_200": true,
+  "all_responses_expected_alias": true,
+  "all_finish_stop": true,
+  "decision_schema_passed": true,
+  "actual_tool_attempts": 2,
+  "tool_successes": 0,
+  "tool_errors": [
+    "invalid_parameters",
+    "invalid_parameters"
+  ],
+  "task_succeeded": false,
+  "diagnosis_generated": false,
+  "overall_passed": false,
+  "stop_reason": "tool_budget_exhausted",
+  "usage": {
+    "input_tokens": 4151,
+    "output_tokens": 438
+  },
+  "api_fee_usd": 0,
+  "remote_model_calls": 0,
+  "overall_rule": "task_succeeded AND diagnosis_generated AND report.checks.overall_passed"
+}
