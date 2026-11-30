@@ -94,6 +94,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A8 本地通知快照为 `versions/019-stage2-a8-local-notifications/`，包含任务完成同事务的通知记账、去重和只读通知查询，没有外部投递或修复审批。
 - A8 模拟修复审批快照为 `versions/020-stage2-a8-repair-approvals/`，包含具体动作提案、独立批准/拒绝、15分钟时效、上下文绑定和只读查询；不含执行器。
 - A8 发布版本校验修复快照为 `versions/021-stage2-a8-knowledge-release-fence/`，用SQLite递增发布版本防止批准竞态及A→B→A复活，旧单不补绑。
+- A8 发布校验重放快照为 `versions/022-stage2-a8-knowledge-release-replay/`，以实际临时Worker演示发布竞态拒批及回滚后新旧单差异，不接执行器。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -573,3 +574,14 @@ Graph Runtime context提供不进入prompt/JSON的进度回调和task_id。模�
 新增7个回归实例，专项35项通过，全量407项通过（41.09秒）：校验后、写入前提交新版本，批准记录0条；A→B→A时哈希恢复而版本递增，旧单stale、新单可批准，已批准旧决定保留；另测提单竞态、并发发布、旧表升级与DDL失败回滚。真实输出及升级/失败恢复说明见reports/a8-knowledge-release-fence/review.md。
 
 部署前停止审批写入并用SQLite backup API备份，再执行原initialize_database；新表和旧表新列同事务创建，失败全部回滚。旧单保持NULL失效。回退903a99b继续批准会恢复漏洞，不是安全恢复方案；任意旧备份恢复后不可重置发布账本直接开放审批。详细恢复边界见审查报告。本轮未升级运行库，无依赖安装、真实模型调用、修复执行或新费用，原97份报告/预算账本不变。完整快照021。
+
+
+## A8 下一步：发布版本与批准竞态离线重放
+
+在修复提交9bb9a43上继续增加app/knowledge_release_demo.py，不改审批生产逻辑，不接执行器。实际临时Worker生成报告和受控复核后，发布A1，提出旧单；校验后独立连接发布B2，批准在事务内被拒，立即查询决定数量0；再发布同内容A3，旧单仍stale，新单绑定3可批准。完整日志保存发布快照、哈希、原始决定输入、拒绝原因和数据库记录，可从保存的chunks独立复核语料哈希。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.knowledge_release_demo --output reports/a8-knowledge-release-replay/demo-next
+```
+
+专项36项通过（9.20秒）、全量408项通过（45.11秒），真实输出见reports/a8-knowledge-release-replay/，不覆盖修复版35项/407项结果。演示全部是标明的Mock/复核/审批夹具，无真人授权、模型质量结论或修复执行；原任务不变，事件open。本步无新DDL，升级/失败恢复沿用修复报告；可回退9bb9a43保留安全修复，不回退发布账本。完整快照022，原104份报告及费用账本字节不变，无新依赖、真实模型调用或费用。

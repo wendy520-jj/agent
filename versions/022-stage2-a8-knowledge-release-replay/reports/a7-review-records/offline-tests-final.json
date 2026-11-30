@@ -1,0 +1,5 @@
+{
+  "command": "python -B -m pytest -q -p no:cacheprovider",
+  "exit_code": 0,
+  "elapsed_seconds": 35.46
+}

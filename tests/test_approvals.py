@@ -379,3 +379,23 @@ def test_failed_upgrade_rolls_back_publication_table_and_version_column(setup,mo
         assert 'knowledge_version' not in {r['name'] for r in connection.execute('PRAGMA table_info(repair_requests)')}
     monkeypatch.setattr(database,'REPAIR_REQUEST_COLUMNS',original)
     initialize_database(path)
+
+
+def test_full_publication_replay_with_actual_mock_worker_and_saved_ledger():
+    from app.knowledge_release_demo import demonstrate
+    from app.investigation.review_demo import run_demo
+    from app.rag.retrieval import RunbookChunk
+    data=run_demo(on_reviewed=demonstrate)
+    replay=data['extension']
+    assert data['real_model_api_calls']==0 and data['incident_status']=='open'
+    assert replay['decision_count_after_race']==0
+    assert replay['rejection']['code']=='knowledge_published_after_validation'
+    ledger=replay['publication_history']
+    assert [r['version'] for r in ledger]==[1,2,3]
+    assert ledger[0]['corpus_sha256']==ledger[2]['corpus_sha256']!=ledger[1]['corpus_sha256']
+    for release in ledger:
+        assert RunbookRetriever(tuple(RunbookChunk(**c) for c in release['chunks'])).corpus_sha256==release['corpus_sha256']
+    assert [r['effective_status'] for r in replay['final']['items']]==['stale','approved']
+    assert len(replay['decisions'])==1 and replay['decisions'][0]['request_id']==replay['new_request']['id']
+    assert replay['new_request']['knowledge_version']==3
+    assert replay['original_task_unchanged'] and replay['repair_executions']==0

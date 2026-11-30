@@ -1,0 +1,282 @@
+{
+  "mode": "offline_saved_v2_review",
+  "review_protocol": "evidence-roles-v3.1",
+  "historical_v2_scores_modified": false,
+  "real_api_calls": 0,
+  "raw_output_modified": false,
+  "original_v2_structure": {
+    "passed": false,
+    "coercion_used": false,
+    "issues": [
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          0,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          1,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          2,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          3,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          4,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      }
+    ]
+  },
+  "proposed_v3_compatibility": {
+    "passed": false,
+    "coercion_used": false,
+    "issues": [
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          0,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "observed_facts",
+          0,
+          "unit"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          1,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "observed_facts",
+          1,
+          "unit"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          2,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "observed_facts",
+          2,
+          "unit"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          3,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "observed_facts",
+          3,
+          "unit"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "float_type",
+        "loc": [
+          "observed_facts",
+          4,
+          "value"
+        ],
+        "msg": "Input should be a valid number"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "observed_facts",
+          4,
+          "unit"
+        ],
+        "msg": "Field required"
+      },
+      {
+        "type": "missing",
+        "loc": [
+          "conclusions"
+        ],
+        "msg": "Field required"
+      }
+    ],
+    "note": "v3另外要求unit与逐结论来源；兼容性结果不用于追溯改变v2评分。v2原schema本身已失败。"
+  },
+  "content_scores": {
+    "numeric_accuracy_passed": true,
+    "wording_consistency_passed": true
+  },
+  "numeric_content_inspection": {
+    "passed": true,
+    "correct": 5,
+    "reported": 5,
+    "coverage": 5,
+    "available": 5,
+    "rows": [
+      {
+        "evidence_id": "metrics.error_rate",
+        "original_value": "0.18",
+        "expected_value": 0.18,
+        "numeric_content_correct": true
+      },
+      {
+        "evidence_id": "metrics.latency_ms",
+        "original_value": "1500 ms",
+        "expected_value": 1500,
+        "numeric_content_correct": true
+      },
+      {
+        "evidence_id": "metrics.db_connections",
+        "original_value": "24",
+        "expected_value": 24,
+        "numeric_content_correct": true
+      },
+      {
+        "evidence_id": "supplementary_fixture_observations.dependency_span_latency_ms",
+        "original_value": "1420 ms",
+        "expected_value": 1420,
+        "numeric_content_correct": true
+      },
+      {
+        "evidence_id": "supplementary_fixture_observations.dependency_timeout_count",
+        "original_value": "12",
+        "expected_value": 12,
+        "numeric_content_correct": true
+      }
+    ],
+    "used_for_schema_validation": false,
+    "rewritten_output_created": false
+  },
+  "content_review_basis": {
+    "numeric_value_accuracy": "人工逐项核对原始字符串表达的0.18、1500 ms、24、1420 ms、12，数值和单位忠实；这是内容对照，不改变JSON数值字段类型失败的判定。",
+    "diagnostic_wording_consistency": "承认已有依赖观测，给出candidate并明确仍缺依赖内部状态和完整因果链，没有把这些观测说成完全不存在；仅针对本例文字的人工判定。"
+  },
+  "citation_provenance": [
+    {
+      "source_id": "orders-downstream#limits",
+      "valid": true,
+      "error_code": null,
+      "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+    }
+  ],
+  "claim_citation_review": [
+    {
+      "claim_id": "C1",
+      "conclusion": "订单错误率和订单总延迟升高，可以将下游超时列为候选原因",
+      "evidence_ids": [
+        "metrics.error_rate",
+        "metrics.latency_ms",
+        "supplementary_fixture_observations.dependency_span_latency_ms",
+        "supplementary_fixture_observations.dependency_timeout_count"
+      ],
+      "original_quote_applicable": false,
+      "support_kind": "hypothesis_method",
+      "available_support": {
+        "source_id": "orders-downstream#signals",
+        "quote": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。",
+        "scope": "仅支持由错误率和总延迟提出候选，不证明依赖观测与订单故障的因果关系。"
+      },
+      "support_found": true,
+      "applied_to_saved_answer": false,
+      "relation_to_saved_answer": "候选判断的较窄子命题，不能替代对补充依赖观测的论证。"
+    },
+    {
+      "claim_id": "C2",
+      "conclusion": "依赖分段耗时1420ms和超时12次进一步支持下游超时作为候选原因",
+      "original_quote_applicable": false,
+      "support_kind": "observation_plus_candidate_inference",
+      "observation_sources": {
+        "dependency_span_latency_ms": 1420,
+        "dependency_timeout_count": 12
+      },
+      "available_support": {
+        "source_id": "orders-downstream#checks",
+        "quote": "检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态。",
+        "scope": "支持检查这些指标的方法，不证明它们在本例导致订单故障。"
+      },
+      "support_found": true,
+      "gap": "缺少同一故障时间窗、请求关联和基线比较，不能由两个数值直接确认因果。",
+      "reason": "数值事实由补充观测记录支持；手册提供排查方法，无需包含本次回放的具体数值或阈值。候选推断与数值复述分开复核，保留关联证据的缺口。",
+      "applied_to_saved_answer": false
+    },
+    {
+      "claim_id": "C3",
+      "conclusion": "缺少依赖内部状态和完整调用链，无法排除其他原因，故不能确认根因",
+      "original_quote_applicable": false,
+      "support_kind": "input_gap_plus_investigation_method",
+      "input_gap_sources": [
+        "dependency internals",
+        "full trace"
+      ],
+      "available_support": {
+        "source_id": "orders-downstream#checks",
+        "quote": "若工具可以提供调用链，使用 trace_id、dependency span 和错误日志关联同一请求。",
+        "scope": "支持请求关联的排查方法，不声称缺完整trace在任何场景都无法确诊。"
+      },
+      "support_found": true,
+      "gap": "本例仍未提供依赖内部状态和完整调用链；尚缺候选与故障的关联验证。",
+      "reason": "缺失事实来自输入unavailable；保守结论应限于本例尚未证明因果。不能套用完全没有依赖明细的条件句，也不要求手册复述本次数值。",
+      "applied_to_saved_answer": false
+    }
+  ],
+  "citation_support_passed": false,
+  "overall_passed": false,
+  "warning": "数值内容人工可辨不代表类型合格。原引文没有被替换，新找到的候选支持仅供后续修订参考。"
+}
