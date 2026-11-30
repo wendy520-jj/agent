@@ -42,6 +42,52 @@ class IncidentService:
     def __init__(self, database_path: Path = DATABASE_PATH) -> None:
         self.database_path = database_path
 
+    def resolve_verified_recovery(self, connection, effect_id: str, samples: list[MetricSample], rule: DetectionRule) -> str:
+        """Close only the effect's incident, inside the verifier's transaction.
+
+        This separate path does not alter process_sample's natural recovery.
+        The caller supplies a persisted, consecutive post-effect evidence streak.
+        """
+        effect = connection.execute('SELECT * FROM simulated_repair_effects WHERE id=?', (effect_id,)).fetchone()
+        if effect is None: raise LookupError('Simulation effect not found')
+        incident = connection.execute('SELECT * FROM incidents WHERE id=?', (effect['incident_id'],)).fetchone()
+        row = connection.execute('SELECT * FROM detector_states WHERE fingerprint=?', (incident['fingerprint'],)).fetchone()
+        if (row is None or row['rule_json'] != rule_signature(rule) or row['rule_id'] != rule.rule_id
+                or incident['fingerprint'] != incident_fingerprint(effect['service'],rule.metric,rule.rule_id)
+                or incident['service'] != effect['service']):
+            raise ValueError('Recovery rule or effect group differs from the incident')
+        after = datetime.fromisoformat(effect['created_at'])
+        if len(samples) != rule.consecutive_recovery_count:
+            raise ValueError('A complete recovery evidence streak is required')
+        state = DetectionState(effect['service'],rule.metric,rule.rule_id,abnormal=True,last_observed_at=after)
+        for sample in samples:
+            check = evaluate_sample(state,sample,rule)
+            if not check.accepted: raise ValueError('Recovery evidence must contain distinct newer observations')
+            state = check.state
+        if check.transition != 'confirmed_recovery':
+            raise ValueError('Recovery evidence does not satisfy the original detector rule')
+        final = samples[-1]
+        if datetime.fromisoformat(row['last_observed_at']) > final.observed_at:
+            raise ValueError('Newer detection exists; do not overwrite it with older recovery evidence')
+        active = connection.execute('SELECT id FROM incidents WHERE fingerprint=? AND resolved_at IS NULL',
+                                    (incident['fingerprint'],)).fetchone()
+        if active and active['id'] != incident['id']:
+            raise ValueError('A new incident lifecycle supersedes this simulation effect')
+        if incident['resolved_at'] is not None:
+            return 'already_resolved'  # Preserve the natural closure and detector state.
+        if active is None or not bool(row['abnormal']):
+            raise ValueError('Incident and detector state are inconsistent')
+        observed_at = final.observed_at.astimezone(UTC).isoformat()
+        connection.execute("UPDATE incidents SET status='resolved',resolved_at=? WHERE id=?", (observed_at,incident['id']))
+        connection.execute('UPDATE detector_states SET abnormal=0,abnormal_count=0,recovery_count=0,'
+            'last_observed_at=?,pending_since=NULL WHERE fingerprint=?', (observed_at,incident['fingerprint']))
+        evidence = {'service':final.service,'metric':final.metric,'rule_id':rule.rule_id,'observed_value':final.value,
+            'observed_at':observed_at,'threshold':rule.threshold,'recovery_threshold':rule.recovery_threshold,
+            'reason':check.reason,'transition':check.transition}
+        connection.execute('INSERT INTO incident_evidence VALUES (?,?) ON CONFLICT(incident_id) '
+            'DO UPDATE SET evidence_json=excluded.evidence_json', (incident['id'],json.dumps(evidence,ensure_ascii=False)))
+        return 'closed_by_verifier'
+
     def process_sample(
         self, sample: MetricSample, rule: DetectionRule = DetectionRule()
     ) -> IncidentUpdate:

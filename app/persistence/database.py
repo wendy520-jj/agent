@@ -208,6 +208,7 @@ CREATE TABLE IF NOT EXISTS simulated_repair_effects (
     context_sha256 TEXT NOT NULL,
     created_at TEXT NOT NULL,
     result_json TEXT NOT NULL,
+    sample_id_watermark INTEGER CHECK (sample_id_watermark >= 0),
     UNIQUE(incident_id, action)
 );
 CREATE TABLE IF NOT EXISTS simulation_executions (
@@ -228,6 +229,27 @@ CREATE TRIGGER IF NOT EXISTS simulation_executions_no_update BEFORE UPDATE ON si
     SELECT RAISE(ABORT, 'simulation receipts are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS simulation_executions_no_delete BEFORE DELETE ON simulation_executions BEGIN
     SELECT RAISE(ABORT, 'simulation receipts are immutable'); END;
+
+CREATE TABLE IF NOT EXISTS recovery_records (
+    id TEXT PRIMARY KEY,
+    effect_id TEXT NOT NULL UNIQUE REFERENCES simulated_repair_effects(id),
+    incident_id TEXT NOT NULL UNIQUE REFERENCES incidents(id),
+    service TEXT NOT NULL,
+    metric TEXT NOT NULL,
+    rule_id TEXT NOT NULL,
+    rule_json TEXT NOT NULL,
+    effect_created_at TEXT NOT NULL,
+    sample_id_watermark INTEGER NOT NULL CHECK (sample_id_watermark >= 0),
+    last_observed_at TEXT NOT NULL,
+    verified_at TEXT NOT NULL,
+    verified_by TEXT NOT NULL,
+    resolution_mode TEXT NOT NULL CHECK (resolution_mode IN ('closed_by_verifier','already_resolved')),
+    evidence_json TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS recovery_records_no_update BEFORE UPDATE ON recovery_records BEGIN
+    SELECT RAISE(ABORT, 'recovery records are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS recovery_records_no_delete BEFORE DELETE ON recovery_records BEGIN
+    SELECT RAISE(ABORT, 'recovery records are immutable'); END;
 """
 
 
@@ -243,6 +265,11 @@ TASK_COLUMNS = {
 # an old content hash, since its publishing history is unknown.
 REPAIR_REQUEST_COLUMNS = {
     "knowledge_version": "INTEGER REFERENCES knowledge_releases(version)",
+}
+
+EFFECT_COLUMNS = {
+    # Legacy effects cannot prove collection order. Leave NULL, never guess.
+    "sample_id_watermark": "INTEGER CHECK (sample_id_watermark >= 0)",
 }
 
 
@@ -269,6 +296,10 @@ def initialize_database(database_path: Path = DATABASE_PATH) -> None:
         for name, definition in REPAIR_REQUEST_COLUMNS.items():
             if name not in columns:
                 connection.execute(f"ALTER TABLE repair_requests ADD COLUMN {name} {definition}")
+        columns = {row["name"] for row in connection.execute("PRAGMA table_info(simulated_repair_effects)")}
+        for name, definition in EFFECT_COLUMNS.items():
+            if name not in columns:
+                connection.execute(f"ALTER TABLE simulated_repair_effects ADD COLUMN {name} {definition}")
         connection.execute(
             "UPDATE tasks SET status = 'queued', error_code = 'legacy_unleased_task' "
             "WHERE status = 'pending' OR (status = 'running' "

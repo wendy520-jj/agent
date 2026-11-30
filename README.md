@@ -97,6 +97,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A8 发布校验重放快照为 `versions/022-stage2-a8-knowledge-release-replay/`，以实际临时Worker演示发布竞态拒批及回滚后新旧单差异，不接执行器。
 - A8 审批撤销快照为 `versions/023-stage2-a8-approval-revocation/`，追加不可改写撤销记录，保留原批准，旧单不可恢复，仍无执行器。
 - A8 最小模拟执行快照为 `versions/024-stage2-a8-simulation-executor/`，本机CLI同事务复查授权、按事件/动作去重效果，事件保持open，不含恢复验证。
+- A8 恢复验证快照为 `versions/025-stage2-a8-recovery-verification/`，只用首次效果后新采样复用原检测器验证，原子关闭/记录证据，保留自然恢复，未进入A9。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -625,3 +626,26 @@ simulated_repair_effects以UNIQUE(incident_id,action)防止跨审批单重复效
 新增30项执行器离线用例，最终审批/执行专项80项通过（21.72秒）、全量452项通过（60.09秒）。真实CLI演示退出码0/0/0/2：首次执行、同ID重试、另一有效单去重执行、原单撤销后拒绝重试；效果1份、收据2条，事件open、原任务/指标未变，恢复未验证。原25项、78项/450项和最终80项/452项输出分开保留。所有复核/审批为受控夹具，不是真人授权或模型效果实验。
 
 本步新增两表/不可改写触发器，旧数据不回填；部署前停止写入并用SQLite backup API备份，原initialize_database可重复升级，DDL失败整事务回滚。回退d38562e时停用执行CLI并保留效果/收据、发布/撤销完整账本。旧备份丢失效果可能导致再次模拟，不能直接恢复旧库就开放执行；详细升级和失败恢复说明见reports/a8-simulation-executor/review.md。本轮只操作临时库，未升级运行库；原126份报告/预算账本字节不变，无新依赖、真实模型调用或费用。024快照保留当前版本，止于模拟执行，恢复验证尚未开始。
+
+
+## A8 效果后的恢复验证
+
+基于a4333ab新增RecoveryService与本机CLI。首次效果在原执行事务内保存metric_samples最大ID水位；只读取ID更大、观测时间严格晚于首次效果、同服务/原指标的持久化样本。新执行收据不刷新水位或时间。恢复计数从0开始，按UTC时间/ID排序，重复时间由原evaluate_sample忽略；每次从真实DB记录重算，不把verify调用次数算采样次数。
+
+原规则从detector_states重建，默认错误率严格小于0.03连续两次，中间值/异常/配置的长间隔会中断。检查全部已知窗口，健康前缀后的异常不能被忽略；未来观测阻止通过，超过500个同分组水位后样本则保守返回window_limit_exceeded，不跳采。验证不生成健康样本，当前仍需实际采样请求。
+
+达标后由IncidentService.resolve_verified_recovery再次核对证据并关闭原事件、同步检测状态和incident_evidence，与唯一recovery_records在同一写事务提交。记录绑定effect_id、服务/指标/规则、水位及实际样本ID/值/UTC时间。记录写入失败会回滚关闭和状态更新；重复/并发只写一条记录。保留原Task/审批/效果执行快照，不把观测恢复当动作因果证明。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.recovery --database <已升级演示库> verify --effect-id <首次效果UUID> --operator <本机标签>
+.\.venv\Scripts\python.exe -X utf8 -B -m app.recovery_demo --output reports/a8-recovery-verification/demo-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_recovery.py tests/test_simulation.py tests/test_incidents.py tests/test_detector.py
+```
+
+自然process_sample恢复路径未改（与a4333ab的AST相同且原测试通过）。自然路径先关闭但仅有一次效果后采样时，独立验证仍pending；再获得足够新样本可记录already_resolved而不覆盖自然resolved_at。旧效果不能关闭新事件或倒退更晚检测。完成后重放是历史记录，current_health_claimed=false，不宣称后来仍健康。
+
+新增24个恢复回归实例，恢复/模拟/事件/检测专项95项通过（21.13秒），全量476项通过（72.64秒）。最终实际CLI演示pending/pending/pending/verified/verified，恢复记录1条，终态resolved；旧/重复样本不在最终证据内。最终样例明确区分incident_status_before_recovery=open与incident_status=resolved，旧演示保留。样本、模型、复核、审批均明确标为合成/受控夹具，不是真实服务恢复实验。
+
+新增recovery_records与可空效果水位列，旧数据不猜测回填：缺水位旧效果返回unverifiable_legacy_effect，不能删效果重跑来通过。部署前停止写入并以SQLite backup API备份，原initialize_database重复升级安全，晚期DDL失败新表/新列一起回滚。关闭和记录写失败一起回滚，可修复后重试。代码回退a4333ab需停用验证并保留新表/证据，数据库恢复须保留完整发布/撤销/效果/恢复审计；详细步骤在reports/a8-recovery-verification/review.md。
+
+本轮仅操作临时库，运行库未升级，无新依赖、模型调用或费用，原145份报告及预算账本字节不变，完整快照025。A8本步结束，A9部署/性能/真实模型实验暂缓。

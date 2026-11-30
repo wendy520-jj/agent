@@ -113,14 +113,15 @@ class SimulationExecutor:
                                         (request['incident_id'],request['action'])).fetchone()
             created = effect is None
             if created:
+                watermark = connection.execute('SELECT COALESCE(MAX(id),0) FROM metric_samples').fetchone()[0]
                 effect_id = str(uuid5(NAMESPACE_URL,f"aiops://simulated-effect/{request['incident_id']}/{request['action']}"))
                 outcome = {'service':target.service,'simulated_restart_generation':1,'simulation_only':True,
                            'recovery_status':'not_verified','external_restart_performed':False}
                 connection.execute('INSERT INTO simulated_repair_effects '
-                    '(id,incident_id,action,service,first_request_id,first_approval_id,knowledge_version,context_sha256,created_at,result_json) '
-                    'VALUES (?,?,?,?,?,?,?,?,?,?)',
+                    '(id,incident_id,action,service,first_request_id,first_approval_id,knowledge_version,context_sha256,created_at,result_json,sample_id_watermark) '
+                    'VALUES (?,?,?,?,?,?,?,?,?,?,?)',
                     (effect_id,request['incident_id'],request['action'],target.service,request['id'],approval['id'],
-                     publication['version'],request['context_sha256'],now.isoformat(),json.dumps(outcome,ensure_ascii=False)))
+                     publication['version'],request['context_sha256'],now.isoformat(),json.dumps(outcome,ensure_ascii=False),watermark))
             else:
                 effect_id = effect['id']
             connection.execute('INSERT INTO simulation_executions '
