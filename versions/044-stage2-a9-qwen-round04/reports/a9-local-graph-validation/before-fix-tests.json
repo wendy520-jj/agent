@@ -1,0 +1,17 @@
+{
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--tb=short",
+    "tests/test_local_probe.py",
+    "-k",
+    "ordinary_requires_confirmed_stop or stream_rejects_body_after_stop"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 3.3372158999554813
+}

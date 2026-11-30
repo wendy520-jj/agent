@@ -1,0 +1,261 @@
+{
+  "protocol": "A6 BM25 k1=1.2 b=0.75; Chinese bigrams + ASCII words; Top-3",
+  "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+  "cases_sha256": "43a6d6e6dd67944984a39f5e7ca0105c8f3879660385be9d2e2c9f0c37399e16",
+  "chunk_count": 7,
+  "query_count": 12,
+  "positive_count": 10,
+  "negative_count": 2,
+  "positive_hits": 10,
+  "positive_top1_hits": 10,
+  "hit_rate_at_3": 1.0,
+  "mean_recall_at_3": 1.0,
+  "negative_empty_correct": 2,
+  "rows": [
+    {
+      "id": "q01",
+      "service": "orders",
+      "query": "数据库连接数 db_connections 升高",
+      "expected": [
+        "orders-database#signals"
+      ],
+      "actual_top3": [
+        "orders-database#signals",
+        "orders-database#checks",
+        "orders-downstream#signals"
+      ],
+      "scores": [
+        8.41296099156764,
+        8.236673445563257,
+        1.662864580888983
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q02",
+      "service": "orders",
+      "query": "连接池检查顺序",
+      "expected": [
+        "orders-database#checks"
+      ],
+      "actual_top3": [
+        "orders-database#checks",
+        "orders-database#signals",
+        "orders-downstream#actions"
+      ],
+      "scores": [
+        7.527582720652134,
+        3.637169824364049,
+        0.8493618267169687
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q03",
+      "service": "orders",
+      "query": "数据库模拟修复审批",
+      "expected": [
+        "orders-database#actions"
+      ],
+      "actual_top3": [
+        "orders-database#actions",
+        "orders-downstream#actions",
+        "orders-database#checks"
+      ],
+      "scores": [
+        6.078996894569081,
+        5.093235242283431,
+        1.2398570600724679
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q04",
+      "service": "orders",
+      "query": "下游超时的错误率和延迟信号",
+      "expected": [
+        "orders-downstream#signals"
+      ],
+      "actual_top3": [
+        "orders-downstream#signals",
+        "orders-downstream#limits",
+        "orders-downstream#checks"
+      ],
+      "scores": [
+        6.963419540360998,
+        5.428696931002312,
+        3.5940729653475474
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q05",
+      "service": "orders",
+      "query": "trace_id dependency span 调用链",
+      "expected": [
+        "orders-downstream#checks"
+      ],
+      "actual_top3": [
+        "orders-downstream#checks"
+      ],
+      "scores": [
+        9.796991508299065
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q06",
+      "service": "orders",
+      "query": "下游修复后恢复验证旧采样",
+      "expected": [
+        "orders-downstream#actions"
+      ],
+      "actual_top3": [
+        "orders-downstream#actions",
+        "orders-database#actions",
+        "orders-downstream#signals"
+      ],
+      "scores": [
+        10.686871206467616,
+        8.774256153126206,
+        0.9295597669023771
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q07",
+      "service": "orders",
+      "query": "只有订单总延迟高，没有依赖明细能确认原因吗",
+      "expected": [
+        "orders-downstream#limits"
+      ],
+      "actual_top3": [
+        "orders-downstream#limits",
+        "orders-downstream#checks",
+        "orders-downstream#signals"
+      ],
+      "scores": [
+        17.33943313298947,
+        5.1064382182010375,
+        3.9544625159947313
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q08",
+      "service": "orders",
+      "query": "数据库连接数正常应该继续检查什么",
+      "expected": [
+        "orders-database#checks"
+      ],
+      "actual_top3": [
+        "orders-database#checks",
+        "orders-database#signals",
+        "orders-database#actions"
+      ],
+      "scores": [
+        10.920837254849232,
+        6.899335518297961,
+        2.255691990254494
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q09",
+      "service": "orders",
+      "query": "connection pool 压力",
+      "expected": [
+        "orders-database#signals"
+      ],
+      "actual_top3": [
+        "orders-database#signals",
+        "orders-downstream#signals",
+        "orders-downstream#limits"
+      ],
+      "scores": [
+        4.39124289278922,
+        0.6070513405884458,
+        0.5810065064444305
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q10",
+      "service": "orders",
+      "query": "远端调用拖慢订单",
+      "expected": [
+        "orders-downstream#checks"
+      ],
+      "actual_top3": [
+        "orders-downstream#checks",
+        "orders-downstream#signals",
+        "orders-database#signals"
+      ],
+      "scores": [
+        2.806784165244332,
+        0.33546268260316076,
+        0.2925854319996018
+      ],
+      "recall_at_3": 1.0,
+      "hit": true,
+      "empty_correct": null,
+      "failure": null
+    },
+    {
+      "id": "q11",
+      "service": "payments",
+      "query": "数据库连接池",
+      "expected": [],
+      "actual_top3": [],
+      "scores": [],
+      "recall_at_3": null,
+      "hit": null,
+      "empty_correct": true,
+      "failure": null
+    },
+    {
+      "id": "q12",
+      "service": "orders",
+      "query": "火星许可证ZXY987",
+      "expected": [],
+      "actual_top3": [],
+      "scores": [],
+      "recall_at_3": null,
+      "hit": null,
+      "empty_correct": true,
+      "failure": null
+    }
+  ],
+  "limitations": [
+    "Small author-labeled synthetic runbook queries, not a general benchmark",
+    "No real-model answer or semantic claim-support accuracy measured",
+    "BM25 score is relevance ranking, not a calibrated confidence"
+  ]
+}

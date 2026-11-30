@@ -1,0 +1,23 @@
+{
+  "budget_cny": "20",
+  "parent_ledger_sha256": "40359662c0dc031044ebe2720b88b0952d27479d04bfed22c06bacbbe6b911a8",
+  "historical_file_hashes": {
+    "database-pressure.json": "8a64b22f31b5be73d0256507589a8cca1e8d838151665584b06c9f5090da7051",
+    "downstream-timeout.json": "217b9f8a0d85579bdf00b4ed4ad15e0b8bd83468f56e80970c1da417d111ef98",
+    "insufficient-evidence.json": "ecb3f020930ed05c8c2f29cc16e26a76bf50d5832c00da724e5f30a0112f869d",
+    "ledger.json": "40359662c0dc031044ebe2720b88b0952d27479d04bfed22c06bacbbe6b911a8",
+    "manual-review.json": "2bb93e736af92c2ac3af4998c93e7590aab550468391a8df03e4b5abd166b70a",
+    "smoke.json": "6699e5cbb1e4f6bdb6847520d286c24b8f6c44cfff651108be7efbe485d735db",
+    "review.md": "f7e2d0208c3f7ff1328256227d89927bfc3298d4d86a2ff784bfb49bb470fa15"
+  },
+  "previous_accounted_upper_cny": "0.009818",
+  "new_request_limit": 1,
+  "new_requests_reserved": 1,
+  "state": "completed",
+  "reserved_cny": "2.103296",
+  "accounted_upper_cny": "0.014724",
+  "started_at": "2026-11-29T09:24:58.883648+00:00",
+  "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "new_accounted_upper_cny": "0.004906",
+  "error_code": "invalid_model_output"
+}

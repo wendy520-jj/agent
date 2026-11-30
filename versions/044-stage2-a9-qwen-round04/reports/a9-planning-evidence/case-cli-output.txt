@@ -1,0 +1,1 @@
+{"task_status": "failed", "error_code": "invalid_history_parameters", "local_generation_calls": 2, "diagnosis_generated": false, "business_diagnosis_passed": false, "remote_model_calls": 0}

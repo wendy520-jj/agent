@@ -1,0 +1,178 @@
+{
+  "round": 4,
+  "source_commit": "69acaaaf0ccf1d9343e31744442fe57a50128344",
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen05",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "model_bytes": 491400032,
+  "remote_calls": 0,
+  "api_fee": 0,
+  "samples": [
+    {
+      "elapsed_s": 0.01,
+      "system_available_gib": 5.201,
+      "working_set_mib": 580.15,
+      "peak_working_set_mib": 580.15
+    },
+    {
+      "elapsed_s": 1.01,
+      "system_available_gib": 5.157,
+      "working_set_mib": 580.15,
+      "peak_working_set_mib": 580.15
+    },
+    {
+      "elapsed_s": 2.01,
+      "system_available_gib": 5.138,
+      "working_set_mib": 580.15,
+      "peak_working_set_mib": 580.15
+    },
+    {
+      "elapsed_s": 3.01,
+      "system_available_gib": 5.124,
+      "working_set_mib": 592.23,
+      "peak_working_set_mib": 592.23
+    },
+    {
+      "elapsed_s": 4.01,
+      "system_available_gib": 5.125,
+      "working_set_mib": 592.49,
+      "peak_working_set_mib": 592.49
+    },
+    {
+      "elapsed_s": 5.01,
+      "system_available_gib": 5.125,
+      "working_set_mib": 592.5,
+      "peak_working_set_mib": 592.5
+    },
+    {
+      "elapsed_s": 6.01,
+      "system_available_gib": 5.125,
+      "working_set_mib": 592.54,
+      "peak_working_set_mib": 592.54
+    },
+    {
+      "elapsed_s": 7.01,
+      "system_available_gib": 5.125,
+      "working_set_mib": 592.79,
+      "peak_working_set_mib": 592.79
+    },
+    {
+      "elapsed_s": 8.01,
+      "system_available_gib": 5.125,
+      "working_set_mib": 593.12,
+      "peak_working_set_mib": 593.12
+    },
+    {
+      "elapsed_s": 9.01,
+      "system_available_gib": 5.125,
+      "working_set_mib": 593.49,
+      "peak_working_set_mib": 593.49
+    },
+    {
+      "elapsed_s": 10.01,
+      "system_available_gib": 5.124,
+      "working_set_mib": 593.56,
+      "peak_working_set_mib": 593.56
+    },
+    {
+      "elapsed_s": 11.01,
+      "system_available_gib": 5.125,
+      "working_set_mib": 593.65,
+      "peak_working_set_mib": 593.65
+    },
+    {
+      "elapsed_s": 12.01,
+      "system_available_gib": 5.126,
+      "working_set_mib": 593.68,
+      "peak_working_set_mib": 593.68
+    },
+    {
+      "elapsed_s": 13.01,
+      "system_available_gib": 5.13,
+      "working_set_mib": 593.76,
+      "peak_working_set_mib": 593.76
+    },
+    {
+      "elapsed_s": 14.01,
+      "system_available_gib": 5.131,
+      "working_set_mib": 593.99,
+      "peak_working_set_mib": 593.99
+    },
+    {
+      "elapsed_s": 15.01,
+      "system_available_gib": 5.129,
+      "working_set_mib": 595.79,
+      "peak_working_set_mib": 595.79
+    },
+    {
+      "elapsed_s": 16.02,
+      "system_available_gib": 5.131,
+      "working_set_mib": 594.45,
+      "peak_working_set_mib": 596.1
+    },
+    {
+      "elapsed_s": 17.02,
+      "system_available_gib": 5.131,
+      "working_set_mib": 594.54,
+      "peak_working_set_mib": 596.1
+    },
+    {
+      "elapsed_s": 18.02,
+      "system_available_gib": 5.129,
+      "working_set_mib": 594.54,
+      "peak_working_set_mib": 596.1
+    },
+    {
+      "elapsed_s": 19.02,
+      "system_available_gib": 5.129,
+      "working_set_mib": 594.61,
+      "peak_working_set_mib": 596.1
+    },
+    {
+      "elapsed_s": 20.02,
+      "system_available_gib": 5.13,
+      "working_set_mib": 597.11,
+      "peak_working_set_mib": 597.11
+    },
+    {
+      "elapsed_s": 21.02,
+      "system_available_gib": 5.129,
+      "working_set_mib": 597.11,
+      "peak_working_set_mib": 597.11
+    }
+  ],
+  "owned_server_stopped": true,
+  "available_gib_before_load": 5.763,
+  "source_hashes": {
+    "app/investigation/graph.py": "7eeaf7dc55746dde3bc520df338d6f7c40d7187d3a69bf1c6805455dc690ae73",
+    "app/investigation/report.py": "67971dab91f87c928543b71ef2846a1b4e69d7838b785d2ed181cc67b76b121f",
+    "app/inference/local_investigation.py": "fc6706c4f646d32b3278bcac29c4f783e2caa3ff3147c3a0e0ffc1cbc6170bf1",
+    "app/worker.py": "a2079772267eb977c51796b5c28f2d065f33f661c2cd97715aa689e5da01e7bb"
+  },
+  "preflight_input_tokens": 1989,
+  "case_exit": 2,
+  "elapsed_s": 22.01795010000933
+}

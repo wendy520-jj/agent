@@ -1,0 +1,12 @@
+{
+  "action": "call_tool",
+  "tool": "query_metric_baseline",
+  "parameters": {
+    "metric": "error_rate",
+    "lookback_minutes": 10
+  },
+  "notes": [
+    "查询了告警观测中的错误率，结果为0.18，未发现异常数据。",
+    "告警观测中没有发现异常数据，因此无需继续查询。"
+  ]
+}
