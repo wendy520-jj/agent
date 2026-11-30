@@ -1,0 +1,115 @@
+{
+  "summary": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+  "facts": [
+    {
+      "evidence_id": "alert:0",
+      "value": 0.18,
+      "unit": "ratio"
+    },
+    {
+      "evidence_id": "alert:1",
+      "value": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count"
+    }
+  ],
+  "conclusions": [
+    {
+      "conclusion_id": "observation",
+      "kind": "observation",
+      "statement": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+      "gaps": [
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy"
+      ]
+    },
+    {
+      "conclusion_id": "candidate",
+      "kind": "candidate",
+      "statement": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+      "gaps": [
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy"
+      ]
+    },
+    {
+      "conclusion_id": "method",
+      "kind": "method",
+      "statement": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+      "gaps": [
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy"
+      ]
+    },
+    {
+      "conclusion_id": "limitation",
+      "kind": "limitation",
+      "statement": "The order processing system experienced a high error rate, with a measurement error rate of 0.18, a latency of 1500 ms, and a database connection count of 24.",
+      "gaps": [
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy",
+        "Historical reference not verified healthy"
+      ]
+    }
+  ]
+}

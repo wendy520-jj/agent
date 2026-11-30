@@ -1,0 +1,7 @@
+{
+  "command": "python -X utf8 -B -m app.recovery_demo --output reports/a8-recovery-verification/demo-final",
+  "exit_code": 0,
+  "initial_incident_status": "open",
+  "final_incident_status": "resolved",
+  "recovery_records": 1
+}

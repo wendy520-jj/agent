@@ -1,0 +1,61 @@
+[
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_decision",
+    "decision": {
+      "action": "finish",
+      "tool": null,
+      "parameters": {},
+      "notes": [
+        "已查所有可用工具，无法继续查询。"
+      ]
+    },
+    "model_call": {
+      "request_id": "1e8a4918-78d8-4b0d-b7aa-805dac0c34c9",
+      "model": "aiops-local-deepseek-r1-15b",
+      "provider_model": "aiops-local-deepseek-r1-15b",
+      "task_id": "1d6c3e17-d113-4a8b-9ca4-52e500e30668",
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 17480.46480002813,
+      "queue_ms": 0.02589996438473463,
+      "input_tokens": 1966,
+      "output_tokens": 27,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    }
+  },
+  {
+    "phase": "diagnosis_report",
+    "event": "report_model_started"
+  },
+  {
+    "phase": "diagnosis_report",
+    "event": "report_model_completed",
+    "model_call": {
+      "request_id": "44a60827-c6f8-4a52-a384-4bf80e345c46",
+      "model": "aiops-local-deepseek-r1-15b",
+      "provider_model": "aiops-local-deepseek-r1-15b",
+      "task_id": "1d6c3e17-d113-4a8b-9ca4-52e500e30668",
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 26486.899000010453,
+      "queue_ms": 0.038100057281553745,
+      "input_tokens": 1078,
+      "output_tokens": 424,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    },
+    "error_code": "invalid_report_structure"
+  }
+]

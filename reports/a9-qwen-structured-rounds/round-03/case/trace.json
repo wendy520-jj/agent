@@ -1,0 +1,239 @@
+[
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_decision",
+    "decision": {
+      "action": "call_tool",
+      "tool": "query_metric_baseline",
+      "parameters": {
+        "metric": "error_rate",
+        "lookback_minutes": 5
+      },
+      "notes": [
+        "准备查询异常数据。"
+      ]
+    },
+    "model_call": {
+      "request_id": "35d12b5b-45e3-422b-9fb7-2a465afb8822",
+      "model": "aiops-local-qwen05",
+      "provider_model": "aiops-local-qwen05",
+      "task_id": "e42bb8bc-daad-4b15-b806-301e3a7d4d88",
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 13264.08650004305,
+      "queue_ms": 0.02489995677024126,
+      "input_tokens": 2146,
+      "output_tokens": 39,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    }
+  },
+  {
+    "node": "prepare_tool",
+    "event": "tool_started",
+    "tool": "query_metric_baseline",
+    "parameters": {
+      "service": "orders",
+      "metric": "error_rate",
+      "start": "2026-11-28T23:55:00Z",
+      "end": "2026-11-28T23:59:59.999999Z",
+      "limit": 100,
+      "alert_at": "2026-11-29T00:00:00+00:00"
+    },
+    "requested_parameters": {
+      "metric": "error_rate",
+      "lookback_minutes": 5
+    },
+    "window_source": "server_alert_time"
+  },
+  {
+    "node": "execute_tool",
+    "event": "tool_completed",
+    "request": {
+      "tool": "query_metric_baseline",
+      "parameters": {
+        "service": "orders",
+        "metric": "error_rate",
+        "start": "2026-11-28T23:55:00Z",
+        "end": "2026-11-28T23:59:59.999999Z",
+        "limit": 100,
+        "alert_at": "2026-11-29T00:00:00+00:00"
+      }
+    },
+    "result": {
+      "request_id": "ddc91c46-7b3b-40f3-b67c-efa9910567e3",
+      "tool": "query_metric_baseline",
+      "status": "success",
+      "items": [
+        {
+          "service": "orders",
+          "metric": "error_rate",
+          "unit": "ratio",
+          "sample_count": 2,
+          "mean": 0.009999999999999998,
+          "min": 0.009,
+          "max": 0.011,
+          "first_observed_at": "2026-11-28T23:55:00+00:00",
+          "last_observed_at": "2026-11-28T23:56:00+00:00",
+          "reference_kind": "historical_reference_not_verified_healthy"
+        }
+      ],
+      "error_code": null,
+      "latency_ms": 3.034600056707859
+    }
+  },
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_decision",
+    "decision": {
+      "action": "call_tool",
+      "tool": "query_dependency_metrics",
+      "parameters": {
+        "start": "2026-11-29T00:00:00+00:00",
+        "end": "2026-11-29T00:00:00+00:00",
+        "limit": 100
+      },
+      "notes": [
+        "准备查询依赖证据。"
+      ]
+    },
+    "model_call": {
+      "request_id": "d2f80f9e-07ee-4b92-865e-61cf3ce01fe9",
+      "model": "aiops-local-qwen05",
+      "provider_model": "aiops-local-qwen05",
+      "task_id": "e42bb8bc-daad-4b15-b806-301e3a7d4d88",
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 8108.99049998261,
+      "queue_ms": 0.027499976567924023,
+      "input_tokens": 2643,
+      "output_tokens": 92,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    }
+  },
+  {
+    "node": "prepare_tool",
+    "event": "tool_started",
+    "tool": "query_dependency_metrics",
+    "parameters": {
+      "start": "2026-11-29T00:00:00+00:00",
+      "end": "2026-11-29T00:00:00+00:00",
+      "limit": 100,
+      "service": "orders"
+    }
+  },
+  {
+    "node": "execute_tool",
+    "event": "tool_completed",
+    "request": {
+      "tool": "query_dependency_metrics",
+      "parameters": {
+        "start": "2026-11-29T00:00:00+00:00",
+        "end": "2026-11-29T00:00:00+00:00",
+        "limit": 100,
+        "service": "orders"
+      }
+    },
+    "result": {
+      "request_id": "b41705d1-9c7d-44c4-b6f4-881747397ac3",
+      "tool": "query_dependency_metrics",
+      "status": "success",
+      "items": [
+        {
+          "observation_id": "22222222-2222-4222-8222-222222222222",
+          "service": "orders",
+          "metric": "dependency_latency_ms",
+          "value": 1420.0,
+          "unit": "ms",
+          "observed_at": "2026-11-29T00:00:00Z",
+          "source_kind": "simulated_observation"
+        },
+        {
+          "observation_id": "33333333-3333-4333-8333-333333333333",
+          "service": "orders",
+          "metric": "dependency_timeout_count",
+          "value": 12.0,
+          "unit": "count",
+          "observed_at": "2026-11-29T00:00:00Z",
+          "source_kind": "simulated_observation"
+        }
+      ],
+      "error_code": null,
+      "latency_ms": 0.2375999465584755
+    }
+  },
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_decision",
+    "decision": {
+      "action": "finish",
+      "tool": null,
+      "parameters": {},
+      "notes": [
+        "证据仍不完整，待人工复核。"
+      ]
+    },
+    "model_call": {
+      "request_id": "7b32e1ae-c45e-4896-829f-4e4fafed32ec",
+      "model": "aiops-local-qwen05",
+      "provider_model": "aiops-local-qwen05",
+      "task_id": "e42bb8bc-daad-4b15-b806-301e3a7d4d88",
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 6029.969200026244,
+      "queue_ms": 0.030499999411404133,
+      "input_tokens": 2831,
+      "output_tokens": 20,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    }
+  },
+  {
+    "phase": "diagnosis_report",
+    "event": "report_model_started"
+  },
+  {
+    "phase": "diagnosis_report",
+    "event": "report_model_completed",
+    "model_call": {
+      "request_id": "1c1a457b-e8b3-49e5-a38d-61b9f53de939",
+      "model": "aiops-local-qwen05",
+      "provider_model": "aiops-local-qwen05",
+      "task_id": "e42bb8bc-daad-4b15-b806-301e3a7d4d88",
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 21527.87009999156,
+      "queue_ms": 0.022700056433677673,
+      "input_tokens": 1455,
+      "output_tokens": 639,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    },
+    "error_code": "invalid_report_evidence"
+  }
+]

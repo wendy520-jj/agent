@@ -1,0 +1,21 @@
+{
+  "state": "completed",
+  "new_request_limit": 1,
+  "reserved_requests": 1,
+  "started_at": "2026-11-29T11:12:10.506541+00:00",
+  "limit_cny": "20",
+  "previous_peak_upper_cny": "0.014724",
+  "reservation_peak_cny": "2.12992",
+  "reserved_cumulative_cny": "2.144644",
+  "remaining_after_reservation_cny": "17.855356",
+  "reservation_policy": "2**20 input tokens, all cache-miss, peak price, plus full output cap",
+  "history_sha256": {
+    "reports/a7-v3-evidence-contract/prepared-prompt-v3.json": "fba673a0b4566b59dea16016fe5b9cb06876c25482d0e92e98b3fa4bf3fadb7d",
+    "reports/a7-deepseek-20261129/ledger.json": "40359662c0dc031044ebe2720b88b0952d27479d04bfed22c06bacbbe6b911a8",
+    "reports/a7-downstream-revision-v2/ledger-v2.json": "36038e4a51d7442a8710d79eb04d1b992e610ce8dd7edabae65984d3d7cb9710",
+    "reports/a7-downstream-revision-v2/request-response-v2.json": "9c6497c90cb981f4237104377f22fc57ff86d6ea2f328ee8d8550704c7a7437a"
+  },
+  "accounted_upper_cny": "0.030216",
+  "new_accounted_upper_cny": "0.015492",
+  "error_code": null
+}

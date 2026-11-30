@@ -1,0 +1,15 @@
+{
+  "names": [
+    "AIOPS_LLM_ENDPOINT",
+    "AIOPS_LLM_MODEL",
+    "AIOPS_LLM_API_KEY"
+  ],
+  "scopes": [
+    "process",
+    "Windows user",
+    "Windows system"
+  ],
+  "before_after_equal": true,
+  "method": "Digests compared only in memory; values and credential digests not recorded",
+  "remote_model_calls": 0
+}
