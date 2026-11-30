@@ -1,0 +1,5 @@
+{"requests": 2, "repair_executions": 0, "incident_status": "open", "real_model_api_calls": 0}
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/71e77a40-63dc-4bd5-bec3-3f427fd400f3/reviews "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/71e77a40-63dc-4bd5-bec3-3f427fd400f3 "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/71e77a40-63dc-4bd5-bec3-3f427fd400f3/notifications "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/71e77a40-63dc-4bd5-bec3-3f427fd400f3/repair-requests "HTTP/1.1 200 OK"

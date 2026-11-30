@@ -1,0 +1,11 @@
+{
+  "command": [
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "app.simulation_demo"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 5.49
+}
