@@ -50,6 +50,8 @@ def main():
     command = LocalRuntime(context=8192).command(Path(".runtime/llama-b12774/llama-server.exe"), model)
     command[command.index("--alias") + 1] = DEEPSEEK_ALIAS
     command += ["--reasoning-format", "deepseek"]
+    if args.round >= 2:
+        command += ["--reasoning-budget", "64"]
     env = {k: v for k, v in os.environ.items() if not k.startswith(("AIOPS_LLM_", "LLAMA_", "OPENAI_", "DEEPSEEK_"))
            and k.upper() not in {"HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"}}
     env["PYTHONDONTWRITEBYTECODE"] = "1"
