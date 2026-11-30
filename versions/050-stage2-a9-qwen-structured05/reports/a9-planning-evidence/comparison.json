@@ -1,0 +1,33 @@
+{
+  "base_commit": "67e69e8",
+  "same_service_alert_time_observations": true,
+  "same_event_uuid": false,
+  "fresh_event_and_task_to_preserve_history": true,
+  "model_config_and_budgets_exactly_unchanged": true,
+  "old": {
+    "task_status": "failed",
+    "stop_reason": "tool_budget_exhausted",
+    "model_calls": 3,
+    "tools_executed": 2,
+    "tools_succeeded": 2,
+    "diagnosis_generated": false,
+    "input_tokens": 4410,
+    "output_tokens": 214,
+    "elapsed_s": 17.696600900031626,
+    "trace_sha256": "081b3630ce0038a306af2d889ab079c30a9e2f3e4c6e0509b72c97acb2cbc9ec"
+  },
+  "new": {
+    "task_status": "failed",
+    "stop_reason": "invalid_history_parameters",
+    "model_calls": 2,
+    "tools_executed": 1,
+    "tools_succeeded": 1,
+    "diagnosis_generated": false,
+    "input_tokens": 3279,
+    "output_tokens": 239,
+    "elapsed_s": 16.425677800085396,
+    "trace_sha256": "689e8826b044a0db03deadd3af6998b16016b7ada77e8298e78cd297569bcd7d"
+  },
+  "zero_quota_real_behavior_not_tested_due_earlier_failure": true,
+  "no_general_improvement_or_performance_claim": true
+}

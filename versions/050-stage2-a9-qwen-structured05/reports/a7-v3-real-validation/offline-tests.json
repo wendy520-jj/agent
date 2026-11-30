@@ -1,0 +1,8 @@
+{
+  "command": "python -B -m pytest -q -p no:cacheprovider",
+  "exit_code": 0,
+  "result": "210 passed, 1 warning in 15.58s",
+  "elapsed_seconds": 16.738,
+  "real_model_calls_during_tests": 0,
+  "pre_real_call_result": "209 passed, 1 warning in 18.28s"
+}

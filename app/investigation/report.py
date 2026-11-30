@@ -228,7 +228,9 @@ async def generate_report(manager: InferenceManager, state: dict, retriever: Run
         constrained = isinstance(manager.provider, LocalProbeProvider) and manager.config.model == MODEL_ALIAS
         if constrained:
             result["request_prompt"] = local_report_prompt(result["catalogue"])
-        with constrained_response(DiagnosisDraft.model_json_schema() if constrained else None):
+        from app.investigation.generation import report_generation_schema
+        schema = report_generation_schema(result["catalogue"], DiagnosisDraft.model_json_schema()) if constrained else None
+        with constrained_response(schema):
             response = await manager.generate(result["request_prompt"], max_tokens=OUTPUT_TOKENS, task_id=task_id)
     except ValueError:
         result["error_code"] = "report_input_rejected"

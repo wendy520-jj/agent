@@ -12,6 +12,8 @@ from app.investigation.graph import InvestigationGraph, GraphLimits
 from app.tools.investigation import create_registry
 from copy import deepcopy
 from app.investigation.report import evidence_catalogue, local_report_prompt
+from app.investigation.report import DiagnosisDraft, ReportFact
+from app.investigation.generation import report_generation_schema
 
 
 def frozen():
@@ -26,6 +28,21 @@ def test_compact_report_keeps_exact_values_ids_and_original_catalogue():
     assert [(f["evidence_id"], f["value"], f["unit"]) for f in view["facts"]] == [
         (f["evidence_id"], f["value"], f["unit"]) for f in catalogue["facts"]]
     assert catalogue == before
+
+
+def test_fact_generation_couples_only_real_id_value_unit_and_keeps_validator():
+    catalogue = evidence_catalogue(frozen())
+    original = DiagnosisDraft.model_json_schema()
+    before = deepcopy(original)
+    schema = report_generation_schema(catalogue, original)
+    facts = [x["const"] for x in schema["$defs"]["ReportFact"]["anyOf"]]
+    assert facts == [{k: f[k] for k in ("evidence_id", "value", "unit")} for f in catalogue["facts"]]
+    for fact in facts:
+        ReportFact.model_validate(fact)
+    assert original == before
+    branches = schema["$defs"]["ReportConclusion"]["anyOf"]
+    assert branches[0]["properties"]["evidence_ids"]["minItems"] == 1
+    assert "statement" in branches[0]["properties"]
 
 
 def test_dynamic_schema_removes_completed_baseline_and_forces_finish_only_at_zero(tmp_path):

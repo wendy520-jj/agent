@@ -1,0 +1,77 @@
+{
+  "base": "45f0722",
+  "rounds": [
+    {
+      "round": 1,
+      "task_status": "failed",
+      "error": "provider_timeout",
+      "calls": 1,
+      "tool_calls": 0,
+      "raw_report_generated": false,
+      "peak_working_set_mib": 1862.33,
+      "minimum_system_available_gib": 4.312,
+      "owned_server_stopped": true,
+      "overall_passed": false
+    },
+    {
+      "round": 2,
+      "task_status": "failed",
+      "error": "provider_timeout",
+      "calls": 1,
+      "tool_calls": 0,
+      "raw_report_generated": false,
+      "peak_working_set_mib": 1883.69,
+      "minimum_system_available_gib": 4.173,
+      "owned_server_stopped": true,
+      "overall_passed": false
+    },
+    {
+      "round": 3,
+      "task_status": "failed",
+      "error": "invalid_report_structure",
+      "calls": 2,
+      "tool_calls": 0,
+      "raw_report_generated": true,
+      "peak_working_set_mib": 1938.98,
+      "minimum_system_available_gib": 4.086,
+      "owned_server_stopped": true,
+      "overall_passed": false
+    },
+    {
+      "round": 4,
+      "task_status": "failed",
+      "error": "invalid_report_structure",
+      "calls": 2,
+      "tool_calls": 0,
+      "raw_report_generated": true,
+      "peak_working_set_mib": 1939.1,
+      "minimum_system_available_gib": 4.106,
+      "owned_server_stopped": true,
+      "overall_passed": false
+    },
+    {
+      "round": 5,
+      "task_status": "failed",
+      "error": "invalid_report_structure",
+      "calls": 2,
+      "tool_calls": 0,
+      "raw_report_generated": true,
+      "peak_working_set_mib": 1939.39,
+      "minimum_system_available_gib": 4.181,
+      "owned_server_stopped": true,
+      "overall_passed": false
+    }
+  ],
+  "usage_observed_only": {
+    "input_tokens": 9275,
+    "output_tokens": 1252,
+    "calls_with_usage": 6,
+    "calls_without_usage": 2
+  },
+  "total_generation_requests": 8,
+  "remote_model_calls": 0,
+  "api_fee_usd": 0,
+  "overall_passed": false,
+  "stop_reason": "five_round_authorized_limit_reached",
+  "no_sixth_round": true
+}
