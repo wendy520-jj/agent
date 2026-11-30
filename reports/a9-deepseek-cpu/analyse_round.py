@@ -44,5 +44,7 @@ diagnosis = json.loads((root / "case/diagnosis.json").read_text(encoding="utf-8"
 review["report_checks"] = diagnosis.get("checks")
 review["not_verified"] = (["diagnosis_structure", "diagnosis_facts", "diagnosis_citations", "diagnosis_semantics"]
                           if not outcome["diagnosis_generated"] else ["manual_semantics"])
+if outcome["diagnosis_generated"] and not (review["report_checks"] or {}).get("structure_passed"):
+    review["not_verified"] = ["formal_fact_checks", "formal_citation_checks", "diagnosis_semantics"]
 (root / "mechanical-review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(review, ensure_ascii=False))
