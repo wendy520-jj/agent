@@ -1,0 +1,16 @@
+{
+  "command": [
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_recovery.py",
+    "tests/test_simulation.py",
+    "tests/test_incidents.py",
+    "tests/test_detector.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 23.88
+}

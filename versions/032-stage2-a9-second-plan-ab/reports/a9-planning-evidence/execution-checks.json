@@ -1,0 +1,29 @@
+{
+  "actual_local_model_calls": 2,
+  "all_finish_stop": true,
+  "all_aliases_match": true,
+  "initial_values_preserved_and_no_prefetch": true,
+  "projection_tool_query_matches_trace": true,
+  "observed_remaining_counts": [
+    2,
+    1
+  ],
+  "observed_tool_fact_ids": [
+    "tool:0:0"
+  ],
+  "actual_tool_calls": 1,
+  "successful_tools": 1,
+  "planning_finish_action_seen": false,
+  "zero_quota_real_call_observed": false,
+  "diagnosis_generated": false,
+  "task_succeeded": false,
+  "stop_reason": "invalid_history_parameters",
+  "usage": {
+    "input_tokens": 3279,
+    "output_tokens": 239
+  },
+  "api_fee_usd": 0,
+  "remote_model_calls": 0,
+  "overall_rule": "task_succeeded AND diagnosis_generated AND report.checks.overall_passed",
+  "overall_passed": false
+}

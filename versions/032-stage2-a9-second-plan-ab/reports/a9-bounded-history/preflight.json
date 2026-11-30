@@ -1,0 +1,14 @@
+{
+  "source": "Local llama.cpp apply-template and tokenize; no generation",
+  "neutral_uuid_template_only": true,
+  "actual_task_uuid_will_differ": true,
+  "initial_prompt_characters": 3808,
+  "estimated_initial_input_tokens": 1284,
+  "planning_output_cap": 512,
+  "context_tokens": 8192,
+  "headroom_tokens": 6396,
+  "planning_fits": true,
+  "report_output_cap": 2048,
+  "report_input_not_yet_available": true,
+  "history_lookback": true
+}

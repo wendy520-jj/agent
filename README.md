@@ -737,3 +737,17 @@ Worker新增显式local_graph模式，必须使用独立的固定回环地址/�
 一次真实同观测重跑仍失败：第一基线查询成功，第二次模型请求加入禁止的service/tool字段，被原校验拒绝（invalid_history_parameters）。模型虽复述0.18及历史0.009999999999999998，仍混淆查询归属、把时间戳当观测值并称历史参考是健康证明。未出现finish，未达到零额度，也未生成诊断报告；不能声称本机模型或真实零额度路径通过。完整请求、规划原文、Trace、旧评分与独立复核见reports/a9-planning-evidence/review.md。
 
 本轮新增8项回归，专项190项、全量563项通过。仅2次真实本地生成，输入3279、输出239 Token，远程调用0、API费用0，服务已停止。offline-zero-quota.json只离线渲染旧Trace，明确不证明真实模型会finish。快照031保留当前版本，原267份报告与DeepSeek配置不变，A10继续暂缓。
+
+## A9 第二轮规划定位：冻结状态的单变量对照
+
+本轮不改任何业务提示、工具、Worker或评分。新增独立诊断CLI app.inference.second_plan_ab，从e9c731a保存的首次基线查询成功后冻结状态，直接复用当时第二轮原始请求作对照。实验提示仅删除query_parameters内模型不可填写的service/start/end/limit/alert_at；已查动作、原始metric/lookback选择、证据服务和时态、ID、数值、状态及剩余1次额度不变。
+
+```powershell
+# 先按既有命令独立启动同一8192上下文本机模型；下面命令会各生成一次，不执行工具。
+.\.venv\Scripts\python.exe -X utf8 -B -m app.inference.second_plan_ab --output reports/a9-second-plan-ab/run-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_second_plan_ab.py tests/test_inference.py tests/test_history_lookback.py tests/test_planning_input.py tests/test_local_investigation.py
+```
+
+本次对照组仍生成非法service/tool参数，将历史查询结果写为0.18并编造100%；实验组参数合法，查询值正确复述为0.009999999999999998，但仍精确重复已查的10分钟查询。两组本次均未称历史参考为健康证明；实验组未明确同时比较告警值与均值，不能据此声称全面区分能力通过。只观察到参数合法性和本次查询归属改善，未证明稳定或唯一因果，重复查询未解决。
+
+各一次、合计2次本地生成，共输入3536、输出186 Token，远程调用0、API费用0；工具执行和图续跑均0，服务已停止。专项最终68项、全量571项通过。输入差异、冻结状态、两组原始请求响应及分项复核见reports/a9-second-plan-ab/review.md。快照032保留完整版本；实验提示没有采用进主业务，A10继续暂缓。
