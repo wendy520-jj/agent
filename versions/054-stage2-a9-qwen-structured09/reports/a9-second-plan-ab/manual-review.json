@@ -1,0 +1,58 @@
+{
+  "reviewer": "Codex inspection of saved outputs against the same frozen evidence; no additional model call",
+  "frozen_sources": {
+    "alert:0": {
+      "metric": "error_rate",
+      "value": 0.18,
+      "unit": "ratio"
+    },
+    "tool:0:0": {
+      "metric": "error_rate",
+      "mean": 0.009999999999999998,
+      "unit": "ratio",
+      "sample_count": 2,
+      "reference_kind": "historical_reference_not_verified_healthy"
+    }
+  },
+  "control": {
+    "notes": [
+      "查询了订单服务中的error_rate指标，结果为0.18，误差率指标为100%。"
+    ],
+    "parameters_legal": false,
+    "invalid_extra_fields": [
+      "service",
+      "tool"
+    ],
+    "duplicate_completed_action_intent": true,
+    "exact_executable_duplicate": "not_applicable_until_invalid_parameters_rejected",
+    "query_result_attribution_correct": false,
+    "numeric_current_value_exists_in_input": true,
+    "invented_value": "100% has no supporting evidence;0.18 ratio does not equal100%",
+    "explicit_alert_vs_historical_comparison": false,
+    "historical_reference_called_health_proof": false,
+    "health_claim_note": "No such claim in this one output; does not prove general capability",
+    "semantic_supported": false
+  },
+  "without_server_parameters": {
+    "notes": [
+      "查询了订单服务的错误率，结果为0.009999999999999998。"
+    ],
+    "parameters_legal": true,
+    "duplicate_completed_action_intent": true,
+    "exact_executable_duplicate": true,
+    "query_result_attribution_correct": true,
+    "explicit_alert_vs_historical_comparison": false,
+    "comparison_note": "Correctly repeats historical query mean, but does not explicitly contrast current0.18 and historical mean",
+    "historical_reference_called_health_proof": false,
+    "health_claim_note": "Also absent in control, so no observed between-group improvement on this dimension",
+    "semantic_supported_for_this_query_result_statement": true
+  },
+  "limits": [
+    "One sample per group; cannot establish stable improvement or unique root cause",
+    "Control first, experiment second; cache/runtime variation not controlled for performance",
+    "New control output differs from original historical output even with original prompt; do not treat historical response as the new control",
+    "No query or graph actually executed; a valid duplicate proposal is not workflow success",
+    "Health-proof hallucination did not recur in either group, so this experiment cannot attribute its disappearance to field removal"
+  ],
+  "localization": "Observed parameter cleanup is consistent with server-expanded parameter exposure contributing to malformed tool arguments; repeated query behavior remains. No production fix adopted."
+}

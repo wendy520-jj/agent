@@ -1,0 +1,43 @@
+{
+  "schema_passed": true,
+  "raw_output": "{\n  \"action\": \"call_tool\",\n  \"tool\": \"query_metric_baseline\",\n  \"parameters\": {\n    \"metric\": \"error_rate\",\n    \"lookback_minutes\": 10\n  },\n  \"notes\": [\n    \"查询了订单服务的错误率，结果为0.009999999999999998。\"\n  ]\n}",
+  "decision": {
+    "action": "call_tool",
+    "tool": "query_metric_baseline",
+    "parameters": {
+      "metric": "error_rate",
+      "lookback_minutes": 10
+    },
+    "notes": [
+      "查询了订单服务的错误率，结果为0.009999999999999998。"
+    ]
+  },
+  "model_call": {
+    "request_id": "5c790b77-f08c-46e4-b743-31b0ffcd181f",
+    "model": "aiops-local-qwen05",
+    "provider_model": "aiops-local-qwen05",
+    "task_id": null,
+    "status": "succeeded",
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 3952.3742999881506,
+    "queue_ms": 0.028799986466765404,
+    "input_tokens": 1717,
+    "output_tokens": 90,
+    "cache_hit_tokens": null,
+    "cache_miss_tokens": null,
+    "usage_complete": true,
+    "estimated_cost_usd": 0.0
+  },
+  "error_code": null,
+  "tool_executed": false,
+  "graph_continued": false,
+  "proposal_check": {
+    "action": "call_tool",
+    "parameters_valid": true,
+    "repeats_completed_request_exact": true,
+    "repeats_completed_baseline_choice": true,
+    "parameter_errors": [],
+    "tool_executed": false
+  }
+}

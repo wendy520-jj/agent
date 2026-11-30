@@ -1,0 +1,17 @@
+{
+  "base_commit": "9ab7e6ba6052a09a1edaa73efcf81aa8dca4b881",
+  "previous_full_run_source": "reports\\a9-planning-evidence\\run-001",
+  "frozen_regression_source": "reports/a9-second-plan-ab/frozen-state.json",
+  "same_full_run_alert_observations_except_fresh_event_uuid": true,
+  "model_config_and_budgets_exactly_unchanged": true,
+  "real_model_calls": 1,
+  "second_planning_step_reached": false,
+  "second_actual_choice": null,
+  "raw_first_intended_tool": "search_runbooks",
+  "valid_decisions": 0,
+  "executed_tools": 0,
+  "diagnosis_generated": false,
+  "real_repeat_avoidance_not_verified": true,
+  "previous_records_not_overwritten": true,
+  "no_performance_or_quality_improvement_claim": true
+}

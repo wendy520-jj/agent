@@ -43,6 +43,13 @@ def test_fact_generation_couples_only_real_id_value_unit_and_keeps_validator():
     branches = schema["$defs"]["ReportConclusion"]["anyOf"]
     assert branches[0]["properties"]["evidence_ids"]["minItems"] == 1
     assert "statement" in branches[0]["properties"]
+    assert "尚缺dependency_latency_ms观测" in branches[0]["properties"]["gaps"]["items"]["enum"]
+    catalogue["facts"].append({"evidence_id": "tool:1:0", "value": 10, "unit": "ms",
+        "metric": "dependency_latency_ms", "kind": "measurement"})
+    partial = report_generation_schema(catalogue, original)
+    gaps = partial["$defs"]["ReportConclusion"]["anyOf"][0]["properties"]["gaps"]["items"]["enum"]
+    assert "尚缺dependency_latency_ms观测" not in gaps
+    assert "尚缺dependency_timeout_count观测" in gaps
 
 
 def test_dynamic_schema_removes_completed_baseline_and_forces_finish_only_at_zero(tmp_path):

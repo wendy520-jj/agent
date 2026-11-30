@@ -1,0 +1,178 @@
+{
+  "round": 1,
+  "source_commit": "528b18c76369b156632c74f080b8155737b70bbf",
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen05",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "model_bytes": 491400032,
+  "remote_calls": 0,
+  "api_fee": 0,
+  "samples": [
+    {
+      "elapsed_s": 0.01,
+      "system_available_gib": 4.661,
+      "working_set_mib": 579.9,
+      "peak_working_set_mib": 579.9
+    },
+    {
+      "elapsed_s": 1.01,
+      "system_available_gib": 4.682,
+      "working_set_mib": 579.9,
+      "peak_working_set_mib": 579.9
+    },
+    {
+      "elapsed_s": 2.01,
+      "system_available_gib": 4.681,
+      "working_set_mib": 579.9,
+      "peak_working_set_mib": 579.9
+    },
+    {
+      "elapsed_s": 3.01,
+      "system_available_gib": 4.661,
+      "working_set_mib": 592.13,
+      "peak_working_set_mib": 592.13
+    },
+    {
+      "elapsed_s": 4.01,
+      "system_available_gib": 4.661,
+      "working_set_mib": 592.29,
+      "peak_working_set_mib": 592.29
+    },
+    {
+      "elapsed_s": 5.01,
+      "system_available_gib": 4.662,
+      "working_set_mib": 592.46,
+      "peak_working_set_mib": 592.46
+    },
+    {
+      "elapsed_s": 6.01,
+      "system_available_gib": 4.66,
+      "working_set_mib": 592.5,
+      "peak_working_set_mib": 592.5
+    },
+    {
+      "elapsed_s": 7.02,
+      "system_available_gib": 4.661,
+      "working_set_mib": 592.75,
+      "peak_working_set_mib": 592.75
+    },
+    {
+      "elapsed_s": 8.02,
+      "system_available_gib": 4.66,
+      "working_set_mib": 593.09,
+      "peak_working_set_mib": 593.09
+    },
+    {
+      "elapsed_s": 9.02,
+      "system_available_gib": 4.661,
+      "working_set_mib": 593.45,
+      "peak_working_set_mib": 593.45
+    },
+    {
+      "elapsed_s": 10.02,
+      "system_available_gib": 4.66,
+      "working_set_mib": 593.51,
+      "peak_working_set_mib": 593.51
+    },
+    {
+      "elapsed_s": 11.02,
+      "system_available_gib": 4.618,
+      "working_set_mib": 593.61,
+      "peak_working_set_mib": 593.61
+    },
+    {
+      "elapsed_s": 12.02,
+      "system_available_gib": 4.651,
+      "working_set_mib": 593.64,
+      "peak_working_set_mib": 593.64
+    },
+    {
+      "elapsed_s": 13.02,
+      "system_available_gib": 4.64,
+      "working_set_mib": 593.68,
+      "peak_working_set_mib": 593.68
+    },
+    {
+      "elapsed_s": 14.02,
+      "system_available_gib": 4.64,
+      "working_set_mib": 593.7,
+      "peak_working_set_mib": 593.7
+    },
+    {
+      "elapsed_s": 15.02,
+      "system_available_gib": 4.648,
+      "working_set_mib": 595.71,
+      "peak_working_set_mib": 595.71
+    },
+    {
+      "elapsed_s": 16.02,
+      "system_available_gib": 4.649,
+      "working_set_mib": 594.5,
+      "peak_working_set_mib": 596.23
+    },
+    {
+      "elapsed_s": 17.02,
+      "system_available_gib": 4.653,
+      "working_set_mib": 594.55,
+      "peak_working_set_mib": 596.23
+    },
+    {
+      "elapsed_s": 18.02,
+      "system_available_gib": 4.647,
+      "working_set_mib": 594.73,
+      "peak_working_set_mib": 596.23
+    },
+    {
+      "elapsed_s": 19.02,
+      "system_available_gib": 4.646,
+      "working_set_mib": 594.79,
+      "peak_working_set_mib": 596.23
+    },
+    {
+      "elapsed_s": 20.02,
+      "system_available_gib": 4.646,
+      "working_set_mib": 595.29,
+      "peak_working_set_mib": 596.23
+    },
+    {
+      "elapsed_s": 21.02,
+      "system_available_gib": 4.647,
+      "working_set_mib": 597.04,
+      "peak_working_set_mib": 597.04
+    }
+  ],
+  "owned_server_stopped": true,
+  "available_gib_before_load": 5.215,
+  "source_hashes": {
+    "app/investigation/graph.py": "f620518f3b1e175206bcfa83e6d0d73dc534b19c22cc2dd74c2c37f8613dac21",
+    "app/investigation/report.py": "67971dab91f87c928543b71ef2846a1b4e69d7838b785d2ed181cc67b76b121f",
+    "app/inference/local_investigation.py": "fc6706c4f646d32b3278bcac29c4f783e2caa3ff3147c3a0e0ffc1cbc6170bf1",
+    "app/worker.py": "a2079772267eb977c51796b5c28f2d065f33f661c2cd97715aa689e5da01e7bb"
+  },
+  "preflight_input_tokens": 1989,
+  "case_exit": 2,
+  "elapsed_s": 22.021924300002865
+}

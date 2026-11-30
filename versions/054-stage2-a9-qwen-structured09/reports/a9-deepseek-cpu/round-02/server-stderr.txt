@@ -1,0 +1,32 @@
+0.00.037.355 I srv  llama_server: initializing ...
+0.00.037.377 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.038.859 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.054.683 I srv    load_model: loading model '.runtime\DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf'
+0.00.574.760 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.406.382 I cmn          init: llama threadpool init, n_threads = 6
+0.01.630.651 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.01.637.118 I srv  server_run_i: model loaded
+0.01.637.259 I srv  server_on_li: listening on http://127.0.0.1:18080
+0.04.290.540 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.04.291.178 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.543.479 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    384, progress = 0.20, t =   3.25 s / 118.07 tokens per second
+0.08.686.701 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    512, progress = 0.26, t =   4.40 s / 116.48 tokens per second
+0.09.809.675 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    640, progress = 0.33, t =   5.52 s / 115.97 tokens per second
+0.10.932.649 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    768, progress = 0.39, t =   6.64 s / 115.64 tokens per second
+0.12.083.454 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    896, progress = 0.46, t =   7.79 s / 114.99 tokens per second
+0.13.295.738 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1024, progress = 0.52, t =   9.00 s / 113.72 tokens per second
+0.14.454.606 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1152, progress = 0.59, t =  10.16 s / 113.35 tokens per second
+0.15.585.878 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1280, progress = 0.65, t =  11.29 s / 113.33 tokens per second
+0.16.745.126 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1408, progress = 0.72, t =  12.45 s / 113.06 tokens per second
+0.17.932.443 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1536, progress = 0.78, t =  13.64 s / 112.60 tokens per second
+0.19.120.258 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1664, progress = 0.85, t =  14.83 s / 112.21 tokens per second
+0.20.322.419 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1792, progress = 0.91, t =  16.03 s / 111.78 tokens per second
+0.21.615.811 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1920, progress = 0.98, t =  17.32 s / 110.83 tokens per second
+0.27.382.512 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  19.59 t/s, tg_3s =  19.79 t/s
+0.30.390.609 I slot print_timing: id  0 | task 0 | n_gen =    163, tg =  20.09 t/s, tg_3s =  20.94 t/s
+0.33.404.800 I slot print_timing: id  0 | task 0 | n_gen =    226, tg =  20.31 t/s, tg_3s =  20.90 t/s
+0.36.438.235 I slot print_timing: id  0 | task 0 | n_gen =    290, tg =  20.48 t/s, tg_3s =  21.10 t/s
+0.39.457.196 I slot print_timing: id  0 | task 0 | n_gen =    353, tg =  20.55 t/s, tg_3s =  20.87 t/s
+0.42.482.999 I slot print_timing: id  0 | task 0 | n_gen =    413, tg =  20.44 t/s, tg_3s =  19.83 t/s
+0.44.674.875 W srv          stop: cancel task, id_task = 0
+0.44.689.124 I slot      release: id  0 | task 0 | stop processing: n_tokens = 2420, truncated = 0
