@@ -22,6 +22,18 @@ class Memory(ctypes.Structure):
         "QuotaPagedPoolUsage", "QuotaPeakNonPagedPoolUsage", "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage"]]
 
 
+class SystemMemory(ctypes.Structure):
+    _fields_ = [("length", wintypes.DWORD), ("load", wintypes.DWORD)] + [
+        (name, ctypes.c_ulonglong) for name in ["total", "available", "page_total", "page_available",
+                                             "virtual_total", "virtual_available", "extended"]]
+
+
+def available_gib():
+    status = SystemMemory(); status.length = ctypes.sizeof(status)
+    assert ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status))
+    return round(status.available / 1024**3, 3)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--round", required=True, type=int, choices=range(1, 6))
@@ -44,6 +56,11 @@ def main():
     record = {"round": args.round, "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "command": command, "model_sha256": sha, "model_bytes": model.stat().st_size,
         "remote_calls": 0, "api_fee": 0, "samples": [], "owned_server_stopped": False}
+    record["available_gib_before_load"] = available_gib()
+    record["source_hashes"] = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in
+        ["app/investigation/graph.py", "app/investigation/report.py", "app/inference/local_investigation.py", "app/worker.py"]}
+    (root / "source.patch").write_bytes(subprocess.check_output(["git", "diff", "HEAD", "--", "app"]))
+    assert record["available_gib_before_load"] >= 3.5, "Insufficient current physical headroom"
     save("runtime.json", record)
     with (root / "server-stdout.txt").open("w", encoding="utf-8") as out, (root / "server-stderr.txt").open("w", encoding="utf-8") as err:
         server = subprocess.Popen(command, env=env, stdout=out, stderr=err, creationflags=subprocess.CREATE_NO_WINDOW)
@@ -73,6 +90,7 @@ def main():
                         counters = Memory(); counters.cb = ctypes.sizeof(counters)
                         if ctypes.windll.psapi.GetProcessMemoryInfo(wintypes.HANDLE(server._handle), ctypes.byref(counters), counters.cb):
                             record["samples"].append({"elapsed_s": round(time.monotonic()-started, 2),
+                                "system_available_gib": available_gib(),
                                 "working_set_mib": round(counters.WorkingSetSize / 1048576, 2),
                                 "peak_working_set_mib": round(counters.PeakWorkingSetSize / 1048576, 2)})
                         assert time.monotonic() - started < 125, "Case wrapper deadline"
