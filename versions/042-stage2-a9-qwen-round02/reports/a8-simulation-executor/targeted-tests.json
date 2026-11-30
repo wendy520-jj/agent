@@ -1,0 +1,4 @@
+{
+  "command": "python -B -m pytest -q -p no:cacheprovider tests/test_simulation.py",
+  "exit_code": 0
+}

@@ -154,6 +154,9 @@ class InvestigationGraph:
                 "metadata_gap": None if query is not None else "query_parameters_not_recorded", "items": items})
         remaining = max(0, self.limits.max_tool_calls - state.get("tool_calls", len(results)))
         completed_queries, available_actions = self._local_action_context(state, results, remaining)
+        for result in results:
+            if result["tool"] == "query_metric_baseline" and result["requested_parameters"] is not None:
+                result["query_parameters"] = deepcopy(result["requested_parameters"])
         payload = {"alert_observations": {"event_id": str(alert.event_id), "service": alert.service,
             "alert_at": alert.alert_at.isoformat(), "facts": [{**m.model_dump(mode="json"),
                 "evidence_id": f"alert:{i}", "kind": "alert_measurement"} for i, m in enumerate(alert.metrics)]},

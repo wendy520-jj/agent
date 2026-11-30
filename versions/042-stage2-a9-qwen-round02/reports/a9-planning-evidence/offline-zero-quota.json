@@ -1,0 +1,116 @@
+{
+  "mode": "offline_render_of_prior_saved_state_only; no graph execution and no model call",
+  "source_trace": "reports/a9-bounded-history/run-001/trace.json",
+  "does_not_prove_real_model_finish": true,
+  "planning_input": {
+    "alert_observations": {
+      "event_id": "a2221df4-b7b2-4f65-9c00-14eddc376e40",
+      "service": "orders",
+      "alert_at": "2026-11-29T00:00:00+00:00",
+      "facts": [
+        {
+          "metric": "error_rate",
+          "value": 0.18,
+          "unit": "ratio",
+          "observed_at": "2026-11-29T00:00:00Z",
+          "evidence_id": "alert:0",
+          "kind": "alert_measurement"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 1500.0,
+          "unit": "ms",
+          "observed_at": "2026-11-29T00:00:00Z",
+          "evidence_id": "alert:1",
+          "kind": "alert_measurement"
+        },
+        {
+          "metric": "db_connections",
+          "value": 24.0,
+          "unit": "count",
+          "observed_at": "2026-11-29T00:00:00Z",
+          "evidence_id": "alert:2",
+          "kind": "alert_measurement"
+        }
+      ]
+    },
+    "tool_evidence": [
+      {
+        "evidence_id": "result:0",
+        "tool": "query_metric_baseline",
+        "query_parameters": {
+          "service": "orders",
+          "metric": "error_rate",
+          "start": "2026-11-28T23:50:00Z",
+          "end": "2026-11-28T23:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-11-29T00:00:00+00:00"
+        },
+        "requested_parameters": {
+          "metric": "error_rate",
+          "lookback_minutes": 10
+        },
+        "status": "success",
+        "availability": "available",
+        "error_code": null,
+        "remaining_tool_calls_after_result": 1,
+        "metadata_gap": null,
+        "items": [
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "unit": "ratio",
+            "sample_count": 2,
+            "mean": 0.009999999999999998,
+            "min": 0.009,
+            "max": 0.011,
+            "first_observed_at": "2026-11-28T23:55:00+00:00",
+            "last_observed_at": "2026-11-28T23:56:00+00:00",
+            "reference_kind": "historical_reference_not_verified_healthy",
+            "evidence_id": "tool:0:0",
+            "kind": "historical_reference"
+          }
+        ]
+      },
+      {
+        "evidence_id": "result:1",
+        "tool": "query_metric_baseline",
+        "query_parameters": {
+          "service": "orders",
+          "metric": "error_rate",
+          "start": "2026-11-28T23:30:00Z",
+          "end": "2026-11-28T23:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-11-29T00:00:00+00:00"
+        },
+        "requested_parameters": {
+          "metric": "error_rate",
+          "lookback_minutes": 30
+        },
+        "status": "success",
+        "availability": "available",
+        "error_code": null,
+        "remaining_tool_calls_after_result": 0,
+        "metadata_gap": null,
+        "items": [
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "unit": "ratio",
+            "sample_count": 2,
+            "mean": 0.009999999999999998,
+            "min": 0.009,
+            "max": 0.011,
+            "first_observed_at": "2026-11-28T23:55:00+00:00",
+            "last_observed_at": "2026-11-28T23:56:00+00:00",
+            "reference_kind": "historical_reference_not_verified_healthy",
+            "evidence_id": "tool:1:0",
+            "kind": "historical_reference"
+          }
+        ]
+      }
+    ],
+    "remaining_tool_calls": 0,
+    "next_action_instruction": "工具额度为0。请使用finish，在notes总结已有证据及缺口，不再请求工具。"
+  }
+}

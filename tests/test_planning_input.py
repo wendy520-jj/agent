@@ -71,7 +71,9 @@ def test_tool_evidence_has_actual_query_id_kind_and_budget_without_mutating_stat
     payload, _ = render(tmp_path, state)
     result = payload["tool_evidence"][0]
     assert result["evidence_id"] == "result:0"
-    assert result["query_parameters"] == state["trace"][1]["request"]["parameters"]
+    assert result["query_parameters"] == {"metric": "error_rate", "lookback_minutes": 10}
+    assert "service" not in result["query_parameters"]
+    assert state["trace"][1]["request"]["parameters"] == before["trace"][1]["request"]["parameters"]
     assert result["requested_parameters"] == {"metric": "error_rate", "lookback_minutes": 10}
     assert result["remaining_tool_calls_after_result"] == payload["remaining_tool_calls"] == 1
     assert result["items"][0]["evidence_id"] == "tool:0:0"
