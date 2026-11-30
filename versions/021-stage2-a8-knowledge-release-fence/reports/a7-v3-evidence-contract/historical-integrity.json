@@ -1,0 +1,24 @@
+{
+  "historical_files": 18,
+  "all_unchanged": true,
+  "sha256": {
+    "reports/a6-retrieval.json": "2df8af697db3e057ddbb0c3969be0eecdff3e13f0d0084b73b38f95d4ccbb085",
+    "reports/a6-retrieval.md": "b1a18836a2a70682e6362b81da0eecd13b95c45cab6bfaad793d51ac53e388b3",
+    "reports/a7-smoke-prepared.json": "dab33075e45aa44db43cf09a41322fe2a7110780699cddd7b3261fdc4bd204fe",
+    "reports/a7-deepseek-20261129/database-pressure.json": "8a64b22f31b5be73d0256507589a8cca1e8d838151665584b06c9f5090da7051",
+    "reports/a7-deepseek-20261129/downstream-timeout.json": "217b9f8a0d85579bdf00b4ed4ad15e0b8bd83468f56e80970c1da417d111ef98",
+    "reports/a7-deepseek-20261129/insufficient-evidence.json": "ecb3f020930ed05c8c2f29cc16e26a76bf50d5832c00da724e5f30a0112f869d",
+    "reports/a7-deepseek-20261129/ledger.json": "40359662c0dc031044ebe2720b88b0952d27479d04bfed22c06bacbbe6b911a8",
+    "reports/a7-deepseek-20261129/manual-review.json": "2bb93e736af92c2ac3af4998c93e7590aab550468391a8df03e4b5abd166b70a",
+    "reports/a7-deepseek-20261129/review.md": "f7e2d0208c3f7ff1328256227d89927bfc3298d4d86a2ff784bfb49bb470fa15",
+    "reports/a7-deepseek-20261129/smoke.json": "6699e5cbb1e4f6bdb6847520d286c24b8f6c44cfff651108be7efbe485d735db",
+    "reports/a7-downstream-offline-v3/offline-review.json": "c7d7c5bf19693219ae8a5ba1301ded88c002904bfb5395e71afc7fc00a00a91f",
+    "reports/a7-downstream-offline-v3/offline-review.md": "049012d5a7fcb3c97299ff6767754b5ee2e74aeb07750f4fb286538654453945",
+    "reports/a7-downstream-offline-v3/prepared-prompt-v3.json": "7fd6d1b089ac15f7865190a78fb8b31b811ef62b64d6c5c8e7b32ef6dddc40bd",
+    "reports/a7-downstream-revision-v2/comparison-v2.json": "c7cbc8371880e8ec7727c7c458894a00bebcf73b5490293844f0d38925ab0881",
+    "reports/a7-downstream-revision-v2/comparison-v2.md": "4af9aae79672ff694544e7352fc00cf39d6b8634e3fe06bc8579c1806b543089",
+    "reports/a7-downstream-revision-v2/ledger-v2.json": "36038e4a51d7442a8710d79eb04d1b992e610ce8dd7edabae65984d3d7cb9710",
+    "reports/a7-downstream-revision-v2/request-response-v2.json": "9c6497c90cb981f4237104377f22fc57ff86d6ea2f328ee8d8550704c7a7437a",
+    "reports/a7-downstream-revision-v2/rubric-v2.json": "eb017eb6a5f62888f1b6da565d2c5192e03a805bda2abd1e7b326cf2e3f9f70d"
+  }
+}

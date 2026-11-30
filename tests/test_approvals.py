@@ -4,6 +4,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import uuid4
@@ -22,6 +23,7 @@ from app.monitor.simulator import MetricSample
 from app.persistence.database import get_connection, initialize_database
 from app.rag.retrieval import RunbookRetriever
 from app.tasks.service import TaskService
+from app.rag.publications import publish_knowledge, current_publication
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture
 def setup(tmp_path):
     path = tmp_path/'approval.sqlite3'; initialize_database(path)
+    publish_knowledge(path,operator='controlled-test-publisher')
     incidents = IncidentService(path)
     at = datetime(2026,11,29,tzinfo=UTC)
     for offset in (-1,0): incidents.process_sample(MetricSample('orders','error_rate',0.18,at+timedelta(seconds=offset)))
@@ -267,3 +270,112 @@ def test_actual_mock_worker_approval_demo_keeps_everything_simulated():
     assert [x['effective_status'] for x in extension['current_api']['items']]==['approved','rejected']
     assert [x['effective_status'] for x in extension['future_clock_view']['items']]==['expired','rejected']
     assert extension['repair_executions']==0 and extension['original_task_unchanged']
+
+
+def publication_b(source):
+    """A real changed snapshot, without editing the project's runbook files."""
+    return RunbookRetriever((replace(source.chunks[0],title=source.chunks[0].title+' [test B]'),*source.chunks[1:]))
+
+
+def test_knowledge_publication_after_validation_before_insert_rejects_approval(setup,monkeypatch):
+    path,service,proposal,_,_=setup
+    request=propose(setup)
+    original=service._context
+    published=[]
+    def race(*args):
+        checked=original(*args)
+        published.append(publish_knowledge(path,operator='controlled-racing-publisher',
+                                           retriever=publication_b(RunbookRetriever.from_directory())))
+        return checked
+    monkeypatch.setattr(service,'_context',race)
+    with pytest.raises(ApprovalConflict,match='published after validation'):
+        service.decide(decision(request),operator='local-test-operator')
+    with get_connection(path) as connection:
+        assert connection.execute('SELECT COUNT(*) FROM repair_decisions').fetchone()[0]==0
+        assert current_publication(connection)['version']==published[0]['version']>request['knowledge_version']
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='stale'
+
+
+@pytest.mark.parametrize('already_approved',[False,True])
+def test_publication_a_b_a_keeps_old_request_stale_and_new_request_approvable(setup,already_approved):
+    path,service,proposal,_,_=setup
+    old=propose(setup)
+    old_receipt=service.decide(decision(old),operator='local-test-operator') if already_approved else None
+    source=RunbookRetriever.from_directory()
+    b=publish_knowledge(path,operator='controlled-publisher',retriever=publication_b(source))
+    a_again=publish_knowledge(path,operator='controlled-publisher',retriever=source)
+    assert old['knowledge_version']<b['version']<a_again['version']
+    assert old['corpus_sha256']==a_again['corpus_sha256']!=b['corpus_sha256']
+    item=service.list(str(proposal.task_id))['items'][0]
+    assert item['effective_status']=='stale' and not item['knowledge_version_valid']
+    if old_receipt: assert item['decision_record']==old_receipt
+    else:
+        with pytest.raises(ApprovalConflict):service.decide(decision(old),operator='local-test-operator')
+    new=service.propose(proposal.model_copy(update={'request_id':uuid4()}),operator='local-test-operator')
+    assert new['knowledge_version']==a_again['version']
+    service.decide(decision(new),operator='local-test-operator')
+    items=service.list(str(proposal.task_id))['items']
+    assert [i['effective_status'] for i in items]==['stale','approved']
+    assert items[0]['knowledge_version']==old['knowledge_version']
+
+
+def test_publication_race_also_prevents_stale_proposal_insert(setup,monkeypatch):
+    path,service,proposal,_,_=setup
+    original=service._context
+    def race(*args):
+        checked=original(*args)
+        publish_knowledge(path,operator='controlled-racing-publisher')  # even the same bytes are a new release
+        return checked
+    monkeypatch.setattr(service,'_context',race)
+    with pytest.raises(ApprovalConflict):propose(setup)
+    assert service.list(str(proposal.task_id))['items']==[]
+
+
+def test_publication_versions_are_committed_monotonic_and_append_only(setup):
+    path,_,_,_,_=setup
+    with get_connection(path) as connection: first=current_publication(connection)['version']
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        publications=list(pool.map(lambda _:publish_knowledge(path,operator='controlled-publisher'),range(2)))
+    assert sorted(p['version'] for p in publications)==[first+1,first+2]
+    with get_connection(path) as connection:assert current_publication(connection)['version']==first+2
+    for sql in ('DELETE FROM knowledge_releases','UPDATE knowledge_releases SET published_by=published_by'):
+        with pytest.raises(sqlite3.IntegrityError):
+            with get_connection(path) as connection:connection.execute(sql)
+
+
+def test_upgrade_preserves_legacy_approved_request_but_null_version_is_invalid(setup):
+    path,service,proposal,_,_=setup
+    request=propose(setup);verdict=decision(request)
+    receipt=service.decide(verdict,operator='local-test-operator')
+    # Reproduce the 903a99b table shape, preserving all original request/decision fields.
+    with get_connection(path) as connection:
+        connection.execute('ALTER TABLE repair_requests DROP COLUMN knowledge_version')
+        connection.execute('DROP TABLE knowledge_releases')
+        before=dict(connection.execute('SELECT * FROM repair_requests').fetchone())
+    initialize_database(path);initialize_database(path)
+    publish_knowledge(path,operator='controlled-after-upgrade')
+    with get_connection(path) as connection:
+        after=dict(connection.execute('SELECT * FROM repair_requests').fetchone())
+    assert after.pop('knowledge_version') is None and after==before
+    item=service.list(str(proposal.task_id))['items'][0]
+    assert item['effective_status']=='stale' and not item['knowledge_version_valid']
+    assert item['decision_record']==receipt
+    assert service.decide(verdict,operator='local-test-operator')==receipt  # historical receipt only
+    with pytest.raises(ApprovalConflict,match='Legacy request'):
+        service.decide(decision(request),operator='local-test-operator')
+
+
+def test_failed_upgrade_rolls_back_publication_table_and_version_column(setup,monkeypatch):
+    path,_,_,_,_=setup
+    with get_connection(path) as connection:
+        connection.execute('ALTER TABLE repair_requests DROP COLUMN knowledge_version')
+        connection.execute('DROP TABLE knowledge_releases')
+    from app.persistence import database
+    original=database.REPAIR_REQUEST_COLUMNS
+    monkeypatch.setattr(database,'REPAIR_REQUEST_COLUMNS',{**original,'invalid_column':'NOT VALID SQL !'})
+    with pytest.raises(sqlite3.DatabaseError):initialize_database(path)
+    with get_connection(path) as connection:
+        assert connection.execute("SELECT name FROM sqlite_master WHERE name='knowledge_releases'").fetchone() is None
+        assert 'knowledge_version' not in {r['name'] for r in connection.execute('PRAGMA table_info(repair_requests)')}
+    monkeypatch.setattr(database,'REPAIR_REQUEST_COLUMNS',original)
+    initialize_database(path)

@@ -14,6 +14,7 @@ from app.investigation.report import assess_report, digest
 from app.investigation.reviews import ReviewService
 from app.persistence.database import get_connection
 from app.rag.retrieval import RunbookRetriever
+from app.rag.publications import current_publication
 
 
 class ApprovalConflict(ValueError):
@@ -54,7 +55,8 @@ def snapshot(connection, task_id: str) -> dict:
     evidence = connection.execute('SELECT evidence_json FROM incident_evidence WHERE incident_id=?', (task['incident_id'],)).fetchone()
     detector = connection.execute('SELECT * FROM detector_states WHERE fingerprint=?', (incident['fingerprint'],)).fetchone()
     return {'task': dict(task), 'incident': dict(incident), 'review': dict(review) if review else None,
-            'evidence': json.loads(evidence[0]) if evidence else None, 'detector': dict(detector) if detector else None}
+            'evidence': json.loads(evidence[0]) if evidence else None, 'detector': dict(detector) if detector else None,
+            'knowledge_publication': current_publication(connection)}
 
 
 class ApprovalService:
@@ -69,10 +71,13 @@ class ApprovalService:
         return value.astimezone(UTC)
 
     def _context(self, task_id: str, review_id: str) -> tuple[dict, str]:
-        prepared = ReviewService(self.database_path).prepare(task_id)
         with get_connection(self.database_path) as connection:
             connection.execute('BEGIN')
             state = snapshot(connection, task_id)
+        publication = state['knowledge_publication']
+        if publication is None:
+            raise ApprovalConflict('Publish the knowledge snapshot before proposing or approving')
+        prepared = ReviewService(self.database_path).prepare(task_id)
         review = state['review']
         if (state['task']['status'] != 'succeeded' or not review or review['id'] != review_id
                 or state['incident']['resolved_at'] is not None
@@ -81,6 +86,8 @@ class ApprovalService:
                 or review['task_result_sha256'] != prepared['task_result_sha256']):
             raise ApprovalConflict('Active incident and latest matching review required')
         retriever = RunbookRetriever.from_directory()
+        if publication['corpus_sha256'] != retriever.corpus_sha256:
+            raise ApprovalConflict('Runbook files differ from the published knowledge snapshot')
         artifact = prepared['artifact']
         checks = assess_report(artifact['raw_output'], artifact['catalogue'], retriever, json.loads(review['review_json']))
         if not checks.get('overall_passed'):
@@ -111,6 +118,7 @@ class ApprovalService:
                 or proposal.parameters.service != state['incident']['service']):
             raise ApprovalConflict('Attempt or service differs from the reviewed incident')
         context_hash = digest(state)
+        knowledge_version = state['knowledge_publication']['version']
         with get_connection(self.database_path) as connection:
             connection.execute('BEGIN IMMEDIATE')
             old = existing(connection)
@@ -120,11 +128,15 @@ class ApprovalService:
             now = self._now()
             created, expires = now.isoformat(), (now + timedelta(minutes=15)).isoformat()
             request_hash = digest({'proposal':body, 'operator':operator, 'context_sha256':context_hash,
-                                   'corpus_sha256':corpus, 'created_at':created, 'expires_at':expires})
-            connection.execute('INSERT INTO repair_requests VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                                   'corpus_sha256':corpus, 'knowledge_version':knowledge_version,
+                                   'created_at':created, 'expires_at':expires})
+            connection.execute('INSERT INTO repair_requests '
+                '(id,task_id,incident_id,review_id,attempt,action,parameters_json,requested_by,reason,created_at,'
+                'expires_at,context_sha256,corpus_sha256,request_sha256,submission_sha256,knowledge_version) '
+                'VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                 (str(proposal.request_id),str(proposal.task_id),state['incident']['id'],str(proposal.review_id),
                  proposal.expected_attempt,proposal.action,json.dumps(body['parameters']),operator,proposal.reason,
-                 created,expires,context_hash,corpus,request_hash,submission_hash))
+                 created,expires,context_hash,corpus,request_hash,submission_hash,knowledge_version))
             row = existing(connection)
         return self._request(row)
 
@@ -146,8 +158,11 @@ class ApprovalService:
         if decision.request_sha256 != request['request_sha256']:
             raise ApprovalConflict('Decision does not bind the exact request')
         if decision.decision == 'approve':
+            if request['knowledge_version'] is None:
+                raise ApprovalConflict('Legacy request has no published knowledge version; create a new request')
             state, corpus = self._context(request['task_id'], request['review_id'])
-            if digest(state) != request['context_sha256'] or corpus != request['corpus_sha256']:
+            if (state['knowledge_publication']['version'] != request['knowledge_version']
+                    or digest(state) != request['context_sha256'] or corpus != request['corpus_sha256']):
                 raise ApprovalConflict('Repair request context is stale')
         with get_connection(self.database_path) as connection:
             connection.execute('BEGIN IMMEDIATE')
@@ -156,6 +171,13 @@ class ApprovalService:
             if connection.execute('SELECT id FROM repair_decisions WHERE request_id=?', (str(decision.request_id),)).fetchone():
                 raise ApprovalConflict('This request already has a terminal decision')
             now = self._now()
+            # The publisher uses the same SQLite writer lock. No publication
+            # can commit between this epoch comparison and the decision INSERT.
+            publication = current_publication(connection)
+            if decision.decision == 'approve' and (publication is None
+                    or publication['version'] != request['knowledge_version']
+                    or publication['corpus_sha256'] != request['corpus_sha256']):
+                raise ApprovalConflict('Knowledge was published after validation; approval rejected')
             if decision.decision == 'approve' and (now >= datetime.fromisoformat(request['expires_at'])
                     or digest(snapshot(connection, request['task_id'])) != request['context_sha256']):
                 raise ApprovalConflict('Request expired or changed before approval')
@@ -174,17 +196,24 @@ class ApprovalService:
             decisions = {r['request_id']:dict(r) for r in connection.execute(
                 'SELECT d.* FROM repair_decisions d JOIN repair_requests r ON r.id=d.request_id WHERE r.task_id=?', (task_id,))}
         current_hash, now = digest(state), self._now()
+        publication = state['knowledge_publication']
         items = []
         for row in rows:
             item = self._request(row)
             recorded = decisions.get(row['id'])
             status = 'approved' if recorded and recorded['decision']=='approve' else ('rejected' if recorded else 'pending')
+            version_valid = bool(publication and row['knowledge_version'] is not None
+                                 and row['knowledge_version'] == publication['version']
+                                 and row['corpus_sha256'] == publication['corpus_sha256'])
             if status != 'rejected':
-                if now >= datetime.fromisoformat(row['expires_at']): status = 'expired'
+                if not version_valid: status = 'stale'
+                elif now >= datetime.fromisoformat(row['expires_at']): status = 'expired'
                 elif row['context_sha256'] != current_hash or row['corpus_sha256'] != corpus: status = 'stale'
-            item.update(decision_record=recorded, effective_status=status, execution_available=False)
+            item.update(decision_record=recorded, effective_status=status, knowledge_version_valid=version_valid,
+                        execution_available=False)
             items.append(item)
-        return {'task_id':task_id,'items':items,'simulation_only':True,'execution_available':False,
+        return {'task_id':task_id,'items':items,'knowledge_publication':publication,
+                'simulation_only':True,'execution_available':False,
                 'notice':'A local approval record is not execution or recovery. OS account is the trust boundary.'}
 
 

@@ -133,6 +133,18 @@ CREATE TRIGGER IF NOT EXISTS notification_records_no_delete
     BEFORE DELETE ON notification_records BEGIN
     SELECT RAISE(ABORT, 'notification records are append-only'); END;
 
+CREATE TABLE IF NOT EXISTS knowledge_releases (
+    version INTEGER PRIMARY KEY AUTOINCREMENT,
+    corpus_sha256 TEXT NOT NULL,
+    chunks_json TEXT NOT NULL,
+    published_by TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS knowledge_releases_no_update BEFORE UPDATE ON knowledge_releases BEGIN
+    SELECT RAISE(ABORT, 'knowledge releases are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS knowledge_releases_no_delete BEFORE DELETE ON knowledge_releases BEGIN
+    SELECT RAISE(ABORT, 'knowledge releases are immutable'); END;
+
 CREATE TABLE IF NOT EXISTS repair_requests (
     id TEXT PRIMARY KEY,
     task_id TEXT NOT NULL REFERENCES tasks(id),
@@ -148,7 +160,8 @@ CREATE TABLE IF NOT EXISTS repair_requests (
     context_sha256 TEXT NOT NULL,
     corpus_sha256 TEXT NOT NULL,
     request_sha256 TEXT NOT NULL,
-    submission_sha256 TEXT NOT NULL
+    submission_sha256 TEXT NOT NULL,
+    knowledge_version INTEGER REFERENCES knowledge_releases(version)
 );
 CREATE INDEX IF NOT EXISTS idx_repair_requests_task ON repair_requests(task_id);
 CREATE TABLE IF NOT EXISTS repair_decisions (
@@ -179,6 +192,12 @@ TASK_COLUMNS = {
     "max_attempts": "INTEGER NOT NULL DEFAULT 3 CHECK (max_attempts >= 1)",
 }
 
+# NULL deliberately invalidates legacy requests; never infer a release from
+# an old content hash, since its publishing history is unknown.
+REPAIR_REQUEST_COLUMNS = {
+    "knowledge_version": "INTEGER REFERENCES knowledge_releases(version)",
+}
+
 
 def connect(database_path: Path = DATABASE_PATH) -> sqlite3.Connection:
     database_path.parent.mkdir(parents=True, exist_ok=True)
@@ -199,6 +218,10 @@ def initialize_database(database_path: Path = DATABASE_PATH) -> None:
         for name, definition in TASK_COLUMNS.items():
             if name not in columns:
                 connection.execute(f"ALTER TABLE tasks ADD COLUMN {name} {definition}")
+        columns = {row["name"] for row in connection.execute("PRAGMA table_info(repair_requests)")}
+        for name, definition in REPAIR_REQUEST_COLUMNS.items():
+            if name not in columns:
+                connection.execute(f"ALTER TABLE repair_requests ADD COLUMN {name} {definition}")
         connection.execute(
             "UPDATE tasks SET status = 'queued', error_code = 'legacy_unleased_task' "
             "WHERE status = 'pending' OR (status = 'running' "

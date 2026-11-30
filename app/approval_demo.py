@@ -14,9 +14,11 @@ from app.investigation.review_demo import run_demo
 from app.investigation.reviews import ReviewService
 from app.main import create_app
 from app.tasks.service import TaskService
+from app.rag.publications import publish_knowledge
 
 
 def demonstrate(database_path: Path, task_id: str) -> dict:
+    publish_knowledge(database_path,operator='controlled-demo-publisher')
     service = ApprovalService(database_path)
     before = TaskService(database_path).get(task_id)
     review_id = ReviewService(database_path).list(task_id)['latest_current_review_id']

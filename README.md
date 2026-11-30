@@ -93,6 +93,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 复核记录快照为 `versions/018-stage2-a7-review-records/`，包含本机复核CLI、SQLite追加记录、幂等/竞态保护及只读查询API，复核不构成修复审批。
 - A8 本地通知快照为 `versions/019-stage2-a8-local-notifications/`，包含任务完成同事务的通知记账、去重和只读通知查询，没有外部投递或修复审批。
 - A8 模拟修复审批快照为 `versions/020-stage2-a8-repair-approvals/`，包含具体动作提案、独立批准/拒绝、15分钟时效、上下文绑定和只读查询；不含执行器。
+- A8 发布版本校验修复快照为 `versions/021-stage2-a8-knowledge-release-fence/`，用SQLite递增发布版本防止批准竞态及A→B→A复活，旧单不补绑。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -554,3 +555,21 @@ Graph Runtime context提供不进入prompt/JSON的进度回调和task_id。模�
 新增repair_requests/repair_decisions两表及外键、索引和不可改写触发器。部署前停止写入，用SQLite backup API备份，再执行原initialize_database；旧记录不重写，重复升级安全，失败整事务回滚。代码可回退f62d001/019并保留新表；若恢复升级前库，先备份新增数据、确认数据损失，再以backup API恢复。具体步骤在 `reports/a8-repair-approvals/review.md`。本轮只在临时数据库验证，未升级运行库。
 
 新增28项离线测试，全量400项通过（41.35秒）。实际临时Worker演示生成两张单，受控批准/拒绝后为approved/rejected，推进16分钟为expired/rejected；原任务不变、事件open、修复执行0次。所有演示复核/审批都是标明的测试夹具，不是真人授权或模型效果数据。没有真实模型调用、新费用或依赖安装，原90份报告与预算账本字节不变。020快照保留当前完整版本，功能分支等待验收，不合并main。
+
+
+## A8 审批知识库发布版本修复
+
+基于903a99b修复仅比较文件内容哈希的缺陷。SQLite的knowledge_releases使用AUTOINCREMENT追加已提交发布，包含不可改写的正文快照、哈希、发布者与UTC时间；同内容重发和回滚都生成新版本。提单保存knowledge_version，纳入请求/上下文哈希；批准在BEGIN IMMEDIATE内显式重查当前发布版本/哈希后才INSERT，发布者使用同一数据库写锁，阻断校验与落库间的发布竞态。
+
+旧审批新增版本列为NULL，不回填不改旧决定，待批/曾批准旧单均stale；原收据仅供历史，不重新授权。首次审批前必须显式发布当前已验证手册：
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.rag.publications --database <已升级演示库> --operator <本机发布者>
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_approvals.py
+```
+
+发布命令每次递增，不在校验或读请求中隐式发布。提单/批准还要求本地手册哈希匹配最新发布；全部正式发布（包括回滚）须走发布入口。RAG读取本地文件的机制未改，不把未登记的文件编辑称作发布。
+
+新增7个回归实例，专项35项通过，全量407项通过（41.09秒）：校验后、写入前提交新版本，批准记录0条；A→B→A时哈希恢复而版本递增，旧单stale、新单可批准，已批准旧决定保留；另测提单竞态、并发发布、旧表升级与DDL失败回滚。真实输出及升级/失败恢复说明见reports/a8-knowledge-release-fence/review.md。
+
+部署前停止审批写入并用SQLite backup API备份，再执行原initialize_database；新表和旧表新列同事务创建，失败全部回滚。旧单保持NULL失效。回退903a99b继续批准会恢复漏洞，不是安全恢复方案；任意旧备份恢复后不可重置发布账本直接开放审批。详细恢复边界见审查报告。本轮未升级运行库，无依赖安装、真实模型调用、修复执行或新费用，原97份报告/预算账本不变。完整快照021。
