@@ -9,6 +9,9 @@ from app.inference.local_probe import LocalProbeProvider
 from app.inference.local_investigation import local_investigation_config
 from app.inference.manager import CompatibleProvider, InferenceManager
 from app.investigation.graph import InvestigationGraph, GraphLimits
+from app.investigation.graph import InvestigationContext
+from langsmith import tracing_context
+from app.rag.retrieval import RunbookRetriever
 from app.tools.investigation import create_registry
 from copy import deepcopy
 from app.investigation.report import evidence_catalogue, local_report_prompt
@@ -50,6 +53,35 @@ def test_fact_generation_couples_only_real_id_value_unit_and_keeps_validator():
     gaps = partial["$defs"]["ReportConclusion"]["anyOf"][0]["properties"]["gaps"]["items"]["enum"]
     assert "尚缺dependency_latency_ms观测" not in gaps
     assert "尚缺dependency_timeout_count观测" in gaps
+
+
+def test_actual_handbook_schema_requires_method_candidate_and_real_source_ids():
+    catalogue = evidence_catalogue(frozen())
+    catalogue["runbooks"] = RunbookRetriever.from_directory().search("orders", "订单排查", 3)
+    assert catalogue["runbooks"]
+    schema = report_generation_schema(catalogue, DiagnosisDraft.model_json_schema())
+    prefix = schema["properties"]["conclusions"]["prefixItems"]
+    assert [b["properties"]["kind"]["const"] for b in prefix] == ["method", "candidate"]
+    assert prefix[0]["properties"]["citations"]["minItems"] == 1
+    assert "尚未完成根因确认" not in prefix[1]["properties"]["gaps"]["items"]["enum"]
+    assert schema["$defs"]["Citation"]["properties"]["source_id"]["enum"] == [r["source_id"] for r in catalogue["runbooks"]]
+
+
+def test_ignoring_generation_schema_still_rejects_duplicate_at_execution(tmp_path):
+    async def run():
+        response = {"model": local_investigation_config().model, "choices": [{"finish_reason": "stop", "message": {
+            "content": json.dumps({"action": "call_tool", "tool": "query_metric_baseline",
+                "parameters": {"metric": "error_rate", "lookback_minutes": 10}, "notes": []})}}]}
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=response))) as client:
+            graph = InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(), client)),
+                create_registry(tmp_path / "unused.sqlite3"), limits=GraphLimits(max_tool_calls=2), history_lookback=True)
+            graph.structured_planning = True
+            state = frozen()
+            with tracing_context(enabled=False):
+                result = await graph.compiled.ainvoke(state, context=InvestigationContext(), config={"recursion_limit": 18})
+            assert result["stop_reason"] == "repeated_tool_request"
+            assert result["tool_calls"] == 1 and len(result["evidence"]) == 1
+    asyncio.run(run())
 
 
 def test_dynamic_schema_removes_completed_baseline_and_forces_finish_only_at_zero(tmp_path):

@@ -1,0 +1,14 @@
+[
+  {"id":"q01","service":"orders","query":"数据库连接数 db_connections 升高","expected":["orders-database#signals"]},
+  {"id":"q02","service":"orders","query":"连接池检查顺序","expected":["orders-database#checks"]},
+  {"id":"q03","service":"orders","query":"数据库模拟修复审批","expected":["orders-database#actions"]},
+  {"id":"q04","service":"orders","query":"下游超时的错误率和延迟信号","expected":["orders-downstream#signals"]},
+  {"id":"q05","service":"orders","query":"trace_id dependency span 调用链","expected":["orders-downstream#checks"]},
+  {"id":"q06","service":"orders","query":"下游修复后恢复验证旧采样","expected":["orders-downstream#actions"]},
+  {"id":"q07","service":"orders","query":"只有订单总延迟高，没有依赖明细能确认原因吗","expected":["orders-downstream#limits"]},
+  {"id":"q08","service":"orders","query":"数据库连接数正常应该继续检查什么","expected":["orders-database#checks"]},
+  {"id":"q09","service":"orders","query":"connection pool 压力","expected":["orders-database#signals"]},
+  {"id":"q10","service":"orders","query":"远端调用拖慢订单","expected":["orders-downstream#checks"]},
+  {"id":"q11","service":"payments","query":"数据库连接池","expected":[]},
+  {"id":"q12","service":"orders","query":"火星许可证ZXY987","expected":[]}
+]

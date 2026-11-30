@@ -33,6 +33,8 @@ def report_generation_schema(catalogue, original):
     if catalogue["runbooks"]:
         method = deepcopy(branches[2])
         method["properties"]["citations"]["minItems"] = 1
-        schema["properties"]["conclusions"] = {"type": "array", "prefixItems": [method],
-            "items": {"$ref": "#/$defs/ReportConclusion"}, "minItems": 1, "maxItems": 4}
+        candidate = deepcopy(branches[1])
+        candidate["properties"]["gaps"]["items"] = {"enum": [g for g in gaps if g != "尚未完成根因确认"]}
+        schema["properties"]["conclusions"] = {"type": "array", "prefixItems": [method, candidate],
+            "items": {"$ref": "#/$defs/ReportConclusion"}, "minItems": 2, "maxItems": 3}
     return schema

@@ -1,0 +1,37 @@
+{
+  "model_attempt_seconds": 40.0,
+  "model_total_seconds": 45.0,
+  "graph_seconds": 60,
+  "report_seconds": 45.0,
+  "handler_seconds": 110,
+  "lease_seconds": 135,
+  "graph_report_handler_reserve_seconds": 5.0,
+  "lease_handler_reserve_seconds": 25,
+  "context_tokens": 8192,
+  "planning_output_tokens": 512,
+  "report_output_tokens": 2048,
+  "runtime": {
+    "threads": 6,
+    "context": 8192
+  },
+  "max_planning_calls": 3,
+  "max_tool_calls": 2,
+  "max_total_generation_calls": 4,
+  "retries": 0,
+  "graph_deadline_includes_model_and_tools": true,
+  "lease_renewal": false,
+  "history_query_contract": {
+    "model_parameters": [
+      "metric",
+      "lookback_minutes"
+    ],
+    "lookback_minutes_choices": [
+      5,
+      10,
+      30
+    ],
+    "server_end_offset_microseconds": -1,
+    "server_limit": 100,
+    "original_baseline_validation_preserved": true
+  }
+}

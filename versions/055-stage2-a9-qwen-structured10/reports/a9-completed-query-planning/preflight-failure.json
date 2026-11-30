@@ -1,0 +1,14 @@
+{
+  "stage": "First preflight rendering before generation",
+  "error_type": "KeyError",
+  "missing_field": "trace",
+  "real_model_generation_attempts": 0,
+  "graph_or_worker_started": false,
+  "owned_server_stopped": true,
+  "original_files": [
+    "server-launch.json",
+    "server-stderr.txt",
+    "server-stdout.txt"
+  ],
+  "fixed_by": "Read optional trace from the preflight state on a temporary candidate only"
+}

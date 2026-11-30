@@ -1,0 +1,12 @@
+{
+  "base": "45f0722",
+  "unchanged_files": {
+    "app/investigation/graph.py": true,
+    "app/investigation/report.py": true,
+    "app/tools/investigation.py": true,
+    "app/tools/registry.py": true,
+    "app/inference/manager.py": true
+  },
+  "budgets_unchanged": true,
+  "remote_configuration_untouched": true
+}

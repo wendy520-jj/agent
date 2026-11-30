@@ -1,0 +1,14 @@
+{
+  "command": [
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "app.recovery_demo",
+    "--conflicting-duplicate",
+    "--output",
+    "reports/a8-recovery-conflicts/demo"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 9.62
+}

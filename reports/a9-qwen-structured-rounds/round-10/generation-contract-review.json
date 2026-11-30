@@ -1,0 +1,12 @@
+{
+  "requested_roles": [
+    "method",
+    "candidate"
+  ],
+  "actual_roles": [
+    "method",
+    "observation"
+  ],
+  "generation_contract_passed": false,
+  "original_runtime_record_preserved": true
+}
