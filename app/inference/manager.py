@@ -58,6 +58,8 @@ class InferenceError(Exception):
         self.retryable = retryable
         self.request_id: str | None = None
         self.record = None
+        self.raw_output: str | None = None
+        self.finish_reason: str | None = None
 
 
 class Citation(BaseModel):
@@ -163,6 +165,7 @@ class InferenceResult(BaseModel):
     text: str
     parsed: dict[str, object] | None
     record: CallRecord
+    finish_reason: str | None = None
 
 
 class InferenceManager:
@@ -182,6 +185,7 @@ class InferenceManager:
         record = CallRecord(request_id=str(uuid4()), model=self.config.model, task_id=task_id)
         start = perf_counter()
         acquired = False
+        reply = None
         try:
             # Includes queue wait, every attempt, and retry backoff.
             async with asyncio.timeout(self.config.total_timeout):
@@ -220,7 +224,7 @@ class InferenceManager:
                             except ValidationError as error:
                                 raise InferenceError("invalid_model_output") from error
                         record.status = "succeeded"
-                        return InferenceResult(text=reply.text, parsed=parsed, record=record)
+                        return InferenceResult(text=reply.text, parsed=parsed, record=record, finish_reason=reply.finish_reason)
         except TimeoutError as error:
             if record.attempts:
                 record.usage_complete = False
@@ -233,6 +237,10 @@ class InferenceManager:
             record.error_code = error.code
             error.request_id = record.request_id
             error.record = record
+            # Keep returned model text for callers that explicitly preserve a
+            # failed draft. Never copy HTTP headers or provider error bodies.
+            if reply is not None:
+                error.raw_output, error.finish_reason = reply.text, reply.finish_reason
             raise
         except asyncio.CancelledError:
             record.status = "cancelled"

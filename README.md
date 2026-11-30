@@ -37,7 +37,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 
 ## 当前进度与文件说明
 
-当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。A7 已将中性输入和LangGraph接入单机Worker的独立Mock模式，支持进度/Trace持久化、任务API查询与整任务重试，尚未开放真实多轮模型调查；此前v3.1真实单例仍未通过。默认 Worker 保持只读证据收集，可显式选择固定工具后摘要或图Mock模式。
+当前完成阶段1基础后端，以及阶段2 A2 检测器、A3 事件持久化、A4 单机 Worker、A5 工具与 Inference Manager、A6 本地运维手册检索与来源校验。A7 已将中性输入和LangGraph接入单机Worker的独立Mock模式，支持进度/Trace持久化、任务API查询与整任务重试；可选生成绑定当前证据的结构化报告草稿并分别检查事实、出处与语义复核。尚未开放真实多轮模型调查；此前v3.1真实单例仍未通过。默认 Worker 保持只读证据收集，可显式选择固定工具后摘要或图Mock模式。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -89,6 +89,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A7 去答案泄漏快照为 `versions/014-stage2-a7-neutral-input/`，包含中性初始告警、后续依赖/历史查询与有数据/无数据离线样例，不调用模型。
 - A7 最小动态图快照为 `versions/015-stage2-a7-minimal-langgraph/`，包含LangGraph只读循环、受控Mock决策、预算/权限/时间边界、18项新增测试及依赖清单，不接Worker或真实模型。
 - A7 Worker接图快照为 `versions/016-stage2-a7-worker-investigation/`，包含Mock调查任务、租约保护的进度/Trace保存、API查询及进程中断重试，没有真实模型或节点级resume。
+- A7 诊断草稿快照为 `versions/017-stage2-a7-diagnosis-draft/`，包含可选Mock报告阶段、当前证据目录、逐结论引用与独立复核门禁，不包含审批或修复。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -467,3 +468,27 @@ Graph Runtime context提供不进入prompt/JSON的进度回调和task_id。模�
 离线演示：`python -B -m app.investigation.worker_demo --output reports/a7-worker-investigation/demo-next`，自动使用临时SQLite及进程内任务API；已有输出目录拒绝覆盖。两条演示均3次Mock请求、2次工具查询、12条steps，Task执行成功而Incident仍open。每次Mock请求可读到已落库进度，详见该目录demo与review.md。
 
 新增20项Worker集成测试，最终全量276项通过；测试实际终止一个等待Mock的子进程，再验证快照保留和新attempt重试。没有新依赖、DDL迁移、运行数据库变更或真实模型调用，原报告和累计模型预算不变。代码可回退096fa4b/015快照，当前快照为 `versions/016-stage2-a7-worker-investigation/`；本步先供用户验收，下一步尚未开始。
+
+
+## A7 结构化报告草稿与独立复核门禁（Mock阶段）
+
+显式使用 `--graph-report-mock` 时，Worker先执行只读LangGraph调查，再通过同一Inference Manager调用一次报告生成。报告是Worker的独立阶段，Trace使用phase=diagnosis_report，没有伪装为新的LangGraph节点。旧的 `--graph-mock` 路径不增加这次调用。
+
+`app/investigation/report.py`从本次InitialAlert和实际可用工具结果构造动态证据目录：alert:N表示初始指标，tool:N:M表示查询记录；手册保存实际返回的来源与版本。没有查询到的依赖记录不补零，历史统计保留reference标识，不作为健康证明。模型只能输出facts、逐条conclusions及summary；字符串数值、自评分或审批字段被拒绝。
+
+评分按结构、事实数值/单位/ID、逐结论引用关系、出处及独立语义复核分开记录。语义判断不能通过字符串匹配可靠完成，必须由可信服务端提供ReportReview，绑定完整报告与证据哈希，并覆盖摘要、每条结论和每次引文。核心assess_report直接要求全部引文语义通过；零条引文不是100%正确，缺少方法依据时needs_evidence。当前只有复核数据契约与纯函数，没有用户认证、复核提交API或审批系统，模型不能给自己复核。
+
+离线复跑使用新目录：
+
+```powershell
+.\.venv\Scripts\python.exe -B -m app.investigation.report_demo --output reports/a7-diagnosis-draft/demo-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+# 仅消费指定演示数据库中的任务：
+.\.venv\Scripts\python.exe -B -m app.worker --database <演示数据库路径> --once --graph-report-mock
+```
+
+实际演示有数据/无依赖数据分别5/4次HTTP Mock请求，任务均succeeded，但报告needs_review、overall_passed=false、approval_granted=false，事件保持open。Mock没有usage，Token和估算成本为null，不能计为零Token；真实API调用0次，本轮费用0元。受控3/4引文反例由核心评分函数判为整体不通过，完整支持夹具可以通过；这些人工输入是测试夹具，不是模型或独立人工的效果评分。
+
+报告模式默认图12秒、模型总超时2秒、handler20秒、租约45秒，重试0；配置在领取任务前检查组合时限与2048输出上限。2048只是本步Mock配置，不保证未来真实回答足够，真实调用前仍须完整长度和累计预算预检。截断原文保留并标记truncated_output，不当作普通格式错误，不自动重试。HTTP错误正文和请求凭据不进入报告。
+
+本轮新增38项测试，全量314项通过（28.69秒），真实输出与详细限制见 `reports/a7-diagnosis-draft/`。没有安装依赖、DDL迁移或运行数据库变更；原63份报告和预算账本字节不变。旧v3评分代码与历史结果仅保留用于复核，不用本轮新评分器覆盖旧分数。回退代码到1255a5a/016快照，停止Worker后保留数据库与全部历史记录；不需要数据库降级。节点级恢复、真实模型动态诊断、复核API、审批和修复仍未实现。

@@ -21,6 +21,7 @@ from app.tools.registry import ToolContext
 from app.rag.retrieval import RunbookRetriever
 from app.investigation.inputs import InitialAlert, build_initial_alert, summary_prompt
 from app.investigation.graph import GraphLimits, InvestigationGraph
+from app.investigation.report import OUTPUT_TOKENS, generate_report
 
 
 logger = logging.getLogger(__name__)
@@ -48,16 +49,22 @@ class Worker:
         graph_mode: bool = False,
         graph_limits: GraphLimits | None = None,
         dependency_query: Callable[[DependencyQuery], Awaitable[list[dict[str, object]]]] | None = None,
+        report_mode: bool = False,
     ) -> None:
         self.tasks = tasks
+        if report_mode and not graph_mode:
+            raise ValueError("Report mode requires graph_mode")
         if graph_mode:
             if model_config is None or not isinstance(model_transport, httpx.MockTransport):
                 raise ValueError("This integration step requires a model config and HTTP Mock transport")
             if model_config.retries != 0:
                 raise ValueError("Graph mode requires retries=0")
-            graph_limits = graph_limits or GraphLimits(timeout_seconds=15)
+            graph_limits = graph_limits or GraphLimits(timeout_seconds=12 if report_mode else 15)
             if graph_limits.timeout_seconds > handler_budget - 4:
                 raise ValueError("Reserve time for initial snapshot and progress outside the graph budget")
+            if report_mode and (model_config.max_output_tokens_limit < OUTPUT_TOKENS
+                                or graph_limits.timeout_seconds + model_config.total_timeout > handler_budget - 4):
+                raise ValueError("Report output cap and combined graph/report budgets must fit the handler")
         elif graph_limits is not None or dependency_query is not None:
             raise ValueError("Graph options require graph_mode")
         if model_config is not None:
@@ -73,6 +80,7 @@ class Worker:
         self.handler_budget = handler_budget
         self.graph_mode, self.graph_limits = graph_mode, graph_limits
         self.dependency_query = dependency_query
+        self.report_mode = report_mode
         default_handler = self.investigate if graph_mode else (
             self.summarize_evidence if model_config is not None else self.collect_evidence)
         self.handler = handler if handler is not None else default_handler
@@ -161,7 +169,8 @@ class Worker:
         async with asyncio.timeout(self.handler_budget):
             snapshot = await asyncio.to_thread(self.collect_evidence, claim)
             alert = InitialAlert.model_validate(snapshot["initial_alert"])
-            registry = create_registry(self.tasks.database_path, dependency_query=self.dependency_query)
+            retriever = RunbookRetriever.from_directory()
+            registry = create_registry(self.tasks.database_path, dependency_query=self.dependency_query, retriever=retriever)
 
             async def checkpoint(state):
                 result = self._investigation_result(claim, state, partial=True)
@@ -171,9 +180,40 @@ class Worker:
                 manager = InferenceManager(CompatibleProvider(self.model_config, client))
                 graph = InvestigationGraph(manager, registry, limits=self.graph_limits)
                 state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
-            result = self._investigation_result(claim, state, partial=False)
-            if state["status"] != "needs_review":
-                raise InvestigationTaskError(result)
+                result = self._investigation_result(claim, state, partial=False)
+                if state["status"] != "needs_review":
+                    raise InvestigationTaskError(result)
+                if self.report_mode:
+                    # A separate bounded model phase; record its started event
+                    # and verify ownership before any report request.
+                    state["trace"].append({"phase": "diagnosis_report", "event": "report_model_started"})
+                    try:
+                        owned = await checkpoint(state)
+                    except Exception:
+                        state.update(status="failed", stop_reason="progress_persistence_failed")
+                        raise InvestigationTaskError(result)
+                    if not owned:
+                        state.update(status="failed", stop_reason="task_ownership_lost")
+                        raise InvestigationTaskError(result)
+                    report = await generate_report(manager, state, retriever, claim.task_id)
+                    result["diagnosis_report"] = report
+                    state["trace"].append({"phase": "diagnosis_report", "event": "report_model_completed",
+                        "model_call": report["model_call"], "error_code": report["error_code"]})
+                    if report["error_code"]:
+                        state.update(status="failed", stop_reason=report["error_code"])
+                    # Persist the completed report while still owned. finish()
+                    # performs the fence check again for the terminal update.
+                    partial = {**result, "partial": True}
+                    try:
+                        owned = await asyncio.to_thread(self.tasks.save_progress, claim, partial, state["trace"])
+                    except Exception:
+                        state.update(status="failed", stop_reason="progress_persistence_failed")
+                        raise InvestigationTaskError(result)
+                    if not owned:
+                        state.update(status="failed", stop_reason="task_ownership_lost")
+                        raise InvestigationTaskError(result)
+                    if report["error_code"]:
+                        raise InvestigationTaskError(result)
             return result
 
     def run_once(self) -> bool:
@@ -224,23 +264,28 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--model-summary", action="store_true", help="Call the configured model service")
     mode.add_argument("--graph-mock", action="store_true", help="Run the graph with offline Mock decisions only")
+    mode.add_argument("--graph-report-mock", action="store_true", help="Run the graph and evidence-bound report with offline Mock only")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     initialize_database(args.database)
     config, transport = None, None
-    if args.graph_mock:
+    if args.graph_mock or args.graph_report_mock:
         from app.investigation.graph_demo import mock_decision
+        from app.investigation.report_mock import report_mode_reply
         config = ModelConfig(endpoint="https://mock.invalid/chat/completions", model="offline-mock",
-                             retries=0, attempt_timeout=1, total_timeout=2)
+                             retries=0, attempt_timeout=1, total_timeout=2,
+                             max_output_tokens_limit=OUTPUT_TOKENS if args.graph_report_mock else 1024)
         def response(request):
             body = json.loads(request.content)
-            decision = mock_decision(body["messages"][0]["content"])
+            prompt = body["messages"][0]["content"]
+            decision = report_mode_reply(prompt) if args.graph_report_mock else mock_decision(prompt)
             return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(decision)}, "finish_reason": "stop"}]})
         transport = httpx.MockTransport(response)
     elif args.model_summary:
         config = ModelConfig.from_env()
     worker = Worker(TaskService(args.database), model_config=config, model_transport=transport,
-                    graph_mode=args.graph_mock, lease_seconds=45 if config is not None else 30)
+                    graph_mode=args.graph_mock or args.graph_report_mock, report_mode=args.graph_report_mock,
+                    lease_seconds=45 if config is not None else 30)
     if args.once:
         worker.run_once()
         return
