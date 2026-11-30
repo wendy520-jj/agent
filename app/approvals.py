@@ -46,6 +46,15 @@ class RepairDecision(BaseModel):
     reason: str = Field(min_length=1, max_length=500, pattern=r'\S')
 
 
+class RepairRevocation(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    revocation_id: UUID
+    request_id: UUID
+    approval_decision_id: UUID
+    request_sha256: str = Field(pattern=r'^[0-9a-f]{64}$')
+    reason: str = Field(min_length=1, max_length=500, pattern=r'\S')
+
+
 def snapshot(connection, task_id: str) -> dict:
     task = connection.execute('SELECT id,incident_id,status,attempt,result_json FROM tasks WHERE id=?', (task_id,)).fetchone()
     if task is None:
@@ -168,6 +177,8 @@ class ApprovalService:
             connection.execute('BEGIN IMMEDIATE')
             old = existing(connection)
             if old: return dict(old)
+            if connection.execute('SELECT id FROM repair_revocations WHERE request_id=?', (str(decision.request_id),)).fetchone():
+                raise ApprovalConflict('Approval has been revoked; create a new request')
             if connection.execute('SELECT id FROM repair_decisions WHERE request_id=?', (str(decision.request_id),)).fetchone():
                 raise ApprovalConflict('This request already has a terminal decision')
             now = self._now()
@@ -187,32 +198,79 @@ class ApprovalService:
             row = existing(connection)
         return dict(row)
 
+    def revoke(self, revocation: RepairRevocation, *, operator: str) -> dict:
+        """Withdraw an existing approval without changing its historical receipt.
+
+        No model, filesystem knowledge check, or external call is needed to
+        reduce authority. Eligibility and insertion share one writer transaction.
+        """
+        if not operator.strip() or len(operator) > 100:
+            raise ApprovalConflict('A bounded local operator label is required')
+        body = revocation.model_dump(mode='json')
+        submission_hash = digest({'revocation':body,'operator':operator})
+        with get_connection(self.database_path) as connection:
+            connection.execute('BEGIN IMMEDIATE')
+            old = connection.execute('SELECT * FROM repair_revocations WHERE id=?', (str(revocation.revocation_id),)).fetchone()
+            if old:
+                if old['submission_sha256'] != submission_hash:
+                    raise ApprovalConflict('revocation_id conflicts with another submission')
+                return dict(old)
+            request = connection.execute('SELECT * FROM repair_requests WHERE id=?', (str(revocation.request_id),)).fetchone()
+            if request is None:
+                raise LookupError('Repair request not found')
+            approved = connection.execute('SELECT * FROM repair_decisions WHERE id=?',
+                                          (str(revocation.approval_decision_id),)).fetchone()
+            if (approved is None or approved['request_id'] != request['id'] or approved['decision'] != 'approve'
+                    or revocation.request_sha256 != request['request_sha256']):
+                raise ApprovalConflict('Revocation must bind the exact approved request and decision')
+            if connection.execute('SELECT id FROM repair_revocations WHERE request_id=?', (request['id'],)).fetchone():
+                raise ApprovalConflict('Approval already revoked; replay its original receipt')
+            connection.execute('INSERT INTO repair_revocations '
+                '(id,request_id,approval_decision_id,request_sha256,revoked_by,reason,created_at,submission_sha256) '
+                'VALUES (?,?,?,?,?,?,?,?)',
+                (str(revocation.revocation_id),request['id'],approved['id'],revocation.request_sha256,
+                 operator,revocation.reason,self._now().isoformat(),submission_hash))
+            row = connection.execute('SELECT * FROM repair_revocations WHERE id=?', (str(revocation.revocation_id),)).fetchone()
+        return dict(row)
+
     def list(self, task_id: str) -> dict:
-        corpus = RunbookRetriever.from_directory().corpus_sha256
+        try:
+            corpus = RunbookRetriever.from_directory().corpus_sha256
+        except (OSError, ValueError):
+            # Broken current files must not hide withdrawal history or make an
+            # existing approval look valid. Do not expose parser error details.
+            corpus = None
         with get_connection(self.database_path) as connection:
             connection.execute('BEGIN')
             state = snapshot(connection, task_id)
             rows = connection.execute('SELECT * FROM repair_requests WHERE task_id=? ORDER BY rowid', (task_id,)).fetchall()
             decisions = {r['request_id']:dict(r) for r in connection.execute(
                 'SELECT d.* FROM repair_decisions d JOIN repair_requests r ON r.id=d.request_id WHERE r.task_id=?', (task_id,))}
+            revocations = {r['request_id']:dict(r) for r in connection.execute(
+                'SELECT v.* FROM repair_revocations v JOIN repair_requests r ON r.id=v.request_id WHERE r.task_id=?', (task_id,))}
         current_hash, now = digest(state), self._now()
         publication = state['knowledge_publication']
         items = []
         for row in rows:
             item = self._request(row)
             recorded = decisions.get(row['id'])
+            revoked = revocations.get(row['id'])
             status = 'approved' if recorded and recorded['decision']=='approve' else ('rejected' if recorded else 'pending')
             version_valid = bool(publication and row['knowledge_version'] is not None
                                  and row['knowledge_version'] == publication['version']
                                  and row['corpus_sha256'] == publication['corpus_sha256'])
-            if status != 'rejected':
+            if revoked:
+                status = 'revoked'
+            elif status != 'rejected':
                 if not version_valid: status = 'stale'
                 elif now >= datetime.fromisoformat(row['expires_at']): status = 'expired'
                 elif row['context_sha256'] != current_hash or row['corpus_sha256'] != corpus: status = 'stale'
-            item.update(decision_record=recorded, effective_status=status, knowledge_version_valid=version_valid,
+            item.update(decision_record=recorded, revocation_record=revoked,
+                        effective_status=status, knowledge_version_valid=version_valid,
                         execution_available=False)
             items.append(item)
         return {'task_id':task_id,'items':items,'knowledge_publication':publication,
+                'knowledge_files_available':corpus is not None,
                 'simulation_only':True,'execution_available':False,
                 'notice':'A local approval record is not execution or recovery. OS account is the trust boundary.'}
 
@@ -221,7 +279,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database', type=Path, required=True)
     commands = parser.add_subparsers(dest='command', required=True)
-    for name in ('propose','decide'):
+    for name in ('propose','decide','revoke'):
         command = commands.add_parser(name)
         command.add_argument('--file', type=Path, required=True)
         command.add_argument('--operator', required=True)
@@ -234,8 +292,9 @@ def main():
         else:
             if args.file.stat().st_size > 16384: raise ValueError('Oversized submission')
             raw = args.file.read_text(encoding='utf-8-sig')
-            result = (service.propose(RepairProposal.model_validate_json(raw),operator=args.operator) if args.command=='propose'
-                      else service.decide(RepairDecision.model_validate_json(raw),operator=args.operator))
+            if args.command == 'propose': result = service.propose(RepairProposal.model_validate_json(raw),operator=args.operator)
+            elif args.command == 'decide': result = service.decide(RepairDecision.model_validate_json(raw),operator=args.operator)
+            else: result = service.revoke(RepairRevocation.model_validate_json(raw),operator=args.operator)
     except (OSError, LookupError, ValueError, sqlite3.DatabaseError):
         parser.exit(2,'Request rejected: check schema, latest review, context, expiry and database upgrade. No action executed.\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))

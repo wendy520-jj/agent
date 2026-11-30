@@ -13,7 +13,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from app.approvals import ApprovalConflict, ApprovalService, RepairDecision, RepairProposal
+from app.approvals import ApprovalConflict, ApprovalService, RepairDecision, RepairProposal, RepairRevocation
 from app.inference.manager import ModelConfig
 from app.investigation.report import assess_report, evidence_catalogue
 from app.investigation.reviews import ReviewService, ReviewSubmission
@@ -399,3 +399,152 @@ def test_full_publication_replay_with_actual_mock_worker_and_saved_ledger():
     assert len(replay['decisions'])==1 and replay['decisions'][0]['request_id']==replay['new_request']['id']
     assert replay['new_request']['knowledge_version']==3
     assert replay['original_task_unchanged'] and replay['repair_executions']==0
+
+
+def withdrawal(request, approval):
+    return RepairRevocation(revocation_id=uuid4(),request_id=request['id'],approval_decision_id=approval['id'],
+                            request_sha256=request['request_sha256'],reason='Controlled withdrawal fixture; no execution.')
+
+
+def test_revocation_preserves_original_approval_and_task_and_cannot_be_reapproved(setup):
+    path,service,proposal,_,_=setup
+    request=propose(setup);verdict=decision(request)
+    approval=service.decide(verdict,operator='local-test-operator')
+    before=TaskService(path).get(str(proposal.task_id))
+    body=withdrawal(request,approval)
+    receipt=service.revoke(body,operator='local-test-operator')
+    item=service.list(str(proposal.task_id))['items'][0]
+    assert item['effective_status']=='revoked' and item['revocation_record']==receipt
+    assert item['decision_record']==approval and not item['execution_available']
+    assert service.decide(verdict,operator='local-test-operator')==approval  # historical receipt, not renewed authority
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='revoked'
+    with pytest.raises(ApprovalConflict):service.decide(decision(request),operator='local-test-operator')
+    assert TaskService(path).get(str(proposal.task_id))==before
+    with get_connection(path) as connection:assert connection.execute('SELECT status FROM incidents').fetchone()[0]=='open'
+
+
+def test_revocation_retries_are_idempotent_and_conflicting_content_or_actor_rejected(setup):
+    _,service,proposal,_,_=setup
+    request=propose(setup);approval=service.decide(decision(request),operator='local-test-operator')
+    body=withdrawal(request,approval);first=service.revoke(body,operator='local-test-operator')
+    assert service.revoke(body,operator='local-test-operator')==first
+    with pytest.raises(ApprovalConflict):service.revoke(body.model_copy(update={'reason':'changed'}),operator='local-test-operator')
+    with pytest.raises(ApprovalConflict):service.revoke(body,operator='different-operator')
+    with pytest.raises(ApprovalConflict):service.revoke(body.model_copy(update={'revocation_id':uuid4()}),operator='local-test-operator')
+    assert service.list(str(proposal.task_id))['items'][0]['revocation_record']==first
+
+
+def test_concurrent_revocations_create_exactly_one_immutable_record(setup):
+    path,service,_,_,_=setup
+    request=propose(setup);approval=service.decide(decision(request),operator='local-test-operator')
+    body=withdrawal(request,approval)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        receipts=list(pool.map(lambda _:service.revoke(body,operator='local-test-operator'),range(2)))
+    assert receipts[0]==receipts[1]
+    with get_connection(path) as connection:assert connection.execute('SELECT COUNT(*) FROM repair_revocations').fetchone()[0]==1
+    for sql in ('DELETE FROM repair_revocations','UPDATE repair_revocations SET reason=reason'):
+        with pytest.raises(sqlite3.IntegrityError):
+            with get_connection(path) as connection:connection.execute(sql)
+
+
+@pytest.mark.parametrize('state',['pending','rejected'])
+def test_only_an_actual_approval_can_be_revoked(setup,state):
+    path,service,_,_,_=setup
+    request=propose(setup)
+    approval=service.decide(decision(request,'reject'),operator='local-test-operator') if state=='rejected' else {'id':str(uuid4())}
+    with pytest.raises(ApprovalConflict):service.revoke(withdrawal(request,approval),operator='local-test-operator')
+    with get_connection(path) as connection:assert connection.execute('SELECT COUNT(*) FROM repair_revocations').fetchone()[0]==0
+
+
+@pytest.mark.parametrize('mutation',['request','hash','approval'])
+def test_revocation_binds_exact_request_hash_and_approval_id(setup,mutation):
+    path,service,proposal,_,_=setup
+    request=propose(setup);approval=service.decide(decision(request),operator='local-test-operator')
+    body=withdrawal(request,approval)
+    if mutation=='request':body.request_id=uuid4()
+    elif mutation=='hash':body.request_sha256='0'*64
+    else:
+        other=service.propose(proposal.model_copy(update={'request_id':uuid4()}),operator='local-test-operator')
+        other_approval=service.decide(decision(other),operator='local-test-operator')
+        body=RepairRevocation.model_validate({**body.model_dump(mode='json'),'approval_decision_id':other_approval['id']})
+    with pytest.raises((ApprovalConflict,LookupError)):service.revoke(body,operator='local-test-operator')
+    with get_connection(path) as connection:assert connection.execute('SELECT COUNT(*) FROM repair_revocations').fetchone()[0]==0
+
+
+def test_revocation_works_when_expired_or_stale_and_current_knowledge_files_are_invalid(setup,monkeypatch):
+    _,service,proposal,clock,_=setup
+    request=propose(setup);approval=service.decide(decision(request),operator='local-test-operator')
+    def invalid_files():raise ValueError('PRIVATE_KNOWLEDGE_PARSER_ERROR')
+    monkeypatch.setattr(RunbookRetriever,'from_directory',invalid_files)
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='stale'
+    clock[0]+=timedelta(hours=1)
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='expired'
+    service.revoke(withdrawal(request,approval),operator='local-test-operator')
+    view=service.list(str(proposal.task_id))
+    assert view['items'][0]['effective_status']=='revoked' and not view['knowledge_files_available']
+    assert 'PRIVATE_KNOWLEDGE_PARSER_ERROR' not in json.dumps(view)
+
+
+def test_actual_mock_worker_revocation_demo_preserves_approval_but_withdraws_authority():
+    from app.revocation_demo import demonstrate
+    from app.investigation.review_demo import run_demo
+    data=run_demo(on_reviewed=demonstrate)
+    replay=data['extension']
+    assert data['real_model_api_calls']==0 and data['incident_status']=='open'
+    assert replay['before']['items'][0]['effective_status']=='approved'
+    assert replay['after_revoke']['items'][0]['effective_status']=='revoked'
+    assert replay['after_revoke']['items'][0]['decision_record']==replay['approval_receipt']
+    assert replay['after_revoke']['items'][0]['revocation_record']==replay['revocation_receipt']
+    assert [i['effective_status'] for i in replay['final']['items']]==['revoked','approved']
+    assert replay['original_task_unchanged'] and replay['repair_executions']==0
+
+
+def test_revocation_does_not_reactivate_after_a_b_a_publication(setup):
+    path,service,proposal,_,_=setup
+    request=propose(setup);approval=service.decide(decision(request),operator='local-test-operator')
+    service.revoke(withdrawal(request,approval),operator='local-test-operator')
+    source=RunbookRetriever.from_directory()
+    publish_knowledge(path,operator='controlled-publisher',retriever=publication_b(source))
+    publish_knowledge(path,operator='controlled-publisher',retriever=source)
+    assert service.list(str(proposal.task_id))['items'][0]['effective_status']=='revoked'
+
+
+def test_failed_revocation_insert_rolls_back_without_changing_approval(setup):
+    path,service,proposal,_,_=setup
+    request=propose(setup);approval=service.decide(decision(request),operator='local-test-operator')
+    with get_connection(path) as connection:connection.execute("CREATE TRIGGER fail_revoke BEFORE INSERT ON repair_revocations BEGIN SELECT RAISE(ABORT,'fail'); END")
+    with pytest.raises(sqlite3.IntegrityError):service.revoke(withdrawal(request,approval),operator='local-test-operator')
+    item=service.list(str(proposal.task_id))['items'][0]
+    assert item['effective_status']=='approved' and item['revocation_record'] is None and item['decision_record']==approval
+
+
+def test_revocation_cli_and_read_only_api_and_agent_tool_boundary(setup,tmp_path):
+    path,service,proposal,_,_=setup
+    request=propose(setup);approval=service.decide(decision(request),operator='local-test-operator')
+    payload=tmp_path/'withdraw.json';payload.write_text(withdrawal(request,approval).model_dump_json(),encoding='utf-8')
+    process=subprocess.run([sys.executable,'-X','utf8','-B','-m','app.approvals','--database',str(path),
+        'revoke','--file',str(payload),'--operator','local-test-operator'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',timeout=15)
+    assert process.returncode==0,process.stderr
+    with TestClient(create_app(path,model_config=ModelConfig())) as api:
+        route=f'/api/v1/tasks/{proposal.task_id}/repair-requests'
+        assert api.get(route).json()['items'][0]['effective_status']=='revoked'
+        assert api.post(route,json={}).status_code==405
+        assert api.post('/api/v1/services/orders/tools/revoke_repair',json={'parameters':{'service':'orders'}}).status_code==404
+
+
+def test_revocation_schema_upgrade_preserves_approval_and_rolls_back_ddl_failure(setup,monkeypatch):
+    path,service,proposal,_,_=setup
+    request=propose(setup);approval=service.decide(decision(request),operator='local-test-operator')
+    with get_connection(path) as connection:connection.execute('DROP TABLE repair_revocations')
+    from app.persistence import database
+    original=database.TASK_COLUMNS
+    monkeypatch.setattr(database,'TASK_COLUMNS',{**original,'invalid_column':'NOT VALID SQL !'})
+    with pytest.raises(sqlite3.DatabaseError):initialize_database(path)
+    with get_connection(path) as connection:
+        assert connection.execute("SELECT name FROM sqlite_master WHERE name='repair_revocations'").fetchone() is None
+        assert dict(connection.execute('SELECT * FROM repair_decisions').fetchone())==approval
+    monkeypatch.setattr(database,'TASK_COLUMNS',original)
+    initialize_database(path);initialize_database(path)
+    item=service.list(str(proposal.task_id))['items'][0]
+    assert item['effective_status']=='approved' and item['revocation_record'] is None
+    service.revoke(withdrawal(request,approval),operator='local-test-operator')

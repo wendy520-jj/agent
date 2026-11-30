@@ -181,6 +181,21 @@ CREATE TRIGGER IF NOT EXISTS repair_decisions_no_update BEFORE UPDATE ON repair_
     SELECT RAISE(ABORT, 'repair decisions are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS repair_decisions_no_delete BEFORE DELETE ON repair_decisions BEGIN
     SELECT RAISE(ABORT, 'repair decisions are immutable'); END;
+
+CREATE TABLE IF NOT EXISTS repair_revocations (
+    id TEXT PRIMARY KEY,
+    request_id TEXT NOT NULL UNIQUE REFERENCES repair_requests(id),
+    approval_decision_id TEXT NOT NULL UNIQUE REFERENCES repair_decisions(id),
+    request_sha256 TEXT NOT NULL,
+    revoked_by TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    submission_sha256 TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS repair_revocations_no_update BEFORE UPDATE ON repair_revocations BEGIN
+    SELECT RAISE(ABORT, 'repair revocations are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS repair_revocations_no_delete BEFORE DELETE ON repair_revocations BEGIN
+    SELECT RAISE(ABORT, 'repair revocations are immutable'); END;
 """
 
 
