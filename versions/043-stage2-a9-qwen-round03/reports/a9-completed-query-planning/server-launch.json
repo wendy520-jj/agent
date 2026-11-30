@@ -1,0 +1,40 @@
+{
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen05",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "model_and_runtime_sha256_verified": true,
+  "started_at": "2026-11-30T20:34:11+0800",
+  "ready": true,
+  "case_exit_code": null,
+  "comparison_base_commit": "9ab7e6b",
+  "pid": 12672,
+  "startup_s": 0.9216505000367761,
+  "memory_after_load": {
+    "working_set_mib": 579.56,
+    "peak_working_set_mib": 579.56
+  },
+  "owned_server_stopped": true,
+  "server_exit_code": 1
+}

@@ -172,6 +172,11 @@ class InvestigationGraph:
                 if not completed_queries else
                     "completed_queries只列已执行查询，不能重复选择。只为补充缺口选择available_tools中的其他查询，"
                     "也可直接finish总结已有证据及缺口；不要把已查参数或证据编号当成新请求。")}
+        if completed_queries:
+            payload["decision_reminder"] = {
+                "do_not_call_again": [{"tool": c["tool"], "parameters": c["model_parameters"]} for c in completed_queries],
+                "guidance": "以上查询已经完成，结果就在tool_evidence；重复查询不会补充证据。"
+                    "下一步请选择其他尚未查询的参数或工具，或者finish总结现有事实与缺口。"}
         return ("告警观测与调查工具证据分开记录；告警值不是历史均值，历史参考也不是健康证明。"
                 "按evidence_id注明事实来源、数值和单位，不把告警值写成查询结果。available表示查到数据；"
                 "no_data/unavailable不能编造数值。result编号只代表查询状态，数值事实使用alert/tool编号；"

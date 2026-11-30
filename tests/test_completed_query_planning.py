@@ -65,6 +65,7 @@ def test_frozen_completed_query_excluded_but_other_queries_and_finish_remain(tmp
             assert state == before
             done = payload["completed_queries"]
             assert len(done) == 1 and done[0]["model_parameters"] == {"metric": "error_rate", "lookback_minutes": 10}
+            assert payload["decision_reminder"]["do_not_call_again"][0]["parameters"] == done[0]["model_parameters"]
             assert done[0]["status"] == "success" and done[0]["do_not_repeat"]
             choices = payload["uncompleted_history_parameters"]
             assert len(choices) == 14

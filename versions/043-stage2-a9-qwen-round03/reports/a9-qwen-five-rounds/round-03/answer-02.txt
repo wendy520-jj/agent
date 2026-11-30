@@ -1,0 +1,1 @@
+{"action":"call_tool","tool":"query_metric_baseline","parameters":{"metric": "error_rate", "lookback_minutes": 5}, "notes": ["已查询到告警值，但未完成证据记录。"]}

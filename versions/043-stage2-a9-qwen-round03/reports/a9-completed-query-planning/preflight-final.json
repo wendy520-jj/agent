@@ -1,0 +1,12 @@
+{
+  "source": "Local formatting/tokenization only; no generation",
+  "neutral_uuid_template_only": true,
+  "initial_prompt_characters": 5900,
+  "estimated_initial_input_tokens": 1937,
+  "planning_output_cap": 512,
+  "context_tokens": 8192,
+  "headroom_tokens": 5743,
+  "planning_fits": true,
+  "report_output_cap": 2048,
+  "report_input_not_yet_available": true
+}
