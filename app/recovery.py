@@ -5,6 +5,7 @@ import json
 import sqlite3
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from math import isfinite
 from pathlib import Path
 from uuid import NAMESPACE_URL, UUID, uuid5
 
@@ -57,7 +58,7 @@ class RecoveryService:
                 (effect['service'],rule.metric,effect['sample_id_watermark'],MAX_SAMPLES+1)).fetchall()
             if len(raw) > MAX_SAMPLES:
                 return {**base,'status':'window_limit_exceeded','record':None}
-            ignored = {'at_or_before_effect':0,'future':0,'duplicate_or_out_of_order':0}
+            ignored = {'at_or_before_effect':0,'future':0,'duplicate_or_out_of_order':0,'conflicting_timestamp_rows':0}
             candidates = []
             for sample in raw:
                 observed = datetime.fromisoformat(sample['observed_at'])
@@ -66,9 +67,23 @@ class RecoveryService:
                 if observed <= boundary: ignored['at_or_before_effect'] += 1; continue
                 if observed > now: ignored['future'] += 1; continue
                 candidates.append((observed,sample['id'],sample))
+            by_time = {}
+            for observed,sample_id,sample in candidates:
+                value = float(sample['value'])
+                if not isfinite(value) or value < 0: raise ValueError('Invalid metric value')
+                by_time.setdefault(observed,[]).append({'sample_id':sample_id,'value':value})
+            conflicting = {at:items for at,items in by_time.items() if len({s['value'] for s in items}) > 1}
+            conflicts = [{'observed_at':at.isoformat(),'samples':items} for at,items in sorted(conflicting.items())]
             state = DetectionState(effect['service'],rule.metric,rule.rule_id,abnormal=True,last_observed_at=boundary)
             streak, ready = [], False
             for observed,sample_id,sample in sorted(candidates,key=lambda r:(r[0],r[1])):
+                if observed in conflicting:
+                    # An unknown/contradictory point interrupts continuity;
+                    # never select its healthy value or invent a replacement.
+                    state = replace(state,abnormal=True,abnormal_count=0,recovery_count=0,last_observed_at=observed)
+                    streak, ready = [], False
+                    ignored['conflicting_timestamp_rows'] += 1
+                    continue
                 metric = MetricSample(sample['service'],sample['metric'],float(sample['value']),observed)
                 check = evaluate_sample(state,metric,rule)
                 if not check.accepted:
@@ -89,7 +104,7 @@ class RecoveryService:
                     # abnormal/middle value must invalidate a healthy prefix.
                     state = replace(state,abnormal=True,recovery_count=rule.consecutive_recovery_count-1)
             if not ready or ignored['future']:
-                return {**base,'status':'pending','record':None,'recovery_count':len(streak),'ignored':ignored}
+                return {**base,'status':'pending','record':None,'recovery_count':len(streak),'ignored':ignored,'conflicts':conflicts}
             proof = [MetricSample(s['service'],s['metric'],s['value'],datetime.fromisoformat(s['observed_at'])) for s in streak]
             mode = IncidentService(self.database_path).resolve_verified_recovery(connection,effect_id,proof,rule)
             record_id = str(uuid5(NAMESPACE_URL,'aiops://recovery/'+effect_id))
@@ -100,7 +115,7 @@ class RecoveryService:
                  boundary.isoformat(),effect['sample_id_watermark'],streak[-1]['observed_at'],now.isoformat(),operator,
                  mode,json.dumps(streak,ensure_ascii=False)))
             result = connection.execute('SELECT * FROM recovery_records WHERE id=?', (record_id,)).fetchone()
-            return {**base,'status':'verified','replayed':False,'record':self._record(result),'ignored':ignored}
+            return {**base,'status':'verified','replayed':False,'record':self._record(result),'ignored':ignored,'conflicts':conflicts}
 
 
 def main():

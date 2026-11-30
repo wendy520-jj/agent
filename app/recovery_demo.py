@@ -13,7 +13,7 @@ from app.simulation_demo import demonstrate as simulate
 from app.tasks.service import TaskService
 
 
-def demonstrate(database_path: Path, task_id: str) -> dict:
+def demonstrate(database_path: Path, task_id: str, *, conflicting_duplicate: bool = False) -> dict:
     original_task = TaskService(database_path).get(task_id)
     with get_connection(database_path) as connection:
         old_id = connection.execute('INSERT INTO metric_samples(service,metric,value,observed_at) VALUES (?,?,?,?)',
@@ -36,10 +36,15 @@ def demonstrate(database_path: Path, task_id: str) -> dict:
     first_at = datetime.now(UTC).isoformat()
     first_id = collect(0.01,first_at)
     verify()  # One real collection is insufficient.
-    duplicate_id = collect(0.01,first_at)
+    duplicate_id = collect(0.18 if conflicting_duplicate else 0.01,first_at)
     verify()  # A repeated observation time is not a new recovery point.
     second_id = collect(0.02,datetime.now(UTC).isoformat())
     verify()
+    proof_ids = [first_id,second_id]
+    if conflicting_duplicate:
+        third_id = collect(0.01,datetime.now(UTC).isoformat())
+        proof_ids = [second_id,third_id]
+        verify()
     verify()  # Idempotent historical result, no second closure/record.
     with get_connection(database_path) as connection:
         count = connection.execute('SELECT COUNT(*) FROM recovery_records').fetchone()[0]
@@ -47,7 +52,8 @@ def demonstrate(database_path: Path, task_id: str) -> dict:
     assert count==1 and incident['status']=='resolved'
     assert original_task==TaskService(database_path).get(task_id)
     simulation['recovery'] = {'mode':'explicitly_synthetic_monitoring_samples_not_real_health_measurements',
-        'old_sample_id':old_id,'duplicate_sample_id':duplicate_id,'proof_sample_ids':[first_id,second_id],
+        'old_sample_id':old_id,'duplicate_sample_id':duplicate_id,'proof_sample_ids':proof_ids,
+        'conflicting_duplicate_fixture':conflicting_duplicate,
         'cli_calls':calls,'statuses':[r['status'] for r in responses],'last_response':responses[-1],
         'record_count':count,'incident':incident,'original_task_unchanged':True,
         'causal_repair_success_claimed':False}
@@ -57,9 +63,10 @@ def demonstrate(database_path: Path, task_id: str) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,default=Path('reports/a8-recovery-verification/demo'))
+    parser.add_argument('--conflicting-duplicate',action='store_true',help='Inject contradictory synthetic observations for offline verification')
     args = parser.parse_args()
     if args.output.exists():parser.error('Preserve history; choose a new output directory')
-    data = run_demo(on_reviewed=demonstrate)
+    data = run_demo(on_reviewed=lambda path,task_id:demonstrate(path,task_id,conflicting_duplicate=args.conflicting_duplicate))
     # The reused investigation harness captured its status before the callback.
     # Preserve that historical value and expose the verified final status.
     data['incident_status_before_recovery'] = data['incident_status']

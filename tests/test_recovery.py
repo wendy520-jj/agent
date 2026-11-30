@@ -285,3 +285,75 @@ def test_actual_cli_post_effect_recovery_lifecycle():
     assert [s['sample_id'] for s in recovery['last_response']['record']['evidence']]==recovery['proof_sample_ids']
     assert recovery['old_sample_id'] not in recovery['proof_sample_ids']
     assert recovery['original_task_unchanged']
+
+
+@pytest.mark.parametrize('other_value',[0.18,0.04])
+@pytest.mark.parametrize('healthy_first',[True,False])
+def test_conflicting_values_at_one_timestamp_cannot_count_as_healthy_evidence(recovered_case,other_value,healthy_first):
+    c=recovered_case
+    for value in ([0.01,other_value] if healthy_first else [other_value,0.01]):collect(c,value,1)
+    collect(c,0.02,2)
+    result=verify(c)
+    assert result['status']=='pending'
+    assert result['ignored']['conflicting_timestamp_rows']==2 and len(result['conflicts'])==1
+    assert record_count(c)==0 and IncidentService(c.path).list_incidents('orders')[0]['status']=='open'
+
+
+def test_conflicting_timestamp_breaks_streak_but_two_new_clean_points_can_recover(recovered_case):
+    c=recovered_case
+    collect(c,0.01,1)
+    conflict_ids=[collect(c,0.01,2),collect(c,0.18,2)]
+    first=collect(c,0.02,3)
+    assert verify(c)['status']=='pending' and record_count(c)==0
+    second=collect(c,0.01,4)
+    result=verify(c)
+    assert result['status']=='verified'
+    ids=[s['sample_id'] for s in result['record']['evidence']]
+    assert ids==[first,second] and not set(ids).intersection(conflict_ids)
+
+
+def test_equivalent_utc_timestamps_with_different_offsets_are_one_conflict(recovered_case):
+    from datetime import timezone
+    c=recovered_case
+    collect(c,0.01,1,offset=timezone(timedelta(hours=8)))
+    collect(c,0.18,1,offset=timezone(timedelta(hours=-5)))
+    collect(c,0.02,2)
+    assert verify(c)['status']=='pending' and record_count(c)==0
+
+
+def test_same_value_duplicates_still_count_once_without_permanently_blocking_recovery(recovered_case):
+    c=recovered_case
+    first=collect(c,0.01,1)
+    for _ in range(2):collect(c,0.01,1)
+    second=collect(c,0.02,2)
+    result=verify(c)
+    assert result['status']=='verified'
+    assert [s['sample_id'] for s in result['record']['evidence']]==[first,second]
+
+
+def test_natural_duplicate_policy_is_preserved_even_when_independent_verification_rejects_conflict(recovered_case):
+    c=recovered_case;service=IncidentService(c.path)
+    for value,second in ((0.01,1),(0.18,1),(0.02,2)):
+        collect(c,value,second)
+        update=service.process_sample(MetricSample('orders','error_rate',value,c.boundary+timedelta(seconds=second)))
+    assert update.action=='resolved'
+    resolved=service.list_incidents('orders')[0]['resolved_at']
+    assert verify(c)['status']=='pending' and record_count(c)==0
+    assert service.list_incidents('orders')[0]['resolved_at']==resolved
+
+
+
+def test_actual_cli_conflict_fixture_requires_two_clean_observations_after_conflict():
+    from app.recovery_demo import demonstrate
+    from app.investigation.review_demo import run_demo
+    data=run_demo(on_reviewed=lambda path,task:demonstrate(path,task,conflicting_duplicate=True))
+    recovery=data['extension']['recovery']
+    assert recovery['statuses']==['pending','pending','pending','pending','verified','verified']
+    responses=[json.loads(call['stdout']) for call in recovery['cli_calls']]
+    conflict=responses[2]['conflicts'][0]
+    assert len(conflict['samples'])==2 and {s['value'] for s in conflict['samples']}=={0.01,0.18}
+    assert responses[3]['recovery_count']==1
+    assert recovery['record_count']==1 and recovery['incident']['status']=='resolved'
+    assert [s['sample_id'] for s in recovery['last_response']['record']['evidence']]==recovery['proof_sample_ids']
+    assert recovery['duplicate_sample_id'] not in recovery['proof_sample_ids']
+    assert not recovery['causal_repair_success_claimed']

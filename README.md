@@ -98,6 +98,7 @@ Later stages will add incident detection, Agent investigation, retrieval, approv
 - A8 审批撤销快照为 `versions/023-stage2-a8-approval-revocation/`，追加不可改写撤销记录，保留原批准，旧单不可恢复，仍无执行器。
 - A8 最小模拟执行快照为 `versions/024-stage2-a8-simulation-executor/`，本机CLI同事务复查授权、按事件/动作去重效果，事件保持open，不含恢复验证。
 - A8 恢复验证快照为 `versions/025-stage2-a8-recovery-verification/`，只用首次效果后新采样复用原检测器验证，原子关闭/记录证据，保留自然恢复，未进入A9。
+- A8 恢复证据冲突补强快照为 `versions/026-stage2-a8-recovery-conflicts/`，同UTC时间不同数值中断验证计数，避免挑选健康重复值误关事件，仍不启动A9。
 - 后续迭代新增目录，历史快照保持不变，并通过 Git commit 记录。
 - 快照不包含 `.git`、虚拟环境、缓存、数据库、密钥或其他快照目录。
 - 可在任一快照目录中独立安装依赖、运行 API 和测试，命令同上；安装时会重新解析依赖，当前尚无精确依赖锁文件。
@@ -649,3 +650,19 @@ simulated_repair_effects以UNIQUE(incident_id,action)防止跨审批单重复效
 新增recovery_records与可空效果水位列，旧数据不猜测回填：缺水位旧效果返回unverifiable_legacy_effect，不能删效果重跑来通过。部署前停止写入并以SQLite backup API备份，原initialize_database重复升级安全，晚期DDL失败新表/新列一起回滚。关闭和记录写失败一起回滚，可修复后重试。代码回退a4333ab需停用验证并保留新表/证据，数据库恢复须保留完整发布/撤销/效果/恢复审计；详细步骤在reports/a8-recovery-verification/review.md。
 
 本轮仅操作临时库，运行库未升级，无新依赖、模型调用或费用，原145份报告及预算账本字节不变，完整快照025。A8本步结束，A9部署/性能/真实模型实验暂缓。
+
+
+## A8 验收补强：同时间戳的矛盾恢复证据
+
+基于567c578实际复现：健康值先入库、同时间异常/中间值后入库，再有一次健康值，旧恢复验证可能按普通重复忽略异常而误写verified。修复前5个反例均失败，完整输出保留在reports/a8-recovery-conflicts/before-fix-tests.txt。
+
+独立恢复验证现在按UTC时间预分组；同一时间不同数值不选健康值、不造替代测量，而是中断连续性、清空待验证证据。后续足够的新清洁采样仍可恢复；相同数值普通重复仍只计一次。pending/verified回复带conflicts及冲突行计数，可审查被排除的真实样本ID和值。阈值、次数、max_gap、采集水位和关闭事务不放宽，原process_sample及evaluate_sample未改。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m app.recovery_demo --conflicting-duplicate --output reports/a8-recovery-conflicts/demo-next
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_recovery.py tests/test_simulation.py tests/test_incidents.py tests/test_detector.py
+```
+
+新增9项回归实例，联合专项104项通过（28.88秒），全量485项通过（76.44秒）。实际CLI演示pending四次后verified，再重放verified；恢复记录1条，最终证据只含冲突后的两条新清洁样本。模型/审批/监控均为明确受控合成夹具，不是真实服务或因果效果实验。
+
+本轮无DDL或迁移，不重评/删除修复前已写的恢复记录，不重开自然关闭事件；历史重放依旧current_health_claimed=false，不能当作按新规则重验。若旧实际数据存在矛盾需另行审计。详情和复现材料见reports/a8-recovery-conflicts/review.md。完整快照026，原161份报告与预算账本字节不变；无依赖安装、模型调用、费用或运行库操作，A9继续暂缓。
