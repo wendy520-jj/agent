@@ -1,0 +1,320 @@
+{
+  "catalogue": {
+    "event_id": "929166fc-c706-4afb-ac95-758d61da343b",
+    "service": "orders",
+    "alert_at": "2026-11-29T00:00:00+00:00",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "kind": "measurement",
+        "metric": "error_rate",
+        "value": 0.18,
+        "unit": "ratio",
+        "observed_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "evidence_id": "alert:1",
+        "kind": "measurement",
+        "metric": "latency_ms",
+        "value": 1500.0,
+        "unit": "ms",
+        "observed_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "evidence_id": "alert:2",
+        "kind": "measurement",
+        "metric": "db_connections",
+        "value": 24.0,
+        "unit": "count",
+        "observed_at": "2026-11-29T00:00:00Z"
+      },
+      {
+        "kind": "reference",
+        "metric": "error_rate",
+        "value": 0.009999999999999998,
+        "unit": "ratio",
+        "sample_count": 2,
+        "reference_kind": "historical_reference_not_verified_healthy",
+        "first_observed_at": "2026-11-28T23:55:00+00:00",
+        "last_observed_at": "2026-11-28T23:56:00+00:00",
+        "evidence_id": "tool:0:0"
+      }
+    ],
+    "runbooks": [
+      {
+        "source_id": "orders-downstream#limits",
+        "service": "orders",
+        "revision": "2",
+        "title": "证据不足时的结论边界",
+        "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 13,
+        "end_line": 13,
+        "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+        "score": 4.555342231122319
+      },
+      {
+        "source_id": "orders-database#signals",
+        "service": "orders",
+        "revision": "2",
+        "title": "数据库连接压力的观测信号",
+        "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+        "source_file": "runbooks/orders-database.md",
+        "start_line": 7,
+        "end_line": 7,
+        "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+        "score": 1.5939574078090224
+      },
+      {
+        "source_id": "orders-downstream#signals",
+        "service": "orders",
+        "revision": "2",
+        "title": "下游超时的候选信号",
+        "text": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 7,
+        "end_line": 7,
+        "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55",
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+        "score": 0.3953290499727649
+      }
+    ],
+    "tool_outcomes": [
+      {
+        "tool_index": 0,
+        "tool": "query_metric_baseline",
+        "availability": "available",
+        "error_code": null
+      },
+      {
+        "tool_index": 1,
+        "tool": "search_runbooks",
+        "availability": "available",
+        "error_code": null
+      }
+    ]
+  },
+  "request_prompt": "只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。candidate要表达可能的业务原因及尚不能确诊的证据缺口，不能把‘应检查/转人工’这类排查动作当成原因。每条observation和candidate必须在evidence_ids列出实际支持它的观测ID。候选不能写成确诊，历史参考不代表健康；手册只支持排查方法。没有手册则明确缺少手册支持，不伪造引文；引文只能来自实际runbooks。Schema: {\"$defs\": {\"Citation\": {\"additionalProperties\": false, \"properties\": {\"source_id\": {\"maxLength\": 200, \"minLength\": 1, \"title\": \"Source Id\", \"type\": \"string\"}, \"quote\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}}, \"required\": [\"source_id\", \"quote\"], \"title\": \"Citation\", \"type\": \"object\"}, \"ReportConclusion\": {\"additionalProperties\": false, \"properties\": {\"conclusion_id\": {\"maxLength\": 40, \"minLength\": 1, \"title\": \"Conclusion Id\", \"type\": \"string\"}, \"kind\": {\"enum\": [\"observation\", \"candidate\", \"method\", \"limitation\"], \"title\": \"Kind\", \"type\": \"string\"}, \"statement\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Statement\", \"type\": \"string\"}, \"evidence_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 12, \"title\": \"Evidence Ids\", \"type\": \"array\"}, \"citations\": {\"items\": {\"$ref\": \"#/$defs/Citation\"}, \"maxItems\": 2, \"title\": \"Citations\", \"type\": \"array\"}, \"gaps\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Gaps\", \"type\": \"array\"}}, \"required\": [\"conclusion_id\", \"kind\", \"statement\", \"gaps\"], \"title\": \"ReportConclusion\", \"type\": \"object\"}, \"ReportFact\": {\"additionalProperties\": false, \"properties\": {\"evidence_id\": {\"maxLength\": 100, \"minLength\": 1, \"title\": \"Evidence Id\", \"type\": \"string\"}, \"value\": {\"minimum\": 0, \"title\": \"Value\", \"type\": \"number\"}, \"unit\": {\"enum\": [\"ratio\", \"ms\", \"count\", \"percent\"], \"title\": \"Unit\", \"type\": \"string\"}}, \"required\": [\"evidence_id\", \"value\", \"unit\"], \"title\": \"ReportFact\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"summary\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Summary\", \"type\": \"string\"}, \"facts\": {\"items\": {\"$ref\": \"#/$defs/ReportFact\"}, \"maxItems\": 12, \"title\": \"Facts\", \"type\": \"array\"}, \"conclusions\": {\"items\": {\"$ref\": \"#/$defs/ReportConclusion\"}, \"maxItems\": 8, \"minItems\": 1, \"title\": \"Conclusions\", \"type\": \"array\"}}, \"required\": [\"summary\", \"facts\", \"conclusions\"], \"title\": \"DiagnosisDraft\", \"type\": \"object\"}\nDiagnosis evidence: {\"service\": \"orders\", \"facts\": [{\"evidence_id\": \"alert:0\", \"value\": 0.18, \"unit\": \"ratio\", \"metric\": \"error_rate\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:1\", \"value\": 1500.0, \"unit\": \"ms\", \"metric\": \"latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:2\", \"value\": 24.0, \"unit\": \"count\", \"metric\": \"db_connections\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:0\", \"value\": 0.009999999999999998, \"unit\": \"ratio\", \"metric\": \"error_rate\", \"kind\": \"reference\"}], \"runbooks\": [{\"source_id\": \"orders-downstream#limits\", \"service\": \"orders\", \"revision\": \"2\", \"title\": \"证据不足时的结论边界\", \"text\": \"只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 13, \"end_line\": 13, \"content_sha256\": \"29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278\", \"corpus_sha256\": \"fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a\", \"score\": 4.555342231122319}, {\"source_id\": \"orders-database#signals\", \"service\": \"orders\", \"revision\": \"2\", \"title\": \"数据库连接压力的观测信号\", \"text\": \"订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。\", \"source_file\": \"runbooks/orders-database.md\", \"start_line\": 7, \"end_line\": 7, \"content_sha256\": \"45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e\", \"corpus_sha256\": \"fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a\", \"score\": 1.5939574078090224}, {\"source_id\": \"orders-downstream#signals\", \"service\": \"orders\", \"revision\": \"2\", \"title\": \"下游超时的候选信号\", \"text\": \"订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 7, \"end_line\": 7, \"content_sha256\": \"ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55\", \"corpus_sha256\": \"fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a\", \"score\": 0.3953290499727649}], \"tool_outcomes\": [{\"tool_index\": 0, \"tool\": \"query_metric_baseline\", \"availability\": \"available\", \"error_code\": null}, {\"tool_index\": 1, \"tool\": \"search_runbooks\", \"availability\": \"available\", \"error_code\": null}], \"handbook_roles\": {\"orders-downstream#limits\": \"证据边界\", \"orders-database#signals\": \"候选信号依据\", \"orders-downstream#signals\": \"候选信号依据\"}}",
+  "raw_output": "{\n  \"summary\": \"订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。\",\n  \"facts\": [\n    {\"evidence_id\":\"alert:0\",\"value\":0.18,\"unit\":\"ratio\"},\n    {\"evidence_id\":\"alert:1\",\"value\":1500.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"alert:2\",\"value\":24.0,\"unit\":\"count\"},\n    {\"evidence_id\":\"tool:0:0\",\"value\":0.009999999999999998,\"unit\":\"ratio\"},\n    {\"evidence_id\":\"tool:0:0\",\"value\":0.009999999999999998,\"unit\":\"ratio\"}\n  ],\n  \"conclusions\": [\n    {\n      \"conclusion_id\": \"method\",\n      \"kind\": \"method\",\n      \"statement\": \"应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。\",\n      \"evidence_ids\": [\"tool:0:0\", \"tool:0:0\", \"tool:0:0\", \"tool:0:0\", \"tool:0:0\"],\n      \"citations\": [\n        {\"source_id\":\"orders-downstream#limits\",\"quote\":\"只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。\"}\n      ],\n      \"gaps\": [\n        \"尚未完成根因确认\",\n        \"尚未完成根因确认\",\n        \"尚未完成根因确认\",\n        \"尚未完成根因确认\",\n        \"尚未完成根因确认\"\n      ]\n    },\n    {\n      \"conclusion_id\": \"candidate\",\n      \"kind\": \"candidate\",\n      \"statement\": \"可能存在业务原因及尚不能确诊的证据缺口，应检查/转人工。\",\n      \"evidence_ids\": [\"tool:0:0\", \"tool:0:0\", \"tool:0:0\", \"tool:0:0\", \"tool:0:0\"],\n      \"citations\": [\n        {\"source_id\":\"orders-downstream#signals\",\"quote\":\"订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。\"}\n      ],\n      \"gaps\": [\n        \"尚缺调用链或错误日志等根因确认证据\",\n        \"尚缺调用链或错误日志等根因确认证据\",\n        \"尚缺调用链或错误日志等根因确认证据\",\n        \"尚缺调用链或错误日志等根因确认证据\",\n        \"尚缺调用链或错误日志等根因确认证据\"\n      ]\n    }\n  ]\n}",
+  "finish_reason": "stop",
+  "model_call": {
+    "request_id": "408202f2-e0b3-4aff-a484-58cc4d35e2a7",
+    "model": "aiops-local-qwen05",
+    "provider_model": "aiops-local-qwen05",
+    "task_id": "5155fdd4-33f5-46e4-ab4c-ff4b1c70755d",
+    "status": "succeeded",
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 30417.757499963045,
+    "queue_ms": 0.033400021493434906,
+    "input_tokens": 1957,
+    "output_tokens": 750,
+    "cache_hit_tokens": null,
+    "cache_miss_tokens": null,
+    "usage_complete": true,
+    "estimated_cost_usd": 0.0
+  },
+  "checks": {
+    "structure_passed": true,
+    "parsed": {
+      "summary": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+      "facts": [
+        {
+          "evidence_id": "alert:0",
+          "value": 0.18,
+          "unit": "ratio"
+        },
+        {
+          "evidence_id": "alert:1",
+          "value": 1500.0,
+          "unit": "ms"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "value": 0.009999999999999998,
+          "unit": "ratio"
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "value": 0.009999999999999998,
+          "unit": "ratio"
+        }
+      ],
+      "conclusions": [
+        {
+          "conclusion_id": "method",
+          "kind": "method",
+          "statement": "应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。",
+          "evidence_ids": [
+            "tool:0:0",
+            "tool:0:0",
+            "tool:0:0",
+            "tool:0:0",
+            "tool:0:0"
+          ],
+          "citations": [
+            {
+              "source_id": "orders-downstream#limits",
+              "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+            }
+          ],
+          "gaps": [
+            "尚未完成根因确认",
+            "尚未完成根因确认",
+            "尚未完成根因确认",
+            "尚未完成根因确认",
+            "尚未完成根因确认"
+          ]
+        },
+        {
+          "conclusion_id": "candidate",
+          "kind": "candidate",
+          "statement": "可能存在业务原因及尚不能确诊的证据缺口，应检查/转人工。",
+          "evidence_ids": [
+            "tool:0:0",
+            "tool:0:0",
+            "tool:0:0",
+            "tool:0:0",
+            "tool:0:0"
+          ],
+          "citations": [
+            {
+              "source_id": "orders-downstream#signals",
+              "quote": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。"
+            }
+          ],
+          "gaps": [
+            "尚缺调用链或错误日志等根因确认证据",
+            "尚缺调用链或错误日志等根因确认证据",
+            "尚缺调用链或错误日志等根因确认证据",
+            "尚缺调用链或错误日志等根因确认证据",
+            "尚缺调用链或错误日志等根因确认证据"
+          ]
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "evidence_id": "alert:0",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:1",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "tool:0:0",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "tool:0:0",
+        "passed": false,
+        "runbook_required": false
+      }
+    ],
+    "coverage": {
+      "reported": 4,
+      "available": 4,
+      "initial_complete": true
+    },
+    "conclusion_checks": [
+      {
+        "conclusion_id": "method",
+        "kind": "method",
+        "evidence_ids": [
+          "tool:0:0",
+          "tool:0:0",
+          "tool:0:0",
+          "tool:0:0",
+          "tool:0:0"
+        ],
+        "gaps": [
+          "尚未完成根因确认",
+          "尚未完成根因确认",
+          "尚未完成根因确认",
+          "尚未完成根因确认",
+          "尚未完成根因确认"
+        ],
+        "issues": [
+          "invalid_fact_reference"
+        ],
+        "integrity_passed": false
+      },
+      {
+        "conclusion_id": "candidate",
+        "kind": "candidate",
+        "evidence_ids": [
+          "tool:0:0",
+          "tool:0:0",
+          "tool:0:0",
+          "tool:0:0",
+          "tool:0:0"
+        ],
+        "gaps": [
+          "尚缺调用链或错误日志等根因确认证据",
+          "尚缺调用链或错误日志等根因确认证据",
+          "尚缺调用链或错误日志等根因确认证据",
+          "尚缺调用链或错误日志等根因确认证据",
+          "尚缺调用链或错误日志等根因确认证据"
+        ],
+        "issues": [
+          "invalid_fact_reference",
+          "candidate_has_no_measurement"
+        ],
+        "integrity_passed": false
+      }
+    ],
+    "unique_conclusion_ids": true,
+    "citation_checks": [
+      {
+        "citation_id": "method:0",
+        "source_id": "orders-downstream#limits",
+        "valid": true,
+        "error_code": null,
+        "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+      },
+      {
+        "citation_id": "candidate:0",
+        "source_id": "orders-downstream#signals",
+        "valid": true,
+        "error_code": null,
+        "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55"
+      }
+    ],
+    "citation_count": 2,
+    "citation_semantic_score": {
+      "supported": null,
+      "total": 2,
+      "empty_is_not_accuracy": false
+    },
+    "integrity_passed": false,
+    "source_snapshot_valid": true,
+    "method_support_complete": true,
+    "review_binding_sha256": "8c2bbc5fb0dfd5c08f52eeb72ed99f45ed2a395a728e5598d55f08b62f1526f8",
+    "review_complete": false,
+    "conclusion_semantic_passed": false,
+    "citation_semantic_passed": false,
+    "overall_passed": false,
+    "review_status": "needs_review"
+  },
+  "error_code": "invalid_report_evidence",
+  "generation_contract_checks": {
+    "passed": true,
+    "issues": []
+  }
+}

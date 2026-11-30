@@ -1,0 +1,222 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "worker_status": "failed",
+      "error": "invalid_report_structure",
+      "tools": [
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "structure_passed": false,
+      "integrity_passed": null,
+      "method_support_complete": null,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 652.94
+    },
+    {
+      "round": 2,
+      "worker_status": "failed",
+      "error": "invalid_report_evidence",
+      "tools": [
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "structure_passed": true,
+      "integrity_passed": false,
+      "method_support_complete": false,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 653.05
+    },
+    {
+      "round": 3,
+      "worker_status": "failed",
+      "error": "invalid_report_evidence",
+      "tools": [
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "structure_passed": true,
+      "integrity_passed": false,
+      "method_support_complete": false,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 653.15
+    },
+    {
+      "round": 4,
+      "worker_status": "failed",
+      "error": "invalid_report_evidence",
+      "tools": [
+        "query_metric_baseline",
+        "query_metric_baseline"
+      ],
+      "structure_passed": true,
+      "integrity_passed": false,
+      "method_support_complete": false,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 650.66
+    },
+    {
+      "round": 5,
+      "worker_status": "failed",
+      "error": "invalid_report_evidence",
+      "tools": [
+        "query_metric_baseline",
+        "query_metric_baseline"
+      ],
+      "structure_passed": true,
+      "integrity_passed": false,
+      "method_support_complete": false,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 651.52
+    },
+    {
+      "round": 6,
+      "worker_status": "failed",
+      "error": "repeated_tool_request",
+      "tools": [
+        "search_runbooks"
+      ],
+      "structure_passed": null,
+      "integrity_passed": null,
+      "method_support_complete": null,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 597.75
+    },
+    {
+      "round": 7,
+      "worker_status": "succeeded",
+      "error": null,
+      "tools": [
+        "search_runbooks",
+        "search_runbooks"
+      ],
+      "structure_passed": true,
+      "integrity_passed": true,
+      "method_support_complete": false,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 620.98
+    },
+    {
+      "round": 8,
+      "worker_status": "succeeded",
+      "error": null,
+      "tools": [
+        "search_runbooks",
+        "search_runbooks"
+      ],
+      "structure_passed": true,
+      "integrity_passed": true,
+      "method_support_complete": true,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 671.44
+    },
+    {
+      "round": 9,
+      "worker_status": "succeeded",
+      "error": null,
+      "tools": [
+        "search_runbooks",
+        "search_runbooks"
+      ],
+      "structure_passed": true,
+      "integrity_passed": true,
+      "method_support_complete": true,
+      "bound_report_contract_passed": true,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 671.56
+    },
+    {
+      "round": 10,
+      "worker_status": "succeeded",
+      "error": null,
+      "tools": [
+        "search_runbooks",
+        "search_runbooks"
+      ],
+      "structure_passed": true,
+      "integrity_passed": true,
+      "method_support_complete": true,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 671.61
+    },
+    {
+      "round": 11,
+      "worker_status": "succeeded",
+      "error": null,
+      "tools": [
+        "search_runbooks",
+        "search_runbooks"
+      ],
+      "structure_passed": true,
+      "integrity_passed": true,
+      "method_support_complete": true,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 671.26
+    },
+    {
+      "round": 12,
+      "worker_status": "failed",
+      "error": "invalid_report_evidence",
+      "tools": [
+        "search_runbooks",
+        "search_runbooks"
+      ],
+      "structure_passed": true,
+      "integrity_passed": false,
+      "method_support_complete": true,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 672.13
+    },
+    {
+      "round": 13,
+      "worker_status": "failed",
+      "error": "invalid_report_evidence",
+      "tools": [
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "structure_passed": true,
+      "integrity_passed": false,
+      "method_support_complete": true,
+      "bound_report_contract_passed": false,
+      "root_cause_confirmed": false,
+      "owned_server_stopped": true,
+      "peak_working_set_mib": 661.64
+    }
+  ],
+  "local_generation_calls": 50,
+  "input_tokens": 133273,
+  "output_tokens": 7736,
+  "remote_model_calls": 0,
+  "api_fee_usd": 0,
+  "latest_three_business_acceptance_passed": false,
+  "report_contract_passed_rounds": [
+    9
+  ],
+  "diagnostic_root_confirmed": false,
+  "no_fourteenth_round": true
+}

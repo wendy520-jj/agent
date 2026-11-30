@@ -1,0 +1,9 @@
+{
+  "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF/resolve/755373c/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf",
+  "size": 1117320800,
+  "sha256": "1741e5b2d062b07acf048bf0d2c514dadf2a48f94e2b4aa0cfe069af3838ee2f",
+  "sha256_verified": true,
+  "seconds": 410.98604959994555,
+  "model_loaded": false,
+  "api_cost": 0
+}

@@ -1,0 +1,14 @@
+{
+  "source": [
+    "Windows GlobalMemoryStatusEx",
+    "Elevated read-only Win32_OperatingSystem CIM"
+  ],
+  "cpu_confirmed": "AMD Ryzen 5 7530U with Radeon Graphics",
+  "system_visible_physical_gib": 15.31,
+  "initial_available_gib": 2.42,
+  "followup_available_gib": 2.33,
+  "available_is_not_total_ram": true,
+  "processes_not_closed_or_modified": true,
+  "local_model_peak_working_set_mib": 595.99,
+  "inference_failure_due_to_memory": false
+}

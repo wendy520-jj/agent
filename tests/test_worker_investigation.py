@@ -81,6 +81,7 @@ def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, m
                     "evidence_ids": [f["evidence_id"] for f in answer["facts"]], "citations": [], "gaps": []}
                 answer["conclusions"] = [by_kind[s["properties"]["kind"]["const"]] for s in slots]
                 for conclusion, slot in zip(answer["conclusions"], slots):
+                    conclusion["conclusion_id"] = slot["properties"]["conclusion_id"]["const"]
                     allowed = slot["properties"]["gaps"]["items"]["enum"]
                     conclusion["gaps"] = [allowed[0]]
                     source_ids = slot["properties"]["citations"]["items"].get("properties", {}).get("source_id", {}).get("enum")
@@ -88,6 +89,9 @@ def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, m
                         evidence = json.loads(prompt.split("\nDiagnosis evidence: ")[1])
                         source = next(r for r in evidence["runbooks"] if r["source_id"] in source_ids)
                         conclusion["citations"] = [{"source_id": source["source_id"], "quote": source["text"]}]
+                    pairs = slot["properties"]["citations"]["items"].get("anyOf", [])
+                    if pairs:
+                        conclusion["citations"] = [pairs[0]["const"]]
         else:
             planning = json.loads(prompt.split("\nPlanning input: ", 1)[1])
             if not planning["tool_evidence"]:

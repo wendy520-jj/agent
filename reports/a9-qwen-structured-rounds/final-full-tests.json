@@ -1,0 +1,19 @@
+{
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "process_only_environment": {
+    "PYTHONUTF8": "1"
+  },
+  "exit_code": 0,
+  "elapsed_s": 79.30082340002991,
+  "previous_warning_log_preserved": true
+}

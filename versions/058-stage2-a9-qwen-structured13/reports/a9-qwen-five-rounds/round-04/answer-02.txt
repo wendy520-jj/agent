@@ -1,0 +1,1 @@
+{"action":"call_tool","tool":"query_metric_baseline","parameters":{"metric": "error_rate", "lookback_minutes": 5}, "notes": ["已完成的查询结果已记录在tool_evidence。", "证据仍不完整，待人工复核。"]}

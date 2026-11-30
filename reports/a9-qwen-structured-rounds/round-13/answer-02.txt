@@ -1,0 +1,1 @@
+{"action":"call_tool","tool":"search_runbooks","parameters":{"query":"orders 服务排查方法","top_k":3},"notes":["准备查询orders服务的排查方法。"]}

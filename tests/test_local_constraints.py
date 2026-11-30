@@ -80,6 +80,22 @@ def test_saved_runtime_tuple_mismatch_is_rejected_without_rewriting():
     assert body == before
 
 
+def test_saved_wrong_source_text_pair_and_duplicate_ids_stay_rejected():
+    saved = json.loads(Path("reports/a9-qwen-structured-rounds/round-12/case/diagnosis.json").read_text(encoding="utf-8"))
+    body = DiagnosisDraft.model_validate_json(saved["raw_output"]).model_dump()
+    before = deepcopy(body)
+    schema = report_generation_schema(saved["catalogue"], DiagnosisDraft.model_json_schema())
+    issues = generation_contract_issues(body, schema)
+    assert "conclusion_id_mismatch:1" in issues
+    assert "citation_slot_mismatch:1" in issues
+    assert body == before
+    for slot in schema["properties"]["conclusions"]["prefixItems"]:
+        for option in slot["properties"]["citations"]["items"]["anyOf"]:
+            pair = option["const"]
+            source = next(r for r in saved["catalogue"]["runbooks"] if r["source_id"] == pair["source_id"])
+            assert pair["quote"] in source["text"]
+
+
 def test_ignoring_generation_schema_still_rejects_duplicate_at_execution(tmp_path):
     async def run():
         response = {"model": local_investigation_config().model, "choices": [{"finish_reason": "stop", "message": {

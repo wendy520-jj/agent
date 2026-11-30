@@ -1,0 +1,20 @@
+{
+  "binding_sha256": "43a4c6ce79301ac23c23eaa7dc50e25ea01266a3f039af3f4cf553b2290e111c",
+  "reviewer": "Codex manual evidence review",
+  "summary": {
+    "supported": true,
+    "rationale": "总结保留不确定性，可作为一般排查边界表述，不代表根因已定位。"
+  },
+  "conclusions": {
+    "method": {
+      "supported": false,
+      "rationale": "结论ID重复且候选source_id指向下游signals，原文却是数据库signals，未支持当前候选引用。"
+    }
+  },
+  "citations": {
+    "method:0": {
+      "supported": false,
+      "rationale": "结论ID重复且候选source_id指向下游signals，原文却是数据库signals，未支持当前候选引用。"
+    }
+  }
+}

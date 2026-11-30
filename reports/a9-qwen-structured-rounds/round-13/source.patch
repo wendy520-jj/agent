@@ -1,0 +1,45 @@
+diff --git a/app/investigation/generation.py b/app/investigation/generation.py
+index 46fe80e..5c50fe7 100644
+--- a/app/investigation/generation.py
++++ b/app/investigation/generation.py
+@@ -18,6 +18,7 @@ def report_generation_schema(catalogue, original):
+         branch = deepcopy(original_conclusion)
+         properties = branch["properties"]
+         properties["kind"] = {"const": kind}
++        properties["conclusion_id"] = {"const": kind}
+         properties["gaps"]["items"] = {"enum": gaps}
+         properties["evidence_ids"]["items"] = {"enum": [f["evidence_id"] for f in facts]}
+         branch["required"] = list(properties)
+@@ -43,6 +44,12 @@ def report_generation_schema(catalogue, original):
+             citation["properties"]["source_id"] = {"enum": signal_ids}
+             candidate["properties"]["citations"]["items"] = citation
+             candidate["properties"]["citations"]["minItems"] = 1
++        for slot, sources in [(method, catalogue["runbooks"]), (candidate,
++                [r for r in catalogue["runbooks"] if not signal_ids or r["source_id"] in signal_ids])]:
++            pairs = [{"const": {"source_id": r["source_id"], "quote": r["text"][:1000].rstrip()}} for r in sources]
++            slot["properties"]["citations"]["items"] = {"anyOf": pairs}
++            slot["properties"]["citations"]["minItems"] = 1
++            slot["properties"]["citations"]["maxItems"] = 1
+         schema["properties"]["conclusions"] = {"type": "array", "prefixItems": [method, candidate],
+             "minItems": 2, "maxItems": 2}
+     return schema
+@@ -69,10 +76,19 @@ def generation_contract_issues(body, schema):
+         if prefix and index < len(prefix):
+             allowed_gaps = prefix[index]["properties"]["gaps"]["items"]["enum"]
+             properties = prefix[index]["properties"]
++            expected_id = properties["conclusion_id"].get("const")
++            if expected_id and conclusion["conclusion_id"] != expected_id:
++                issues.append(f"conclusion_id_mismatch:{index}")
+             pattern = properties["statement"].get("pattern")
+             if pattern and not re.fullmatch(pattern, conclusion["statement"]):
+                 issues.append(f"candidate_statement_mismatch:{index}")
+             citation_schema = properties["citations"].get("items", {})
++            citation_rule = properties["citations"]
++            if not citation_rule.get("minItems", 0) <= len(conclusion["citations"]) <= citation_rule.get("maxItems", 2):
++                issues.append(f"citation_count_mismatch:{index}")
++            pairs = [option["const"] for option in citation_schema.get("anyOf", []) if "const" in option]
++            if pairs and any(c not in pairs for c in conclusion["citations"]):
++                issues.append(f"citation_slot_mismatch:{index}")
+             allowed_sources = citation_schema.get("properties", {}).get("source_id", {}).get("enum")
+             if allowed_sources and any(c["source_id"] not in allowed_sources for c in conclusion["citations"]):
+                 issues.append(f"candidate_source_mismatch:{index}")

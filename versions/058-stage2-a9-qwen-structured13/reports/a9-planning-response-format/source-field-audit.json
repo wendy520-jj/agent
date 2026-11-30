@@ -1,0 +1,72 @@
+{
+  "source": "reports/a9-completed-query-planning/run-001/model-calls.json",
+  "request_pointer": "/0/request/messages/0/content",
+  "response_pointer": "/0/raw_response -> /choices/0/message/content",
+  "raw_answer": "{\n  \"action\": \"call_tool\",\n  \"tool\": \"search_runbooks\",\n  \"parameters_schema_ref\": \"Available tools.search_runbooks.parameters\",\n  \"constraint\": \"使用符合schema且不与completed_queries等价的参数；原去重拦截仍生效。\",\n  \"notes\": \"在notes总结有来源的事实与仍缺失的确诊证据。\"\n}",
+  "field_review": [
+    {
+      "field": "action",
+      "value": "call_tool",
+      "source": "valid decision field",
+      "copied_exactly": null
+    },
+    {
+      "field": "tool",
+      "value": "search_runbooks",
+      "source": "valid decision field",
+      "copied_exactly": null
+    },
+    {
+      "field": "parameters_schema_ref",
+      "value": "Available tools.search_runbooks.parameters",
+      "source": "available_actions.search_runbooks.parameters_schema_ref",
+      "copied_exactly": true
+    },
+    {
+      "field": "constraint",
+      "value": "使用符合schema且不与completed_queries等价的参数；原去重拦截仍生效。",
+      "source": "available_actions.search_runbooks.constraint",
+      "copied_exactly": true
+    },
+    {
+      "field": "notes",
+      "value": "在notes总结有来源的事实与仍缺失的确诊证据。",
+      "source": "available_actions.finish.instruction",
+      "copied_exactly": true
+    }
+  ],
+  "schema_errors": [
+    {
+      "loc": [
+        "notes"
+      ],
+      "type": "list_type",
+      "msg": "Input should be a valid list"
+    },
+    {
+      "loc": [
+        "parameters_schema_ref"
+      ],
+      "type": "extra_forbidden",
+      "msg": "Extra inputs are not permitted"
+    },
+    {
+      "loc": [
+        "constraint"
+      ],
+      "type": "extra_forbidden",
+      "msg": "Extra inputs are not permitted"
+    }
+  ],
+  "notes_schema": {
+    "items": {
+      "type": "string"
+    },
+    "maxItems": 5,
+    "title": "Notes",
+    "type": "array"
+  },
+  "old_prose": "action为call_tool或finish；call_tool提供tool和parameters，finish仅给notes。",
+  "old_had_neutral_list_example": false,
+  "missing_parameters_is_not_a_top_level_schema_error": true
+}

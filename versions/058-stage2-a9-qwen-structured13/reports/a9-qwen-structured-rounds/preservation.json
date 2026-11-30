@@ -1,0 +1,9 @@
+{
+  "historical_files_unchanged": 624,
+  "original_report_schema_and_assess_report_unchanged": true,
+  "original_execution_guards_dedup_permissions_unchanged": true,
+  "budgets_unchanged": true,
+  "no_database_migration": true,
+  "no_remote_calls": true,
+  "deepseek_process_user_system_variables_match_previous_baseline": true
+}

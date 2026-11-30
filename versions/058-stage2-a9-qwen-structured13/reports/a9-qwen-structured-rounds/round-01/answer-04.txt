@@ -1,0 +1,67 @@
+{
+  "summary": "The order processing system experienced a high error rate of 0.18, which is considered a high risk level.",
+  "facts": [
+    {
+      "evidence_id": "alert:0",
+      "value": 0.18,
+      "unit": "ratio",
+      "observed_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "evidence_id": "alert:1",
+      "value": 1500.0,
+      "unit": "ms",
+      "observed_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "evidence_id": "alert:2",
+      "value": 24.0,
+      "unit": "count",
+      "observed_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "kind": "reference",
+      "metric": "error_rate",
+      "value": 0.0099999999999999,
+      "unit": "ratio",
+      "sample_count": 2,
+      "reference_kind": "historical_reference_not_verified_healthy",
+      "first_observed_at": "2026-11-28T23:55:00+00:00",
+      "last_observed_at": "2026-11-28T23:56:00+00:00",
+      "evidence_id": "tool:0:0"
+    },
+    {
+      "kind": "measurement",
+      "metric": "dependency_latency_ms",
+      "value": 1420.0,
+      "unit": "ms",
+      "observed_at": "2026-11-29T00:00:00Z",
+      "source_kind": "simulated_observation",
+      "evidence_id": "tool:1:0"
+    },
+    {
+      "kind": "measurement",
+      "metric": "dependency_timeout_count",
+      "value": 12.0,
+      "unit": "count",
+      "observed_at": "2026-11-29T00:00:00Z",
+      "source_kind": "simulated_observation",
+      "evidence_id": "tool:1:1"
+    }
+  ],
+  "runbooks": [],
+  "tool_outcomes": [
+    {
+      "tool_index": 0,
+      "tool": "query_metric_baseline",
+      "availability": "available",
+      "error_code": null
+    },
+    {
+      "tool_index": 1,
+      "tool": "query_dependency_metrics",
+      "availability": "available",
+      "error_code": null
+    }
+  ]
+}

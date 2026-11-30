@@ -1,0 +1,1 @@
+{"action":"call_tool","tool":"query_metric_baseline","parameters":{"metric": "error_rate", "lookback_minutes": 5}, "notes": ["准备查询错误率指标。"]}
