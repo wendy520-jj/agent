@@ -196,6 +196,7 @@ class Worker:
                 provider = LocalProbeProvider if self.local_graph else CompatibleProvider
                 manager = InferenceManager(provider(self.model_config, client))
                 graph = InvestigationGraph(manager, registry, limits=self.graph_limits, history_lookback=self.local_graph)
+                graph.structured_planning = self.local_graph and self.model_config.model == MODEL_ALIAS
                 state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
                 result = self._investigation_result(claim, state, partial=False)
                 if state["status"] != "needs_review":

@@ -1,0 +1,109 @@
+diff --git a/app/inference/local_probe.py b/app/inference/local_probe.py
+index b3da323..e55cafc 100644
+--- a/app/inference/local_probe.py
++++ b/app/inference/local_probe.py
+@@ -52,6 +52,13 @@ def require_local(config: ModelConfig) -> None:
+ class LocalProbeProvider(CompatibleProvider):
+     """Alias guard scoped to the probe, without changing the remote provider."""
+ 
++    def response_format(self):
++        from app.inference.constraints import local_response_schema
++        schema = local_response_schema.get()
++        if schema is None:
++            return super().response_format()
++        return {"type": "json_schema", "json_schema": {"name": "local_decision", "strict": True, "schema": schema}}
++
+     async def complete(self, prompt: str, max_tokens: int):
+         reply = await super().complete(prompt, max_tokens)
+         code = None
+diff --git a/app/inference/manager.py b/app/inference/manager.py
+index 28aaa0f..d48300a 100644
+--- a/app/inference/manager.py
++++ b/app/inference/manager.py
+@@ -106,6 +106,9 @@ class CompatibleProvider:
+         self.config = config
+         self.client = client
+ 
++    def response_format(self):
++        return {"type": "json_object"}
++
+     async def complete(self, prompt: str, max_tokens: int) -> ProviderReply:
+         headers = {}
+         if self.config.api_key.get_secret_value():
+@@ -115,7 +118,7 @@ class CompatibleProvider:
+         if self.config.thinking_mode is not None:
+             body["thinking"] = {"type": self.config.thinking_mode}
+         if self.config.json_output:
+-            body["response_format"] = {"type": "json_object"}
++            body["response_format"] = self.response_format()
+         try:
+             response = await self.client.post(
+                 self.config.endpoint, headers=headers,
+diff --git a/app/investigation/graph.py b/app/investigation/graph.py
+index 79aed1f..1edfebb 100644
+--- a/app/investigation/graph.py
++++ b/app/investigation/graph.py
+@@ -76,6 +76,7 @@ class InvestigationGraph:
+         self.limits = limits or GraphLimits()
+         self.allowed_tools = allowed_tools
+         self.history_lookback = history_lookback
++        self.structured_planning = False
+         builder = StateGraph(InvestigationState, context_schema=InvestigationContext)
+         builder.add_node("prepare_model", self._prepare_model)
+         builder.add_node("plan", self._plan)
+@@ -254,13 +255,41 @@ class InvestigationGraph:
+             return "progress_persistence_failed"
+         return None
+ 
++    def _decision_schema(self, state: InvestigationState) -> dict:
++        """Narrow generation choices only; execution still uses original guards."""
++        notes = InvestigationDecision.model_json_schema()["properties"]["notes"]
++        def obj(properties, required):
++            return {"type": "object", "properties": properties, "required": required, "additionalProperties": False}
++        variants = [obj({"action": {"const": "finish"}, "notes": notes}, ["action", "notes"])]
++        remaining = self.limits.max_tool_calls - state["tool_calls"]
++        if remaining <= 0:
++            return variants[0]
++        _, actions = self._local_action_context(state, [], remaining)
++        choices = next((a["uncompleted_parameter_choices"] for a in actions if a.get("tool") == "query_metric_baseline"), [])
++        for tool in self.registry.schemas(self._context(state)):
++            name = tool["name"]
++            if name == "query_metric_baseline":
++                if not choices:
++                    continue
++                parameters = {"anyOf": [obj({"metric": {"const": c["metric"]},
++                    "lookback_minutes": {"const": c["lookback_minutes"]}}, ["metric", "lookback_minutes"]) for c in choices]}
++            else:
++                parameters = deepcopy(tool["parameters"])
++                parameters["properties"].pop("service", None)
++                parameters["required"] = [k for k in parameters.get("required", []) if k != "service"]
++            variants.append(obj({"action": {"const": "call_tool"}, "tool": {"const": name},
++                "parameters": parameters, "notes": notes}, ["action", "tool", "parameters", "notes"]))
++        return {"anyOf": variants}
++
+     async def _plan(self, state: InvestigationState, runtime: Runtime[InvestigationContext]) -> dict:
+         failure = await self._checkpoint(state, runtime.context)
+         if failure:
+             return self._stop("failed", failure)
+         try:
+-            result = await self.manager.generate(self._prompt(state), max_tokens=512,
+-                                                 output_model=InvestigationDecision, task_id=runtime.context.task_id)
++            from app.inference.constraints import constrained_response
++            with constrained_response(self._decision_schema(state) if self.structured_planning else None):
++                result = await self.manager.generate(self._prompt(state), max_tokens=512,
++                                                     output_model=InvestigationDecision, task_id=runtime.context.task_id)
+         except InferenceError as error:
+             return {**self._stop("failed", error.code), "trace": state["trace"] + [{
+                 "node": "plan", "event": "model_failed", "error_code": error.code,
+diff --git a/app/worker.py b/app/worker.py
+index e653d9b..02b843e 100644
+--- a/app/worker.py
++++ b/app/worker.py
+@@ -196,6 +196,7 @@ class Worker:
+                 provider = LocalProbeProvider if self.local_graph else CompatibleProvider
+                 manager = InferenceManager(provider(self.model_config, client))
+                 graph = InvestigationGraph(manager, registry, limits=self.graph_limits, history_lookback=self.local_graph)
++                graph.structured_planning = self.local_graph and self.model_config.model == MODEL_ALIAS
+                 state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
+                 result = self._investigation_result(claim, state, partial=False)
+                 if state["status"] != "needs_review":

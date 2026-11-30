@@ -1,0 +1,28 @@
+[
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_failed",
+    "error_code": "provider_timeout",
+    "model_call": {
+      "request_id": "19ba96c4-21b3-4803-8e5d-f578819254f7",
+      "model": "aiops-local-deepseek-r1-15b",
+      "provider_model": null,
+      "task_id": "a9badbee-826d-4d57-af34-714ff12096c0",
+      "status": "failed",
+      "error_code": "provider_timeout",
+      "attempts": 1,
+      "latency_ms": 40006.439599907026,
+      "queue_ms": 0.02559996210038662,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": false,
+      "estimated_cost_usd": null
+    }
+  }
+]

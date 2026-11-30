@@ -1,0 +1,238 @@
+{
+  "round": 5,
+  "source_commit": "921c50315baec51f0ebb88752ddb39028978a9e5",
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen05",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "model_bytes": 491400032,
+  "remote_calls": 0,
+  "api_fee": 0,
+  "samples": [
+    {
+      "elapsed_s": 0.01,
+      "system_available_gib": 5.312,
+      "working_set_mib": 579.86,
+      "peak_working_set_mib": 579.86
+    },
+    {
+      "elapsed_s": 1.01,
+      "system_available_gib": 5.259,
+      "working_set_mib": 579.86,
+      "peak_working_set_mib": 579.86
+    },
+    {
+      "elapsed_s": 2.01,
+      "system_available_gib": 5.241,
+      "working_set_mib": 579.86,
+      "peak_working_set_mib": 579.86
+    },
+    {
+      "elapsed_s": 3.01,
+      "system_available_gib": 5.332,
+      "working_set_mib": 592.24,
+      "peak_working_set_mib": 592.24
+    },
+    {
+      "elapsed_s": 4.01,
+      "system_available_gib": 5.326,
+      "working_set_mib": 592.4,
+      "peak_working_set_mib": 592.4
+    },
+    {
+      "elapsed_s": 5.01,
+      "system_available_gib": 5.315,
+      "working_set_mib": 592.51,
+      "peak_working_set_mib": 592.51
+    },
+    {
+      "elapsed_s": 6.02,
+      "system_available_gib": 5.299,
+      "working_set_mib": 592.54,
+      "peak_working_set_mib": 592.54
+    },
+    {
+      "elapsed_s": 7.02,
+      "system_available_gib": 5.282,
+      "working_set_mib": 592.73,
+      "peak_working_set_mib": 592.73
+    },
+    {
+      "elapsed_s": 8.02,
+      "system_available_gib": 5.279,
+      "working_set_mib": 593.17,
+      "peak_working_set_mib": 593.17
+    },
+    {
+      "elapsed_s": 9.02,
+      "system_available_gib": 5.282,
+      "working_set_mib": 593.34,
+      "peak_working_set_mib": 593.34
+    },
+    {
+      "elapsed_s": 10.02,
+      "system_available_gib": 5.277,
+      "working_set_mib": 593.57,
+      "peak_working_set_mib": 593.57
+    },
+    {
+      "elapsed_s": 11.02,
+      "system_available_gib": 5.276,
+      "working_set_mib": 593.64,
+      "peak_working_set_mib": 593.64
+    },
+    {
+      "elapsed_s": 12.02,
+      "system_available_gib": 5.276,
+      "working_set_mib": 593.8,
+      "peak_working_set_mib": 593.8
+    },
+    {
+      "elapsed_s": 13.02,
+      "system_available_gib": 5.278,
+      "working_set_mib": 593.87,
+      "peak_working_set_mib": 593.87
+    },
+    {
+      "elapsed_s": 14.02,
+      "system_available_gib": 5.279,
+      "working_set_mib": 593.92,
+      "peak_working_set_mib": 593.92
+    },
+    {
+      "elapsed_s": 15.02,
+      "system_available_gib": 5.282,
+      "working_set_mib": 595.88,
+      "peak_working_set_mib": 595.88
+    },
+    {
+      "elapsed_s": 16.02,
+      "system_available_gib": 5.295,
+      "working_set_mib": 594.71,
+      "peak_working_set_mib": 596.39
+    },
+    {
+      "elapsed_s": 17.02,
+      "system_available_gib": 5.303,
+      "working_set_mib": 594.75,
+      "peak_working_set_mib": 596.39
+    },
+    {
+      "elapsed_s": 18.03,
+      "system_available_gib": 5.302,
+      "working_set_mib": 594.83,
+      "peak_working_set_mib": 596.39
+    },
+    {
+      "elapsed_s": 19.03,
+      "system_available_gib": 5.303,
+      "working_set_mib": 594.83,
+      "peak_working_set_mib": 596.39
+    },
+    {
+      "elapsed_s": 20.03,
+      "system_available_gib": 5.306,
+      "working_set_mib": 594.91,
+      "peak_working_set_mib": 596.39
+    },
+    {
+      "elapsed_s": 21.03,
+      "system_available_gib": 5.307,
+      "working_set_mib": 594.96,
+      "peak_working_set_mib": 596.39
+    },
+    {
+      "elapsed_s": 22.03,
+      "system_available_gib": 5.319,
+      "working_set_mib": 595.56,
+      "peak_working_set_mib": 596.39
+    },
+    {
+      "elapsed_s": 23.03,
+      "system_available_gib": 5.328,
+      "working_set_mib": 597.3,
+      "peak_working_set_mib": 597.3
+    },
+    {
+      "elapsed_s": 24.03,
+      "system_available_gib": 5.329,
+      "working_set_mib": 597.3,
+      "peak_working_set_mib": 597.3
+    },
+    {
+      "elapsed_s": 25.03,
+      "system_available_gib": 5.332,
+      "working_set_mib": 595.66,
+      "peak_working_set_mib": 597.41
+    },
+    {
+      "elapsed_s": 26.03,
+      "system_available_gib": 5.325,
+      "working_set_mib": 595.7,
+      "peak_working_set_mib": 597.41
+    },
+    {
+      "elapsed_s": 27.03,
+      "system_available_gib": 5.331,
+      "working_set_mib": 595.71,
+      "peak_working_set_mib": 597.41
+    },
+    {
+      "elapsed_s": 28.03,
+      "system_available_gib": 5.333,
+      "working_set_mib": 595.71,
+      "peak_working_set_mib": 597.41
+    },
+    {
+      "elapsed_s": 29.03,
+      "system_available_gib": 5.34,
+      "working_set_mib": 595.79,
+      "peak_working_set_mib": 597.41
+    },
+    {
+      "elapsed_s": 30.03,
+      "system_available_gib": 5.344,
+      "working_set_mib": 595.75,
+      "peak_working_set_mib": 597.41
+    },
+    {
+      "elapsed_s": 31.03,
+      "system_available_gib": 5.346,
+      "working_set_mib": 597.49,
+      "peak_working_set_mib": 597.49
+    }
+  ],
+  "owned_server_stopped": true,
+  "available_gib_before_load": 5.876,
+  "source_hashes": {
+    "app/investigation/graph.py": "e9f105105dc9c6950054eefe95999b46f6c7693982e93aecc691364e84d12baf",
+    "app/investigation/report.py": "67971dab91f87c928543b71ef2846a1b4e69d7838b785d2ed181cc67b76b121f",
+    "app/inference/local_investigation.py": "fc6706c4f646d32b3278bcac29c4f783e2caa3ff3147c3a0e0ffc1cbc6170bf1",
+    "app/worker.py": "a2079772267eb977c51796b5c28f2d065f33f661c2cd97715aa689e5da01e7bb"
+  },
+  "preflight_input_tokens": 1989,
+  "case_exit": 2,
+  "elapsed_s": 32.03071540000383
+}

@@ -52,6 +52,13 @@ def require_local(config: ModelConfig) -> None:
 class LocalProbeProvider(CompatibleProvider):
     """Alias guard scoped to the probe, without changing the remote provider."""
 
+    def response_format(self):
+        from app.inference.constraints import local_response_schema
+        schema = local_response_schema.get()
+        if schema is None:
+            return super().response_format()
+        return {"type": "json_schema", "json_schema": {"name": "local_decision", "strict": True, "schema": schema}}
+
     async def complete(self, prompt: str, max_tokens: int):
         reply = await super().complete(prompt, max_tokens)
         code = None

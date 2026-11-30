@@ -76,6 +76,7 @@ class InvestigationGraph:
         self.limits = limits or GraphLimits()
         self.allowed_tools = allowed_tools
         self.history_lookback = history_lookback
+        self.structured_planning = False
         builder = StateGraph(InvestigationState, context_schema=InvestigationContext)
         builder.add_node("prepare_model", self._prepare_model)
         builder.add_node("plan", self._plan)
@@ -254,13 +255,41 @@ class InvestigationGraph:
             return "progress_persistence_failed"
         return None
 
+    def _decision_schema(self, state: InvestigationState) -> dict:
+        """Narrow generation choices only; execution still uses original guards."""
+        notes = InvestigationDecision.model_json_schema()["properties"]["notes"]
+        def obj(properties, required):
+            return {"type": "object", "properties": properties, "required": required, "additionalProperties": False}
+        variants = [obj({"action": {"const": "finish"}, "notes": notes}, ["action", "notes"])]
+        remaining = self.limits.max_tool_calls - state["tool_calls"]
+        if remaining <= 0:
+            return variants[0]
+        _, actions = self._local_action_context(state, [], remaining)
+        choices = next((a["uncompleted_parameter_choices"] for a in actions if a.get("tool") == "query_metric_baseline"), [])
+        for tool in self.registry.schemas(self._context(state)):
+            name = tool["name"]
+            if name == "query_metric_baseline":
+                if not choices:
+                    continue
+                parameters = {"anyOf": [obj({"metric": {"const": c["metric"]},
+                    "lookback_minutes": {"const": c["lookback_minutes"]}}, ["metric", "lookback_minutes"]) for c in choices]}
+            else:
+                parameters = deepcopy(tool["parameters"])
+                parameters["properties"].pop("service", None)
+                parameters["required"] = [k for k in parameters.get("required", []) if k != "service"]
+            variants.append(obj({"action": {"const": "call_tool"}, "tool": {"const": name},
+                "parameters": parameters, "notes": notes}, ["action", "tool", "parameters", "notes"]))
+        return {"anyOf": variants}
+
     async def _plan(self, state: InvestigationState, runtime: Runtime[InvestigationContext]) -> dict:
         failure = await self._checkpoint(state, runtime.context)
         if failure:
             return self._stop("failed", failure)
         try:
-            result = await self.manager.generate(self._prompt(state), max_tokens=512,
-                                                 output_model=InvestigationDecision, task_id=runtime.context.task_id)
+            from app.inference.constraints import constrained_response
+            with constrained_response(self._decision_schema(state) if self.structured_planning else None):
+                result = await self.manager.generate(self._prompt(state), max_tokens=512,
+                                                     output_model=InvestigationDecision, task_id=runtime.context.task_id)
         except InferenceError as error:
             return {**self._stop("failed", error.code), "trace": state["trace"] + [{
                 "node": "plan", "event": "model_failed", "error_code": error.code,

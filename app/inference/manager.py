@@ -106,6 +106,9 @@ class CompatibleProvider:
         self.config = config
         self.client = client
 
+    def response_format(self):
+        return {"type": "json_object"}
+
     async def complete(self, prompt: str, max_tokens: int) -> ProviderReply:
         headers = {}
         if self.config.api_key.get_secret_value():
@@ -115,7 +118,7 @@ class CompatibleProvider:
         if self.config.thinking_mode is not None:
             body["thinking"] = {"type": self.config.thinking_mode}
         if self.config.json_output:
-            body["response_format"] = {"type": "json_object"}
+            body["response_format"] = self.response_format()
         try:
             response = await self.client.post(
                 self.config.endpoint, headers=headers,

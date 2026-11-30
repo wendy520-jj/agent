@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_local_probe.py",
+    "tests/test_inference.py"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 8.840134000056423
+}

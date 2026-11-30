@@ -1,0 +1,48 @@
+{
+  "first": {
+    "completed_queries": [],
+    "remaining_tool_calls": 2,
+    "available_tools": [
+      "query_metric_baseline",
+      "query_dependency_metrics",
+      "query_metrics",
+      "search_runbooks"
+    ],
+    "uncompleted_history_parameter_count": 15,
+    "finish_allowed": true,
+    "copied_metadata_keys_present": false
+  },
+  "frozen-second": {
+    "completed_queries": [
+      {
+        "tool": "query_metric_baseline",
+        "model_parameters": {
+          "metric": "error_rate",
+          "lookback_minutes": 10
+        },
+        "result_evidence_id": "result:0",
+        "status": "success",
+        "availability": "available",
+        "do_not_repeat": true
+      }
+    ],
+    "remaining_tool_calls": 1,
+    "available_tools": [
+      "query_metric_baseline",
+      "query_dependency_metrics",
+      "query_metrics",
+      "search_runbooks"
+    ],
+    "uncompleted_history_parameter_count": 14,
+    "finish_allowed": true,
+    "copied_metadata_keys_present": false
+  },
+  "offline_only": true,
+  "test_evidence": "targeted-tests-final.txt",
+  "unchanged_guard_cases": [
+    "repeat -> repeated_tool_request; no extra tool",
+    "other query -> no_data retained; can finish",
+    "finish remains available",
+    "old illegal raw reply -> invalid_model_output in first and frozen second"
+  ]
+}
