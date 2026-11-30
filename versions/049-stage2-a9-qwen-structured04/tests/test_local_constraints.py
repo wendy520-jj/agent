@@ -1,0 +1,71 @@
+import asyncio
+import json
+from pathlib import Path
+
+import httpx
+
+from app.inference.constraints import constrained_response, local_response_schema
+from app.inference.local_probe import LocalProbeProvider
+from app.inference.local_investigation import local_investigation_config
+from app.inference.manager import CompatibleProvider, InferenceManager
+from app.investigation.graph import InvestigationGraph, GraphLimits
+from app.tools.investigation import create_registry
+from copy import deepcopy
+from app.investigation.report import evidence_catalogue, local_report_prompt
+
+
+def frozen():
+    return json.loads(Path("reports/a9-second-plan-ab/frozen-state.json").read_text(encoding="utf-8"))
+
+
+def test_compact_report_keeps_exact_values_ids_and_original_catalogue():
+    catalogue = evidence_catalogue(frozen())
+    before = deepcopy(catalogue)
+    prompt = local_report_prompt(catalogue)
+    view = json.loads(prompt.split("\nDiagnosis evidence: ")[1])
+    assert [(f["evidence_id"], f["value"], f["unit"]) for f in view["facts"]] == [
+        (f["evidence_id"], f["value"], f["unit"]) for f in catalogue["facts"]]
+    assert catalogue == before
+
+
+def test_dynamic_schema_removes_completed_baseline_and_forces_finish_only_at_zero(tmp_path):
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda r: None)) as client:
+            graph = InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(), client)),
+                create_registry(tmp_path / "unused.sqlite3"), limits=GraphLimits(max_tool_calls=2), history_lookback=True)
+            state = frozen()
+            schema = graph._decision_schema(state)
+            branch = next(b for b in schema["anyOf"] if b["properties"].get("tool", {}).get("const") == "query_metric_baseline")
+            combinations = branch["properties"]["parameters"]["anyOf"]
+            assert len(combinations) == 14
+            assert not any(c["properties"]["metric"]["const"] == "error_rate" and c["properties"]["lookback_minutes"]["const"] == 10 for c in combinations)
+            for c in combinations:
+                params = {k: v["const"] for k, v in c["properties"].items()}
+                assert graph._prepare_tool({**state, "decision": {"tool": "query_metric_baseline", "parameters": params}}).get("pending_request")
+            assert schema["anyOf"][0]["properties"]["action"]["const"] == "finish"
+            state["tool_calls"] = 2
+            assert graph._decision_schema(state)["properties"]["action"]["const"] == "finish"
+            assert "anyOf" not in graph._decision_schema(state)
+    asyncio.run(run())
+
+
+def test_context_isolation_and_remote_format_unchanged():
+    async def run():
+        async with httpx.AsyncClient() as client:
+            local = LocalProbeProvider(local_investigation_config(), client)
+            remote = CompatibleProvider(local_investigation_config(), client)
+            async def task(value):
+                with constrained_response({"const": value}):
+                    await asyncio.sleep(0)
+                    assert local.response_format()["json_schema"]["schema"] == {"const": value}
+                    assert remote.response_format() == {"type": "json_object"}
+            await asyncio.gather(task(1), task(2))
+            assert local_response_schema.get() is None
+            assert local.response_format() == {"type": "json_object"}
+            try:
+                with constrained_response({"type": "object"}):
+                    raise ValueError("test")
+            except ValueError:
+                pass
+            assert local_response_schema.get() is None
+    asyncio.run(run())

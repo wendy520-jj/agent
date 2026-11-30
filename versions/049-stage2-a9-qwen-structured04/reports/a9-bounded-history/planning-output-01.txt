@@ -1,0 +1,11 @@
+{
+  "action": "call_tool",
+  "tool": "query_metric_baseline",
+  "parameters": {
+    "metric": "error_rate",
+    "lookback_minutes": 10
+  },
+  "notes": [
+    "已知的观测值为0.18，表示错误率。"
+  ]
+}

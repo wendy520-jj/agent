@@ -198,6 +198,20 @@ def report_prompt(catalogue: dict, *, explicit_shape: bool = False) -> str:
             + "\nDiagnosis evidence: " + json.dumps(catalogue, ensure_ascii=False))
 
 
+def local_report_prompt(catalogue: dict) -> str:
+    """Compact presentation; original catalogue remains the validator input."""
+    facts = [{"evidence_id": f["evidence_id"], "value": f.get("value", f.get("mean")), "unit": f["unit"],
+              "metric": f["metric"], "kind": f["kind"]} for f in catalogue["facts"]]
+    view = {"service": catalogue["service"], "facts": facts, "runbooks": catalogue["runbooks"],
+            "tool_outcomes": catalogue["tool_outcomes"]}
+    return ("只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。"
+        "每条observation和candidate必须在evidence_ids列出实际支持它的观测ID。"
+        "候选不能写成确诊，历史参考不代表健康；手册只支持排查方法。"
+        "没有手册则明确缺少手册支持，不伪造引文；引文只能来自实际runbooks。"
+        "Schema: " + json.dumps(DiagnosisDraft.model_json_schema(), ensure_ascii=False)
+        + "\nDiagnosis evidence: " + json.dumps(view, ensure_ascii=False))
+
+
 async def generate_report(manager: InferenceManager, state: dict, retriever: RunbookRetriever, task_id: str) -> dict:
     result = {"catalogue": None, "request_prompt": None, "raw_output": None, "finish_reason": None, "model_call": None,
               "checks": None, "error_code": None}
@@ -212,6 +226,8 @@ async def generate_report(manager: InferenceManager, state: dict, retriever: Run
         from app.inference.constraints import constrained_response
         from app.inference.local_probe import MODEL_ALIAS, LocalProbeProvider
         constrained = isinstance(manager.provider, LocalProbeProvider) and manager.config.model == MODEL_ALIAS
+        if constrained:
+            result["request_prompt"] = local_report_prompt(result["catalogue"])
         with constrained_response(DiagnosisDraft.model_json_schema() if constrained else None):
             response = await manager.generate(result["request_prompt"], max_tokens=OUTPUT_TOKENS, task_id=task_id)
     except ValueError:

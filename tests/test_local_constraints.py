@@ -10,10 +10,22 @@ from app.inference.local_investigation import local_investigation_config
 from app.inference.manager import CompatibleProvider, InferenceManager
 from app.investigation.graph import InvestigationGraph, GraphLimits
 from app.tools.investigation import create_registry
+from copy import deepcopy
+from app.investigation.report import evidence_catalogue, local_report_prompt
 
 
 def frozen():
     return json.loads(Path("reports/a9-second-plan-ab/frozen-state.json").read_text(encoding="utf-8"))
+
+
+def test_compact_report_keeps_exact_values_ids_and_original_catalogue():
+    catalogue = evidence_catalogue(frozen())
+    before = deepcopy(catalogue)
+    prompt = local_report_prompt(catalogue)
+    view = json.loads(prompt.split("\nDiagnosis evidence: ")[1])
+    assert [(f["evidence_id"], f["value"], f["unit"]) for f in view["facts"]] == [
+        (f["evidence_id"], f["value"], f["unit"]) for f in catalogue["facts"]]
+    assert catalogue == before
 
 
 def test_dynamic_schema_removes_completed_baseline_and_forces_finish_only_at_zero(tmp_path):

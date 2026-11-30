@@ -1,0 +1,23 @@
+{
+  "event_id": "11111111-1111-4111-8111-111111111111",
+  "service": "orders",
+  "alert_at": "2026-11-29T00:00:00+00:00",
+  "alert_samples": [
+    {"service": "orders", "metric": "error_rate", "value": 0.18, "observed_at": "2026-11-29T00:00:00+00:00"},
+    {"service": "orders", "metric": "latency_ms", "value": 1500, "observed_at": "2026-11-29T00:00:00+00:00"},
+    {"service": "orders", "metric": "db_connections", "value": 24, "observed_at": "2026-11-29T00:00:00+00:00"}
+  ],
+  "dependency_observations": [
+    {"observation_id": "22222222-2222-4222-8222-222222222222", "service": "orders", "metric": "dependency_latency_ms", "value": 1420, "unit": "ms", "observed_at": "2026-11-29T00:00:00+00:00", "source_kind": "simulated_observation"},
+    {"observation_id": "33333333-3333-4333-8333-333333333333", "service": "orders", "metric": "dependency_timeout_count", "value": 12, "unit": "count", "observed_at": "2026-11-29T00:00:00+00:00", "source_kind": "simulated_observation"}
+  ],
+  "reference_window": {"start": "2026-11-28T23:50:00+00:00", "end": "2026-11-28T23:59:00+00:00"},
+  "historical_samples": [
+    {"service": "orders", "metric": "error_rate", "value": 0.009, "observed_at": "2026-11-28T23:55:00+00:00"},
+    {"service": "orders", "metric": "error_rate", "value": 0.011, "observed_at": "2026-11-28T23:56:00+00:00"},
+    {"service": "orders", "metric": "latency_ms", "value": 88, "observed_at": "2026-11-28T23:55:00+00:00"},
+    {"service": "orders", "metric": "latency_ms", "value": 92, "observed_at": "2026-11-28T23:56:00+00:00"},
+    {"service": "orders", "metric": "db_connections", "value": 23, "observed_at": "2026-11-28T23:55:00+00:00"},
+    {"service": "orders", "metric": "db_connections", "value": 25, "observed_at": "2026-11-28T23:56:00+00:00"}
+  ]
+}
