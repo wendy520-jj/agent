@@ -1,0 +1,106 @@
+{
+  "task_status": "failed",
+  "task_error": "tool_budget_exhausted",
+  "tool_calls": 2,
+  "stop_reason": "tool_budget_exhausted",
+  "calls": [
+    {
+      "index": 1,
+      "kind": "planning",
+      "latency_ms": 13879.069799906574,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 2085,
+        "total_tokens": 2124,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "metric": "error_rate",
+          "lookback_minutes": 5
+        },
+        "notes": [
+          "准备查询异常率。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 2,
+      "kind": "planning",
+      "latency_ms": 8727.758700028062,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 2582,
+        "total_tokens": 2686,
+        "prompt_tokens_details": {
+          "cached_tokens": 1731
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_dependency_metrics",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-11-29T00:00:00+00:00",
+          "end": "2026-11-29T00:00:00+00:00",
+          "limit": 100
+        },
+        "notes": [
+          "查询依赖数据，已记录在tool_evidence。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 3,
+      "kind": "planning",
+      "latency_ms": 6594.17910000775,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 2770,
+        "total_tokens": 2810,
+        "prompt_tokens_details": {
+          "cached_tokens": 1994
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "metric": "error_rate",
+          "lookback_minutes": 5
+        },
+        "notes": [
+          "准备查询告警数据。"
+        ]
+      },
+      "structure_valid": true
+    }
+  ],
+  "diagnosis_generated": false,
+  "remote_calls": 0,
+  "api_cost_usd": 0,
+  "overall_passed": false,
+  "manual_semantics": "pending",
+  "report_checks": null,
+  "not_verified": [
+    "diagnosis_structure",
+    "diagnosis_facts",
+    "diagnosis_citations",
+    "diagnosis_semantics"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "mode": "offline_only",
+  "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider",
+  "result": "200 passed, 1 warning in 14.17s",
+  "exit_code": 0,
+  "new_test_cases": 34,
+  "real_api_calls": 0,
+  "cost_cny": "0",
+  "warning": "Existing Starlette/httpx test client deprecation; no dependency changes.",
+  "earlier_failed_check": "First full run: 198 passed, 1 failed. Historical v2 Mock replay incorrectly used current runbook revision. Test now explicitly uses recorded historical corpus; current revision mismatch is still rejected."
+}

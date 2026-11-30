@@ -1,0 +1,19 @@
+{
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_local_probe.py",
+    "tests/test_local_investigation.py",
+    "tests/test_worker_investigation.py",
+    "tests/test_investigation_graph.py",
+    "tests/test_diagnosis_report.py",
+    "tests/test_inference.py"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 22.586224000086077
+}

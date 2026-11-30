@@ -1,0 +1,7 @@
+{
+  "command": "python -B -m pytest -q -p no:cacheprovider tests/test_notifications.py tests/test_review_records.py tests/test_diagnosis_report.py",
+  "result": "1 failed, 94 passed in 13.18s",
+  "failed_test": "test_notification_rows_are_append_only_and_conflicting_payload_rolls_back",
+  "cause": "Test mutated its own expected payload via a shared dictionary reference; database correctly retained original data. Fixed test to deepcopy the payload.",
+  "full_trace_location": "Codex tool transcript; summary recorded here, not reconstructed full stdout."
+}

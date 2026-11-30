@@ -1,0 +1,17 @@
+diff --git a/app/investigation/report.py b/app/investigation/report.py
+index eee936c..0f21982 100644
+--- a/app/investigation/report.py
++++ b/app/investigation/report.py
+@@ -209,7 +209,11 @@ async def generate_report(manager: InferenceManager, state: dict, retriever: Run
+         # original schema and all evidence/semantic checks remain unchanged.
+         from app.inference.local_probe import DEEPSEEK_ALIAS
+         result["request_prompt"] = report_prompt(result["catalogue"], explicit_shape=manager.config.model == DEEPSEEK_ALIAS)
+-        response = await manager.generate(result["request_prompt"], max_tokens=OUTPUT_TOKENS, task_id=task_id)
++        from app.inference.constraints import constrained_response
++        from app.inference.local_probe import MODEL_ALIAS, LocalProbeProvider
++        constrained = isinstance(manager.provider, LocalProbeProvider) and manager.config.model == MODEL_ALIAS
++        with constrained_response(DiagnosisDraft.model_json_schema() if constrained else None):
++            response = await manager.generate(result["request_prompt"], max_tokens=OUTPUT_TOKENS, task_id=task_id)
+     except ValueError:
+         result["error_code"] = "report_input_rejected"
+         return result

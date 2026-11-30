@@ -1,0 +1,14 @@
+{
+  "action": "call_tool",
+  "tool": "query_metric_baseline",
+  "parameters": {
+    "service": "orders",
+    "metric": "error_rate",
+    "start": "2026-11-29T00:00:00Z",
+    "end": "2026-11-29T00:00:00Z",
+    "limit": 100
+  },
+  "notes": [
+    "已查询到告警时已知的观测：error_rate=0.18，latency_ms=1500.0，db_connections=24.0"
+  ]
+}
