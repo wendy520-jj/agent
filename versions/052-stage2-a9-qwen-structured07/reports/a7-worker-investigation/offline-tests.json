@@ -1,0 +1,8 @@
+{
+  "command": "python -B -m pytest -q -p no:cacheprovider",
+  "exit_code": 0,
+  "result": "275 passed in 23.58s",
+  "elapsed_seconds": 26.296,
+  "real_model_api_calls": 0,
+  "new_worker_tests": "19 passed in 6.73s"
+}

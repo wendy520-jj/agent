@@ -278,6 +278,20 @@ class InvestigationGraph:
                     continue
                 parameters = {"anyOf": [obj({"metric": {"const": c["metric"]},
                     "lookback_minutes": {"const": c["lookback_minutes"]}}, ["metric", "lookback_minutes"]) for c in choices]}
+            elif name == "search_runbooks":
+                alert = state["initial_alert"]
+                queries = [alert["service"] + " 服务排查方法",
+                    " ".join([alert["service"], *[m["metric"] for m in alert["metrics"]]]),
+                    alert["service"] + " 故障处理步骤"]
+                options = []
+                for query in queries:
+                    params = {"query": query, "top_k": 3}
+                    candidate = {**state, "decision": {"tool": name, "parameters": params}}
+                    if self._prepare_tool(candidate).get("pending_request"):
+                        options.append({"const": params})
+                if not options:
+                    continue
+                parameters = {"anyOf": options}
             else:
                 parameters = deepcopy(tool["parameters"])
                 parameters["properties"].pop("service", None)

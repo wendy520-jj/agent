@@ -1,0 +1,1 @@
+{"task_status": "failed", "error_code": "invalid_report_structure", "local_generation_calls": 4, "diagnosis_generated": true, "business_diagnosis_passed": false, "remote_model_calls": 0}

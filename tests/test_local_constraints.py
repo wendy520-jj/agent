@@ -60,6 +60,15 @@ def test_dynamic_schema_removes_completed_baseline_and_forces_finish_only_at_zer
                 params = {k: v["const"] for k, v in c["properties"].items()}
                 assert graph._prepare_tool({**state, "decision": {"tool": "query_metric_baseline", "parameters": params}}).get("pending_request")
             assert schema["anyOf"][0]["properties"]["action"]["const"] == "finish"
+            search = next(b for b in schema["anyOf"] if b["properties"].get("tool", {}).get("const") == "search_runbooks")
+            options = search["properties"]["parameters"]["anyOf"]
+            assert len(options) == 3
+            candidate = graph._prepare_tool({**state, "decision": {"tool": "search_runbooks", "parameters": options[0]["const"]}})
+            updated = {**state, **candidate}
+            updated["tool_calls"] = 1
+            filtered = graph._decision_schema(updated)
+            search2 = next(b for b in filtered["anyOf"] if b["properties"].get("tool", {}).get("const") == "search_runbooks")
+            assert len(search2["properties"]["parameters"]["anyOf"]) == 2
             state["tool_calls"] = 2
             assert graph._decision_schema(state)["properties"]["action"]["const"] == "finish"
             assert "anyOf" not in graph._decision_schema(state)

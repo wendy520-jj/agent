@@ -1,0 +1,12 @@
+{
+  "app/inference/local_investigation.py": true,
+  "app/worker.py": true,
+  "app/investigation/report.py": true,
+  "app/inference/manager.py": true,
+  "app/tools/investigation.py": true,
+  "graph.GraphLimits": true,
+  "graph._plan": true,
+  "graph._prepare_tool": true,
+  "graph._execute_tool": true,
+  "graph.run": true
+}
