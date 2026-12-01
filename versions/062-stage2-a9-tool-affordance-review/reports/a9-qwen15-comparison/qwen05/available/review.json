@@ -1,0 +1,51 @@
+{
+  "reviewer": "Codex independent per-statement review; not user approval",
+  "passed": false,
+  "engineering": {
+    "passed": true,
+    "reason": "Worker succeeded; original structure/integrity checks passed; four recorded local requests within frozen budgets. Original overall_passed remains false pending trusted semantic review."
+  },
+  "investigation": {
+    "passed": false,
+    "reason": "Two search_runbooks calls, then finish. query_dependency_metrics was available and frozen adapter had two direct observations, but it was never called. Handbook-only repetition does not complete available evidence gathering."
+  },
+  "handoff": {
+    "passed": false,
+    "reason": "No actual no_data/error from an observation tool; available-but-unqueried is not unavailable. Gaps are generic phrases, no concrete missing item/reason/owner/action. No notification sent."
+  },
+  "claims": [
+    {
+      "field": "summary",
+      "text": "订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+      "supported": true,
+      "basis": "Initial alert plus actual orders-downstream#limits supports uncertainty, not a unique cause."
+    },
+    {
+      "field": "conclusions[0] method",
+      "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+      "statement_supported": true,
+      "citation_supported": true,
+      "quality_gap": "Boundary statement is supported verbatim, but does not give an actionable investigation method."
+    },
+    {
+      "field": "conclusions[1] limitation",
+      "text": "仅凭错误率就确定根因",
+      "statement_supported": false,
+      "citation_supported": false,
+      "quality_gap": "As written, no negation, no concrete missing observation; cited paragraph says metrics cannot confirm a cause. Do not silently repair its wording."
+    }
+  ],
+  "facts": {
+    "exact_id_value_unit": true,
+    "unique": true,
+    "count": 3,
+    "provenance": "Only initial alert values; no new measured evidence acquired. Runtime constants enforce allowed numeric triplets; not independent model numeric reasoning."
+  },
+  "specific_root_localized": false,
+  "stop_condition": "First case investigation sufficiency and handoff quality failed",
+  "unrun_cases": [
+    "no_data",
+    "partial",
+    "tool_failure"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "base_commit": "68d4d0d",
+  "same_service_alert_time_and_observations": true,
+  "same_event_uuid": false,
+  "new_event_and_task_for_isolated_replay": true,
+  "budgets_model_context_output_and_tool_limits_unchanged": true,
+  "comparison_is_single_case_not_quality_or_speed_benchmark": true,
+  "old": {
+    "task_status": "failed",
+    "stop_reason": "tool_budget_exhausted",
+    "local_model_calls": 3,
+    "successful_tools": 0,
+    "tool_errors": [
+      "invalid_parameters",
+      "invalid_parameters"
+    ],
+    "diagnosis_generated": false,
+    "input_tokens": 4151,
+    "output_tokens": 438,
+    "elapsed_s": 21.99620729999151,
+    "trace_path": "reports\\a9-local-graph-validation\\run-001\\trace.json",
+    "trace_sha256": "1e0733416c4cea75893e9e4bc33c5147d0de3997303268c8fff220db47b55304"
+  },
+  "new": {
+    "task_status": "failed",
+    "stop_reason": "tool_budget_exhausted",
+    "local_model_calls": 3,
+    "successful_tools": 2,
+    "tool_errors": [
+      null,
+      null
+    ],
+    "diagnosis_generated": false,
+    "input_tokens": 4410,
+    "output_tokens": 214,
+    "elapsed_s": 17.696600900031626,
+    "trace_path": "reports\\a9-bounded-history\\run-001\\trace.json",
+    "trace_sha256": "081b3630ce0038a306af2d889ab079c30a9e2f3e4c6e0509b72c97acb2cbc9ec"
+  },
+  "prior_trace_and_review_not_overwritten": true,
+  "model_config_exactly_unchanged": true,
+  "same_observation_fixture_sha256": "50649ad49aea5e4c6ec01060191dc1f445f5083bfcedc08f4d7ba544c077d2fc"
+}

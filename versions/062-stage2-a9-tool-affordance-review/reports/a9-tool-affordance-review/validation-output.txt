@@ -1,0 +1,1 @@
+{"projections": 6, "retention_checks": "passed", "model_calls": 0, "sizes": [["qwen05", 1, 6344, 3127], ["qwen05", 2, 9130, 4733], ["qwen05", 3, 10406, 5917], ["qwen15", 1, 6344, 3127], ["qwen15", 2, 9239, 4843], ["qwen15", 3, 10470, 5987]]}

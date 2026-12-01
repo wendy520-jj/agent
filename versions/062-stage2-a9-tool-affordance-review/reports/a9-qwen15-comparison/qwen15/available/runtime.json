@@ -1,0 +1,482 @@
+{
+  "model": "aiops-local-qwen15-instruct",
+  "case": "available",
+  "remote_calls": 0,
+  "api_fee": 0,
+  "retries": 0,
+  "shared_reserved_generations": 10,
+  "samples": [
+    {
+      "elapsed_s": 0.00040529994294047356,
+      "system_available_gib": 2.9627532958984375,
+      "working_set_mib": 1837.9140625,
+      "peak_working_set_mib": 1837.9140625
+    },
+    {
+      "elapsed_s": 1.0005977998953313,
+      "system_available_gib": 2.921772003173828,
+      "working_set_mib": 1837.91796875,
+      "peak_working_set_mib": 1837.91796875
+    },
+    {
+      "elapsed_s": 2.0010230999905616,
+      "system_available_gib": 2.902801513671875,
+      "working_set_mib": 1837.91796875,
+      "peak_working_set_mib": 1837.91796875
+    },
+    {
+      "elapsed_s": 3.001351999817416,
+      "system_available_gib": 2.883617401123047,
+      "working_set_mib": 1857.70703125,
+      "peak_working_set_mib": 1857.70703125
+    },
+    {
+      "elapsed_s": 4.0017164999153465,
+      "system_available_gib": 2.882568359375,
+      "working_set_mib": 1858.03125,
+      "peak_working_set_mib": 1858.03125
+    },
+    {
+      "elapsed_s": 5.001900399802253,
+      "system_available_gib": 2.880950927734375,
+      "working_set_mib": 1858.2734375,
+      "peak_working_set_mib": 1858.2734375
+    },
+    {
+      "elapsed_s": 6.002420699922368,
+      "system_available_gib": 2.8599090576171875,
+      "working_set_mib": 1858.43359375,
+      "peak_working_set_mib": 1858.43359375
+    },
+    {
+      "elapsed_s": 7.002900099847466,
+      "system_available_gib": 2.842803955078125,
+      "working_set_mib": 1858.59765625,
+      "peak_working_set_mib": 1858.59765625
+    },
+    {
+      "elapsed_s": 8.003391199978068,
+      "system_available_gib": 2.875080108642578,
+      "working_set_mib": 1858.64453125,
+      "peak_working_set_mib": 1858.64453125
+    },
+    {
+      "elapsed_s": 9.003667699871585,
+      "system_available_gib": 2.8753318786621094,
+      "working_set_mib": 1858.75,
+      "peak_working_set_mib": 1858.75
+    },
+    {
+      "elapsed_s": 10.003979000030085,
+      "system_available_gib": 2.879100799560547,
+      "working_set_mib": 1858.90625,
+      "peak_working_set_mib": 1858.90625
+    },
+    {
+      "elapsed_s": 11.004526499891654,
+      "system_available_gib": 2.877094268798828,
+      "working_set_mib": 1859.078125,
+      "peak_working_set_mib": 1859.078125
+    },
+    {
+      "elapsed_s": 12.004874599864706,
+      "system_available_gib": 2.878765106201172,
+      "working_set_mib": 1859.32421875,
+      "peak_working_set_mib": 1859.32421875
+    },
+    {
+      "elapsed_s": 13.005449299933389,
+      "system_available_gib": 2.8789138793945312,
+      "working_set_mib": 1859.58984375,
+      "peak_working_set_mib": 1859.58984375
+    },
+    {
+      "elapsed_s": 14.0061313000042,
+      "system_available_gib": 2.8798599243164062,
+      "working_set_mib": 1859.58984375,
+      "peak_working_set_mib": 1859.58984375
+    },
+    {
+      "elapsed_s": 15.006560700014234,
+      "system_available_gib": 2.8749656677246094,
+      "working_set_mib": 1859.7265625,
+      "peak_working_set_mib": 1859.7265625
+    },
+    {
+      "elapsed_s": 16.006686099804938,
+      "system_available_gib": 2.8763084411621094,
+      "working_set_mib": 1859.875,
+      "peak_working_set_mib": 1859.875
+    },
+    {
+      "elapsed_s": 17.00748939998448,
+      "system_available_gib": 2.8772506713867188,
+      "working_set_mib": 1859.93359375,
+      "peak_working_set_mib": 1859.93359375
+    },
+    {
+      "elapsed_s": 18.007632199907675,
+      "system_available_gib": 2.879871368408203,
+      "working_set_mib": 1860.01171875,
+      "peak_working_set_mib": 1860.01171875
+    },
+    {
+      "elapsed_s": 19.00818969984539,
+      "system_available_gib": 2.8792800903320312,
+      "working_set_mib": 1860.04296875,
+      "peak_working_set_mib": 1860.04296875
+    },
+    {
+      "elapsed_s": 20.008788499981165,
+      "system_available_gib": 2.8786354064941406,
+      "working_set_mib": 1860.04296875,
+      "peak_working_set_mib": 1860.04296875
+    },
+    {
+      "elapsed_s": 21.00933469994925,
+      "system_available_gib": 2.876659393310547,
+      "working_set_mib": 1860.14453125,
+      "peak_working_set_mib": 1860.14453125
+    },
+    {
+      "elapsed_s": 22.009852099930868,
+      "system_available_gib": 2.876598358154297,
+      "working_set_mib": 1862.31640625,
+      "peak_working_set_mib": 1862.31640625
+    },
+    {
+      "elapsed_s": 23.01048029982485,
+      "system_available_gib": 2.8716049194335938,
+      "working_set_mib": 1873.0234375,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 24.01090450002812,
+      "system_available_gib": 2.8763160705566406,
+      "working_set_mib": 1863.53515625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 25.011220099870116,
+      "system_available_gib": 2.8767967224121094,
+      "working_set_mib": 1862.51953125,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 26.011814899975434,
+      "system_available_gib": 2.8736572265625,
+      "working_set_mib": 1862.51953125,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 27.01230669999495,
+      "system_available_gib": 2.8675460815429688,
+      "working_set_mib": 1862.6796875,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 28.012491599889472,
+      "system_available_gib": 2.8683700561523438,
+      "working_set_mib": 1862.7265625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 29.012699299957603,
+      "system_available_gib": 2.868499755859375,
+      "working_set_mib": 1862.87109375,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 30.012835799949244,
+      "system_available_gib": 2.8681297302246094,
+      "working_set_mib": 1862.88671875,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 31.013010599883273,
+      "system_available_gib": 2.8668479919433594,
+      "working_set_mib": 1862.88671875,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 32.013673699926585,
+      "system_available_gib": 2.8665008544921875,
+      "working_set_mib": 1862.9765625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 33.01396619994193,
+      "system_available_gib": 2.8662452697753906,
+      "working_set_mib": 1863.0390625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 34.01425729994662,
+      "system_available_gib": 2.864086151123047,
+      "working_set_mib": 1863.0390625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 35.01474699983373,
+      "system_available_gib": 2.846477508544922,
+      "working_set_mib": 1863.109375,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 36.01492409990169,
+      "system_available_gib": 2.8572311401367188,
+      "working_set_mib": 1863.12890625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 37.01547529990785,
+      "system_available_gib": 2.8762741088867188,
+      "working_set_mib": 1863.19140625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 38.01601259992458,
+      "system_available_gib": 2.8595542907714844,
+      "working_set_mib": 1863.19140625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 39.016263799974695,
+      "system_available_gib": 2.875438690185547,
+      "working_set_mib": 1863.203125,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 40.016466199886054,
+      "system_available_gib": 2.8749465942382812,
+      "working_set_mib": 1863.3359375,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 41.016791000030935,
+      "system_available_gib": 2.8732261657714844,
+      "working_set_mib": 1863.3359375,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 42.01727660000324,
+      "system_available_gib": 2.8778228759765625,
+      "working_set_mib": 1863.69140625,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 43.017546999966726,
+      "system_available_gib": 2.8770675659179688,
+      "working_set_mib": 1865.43359375,
+      "peak_working_set_mib": 1884.40234375
+    },
+    {
+      "elapsed_s": 44.018198299920186,
+      "system_available_gib": 2.8735580444335938,
+      "working_set_mib": 1865.91796875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 45.018715400015935,
+      "system_available_gib": 2.877613067626953,
+      "working_set_mib": 1865.87109375,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 46.01916529983282,
+      "system_available_gib": 2.876728057861328,
+      "working_set_mib": 1864.30078125,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 47.019377699820325,
+      "system_available_gib": 2.876056671142578,
+      "working_set_mib": 1864.30078125,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 48.01991819986142,
+      "system_available_gib": 2.875690460205078,
+      "working_set_mib": 1864.3828125,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 49.02029399992898,
+      "system_available_gib": 2.875415802001953,
+      "working_set_mib": 1864.38671875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 50.02056139986962,
+      "system_available_gib": 2.8639259338378906,
+      "working_set_mib": 1864.38671875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 51.021174900000915,
+      "system_available_gib": 2.862152099609375,
+      "working_set_mib": 1864.38671875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 52.021596499951556,
+      "system_available_gib": 2.862285614013672,
+      "working_set_mib": 1864.38671875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 53.022206199821085,
+      "system_available_gib": 2.8591842651367188,
+      "working_set_mib": 1864.44921875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 54.022344099823385,
+      "system_available_gib": 2.864940643310547,
+      "working_set_mib": 1864.44921875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 55.0225114999339,
+      "system_available_gib": 2.8672523498535156,
+      "working_set_mib": 1864.44921875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 56.02272819983773,
+      "system_available_gib": 2.8684120178222656,
+      "working_set_mib": 1864.51171875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 57.022997400024906,
+      "system_available_gib": 2.8730545043945312,
+      "working_set_mib": 1864.51171875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 58.0235590999946,
+      "system_available_gib": 2.8579330444335938,
+      "working_set_mib": 1864.51171875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 59.02386259986088,
+      "system_available_gib": 2.838542938232422,
+      "working_set_mib": 1864.46875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 60.02427099994384,
+      "system_available_gib": 2.866130828857422,
+      "working_set_mib": 1864.5390625,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 61.024991099955514,
+      "system_available_gib": 2.867095947265625,
+      "working_set_mib": 1864.54296875,
+      "peak_working_set_mib": 1886.3671875
+    },
+    {
+      "elapsed_s": 62.0254482999444,
+      "system_available_gib": 2.8704910278320312,
+      "working_set_mib": 1866.28515625,
+      "peak_working_set_mib": 1886.3671875
+    }
+  ],
+  "owned_server_stopped": true,
+  "source_commit": "578ae6f05607990b9f55a9e65981e61d43371534",
+  "available_gib_before_load": 4.7476806640625,
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "model_bytes": 1117320736,
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen15-instruct",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "models_response": {
+    "models": [
+      {
+        "name": "aiops-local-qwen15-instruct",
+        "model": "aiops-local-qwen15-instruct",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "aiops-local-qwen15-instruct",
+        "aliases": [
+          "aiops-local-qwen15-instruct"
+        ],
+        "tags": [],
+        "object": "model",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "created": 1796091742,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx": 8192,
+          "n_ctx_train": 32768,
+          "n_embd": 1536,
+          "n_params": 1777088000,
+          "size": 1111370240,
+          "ftype": "Q4_K - Medium"
+        }
+      }
+    ]
+  },
+  "child_exit": 2,
+  "elapsed_s": 65.79778529983014,
+  "generation_requests": 3
+}

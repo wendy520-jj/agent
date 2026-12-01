@@ -1,0 +1,463 @@
+{
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "finish"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "call_tool"
+        },
+        "tool": {
+          "const": "query_metrics"
+        },
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "metric": {
+              "enum": [
+                "cpu_percent",
+                "memory_percent",
+                "latency_ms",
+                "error_rate",
+                "db_connections"
+              ],
+              "title": "Metric",
+              "type": "string"
+            },
+            "start": {
+              "format": "date-time",
+              "title": "Start",
+              "type": "string"
+            },
+            "end": {
+              "format": "date-time",
+              "title": "End",
+              "type": "string"
+            },
+            "limit": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "metric",
+            "start",
+            "end"
+          ],
+          "title": "MetricQuery",
+          "type": "object"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "tool",
+        "parameters",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "call_tool"
+        },
+        "tool": {
+          "const": "search_runbooks"
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "const": {
+                "query": "orders 服务排查方法",
+                "top_k": 3
+              }
+            },
+            {
+              "const": {
+                "query": "orders error_rate latency_ms db_connections",
+                "top_k": 3
+              }
+            },
+            {
+              "const": {
+                "query": "orders 故障处理步骤",
+                "top_k": 3
+              }
+            }
+          ]
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "tool",
+        "parameters",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "call_tool"
+        },
+        "tool": {
+          "const": "query_dependency_metrics"
+        },
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "format": "date-time",
+              "title": "Start",
+              "type": "string"
+            },
+            "end": {
+              "format": "date-time",
+              "title": "End",
+              "type": "string"
+            },
+            "limit": {
+              "default": 100,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "title": "DependencyQuery",
+          "type": "object"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "tool",
+        "parameters",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "action": {
+          "const": "call_tool"
+        },
+        "tool": {
+          "const": "query_metric_baseline"
+        },
+        "parameters": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "cpu_percent"
+                },
+                "lookback_minutes": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "cpu_percent"
+                },
+                "lookback_minutes": {
+                  "const": 10
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "cpu_percent"
+                },
+                "lookback_minutes": {
+                  "const": 30
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "memory_percent"
+                },
+                "lookback_minutes": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "memory_percent"
+                },
+                "lookback_minutes": {
+                  "const": 10
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "memory_percent"
+                },
+                "lookback_minutes": {
+                  "const": 30
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "latency_ms"
+                },
+                "lookback_minutes": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "latency_ms"
+                },
+                "lookback_minutes": {
+                  "const": 10
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "latency_ms"
+                },
+                "lookback_minutes": {
+                  "const": 30
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "error_rate"
+                },
+                "lookback_minutes": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "error_rate"
+                },
+                "lookback_minutes": {
+                  "const": 10
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "error_rate"
+                },
+                "lookback_minutes": {
+                  "const": 30
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "db_connections"
+                },
+                "lookback_minutes": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "db_connections"
+                },
+                "lookback_minutes": {
+                  "const": 10
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "metric": {
+                  "const": "db_connections"
+                },
+                "lookback_minutes": {
+                  "const": 30
+                }
+              },
+              "required": [
+                "metric",
+                "lookback_minutes"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "tool",
+        "parameters",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

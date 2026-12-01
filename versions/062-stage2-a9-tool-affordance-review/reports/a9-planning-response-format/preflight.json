@@ -1,0 +1,19 @@
+{
+  "input_tokens": {
+    "first": 1989,
+    "frozen-second": 2389
+  },
+  "planning_output_tokens": 512,
+  "context": 8192,
+  "attempt_seconds": 40,
+  "manager_seconds": 45,
+  "graph_seconds": 60,
+  "report_seconds": 45,
+  "handler_seconds": 110,
+  "lease_seconds": 135,
+  "max_planning_calls": 3,
+  "max_tool_calls": 2,
+  "max_total_generations": 4,
+  "generation_calls_in_preflight": 0,
+  "budgets_unchanged": true
+}

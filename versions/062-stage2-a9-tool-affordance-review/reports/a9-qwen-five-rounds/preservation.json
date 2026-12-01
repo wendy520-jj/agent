@@ -1,0 +1,16 @@
+{
+  "changed_methods": [
+    "InvestigationGraph._local_planning_input"
+  ],
+  "unchanged_files": {
+    "app/investigation/report.py": true,
+    "app/inference/manager.py": true,
+    "app/tools/investigation.py": true,
+    "app/tools/registry.py": true,
+    "app/worker.py": true,
+    "app/inference/local_investigation.py": true
+  },
+  "historical_files_unchanged": 518,
+  "remote_calls": 0,
+  "no_database_migration": true
+}

@@ -1,0 +1,28 @@
+{
+  "targeted": {
+    "passed": 83,
+    "seconds": 9.93,
+    "output": "targeted-tests.txt"
+  },
+  "first_full": {
+    "passed": 600,
+    "seconds": 78.86,
+    "output": "full-tests.txt"
+  },
+  "concurrent_logging_full": {
+    "passed": 599,
+    "failed": 1,
+    "seconds": 81.81,
+    "output": "frozen-full-tests.txt",
+    "failure": "test_downstream_scoring_v3.py::test_offline_report_refreshes_only_runbooks_and_refuses_overwrite",
+    "cause": "Test snapshots every reports file; concurrent download progress logging changed a report during the check. Original history hash remained intact. No assertion/code modified."
+  },
+  "isolated_frozen_full": {
+    "passed": 600,
+    "failed": 0,
+    "seconds": 77.76,
+    "output": "frozen-isolated-full-tests.txt",
+    "isolation": "Download stopped; pytest output outside project until completion."
+  },
+  "additional_offline": "Four real ToolRegistry adapter outcomes saved, zero model requests. Original report models/assess_report unchanged; freeze and old-history hashes intact."
+}

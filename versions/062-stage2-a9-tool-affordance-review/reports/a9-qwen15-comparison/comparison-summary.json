@@ -1,0 +1,83 @@
+{
+  "frozen_code_commit": "578ae6f",
+  "groups": {
+    "qwen05": {
+      "probe": {
+        "requests": 1,
+        "known_tokens": {
+          "prompt_tokens": 40,
+          "completion_tokens": 6
+        },
+        "usage_complete": true,
+        "elapsed_s": 5.012951900018379,
+        "before_load_available_gib": 4.627346038818359,
+        "peak_server_working_set_mib": 579.9140625,
+        "minimum_system_available_gib": 4.059898376464844,
+        "owned_server_stopped": true
+      },
+      "available": {
+        "requests": 4,
+        "known_tokens": {
+          "prompt_tokens": 12373,
+          "completion_tokens": 573
+        },
+        "usage_complete": true,
+        "elapsed_s": 73.40864529996179,
+        "before_load_available_gib": 4.682376861572266,
+        "peak_server_working_set_mib": 671.05859375,
+        "minimum_system_available_gib": 4.0086212158203125,
+        "owned_server_stopped": true
+      },
+      "known_tokens": {
+        "prompt_tokens": 12413,
+        "completion_tokens": 579
+      },
+      "usage_complete": true
+    },
+    "qwen15": {
+      "probe": {
+        "requests": 1,
+        "known_tokens": {
+          "prompt_tokens": 40,
+          "completion_tokens": 10
+        },
+        "usage_complete": true,
+        "elapsed_s": 6.851133000105619,
+        "before_load_available_gib": 4.566684722900391,
+        "peak_server_working_set_mib": 1847.78515625,
+        "minimum_system_available_gib": 2.8263778686523438,
+        "owned_server_stopped": true
+      },
+      "available": {
+        "requests": 3,
+        "known_tokens": {
+          "prompt_tokens": 5665,
+          "completion_tokens": 123
+        },
+        "usage_complete": false,
+        "elapsed_s": 65.79778529983014,
+        "before_load_available_gib": 4.7476806640625,
+        "peak_server_working_set_mib": 1886.3671875,
+        "minimum_system_available_gib": 2.838542938232422,
+        "owned_server_stopped": true
+      },
+      "known_tokens": {
+        "prompt_tokens": 5705,
+        "completion_tokens": 133
+      },
+      "usage_complete": false
+    }
+  },
+  "actual_generation_requests": 9,
+  "shared_ceiling": 17,
+  "unused_budget_is_not_permission_to_retry": true,
+  "remote_model_calls": 0,
+  "api_fee": 0,
+  "unrun_model_cases": [
+    "no_data",
+    "partial",
+    "tool_failure"
+  ],
+  "offline_adapter_tests_are_not_model_evaluation": true,
+  "no_generalization_or_pass_rate_claim": "One full case per model; both stopped. No multi-case success rate or improvement claimed."
+}

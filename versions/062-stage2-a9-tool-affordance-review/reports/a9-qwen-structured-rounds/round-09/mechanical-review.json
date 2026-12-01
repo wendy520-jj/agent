@@ -1,0 +1,220 @@
+{
+  "task_status": "succeeded",
+  "task_error": null,
+  "tool_calls": 2,
+  "stop_reason": "model_finished",
+  "calls": [
+    {
+      "index": 1,
+      "kind": "planning",
+      "latency_ms": 13912.31670009438,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 2192,
+        "total_tokens": 2235,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "search_runbooks",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3
+        },
+        "notes": [
+          "准备查询orders服务的排查方法。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 2,
+      "kind": "planning",
+      "latency_ms": 12778.448499972,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 3455,
+        "total_tokens": 3492,
+        "prompt_tokens_details": {
+          "cached_tokens": 1838
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "call_tool",
+        "tool": "search_runbooks",
+        "parameters": {
+          "query": "orders 故障处理步骤",
+          "top_k": 3
+        },
+        "notes": [
+          "准备查询故障处理方法。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 3,
+      "kind": "planning",
+      "latency_ms": 11614.060499938205,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 4218,
+        "total_tokens": 4238,
+        "prompt_tokens_details": {
+          "cached_tokens": 2841
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false,
+      "decision": {
+        "action": "finish",
+        "tool": null,
+        "parameters": {},
+        "notes": [
+          "证据仍不完整，待人工复核。"
+        ]
+      },
+      "structure_valid": true
+    },
+    {
+      "index": 4,
+      "kind": "report",
+      "latency_ms": 22898.819099995308,
+      "transport_error": null,
+      "usage": {
+        "completion_tokens": 321,
+        "prompt_tokens": 2435,
+        "total_tokens": 2756,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        }
+      },
+      "finish": "stop",
+      "has_reasoning": false
+    }
+  ],
+  "diagnosis_generated": true,
+  "remote_calls": 0,
+  "api_cost_usd": 0,
+  "overall_passed": false,
+  "manual_semantics": "pending",
+  "report_checks": {
+    "structure_passed": true,
+    "parsed": {
+      "summary": "订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+      "facts": [
+        {
+          "evidence_id": "alert:0",
+          "value": 0.18,
+          "unit": "ratio"
+        },
+        {
+          "evidence_id": "alert:1",
+          "value": 1500.0,
+          "unit": "ms"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 24.0,
+          "unit": "count"
+        }
+      ],
+      "conclusions": [
+        {
+          "conclusion_id": "method",
+          "kind": "method",
+          "statement": "应列出缺少的监控证据并转人工",
+          "evidence_ids": [
+            "alert:0",
+            "alert:1",
+            "alert:2"
+          ],
+          "citations": [
+            {
+              "source_id": "orders-downstream#limits",
+              "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+            }
+          ],
+          "gaps": [
+            "尚未完成根因确认"
+          ]
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "evidence_id": "alert:0",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:1",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": true,
+        "runbook_required": false
+      }
+    ],
+    "coverage": {
+      "reported": 3,
+      "available": 3,
+      "initial_complete": true
+    },
+    "conclusion_checks": [
+      {
+        "conclusion_id": "method",
+        "kind": "method",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1",
+          "alert:2"
+        ],
+        "gaps": [
+          "尚未完成根因确认"
+        ],
+        "issues": [],
+        "integrity_passed": true
+      }
+    ],
+    "unique_conclusion_ids": true,
+    "citation_checks": [
+      {
+        "citation_id": "method:0",
+        "source_id": "orders-downstream#limits",
+        "valid": true,
+        "error_code": null,
+        "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+      }
+    ],
+    "citation_count": 1,
+    "citation_semantic_score": {
+      "supported": null,
+      "total": 1,
+      "empty_is_not_accuracy": false
+    },
+    "integrity_passed": true,
+    "source_snapshot_valid": true,
+    "method_support_complete": true,
+    "review_binding_sha256": "334d4c2129ccb535a55b04025efc6f060f2c7123869cf325a01d3a9cfac09ecd",
+    "review_complete": false,
+    "conclusion_semantic_passed": false,
+    "citation_semantic_passed": false,
+    "overall_passed": false,
+    "review_status": "needs_review"
+  },
+  "not_verified": [
+    "manual_semantics"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "model": "aiops-local-qwen15-instruct",
+  "case": "probe",
+  "remote_calls": 0,
+  "api_fee": 0,
+  "retries": 0,
+  "shared_reserved_generations": 6,
+  "samples": [
+    {
+      "elapsed_s": 0.00031409994699060917,
+      "system_available_gib": 2.8922271728515625,
+      "working_set_mib": 1838.06640625,
+      "peak_working_set_mib": 1838.06640625
+    },
+    {
+      "elapsed_s": 1.0007251999340951,
+      "system_available_gib": 2.852001190185547,
+      "working_set_mib": 1837.36328125,
+      "peak_working_set_mib": 1838.0703125
+    },
+    {
+      "elapsed_s": 2.0010257998947054,
+      "system_available_gib": 2.8360137939453125,
+      "working_set_mib": 1837.36328125,
+      "peak_working_set_mib": 1838.0703125
+    },
+    {
+      "elapsed_s": 3.0014698999002576,
+      "system_available_gib": 2.8263778686523438,
+      "working_set_mib": 1847.78515625,
+      "peak_working_set_mib": 1847.78515625
+    }
+  ],
+  "owned_server_stopped": true,
+  "source_commit": "578ae6f05607990b9f55a9e65981e61d43371534",
+  "available_gib_before_load": 4.566684722900391,
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "model_bytes": 1117320736,
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen15-instruct",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "models_response": {
+    "models": [
+      {
+        "name": "aiops-local-qwen15-instruct",
+        "model": "aiops-local-qwen15-instruct",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "aiops-local-qwen15-instruct",
+        "aliases": [
+          "aiops-local-qwen15-instruct"
+        ],
+        "tags": [],
+        "object": "model",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "created": 1796091696,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx": 8192,
+          "n_ctx_train": 32768,
+          "n_embd": 1536,
+          "n_params": 1777088000,
+          "size": 1111370240,
+          "ftype": "Q4_K - Medium"
+        }
+      }
+    ]
+  },
+  "child_exit": 0,
+  "elapsed_s": 6.851133000105619,
+  "generation_requests": 1
+}

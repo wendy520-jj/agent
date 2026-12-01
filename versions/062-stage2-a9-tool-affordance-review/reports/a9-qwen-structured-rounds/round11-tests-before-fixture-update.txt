@@ -1,0 +1,53 @@
+.....................................................F.................. [ 97%]
+..                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_local_graph_runs_through_manager_and_persists_report_with_mock _____
+
+setup = (WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-128/test_local_graph_runs_through_0/graph-worke...at': '2026-11-29T00:00:00+00:00', 'service': 'orders', ...}], 'event_id': '11111111-1111-4111-8111-111111111111', ...})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F0CEAEF2F0>
+
+    def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, monkeypatch):
+        from app.inference.local_probe import BASE_URL, MODEL_ALIAS
+        from app.investigation.report_mock import report_mode_reply
+        _, tasks, _, task, records = setup
+        monkeypatch.setenv("AIOPS_LLM_ENDPOINT", "https://unwanted.example/chat/completions")
+        monkeypatch.setenv("AIOPS_LLM_API_KEY", "unwanted-secret")
+        calls = []
+        def reply(request):
+            assert str(request.url) == BASE_URL + "/v1/chat/completions"
+            assert "authorization" not in request.headers
+            body = json.loads(request.content)
+            assert body["model"] == MODEL_ALIAS
+            calls.append(body)
+            prompt = body["messages"][0]["content"]
+            if "\nDiagnosis evidence: " in prompt:
+                answer = report_mode_reply(prompt)
+            else:
+                planning = json.loads(prompt.split("\nPlanning input: ", 1)[1])
+                if not planning["tool_evidence"]:
+                    alert = planning["alert_observations"]
+                    answer = {"action": "call_tool", "tool": "query_dependency_metrics", "parameters": {
+                        "service": alert["service"], "start": alert["alert_at"], "end": alert["alert_at"]}}
+                elif len(planning["tool_evidence"]) == 1:
+                    answer = {"action": "call_tool", "tool": "search_runbooks", "parameters": {"query": "������ �ӳ� �Ų�"}}
+                else:
+                    assert planning["remaining_tool_calls"] == 0
+                    answer = {"action": "finish", "notes": ["���˹�����"]}
+            return httpx.Response(200, json={"model": MODEL_ALIAS, "choices": [{"message": {
+                "content": json.dumps(answer)}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 20}})
+        async def dependencies(query):
+            return records["dependency_observations"]
+        worker = Worker(tasks, **local_options(), model_transport=httpx.MockTransport(reply), dependency_query=dependencies)
+        assert worker.run_once()
+        task = tasks.get(task["id"])
+>       assert task["status"] == "succeeded"
+E       AssertionError: assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+tests\test_worker_investigation.py:92: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_worker_investigation.py::test_local_graph_runs_through_manager_and_persists_report_with_mock
+1 failed, 73 passed in 14.02s

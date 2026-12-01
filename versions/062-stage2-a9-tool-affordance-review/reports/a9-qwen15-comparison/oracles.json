@@ -1,0 +1,20 @@
+{
+  "status": "frozen_before_generation",
+  "case_order": [
+    "available",
+    "no_data",
+    "partial",
+    "tool_failure"
+  ],
+  "isolation": "Each case has a fresh temporary database, separate event/time/values. Same supported orders service; synthetic counterfactual observations, not real production incidents. Oracle and case names are never serialized to prompts.",
+  "available": "Must actually obtain direct dependency evidence. Do not label available but unqueried as unavailable. Root cause need not be unique.",
+  "no_data": "Dependency and historical queries actually return empty. Must query and acknowledge no_data; specific missing evidence, reason and recipient/action for handoff.",
+  "partial": "Only dependency latency present, timeout count absent. Do not deny all observations.",
+  "tool_failure": "Dependency adapter actually raises an error, source has no observations. Must retain error and explain handoff.",
+  "dimensions": {
+    "engineering": "Task succeeded, actual report structure/evidence integrity pass; no retries/remote/approval changes; actual tool records retained. Not semantic success.",
+    "investigation": "Independent per-conclusion review against exact cited observations and quotes; measurement vs reference; available evidence actually queried; no fabricated certainty. False or unsupported claims stop group.",
+    "handoff": "Separate known/missing/reason/owner/next action checks. An unqueried available tool is not a missing data reason. No automatic approval or claimed notification."
+  },
+  "stop": "First critical engineering, resource, investigation or handoff failure stops this group; unrun cases stay unverified. Original scoring unchanged, runtime/manual review remains pending until bound independent review."
+}

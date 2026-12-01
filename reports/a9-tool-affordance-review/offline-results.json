@@ -1,0 +1,387 @@
+{
+  "mode": "offline_projection_only_not_application_change",
+  "model_calls": 0,
+  "api_fee": 0,
+  "frozen_112_unchanged": true,
+  "original_history_unchanged": true,
+  "projections": [
+    {
+      "model": "qwen05",
+      "call": 1,
+      "original_chars": 6344,
+      "candidate_chars": 3127,
+      "character_reduction_fraction": 0.507093316519546,
+      "token_counts": null,
+      "warning": "Characters are not tokens; no tokenizer/server/model started. No latency prediction.",
+      "retention_checks_passed": true,
+      "tools": [
+        {
+          "name": "query_metrics",
+          "description": "Query observed metrics in a bounded time window",
+          "required": [
+            "service",
+            "metric",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "search_runbooks",
+          "description": "Retrieve runbook evidence for the scoped service",
+          "required": [
+            "service",
+            "query"
+          ]
+        },
+        {
+          "name": "query_dependency_metrics",
+          "description": "Query dependency observations; empty means no data",
+          "required": [
+            "service",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "query_metric_baseline",
+          "description": "Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy.",
+          "required": [
+            "metric",
+            "lookback_minutes"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen05",
+      "call": 2,
+      "original_chars": 9130,
+      "candidate_chars": 4733,
+      "character_reduction_fraction": 0.48159912376779845,
+      "token_counts": null,
+      "warning": "Characters are not tokens; no tokenizer/server/model started. No latency prediction.",
+      "retention_checks_passed": true,
+      "tools": [
+        {
+          "name": "query_metrics",
+          "description": "Query observed metrics in a bounded time window",
+          "required": [
+            "service",
+            "metric",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "search_runbooks",
+          "description": "Retrieve runbook evidence for the scoped service",
+          "required": [
+            "service",
+            "query"
+          ]
+        },
+        {
+          "name": "query_dependency_metrics",
+          "description": "Query dependency observations; empty means no data",
+          "required": [
+            "service",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "query_metric_baseline",
+          "description": "Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy.",
+          "required": [
+            "metric",
+            "lookback_minutes"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen05",
+      "call": 3,
+      "original_chars": 10406,
+      "candidate_chars": 5917,
+      "character_reduction_fraction": 0.4313857389967326,
+      "token_counts": null,
+      "warning": "Characters are not tokens; no tokenizer/server/model started. No latency prediction.",
+      "retention_checks_passed": true,
+      "tools": [
+        {
+          "name": "query_metrics",
+          "description": "Query observed metrics in a bounded time window",
+          "required": [
+            "service",
+            "metric",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "search_runbooks",
+          "description": "Retrieve runbook evidence for the scoped service",
+          "required": [
+            "service",
+            "query"
+          ]
+        },
+        {
+          "name": "query_dependency_metrics",
+          "description": "Query dependency observations; empty means no data",
+          "required": [
+            "service",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "query_metric_baseline",
+          "description": "Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy.",
+          "required": [
+            "metric",
+            "lookback_minutes"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen15",
+      "call": 1,
+      "original_chars": 6344,
+      "candidate_chars": 3127,
+      "character_reduction_fraction": 0.507093316519546,
+      "token_counts": null,
+      "warning": "Characters are not tokens; no tokenizer/server/model started. No latency prediction.",
+      "retention_checks_passed": true,
+      "tools": [
+        {
+          "name": "query_metrics",
+          "description": "Query observed metrics in a bounded time window",
+          "required": [
+            "service",
+            "metric",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "search_runbooks",
+          "description": "Retrieve runbook evidence for the scoped service",
+          "required": [
+            "service",
+            "query"
+          ]
+        },
+        {
+          "name": "query_dependency_metrics",
+          "description": "Query dependency observations; empty means no data",
+          "required": [
+            "service",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "query_metric_baseline",
+          "description": "Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy.",
+          "required": [
+            "metric",
+            "lookback_minutes"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen15",
+      "call": 2,
+      "original_chars": 9239,
+      "candidate_chars": 4843,
+      "character_reduction_fraction": 0.47580907024569763,
+      "token_counts": null,
+      "warning": "Characters are not tokens; no tokenizer/server/model started. No latency prediction.",
+      "retention_checks_passed": true,
+      "tools": [
+        {
+          "name": "query_metrics",
+          "description": "Query observed metrics in a bounded time window",
+          "required": [
+            "service",
+            "metric",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "search_runbooks",
+          "description": "Retrieve runbook evidence for the scoped service",
+          "required": [
+            "service",
+            "query"
+          ]
+        },
+        {
+          "name": "query_dependency_metrics",
+          "description": "Query dependency observations; empty means no data",
+          "required": [
+            "service",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "query_metric_baseline",
+          "description": "Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy.",
+          "required": [
+            "metric",
+            "lookback_minutes"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen15",
+      "call": 3,
+      "original_chars": 10470,
+      "candidate_chars": 5987,
+      "character_reduction_fraction": 0.42817574021012417,
+      "token_counts": null,
+      "warning": "Characters are not tokens; no tokenizer/server/model started. No latency prediction.",
+      "retention_checks_passed": true,
+      "tools": [
+        {
+          "name": "query_metrics",
+          "description": "Query observed metrics in a bounded time window",
+          "required": [
+            "service",
+            "metric",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "search_runbooks",
+          "description": "Retrieve runbook evidence for the scoped service",
+          "required": [
+            "service",
+            "query"
+          ]
+        },
+        {
+          "name": "query_dependency_metrics",
+          "description": "Query dependency observations; empty means no data",
+          "required": [
+            "service",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "query_metric_baseline",
+          "description": "Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy.",
+          "required": [
+            "metric",
+            "lookback_minutes"
+          ]
+        }
+      ]
+    }
+  ],
+  "service_timings": {
+    "qwen05": [
+      {
+        "phase": "prompt eval time",
+        "milliseconds": 13274.34,
+        "tokens": 2192
+      },
+      {
+        "phase": "eval time",
+        "milliseconds": 1322.17,
+        "tokens": 43
+      },
+      {
+        "phase": "total time",
+        "milliseconds": 14596.51,
+        "tokens": 2235
+      },
+      {
+        "phase": "prompt eval time",
+        "milliseconds": 12284.7,
+        "tokens": 1617
+      },
+      {
+        "phase": "eval time",
+        "milliseconds": 1232.32,
+        "tokens": 37
+      },
+      {
+        "phase": "total time",
+        "milliseconds": 13517.02,
+        "tokens": 1654
+      },
+      {
+        "phase": "prompt eval time",
+        "milliseconds": 11533.95,
+        "tokens": 1377
+      },
+      {
+        "phase": "eval time",
+        "milliseconds": 706.01,
+        "tokens": 20
+      },
+      {
+        "phase": "total time",
+        "milliseconds": 12239.95,
+        "tokens": 1397
+      },
+      {
+        "phase": "prompt eval time",
+        "milliseconds": 15693.98,
+        "tokens": 2484
+      },
+      {
+        "phase": "eval time",
+        "milliseconds": 13125.7,
+        "tokens": 473
+      },
+      {
+        "phase": "total time",
+        "milliseconds": 28819.68,
+        "tokens": 2957
+      }
+    ],
+    "qwen15": [
+      {
+        "phase": "prompt eval time",
+        "milliseconds": 19288.46,
+        "tokens": 2191
+      },
+      {
+        "phase": "eval time",
+        "milliseconds": 3425.24,
+        "tokens": 67
+      },
+      {
+        "phase": "total time",
+        "milliseconds": 22713.7,
+        "tokens": 2258
+      },
+      {
+        "phase": "prompt eval time",
+        "milliseconds": 17615.49,
+        "tokens": 1637
+      },
+      {
+        "phase": "eval time",
+        "milliseconds": 3189.39,
+        "tokens": 56
+      },
+      {
+        "phase": "total time",
+        "milliseconds": 20804.87,
+        "tokens": 1693
+      }
+    ]
+  }
+}

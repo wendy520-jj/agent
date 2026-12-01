@@ -1,0 +1,12 @@
+{
+  "original_files_verified_unchanged": 1050,
+  "business_code_changed": false,
+  "old_scores_changed": false,
+  "old_raw_records_changed": false,
+  "new_semantic_review_is_append_only": true,
+  "live_model_calls": 0,
+  "dependency_installations": 0,
+  "database_changes": 0,
+  "credential_scan_passed": true,
+  "no_fourteenth_round": true
+}

@@ -1,0 +1,48 @@
+A9 离线工具选择与输入成本审查
+基准 dec6128，冻结实验578ae6f，零模型调用、零费用，不修改app/tests/原报告/原评分。候选仅供审查，未接入应用。新分支review/a9-tool-affordance。
+
+一、工具不对称与可能原因（证据而非因果定论）
+1. 提示位置：app/investigation/graph.py::_prompt，开头“优先寻找服务相关、可引用的手册排查方法”，随后说初始告警已提供业务观测。容易把手册看作最明显尚缺项。提醒只说不要把全部额度用于同类历史参考，没有同样直接指出重复检索手册的覆盖缺口。
+2. 示例：graph.py::_local_planning_input 的“中性”call_tool示例明确使用search_runbooks。虽然不含场景答案，工具选择并非中性。finish示例也单独存在；观察工具没有同等示例。
+3. 描述：app/tools/investigation.py::create_registry，手册为“Retrieve runbook evidence for the scoped service”；dependency仅“Query dependency observations; empty means no data”，没有同等说明它可补充什么新证据。metrics为bounded time window；baseline明确not verified healthy。描述均简短英文，但主体提示中文；依赖缺少指标能力说明可能增加选择不确定性。不能从两次模型结果单独证明语言是原因。
+4. 参数：RunbookQuery原要求service/query，top_k默认3。实际_decision_schema移除service并把query/top_k固定成3组常量，模型只选整组。
+DependencyQuery模型侧需start/end两个有时区时间，limit有默认；MetricQuery还需metric。二者service服务端注入，但时间仍由模型填写并校验。baseline模型侧metric+5/10/30分钟，比绝对时间简单，却有15组组合及多处解释重复呈现。
+5. 工具列表顺序：注册顺序metrics、runbooks、dependency、baseline；不是手册排第一。不能归因为单一首项位置偏置。
+6. 引用：report.py::local_report_prompt和generation.py::report_generation_schema，在有手册时要求method及真实来源配对；这说明设计偏重可引用方法。规划模型并未直接收到完整报告评分/约束，不能说它“知道评分后钻空子”。规划显式目标的可引用措辞才是它直接看到的信号。引用只能支持具体方法，不能证明本例根因。
+7. 动作空间：_decision_schema允许3个不同检索常量；_prepare_tool只按规范化参数签名去重。两个不同query都合法，不代表取得两类独立证据。模型真实选择了哪一组，由模型完成；查询词/参数候选范围由程序给定。
+8. 额度：两次工具后第三轮规划被程序约束为finish；不是模型独立决定证据已足够。初始告警不等于新增调查观测；两次RAG返回来源重叠也不是新现场证据。
+这些因素共存。本轮没有消融/真实生成，不能排名其因果贡献，也不能证明换更大模型能消除偏置。
+
+二、timings与瓶颈
+证据：reports/a9-qwen15-comparison/{qwen05,qwen15}/available/server-stderr.txt，slot print_timing；各case/model-calls.json用于HTTP墙钟对照。offline-results.json保存解析行。
+0.5B规划1：prompt eval 13274.34ms/2192 tokens；decode1322.17ms/43；total14596.51ms。
+0.5B规划2：prompt eval12284.70ms/1617新处理tokens；decode1232.32ms/37；total13517.02ms。
+1.5B规划1：prompt eval19288.46ms/2191 tokens；decode3425.24ms/67；total22713.70ms（输入84.92%）。
+1.5B规划2：prompt eval17615.49ms/1637新处理tokens；decode3189.39ms/56；total20804.87ms（输入84.67%）。
+第二次API usage prompt_tokens3474，cached_tokens1837，差1637，正好对应服务prompt eval；不能把完整3474都当本次新算量，也不能把cache计数当零成本保证。
+第三次1.5B无完整timing：日志从prompt processing384至1280 tokens、progress0.98后cancel。没有完整输出，不能编造第三轮吞吐或将超时归为长正文。
+0.5B报告prefill15693.98ms、decode13125.70ms/473tokens，报告阶段输出耗时也明显；但1.5B尚未到报告，不能把0.5B的报告速度移植到1.5B。
+结论：规划输入和每轮追加证据/规则的重复序列化是可优化对象。字符数不等于token数，服务prompt eval与HTTP延迟也不完全相同，单次实验非稳定性能基准。
+
+三、最小输入方案（本轮只离线投影）
+A. 先仅改规划输入：去“手册优先”；目标并列为补充现场证据和方法证据，不指定工具顺序，保留finish。
+B. 合并重复格式解释、去Pydantic title元数据及重复Decision schema正文，保留类型、必填、枚举、边界及各工具描述；真实response_format约束与原执行校验不变。schema使用紧凑JSON。
+C. 保留初始event/service/alert_at/告警事实，查询参数、status/availability/error、实际新增观测ID/metric/value/unit/observed_at、手册source_id/title/完整text；不截断正文，不预写根因。
+D. 哈希、revision、文件行号、检索分数从模型视图移至原始Trace/catalogue（原记录不删），引用仍由原始快照核验，不允许模型伪造。
+E. baseline的Cartesian列表与工具枚举/已完成排除关系重复，候选视图仅保留枚举和completed_queries；执行去重原样保持。去掉引用已删除列表的提醒，避免悬空说明。
+F. 不在本轮简化观测工具为lookback：这是后续接口/时间语义变化，需要独立批准与回归。优先做纯输入精简，不能同时换schema、时间参数及覆盖策略而无法归因。
+G. 后续可把start/end改告警锚定lookback，但必须明确是否包含告警瞬时、最大范围、服务端scope校验、旧接口兼容；不能把baseline的严格告警前窗口直接套到依赖故障观测上，否则排除告警时证据。
+候选文件6份来自两组真实前三轮请求，不含新生成。offline_review.py逐项断言事实、已查动作、查询状态及完整引文不变；新提示仍不是已批准的下一轮冻结提示。
+
+四、动态调查与通用覆盖规则的取舍
+方案1纯动态+精简输入：模型仍可选任意合法工具/finish，改动小，保留自然选择能力；但不能保证不再两次RAG。推荐先批准这一单因素试验，失败也不继续无限改提示。
+方案2软覆盖提示：显式列已有/未尝试证据类型，仅提醒缺口、不屏蔽动作。覆盖信息来自程序，具体工具和参数仍模型选；效果待验证。初始告警与新增测量分开计，historical_reference不算健康证据。
+方案3通用硬覆盖：若存在合规的补证工具且已获手册、仍缺新增观测尝试，最后一额度禁止同类RAG，仍允许其他合法工具或finish。程序保证尝试机会，不保证得到有效数据。empty/error只算尝试，不算已覆盖事实；相同告警值重查也不能冒充新增独立观测。finish必须如实记录未覆盖/未查原因，不强迫猜根因。
+硬规则不能固定为本例必须dependency，也不应假装它是模型自主规划；有些事件仅文档排查合理，工具不适用/权限不足应允许例外。需要业务通用证据类型元数据及独立测试，增加范围与误限制风险，不建议在同一轮顺便实现。
+固定工作流保证顺序、易解释但不适应分支；通用覆盖约束是混合策略，动态部分是选择补哪个缺口/工具/参数/何时有理由结束。对比时应分别标为固定/纯动态/约束动态，不把硬规则的正确性归模型。
+推荐：先输入精简，保持工具/schema/评分/预算/模型不变；覆盖作为独立下一实验提案，待用户确认，不自动实施。
+
+五、程序/模型归因与下一轮停止条件
+程序：权限、参数校验、有限动作/检索候选、精确参数去重、额度0强制finish、允许事实值/来源原文、任务超时及审批安全。模型：允许动作中的实际选择、自由时间参数、notes、报告正文/候选与局限表达。引文字符串正确可能受常量约束；支持具体结论仍独立人工复核。
+本轮验证只证明投影保留指定信息并缩短字符，不证明正确理解、工具选择改善或60秒可完成。原失败结果与所有112冻结文件保持不变，未生成报告的项目继续未验证。
+待确认：是否批准仅输入精简版本；是否保持1.5B对照与原时限；是否另开通用覆盖实验。未确认前不启动模型。若批准，先冻结新版本与同一独立案例；不越过原时限/总次数、不自动重试；首例关键失败即停，分别报告工程、调查、交接，远程费用0。

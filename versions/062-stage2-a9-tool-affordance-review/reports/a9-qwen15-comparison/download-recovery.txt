@@ -1,0 +1,1 @@
+Original 8 MiB range transfer was interrupted after no completed ranges; retained its log/partial files. Public 16-byte and 1 MiB Range checks returned 206 and valid GGUF magic. Retry uses 1 MiB ranges, 8 workers, 16 KiB reads, same immutable URL and full SHA. This is file transport recovery, not an LLM retry.

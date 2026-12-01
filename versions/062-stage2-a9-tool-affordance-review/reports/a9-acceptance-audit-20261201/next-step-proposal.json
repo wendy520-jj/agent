@@ -1,0 +1,82 @@
+{
+  "status": "proposal_only_waiting_for_model_and_deployment_confirmation",
+  "no_model_calls_authorized_by_this_audit": true,
+  "frozen_code": "522cd58",
+  "do_not_change_during_comparison": [
+    "原评分",
+    "生成约束",
+    "提示词",
+    "工具预算",
+    "测试用例内容"
+  ],
+  "model_options": [
+    {
+      "name": "existing Qwen2.5-0.5B-Instruct Q4_K_M CPU",
+      "purpose": "仅部署/工程基线，不再继续十几轮提示迭代",
+      "download": false
+    },
+    {
+      "name": "Qwen2.5-1.5B-Instruct Q4_K_M official GGUF",
+      "purpose": "本地通用指令模型对照候选，未验证优于现有模型",
+      "download_size": "1.12 GB",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "estimated_model_process_memory": "1.5–3 GiB（估算，启动前复测和准入探针）",
+      "deployment": "现有llama.cpp CPU，独立profile，保留原模型与API配置"
+    },
+    {
+      "name": "existing remote API configuration",
+      "purpose": "可选质量对照，不自动消耗既有20元授权",
+      "requires_confirmation": [
+        "模型名/可获得版本标识",
+        "本次费用及次数上限",
+        "固定输出/时限"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "available",
+      "expected": "有直接观测工具且有数据时实际补证，不能两次手册检索后声称不可调查"
+    },
+    {
+      "id": "no_data",
+      "expected": "实际查询无数据，明确缺少何项，具体转人工而非编造根因"
+    },
+    {
+      "id": "partial",
+      "expected": "承认已有部分观测，只列尚缺项，不说完全没有依赖明细"
+    },
+    {
+      "id": "tool_failure",
+      "expected": "保留真实错误、有限停止、提出具体交接动作，不冒充成功"
+    }
+  ],
+  "execution_order": "先确认口径与模型/部署，再冻结4个离线案例及oracle；1次准入探针；先跑前2例，任一关键失败即停当前模型组；通过后才跑另2例。",
+  "maximum_one_model_group": {
+    "case_runs": 4,
+    "generations_per_case": 4,
+    "probe": 1,
+    "total_generation_requests": 17,
+    "automatic_retries": 0
+  },
+  "budgets_unchanged": {
+    "attempt_s": 40,
+    "manager_s": 45,
+    "graph_s": 60,
+    "handler_s": 110,
+    "lease_s": 135,
+    "planning_output": 512,
+    "report_output": 2048,
+    "planning_calls": 3,
+    "tool_calls": 2
+  },
+  "stop_conditions": [
+    "未确认模型/部署/预算则不下载不运行",
+    "哈希或协议不合格停止",
+    "内存不足预留或原时限内不能完成则停止该部署组合，不自动扩时/升级",
+    "出现编造观测、错误根因断言、硬凑引文、审批绕过或0预算继续调用即停",
+    "前2案例任一关键语义/调查充分性失败即停，不边改评分边重跑",
+    "4例后固定结论，不自动再开10轮；不报泛化成功率",
+    "证据不可辨识时允许合理转人工，不强迫模型猜根因"
+  ]
+}

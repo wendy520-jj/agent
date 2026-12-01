@@ -1,0 +1,65 @@
+{
+  "engineering": {
+    "passed": false,
+    "task_status": "failed",
+    "error_code": "total_timeout",
+    "report_error_code": null,
+    "original_checks": {}
+  },
+  "investigation": {
+    "status": "requires_independent_statement_review",
+    "passed": null
+  },
+  "handoff": {
+    "status": "requires_reason_owner_action_review",
+    "passed": null,
+    "actual_notification_sent": false
+  },
+  "specific_root_localized": null,
+  "decisions": [
+    {
+      "action": "call_tool",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders error_rate latency_ms db_connections",
+        "top_k": 3
+      },
+      "notes": [
+        "准备查询业务观测和可引用的手册排查方法。"
+      ]
+    },
+    {
+      "action": "call_tool",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 服务排查方法",
+        "top_k": 3
+      },
+      "notes": [
+        "准备查询服务排查方法。"
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "completion_tokens": 67,
+      "prompt_tokens": 2191,
+      "total_tokens": 2258,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "completion_tokens": 56,
+      "prompt_tokens": 3474,
+      "total_tokens": 3530,
+      "prompt_tokens_details": {
+        "cached_tokens": 1837
+      }
+    }
+  ],
+  "generation_requests": 3,
+  "remote_calls": 0,
+  "api_fee": 0,
+  "important": "A legal JSON, exact fact slot or actual quote substring is not semantic support. Do not auto-promote original overall_passed."
+}
