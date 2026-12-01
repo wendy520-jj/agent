@@ -1,0 +1,28 @@
+{
+  "binding_sha256": "a1737451a7e3bf2cc4ca908f7463b45f56a6abd962691766036fa97ccf767932",
+  "reviewer": "Codex manual evidence review",
+  "summary": {
+    "supported": true,
+    "rationale": "总结保留不确定性，可作为一般排查边界表述，不代表根因已定位。"
+  },
+  "conclusions": {
+    "method": {
+      "supported": true,
+      "rationale": "当前没有依赖明细，limits支持继续排查转人工；不作为根因已确认的证明。"
+    },
+    "observation": {
+      "supported": false,
+      "rationale": "candidate正文是应检查并转人工的排查动作，不是候选业务原因；不能靠kind字段改名算通过。"
+    }
+  },
+  "citations": {
+    "method:0": {
+      "supported": true,
+      "rationale": "真实limits原文支持转人工排查方法，条件在本例适用。"
+    },
+    "observation:0": {
+      "supported": false,
+      "rationale": "candidate正文是应检查并转人工的排查动作，不是候选业务原因；不能靠kind字段改名算通过。"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "legacy_runtime_original_overall_passed": false,
+  "legacy_bound_offline_overall_passed_reproduced": true,
+  "legacy_records_unchanged": true,
+  "reviewer_was_codex_not_user_final_acceptance": true,
+  "actual_tools": [
+    "search_runbooks",
+    "search_runbooks"
+  ],
+  "new_metric_observation_tools_called": false,
+  "initial_facts_count": 3,
+  "no_dependency_details_received": true,
+  "dependency_query_tool_available_but_not_used": true,
+  "dependency_fixture_values_are_not_model_evidence": true,
+  "safe_uncertainty_expression": true,
+  "minimum_supported_cautious_report": true,
+  "complete_evidence_supported_investigation_report": "not_fully_demonstrated",
+  "justified_handoff": "not_demonstrated",
+  "specific_missing_evidence_and_next_action": "insufficient_only_root_unconfirmed",
+  "notification_or_actual_handoff_delivery": "not_demonstrated_by_this_case",
+  "specific_root_cause_localized": false,
+  "a9_technical_deployment_integration": "demonstrated_on_this_case_not_general_performance",
+  "a9_business_acceptance": "not_complete",
+  "not_rejected_merely_for_absence_of_candidate_field_or_unique_root": true
+}

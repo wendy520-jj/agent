@@ -1,0 +1,40 @@
+{
+  "status": "proposed_acceptance_clarification_pending_user_confirmation_not_retroactive_rescoring",
+  "a9_original_evidence": [
+    "git:e5dc031:README.md:670",
+    "README.md:698",
+    "reports/a9-local-cpu-service/review.md",
+    "reports/a9-local-graph-validation/review.md"
+  ],
+  "independent_30day_plan_document": "not_found_in_current_repository",
+  "a9_scope": "本机部署、资源/协议/时限核验、真实Manager/Worker/LangGraph集成、如实保存有依据报告或证据不足；A10负载和A11多案例评估另列。不是要求所有事件都有唯一根因。",
+  "evidence_supported_report": [
+    "事实ID/数值/单位/来源准确且无重复",
+    "逐条区分现场测量/历史参考/手册方法",
+    "每条结论由其实际列出的证据或引文支持，不替换引用硬凑",
+    "可验证候选与其支持/反证，或明确无法提出可信候选",
+    "具体证据缺口和下一步调查/复核动作，不把未知写成正常",
+    "Trace与实际工具结果、停止原因及报告一致"
+  ],
+  "justified_handoff": [
+    "不虚构已查/无数据/已恢复，不跳过审批",
+    "列明已有观测、具体缺失项和未能取得的原因",
+    "有实际无数据/失败/权限边界/合理预算耗尽等记录；可查未查不能当不可查",
+    "说明转交给谁或哪类人员、需要补查什么、为何当前无法继续",
+    "仅有报告中的转人工建议不等于已发送通知或完成交接"
+  ],
+  "specific_root_localization": [
+    "指出具体故障组件或机制而非症状",
+    "同服务同时间窗直接证据与因果链",
+    "检验或排除关键替代假设",
+    "手册仅支持方法而非证明本次故障，场景标签不能当证据",
+    "数据不足时不宣称确认根因；未知是允许的正确结果"
+  ],
+  "independent_dimensions": true,
+  "overall_passed_existing_function_does_not_measure": [
+    "调查充分性",
+    "转人工必要性",
+    "是否查询仍可用的补证工具",
+    "具体根因定位"
+  ]
+}

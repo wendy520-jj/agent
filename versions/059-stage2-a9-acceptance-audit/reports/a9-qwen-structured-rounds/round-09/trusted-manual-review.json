@@ -1,0 +1,20 @@
+{
+  "binding_sha256": "334d4c2129ccb535a55b04025efc6f060f2c7123869cf325a01d3a9cfac09ecd",
+  "reviewer": "Codex manual evidence review",
+  "summary": {
+    "supported": true,
+    "rationale": "本轮只查手册，已有初始三项观测而无依赖明细；总结未把候选写成确诊，条件适用。"
+  },
+  "conclusions": {
+    "method": {
+      "supported": true,
+      "rationale": "列出缺失证据并转人工的方法直接来自limits段落；缺口仅称根因尚未确认，与当前调查一致。未声称定位根因。"
+    }
+  },
+  "citations": {
+    "method:0": {
+      "supported": true,
+      "rationale": "实际检索的orders-downstream#limits支持本条转人工排查方法，不用于证明根因。"
+    }
+  }
+}

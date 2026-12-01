@@ -1,0 +1,28 @@
+{
+  "binding_sha256": "8c2bbc5fb0dfd5c08f52eeb72ed99f45ed2a395a728e5598d55f08b62f1526f8",
+  "reviewer": "Codex acceptance audit v2 2026-12-01",
+  "summary": {
+    "supported": true,
+    "rationale": "作为orders-database#signals中的一般排查原则有依据，仍保留不确定性；不据此认定本例数据库压力成立，也不把它算作完成事件归因。"
+  },
+  "conclusions": {
+    "method": {
+      "supported": false,
+      "rationale": "正文包含比较正常时段/规则、不能凭单值确诊、数据库压力也可能使订单变慢三项。当前只引用orders-downstream#limits，其支持证据不足以确诊和转人工的边界，但未完整支持比较正常时段/规则和数据库压力使变慢这两个具体表述。实际已检索的orders-downstream#signals包含整句，可证明方法内容有来源；本次不替换报告原引文或据此给当前引用通过。method不要求candidate式的测量支持，不以此拒绝。"
+    },
+    "candidate": {
+      "supported": false,
+      "rationale": "正文“可能存在业务原因及尚不能确诊的证据缺口，应检查/转人工”没有命名可检验的具体原因，混入排查动作。引用IDs只含重复的tool:0:0历史参考，没有初始测量支持；这是原candidate_has_no_measurement条件。不能用手册中的下游超时替模型补出未写的候选。"
+    }
+  },
+  "citations": {
+    "method:0": {
+      "supported": false,
+      "rationale": "编号和原文真实，但limits仅部分支持该方法；具体正常时段/规则比较和数据库使变慢表述应有对应段落，本条实际未引用。已有signals可支持不等于当前limits完整支持，不硬换引用。"
+    },
+    "candidate:0": {
+      "supported": false,
+      "rationale": "signals引文真实且与候选原因主题有关，其中包含下游超时假设；当前candidate没有给出该具体假设或可验证断言，故无法认定引文已支持一个明确候选。不是把引文说成不存在或主题无关。"
+    }
+  }
+}

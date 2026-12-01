@@ -1,0 +1,1 @@
+{"action":"call_tool","tool":"query_metric_baseline","parameters":{"metric": "error_rate", "lookback_minutes": 5}, "notes": ["已获取告警值，准备进行基线对比。"]}

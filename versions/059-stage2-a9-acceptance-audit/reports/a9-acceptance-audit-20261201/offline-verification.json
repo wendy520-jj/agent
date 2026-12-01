@@ -1,0 +1,14 @@
+{
+  "source_commit": "522cd58",
+  "original_files_unchanged": 1050,
+  "legacy_round9_contract_reproduced": true,
+  "round13_corrected_review_complete": true,
+  "round13_corrected_overall_passed": false,
+  "round13_method_candidate_reasons_are_distinct": true,
+  "method_text_found_in_actual_retrieved_signals": true,
+  "method_full_text_not_found_in_declared_limits": true,
+  "business_code_changes": false,
+  "model_calls": 0,
+  "new_experiments": 0,
+  "database_changes": false
+}

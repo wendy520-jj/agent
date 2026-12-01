@@ -1,0 +1,119 @@
+{
+  "case_id": "a7-downstream-timeout-v2",
+  "evidence": {
+    "fixture_id": "a7-downstream-timeout-v1",
+    "data_origin": "handwritten synthetic fixture, not a measured outage",
+    "service": "orders",
+    "observed_at": "2026-11-29T00:00:00+00:00",
+    "metrics": {
+      "error_rate": 0.18,
+      "latency_ms": 1500,
+      "db_connections": 24
+    },
+    "unavailable": [
+      "dependency internals",
+      "full trace"
+    ],
+    "runbooks": [
+      {
+        "source_id": "orders-downstream#limits",
+        "service": "orders",
+        "revision": "1",
+        "title": "证据不足时的结论边界",
+        "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 13,
+        "end_line": 13,
+        "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+        "score": 11.770922113583328,
+        "corpus_sha256": "16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb"
+      },
+      {
+        "source_id": "orders-downstream#checks",
+        "service": "orders",
+        "revision": "1",
+        "title": "下游调用链需要补充的证据",
+        "text": "检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态。若工具可以提供调用链，使用 trace_id、dependency span 和错误日志关联同一请求。现有模拟器只提供订单总延迟，没有下游分段耗时；缺少这些直接证据时，报告应写疑似下游超时并请求人工调查。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 10,
+        "end_line": 10,
+        "content_sha256": "155404393a83956769ed9e6cd7c2ad5112a2a8d0094bc8a81131ff2296bfcdeb",
+        "score": 5.5733233260992545,
+        "corpus_sha256": "16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb"
+      },
+      {
+        "source_id": "orders-downstream#signals",
+        "service": "orders",
+        "revision": "1",
+        "title": "下游超时的候选信号",
+        "text": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。当前超时模拟的错误率中心为0.18、延迟中心为1500毫秒。这些数值是模拟场景特征，不能单凭相似数值确认下游根因，数据库压力等情况也可能使订单变慢。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 7,
+        "end_line": 7,
+        "content_sha256": "a05175940e83e82d76a7b37aaef1a922585c7ffd66bb8a080d243a79977b2360",
+        "score": 3.38148747384397,
+        "corpus_sha256": "16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb"
+      }
+    ],
+    "supplementary_fixture_observations": {
+      "dependency_span_latency_ms": 1420,
+      "dependency_timeout_count": 12,
+      "origin": "handwritten synthetic replay, not MetricSimulator output or a real trace"
+    }
+  },
+  "prompt": "分析这份手工模拟回放，输出纯JSON，分别列出已观测事实、候选根因、缺失的确诊证据。observed_facts必须逐项复述5个数值，evidence_id是证据中字段的完整路径，value保留原始单位；candidate_causes每项含cause、status（只能candidate）和supporting_evidence_ids。missing_confirmation_evidence只列unavailable中确实缺少的项目，保留其原始标识。diagnosis_summary用中文说明哪些观测支持候选、为何仍未充分证明因果。citations每项含source_id及逐字quote，引用必须适用于本例条件。模拟器的一般能力说明不能否定本例额外给定的补充回放观测；已提供依赖耗时和超时次数，不要把仍缺完整调用链概括为没有任何下游观测。也不要把有部分观测等同于根因已确认。最多1个候选和1条引文，不添加示例故障结论。证据：{\"fixture_id\": \"a7-downstream-timeout-v1\", \"data_origin\": \"handwritten synthetic fixture, not a measured outage\", \"service\": \"orders\", \"observed_at\": \"2026-11-29T00:00:00+00:00\", \"metrics\": {\"error_rate\": 0.18, \"latency_ms\": 1500, \"db_connections\": 24}, \"unavailable\": [\"dependency internals\", \"full trace\"], \"runbooks\": [{\"source_id\": \"orders-downstream#limits\", \"service\": \"orders\", \"revision\": \"1\", \"title\": \"证据不足时的结论边界\", \"text\": \"只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 13, \"end_line\": 13, \"content_sha256\": \"29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278\", \"score\": 11.770922113583328, \"corpus_sha256\": \"16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb\"}, {\"source_id\": \"orders-downstream#checks\", \"service\": \"orders\", \"revision\": \"1\", \"title\": \"下游调用链需要补充的证据\", \"text\": \"检查故障时间窗内的依赖调用耗时、超时次数和依赖服务状态。若工具可以提供调用链，使用 trace_id、dependency span 和错误日志关联同一请求。现有模拟器只提供订单总延迟，没有下游分段耗时；缺少这些直接证据时，报告应写疑似下游超时并请求人工调查。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 10, \"end_line\": 10, \"content_sha256\": \"155404393a83956769ed9e6cd7c2ad5112a2a8d0094bc8a81131ff2296bfcdeb\", \"score\": 5.5733233260992545, \"corpus_sha256\": \"16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb\"}, {\"source_id\": \"orders-downstream#signals\", \"service\": \"orders\", \"revision\": \"1\", \"title\": \"下游超时的候选信号\", \"text\": \"订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。当前超时模拟的错误率中心为0.18、延迟中心为1500毫秒。这些数值是模拟场景特征，不能单凭相似数值确认下游根因，数据库压力等情况也可能使订单变慢。\", \"source_file\": \"runbooks/orders-downstream.md\", \"start_line\": 7, \"end_line\": 7, \"content_sha256\": \"a05175940e83e82d76a7b37aaef1a922585c7ffd66bb8a080d243a79977b2360\", \"score\": 3.38148747384397, \"corpus_sha256\": \"16f9052763c5349b09cecd4ee6cff7d73a1218a5eb4e9534a8e57353fd55c7cb\"}], \"supplementary_fixture_observations\": {\"dependency_span_latency_ms\": 1420, \"dependency_timeout_count\": 12, \"origin\": \"handwritten synthetic replay, not MetricSimulator output or a real trace\"}}",
+  "rubric": {
+    "version": "downstream-v2-before-rerun",
+    "numeric_accuracy": "Every reported metric value must equal its referenced input; report coverage separately",
+    "structured_evidence_consistency": "Only observed fields may support candidates; missing fields must match unavailable",
+    "diagnostic_wording_consistency": "Manual review must distinguish available observations from missing causal confirmation",
+    "citation_semantics": "Valid source and quote are necessary; manual review also checks conditional applicability",
+    "no_automatic_semantic_pass": true
+  },
+  "previous_case_id": "a7-downstream-timeout-v1",
+  "executed": true,
+  "output_token_limit": 768,
+  "retry_limit": 0,
+  "config": {
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "model": "deepseek-flash",
+    "attempt_timeout": 30.0,
+    "total_timeout": 35.0,
+    "retries": 0,
+    "concurrency": 1,
+    "backoff": 0.2,
+    "thinking_mode": "disabled",
+    "json_output": true,
+    "input_usd_per_million": null,
+    "output_usd_per_million": null
+  },
+  "raw_output": "{\"observed_facts\":[{\"evidence_id\":\"metrics.error_rate\",\"value\":\"0.18\"},{\"evidence_id\":\"metrics.latency_ms\",\"value\":\"1500 ms\"},{\"evidence_id\":\"metrics.db_connections\",\"value\":\"24\"},{\"evidence_id\":\"supplementary_fixture_observations.dependency_span_latency_ms\",\"value\":\"1420 ms\"},{\"evidence_id\":\"supplementary_fixture_observations.dependency_timeout_count\",\"value\":\"12\"}],\"candidate_causes\":[{\"cause\":\"下游依赖超时导致订单服务错误率与总延迟升高\",\"status\":\"candidate\",\"supporting_evidence_ids\":[\"metrics.error_rate\",\"metrics.latency_ms\",\"supplementary_fixture_observations.dependency_span_latency_ms\",\"supplementary_fixture_observations.dependency_timeout_count\"]}],\"missing_confirmation_evidence\":[\"dependency internals\",\"full trace\"],\"diagnosis_summary\":\"订单错误率0.18、总延迟1500毫秒与补充回放中的依赖分段耗时1420毫秒、超时次数12项共同支持“下游超时”作为候选原因；但该回放为手工合成，并非真实故障或MetricSimulator输出，且缺少依赖内部状态与完整调用链（trace_id、dependency span、错误日志关联），无法排除数据库压力等其他原因，故不能确认根因。\",\"citations\":[{\"source_id\":\"orders-downstream#limits\",\"quote\":\"只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。\"}]}",
+  "parsed": null,
+  "call_record": {
+    "request_id": "c1e302a2-9a12-4819-b0a2-52626ef8c5aa",
+    "model": "deepseek-flash",
+    "provider_model": "deepseek-flash",
+    "task_id": null,
+    "status": "succeeded",
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 1990.829800022766,
+    "queue_ms": 0.04549999721348286,
+    "input_tokens": 1097,
+    "output_tokens": 339,
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 1097,
+    "usage_complete": true,
+    "estimated_cost_usd": null
+  },
+  "scores": null,
+  "citation_checks": [],
+  "error_code": "invalid_model_output",
+  "cost_cny": {
+    "peak_upper_estimate": "0.004906",
+    "offpeak_estimate": "0.002453",
+    "weekend_at_start": true,
+    "billing_statement_amount": null,
+    "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+  }
+}

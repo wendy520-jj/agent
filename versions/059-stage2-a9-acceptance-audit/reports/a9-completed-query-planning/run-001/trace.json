@@ -1,0 +1,28 @@
+[
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_failed",
+    "error_code": "invalid_model_output",
+    "model_call": {
+      "request_id": "2abace90-1d4e-4c76-ad25-6b55b99d35d7",
+      "model": "aiops-local-qwen05",
+      "provider_model": "aiops-local-qwen05",
+      "task_id": "aea0f05d-9e2c-4a45-89d6-001d72f348af",
+      "status": "failed",
+      "error_code": "invalid_model_output",
+      "attempts": 1,
+      "latency_ms": 13438.815500005148,
+      "queue_ms": 0.026099965907633305,
+      "input_tokens": 1933,
+      "output_tokens": 82,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    }
+  }
+]
