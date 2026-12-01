@@ -1,0 +1,29 @@
+{
+  "reviewer": "Codex independent review of actually reached steps; not user approval",
+  "passed": false,
+  "engineering": {
+    "passed": false,
+    "reason": "Task failed total_timeout, graph deadline at 60s. Third planning request cancelled after 16.345s; no HTTP response/usage returned for it. Not a malformed JSON or report-schema failure."
+  },
+  "investigation": {
+    "passed": false,
+    "reason": "The two returned valid decisions both called search_runbooks, although direct dependency observations were available. No additional measurements collected. Report-level facts/citations/semantics not reached and not evaluated."
+  },
+  "handoff": {
+    "passed": null,
+    "status": "not_reached",
+    "reason": "No diagnosis or handoff recommendation generated. Do not fabricate a negative semantic score or claim handoff completed.",
+    "actual_notification_sent": false
+  },
+  "specific_root_localized": false,
+  "root_reasoning_quality": "not_evaluated_no_report",
+  "facts_score": null,
+  "citation_score": null,
+  "raw_response_note": "First two original responses retained. Third has raw_response=null and CancelledError because no response was received; server logs retained, not invented as model answer.",
+  "stop_condition": "Original graph deadline, and available-but-unqueried evidence",
+  "unrun_cases": [
+    "no_data",
+    "partial",
+    "tool_failure"
+  ]
+}

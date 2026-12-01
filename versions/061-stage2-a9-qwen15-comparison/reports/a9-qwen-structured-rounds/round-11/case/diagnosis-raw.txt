@@ -1,0 +1,40 @@
+{
+  "summary": "订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+  "facts": [
+    {"evidence_id":"alert:0","value":0.18,"unit":"ratio"},
+    {"evidence_id":"alert:1","value":1500.0,"unit":"ms"},
+    {"evidence_id":"alert:2","value":24.0,"unit":"count"}
+  ],
+  "conclusions": [
+    {
+      "conclusion_id": "method",
+      "kind": "method",
+      "statement": "应检查并转人工，以排除数据库压力、下游超时和其他故障。",
+      "evidence_ids": ["alert:0", "alert:1", "alert:2"],
+      "citations": [
+        {
+          "source_id": "orders-downstream#limits",
+          "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+        }
+      ],
+      "gaps": [
+        "尚未完成根因确认"
+      ]
+    },
+    {
+      "conclusion_id": "observation",
+      "kind": "candidate",
+      "statement": "应检查并转人工，以排除数据库压力、下游超时和其他故障。",
+      "evidence_ids": ["alert:0", "alert:1", "alert:2"],
+      "citations": [
+        {
+          "source_id": "orders-downstream#limits",
+          "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+        }
+      ],
+      "gaps": [
+        "尚缺调用链或错误日志等根因确认证据"
+      ]
+    }
+  ]
+}

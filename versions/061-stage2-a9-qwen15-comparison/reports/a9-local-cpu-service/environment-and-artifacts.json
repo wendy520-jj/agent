@@ -1,0 +1,43 @@
+{
+  "inspection_date": "2026-11-30",
+  "base_commit": "829f563ecadfae8820602cbd4617462115870821",
+  "logical_processors": 12,
+  "cpu": "AMD Ryzen 5 7530U (user supplied; logical count checked)",
+  "ram_gib": 15.31,
+  "available_ram_gib_at_initial_inspection": 2.31,
+  "free_disk_gib_at_initial_inspection": 39.49,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "hardware_method": "Windows GlobalMemoryStatusEx via ctypes; os.cpu_count; shutil.disk_usage",
+  "runtime": {
+    "release": "b12774",
+    "reported_version": "1.1.0-dev build 12774 commit 171527522",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-win-cpu-x64.zip",
+    "bytes": 25288075,
+    "sha256": "44b70b20f3374eec3d16a002beceefef33cc3565678caeb3eea5f6cacba61836",
+    "expected_hash_source": "https://github.com/ggml-org/llama.cpp/releases/expanded_assets/b12774",
+    "license": "MIT",
+    "license_source": "https://github.com/ggml-org/llama.cpp/blob/b12774/LICENSE",
+    "verified": true
+  },
+  "model": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "quantization": "Q4_K_M",
+    "bytes": 491400032,
+    "expected_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "license": "Apache-2.0",
+    "metadata_source": "https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct-GGUF?blobs=true",
+    "verified_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "verified": true,
+    "download_range_elapsed_s": 202.94871349993628
+  },
+  "download_issues": [
+    "GitHub REST latest release has no CPU assets; use official v1.1.0 nightly-tag.txt pointing to b12774",
+    "GitHub REST subsequently returned HTTP403 rate limit; selected release HTML supplies expected hash",
+    "First HuggingFace download interrupted after slow transfer; partial file retained in ignored runtime directory; retry uses official download=true URL with 600s deadline",
+    "Second serial download interrupted; official Range transfer with 8 bounded download threads completed and final SHA256 verified"
+  ],
+  "remote_api_calls": 0,
+  "fee_usd": 0
+}

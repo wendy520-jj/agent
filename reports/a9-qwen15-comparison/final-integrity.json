@@ -1,0 +1,17 @@
+{
+  "frozen_files": 112,
+  "all_frozen_files_unchanged": true,
+  "old_report_files": 968,
+  "all_original_reports_unchanged": true,
+  "original_score_and_schema_unchanged": {
+    "DiagnosisDraft": true,
+    "ReportFact": true,
+    "ReportConclusion": true,
+    "ReportReview": true,
+    "assess_report": true
+  },
+  "remote_settings_unchanged": true,
+  "actual_generation_requests": 9,
+  "ceiling": 17,
+  "api_fee": 0
+}

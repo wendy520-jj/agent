@@ -1,0 +1,26 @@
+{
+  "task_status": "failed",
+  "task_error": "provider_timeout",
+  "tool_calls": 0,
+  "stop_reason": "provider_timeout",
+  "calls": [
+    {
+      "index": 1,
+      "kind": "planning",
+      "latency_ms": 40004.516900051385,
+      "transport_error": "CancelledError"
+    }
+  ],
+  "diagnosis_generated": false,
+  "remote_calls": 0,
+  "api_cost_usd": 0,
+  "overall_passed": false,
+  "manual_semantics": "pending",
+  "report_checks": null,
+  "not_verified": [
+    "diagnosis_structure",
+    "diagnosis_facts",
+    "diagnosis_citations",
+    "diagnosis_semantics"
+  ]
+}

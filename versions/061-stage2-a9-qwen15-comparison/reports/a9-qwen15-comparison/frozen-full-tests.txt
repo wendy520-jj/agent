@@ -1,0 +1,39 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+..............................................F......................... [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 60%]
+........................................................................ [ 72%]
+........................................................................ [ 84%]
+........................................................................ [ 96%]
+........................                                                 [100%]
+================================== FAILURES ===================================
+______ test_offline_report_refreshes_only_runbooks_and_refuses_overwrite ______
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-139/test_offline_report_refreshes_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000013449DF7D90>
+
+    def test_offline_report_refreshes_only_runbooks_and_refuses_overwrite(tmp_path, monkeypatch):
+        destination = tmp_path / "offline"
+        originals = {p: p.read_bytes() for p in (ROOT / "reports").rglob("*") if p.is_file()}
+        monkeypatch.chdir(ROOT)
+        monkeypatch.setattr("sys.argv", ["offline-contract", "--output", str(destination)])
+        main()
+        report = json.loads((destination / "contract-report.json").read_text(encoding="utf-8"))
+        prepared = json.loads((destination / "prepared-prompt-v3.json").read_text(encoding="utf-8"))
+        assert report["real_api_calls"] == 0
+        assert report["v3_model_output"] is None
+        assert report["v3_model_passed"] is None
+        original = json.loads((ROOT / "reports/a7-deepseek-20261129/downstream-timeout.json").read_text(encoding="utf-8"))["evidence"]
+        assert {k: v for k, v in prepared["evidence"].items() if k != "runbooks"} == {k: v for k, v in original.items() if k != "runbooks"}
+        assert all(hit["revision"] == "2" for hit in prepared["evidence"]["runbooks"])
+>       assert all(p.read_bytes() == data for p, data in originals.items())
+E       assert False
+E        +  where False = all(<generator object test_offline_report_refreshes_only_runbooks_and_refuses_overwrite.<locals>.<genexpr> at 0x00000134498842B0>)
+
+tests\test_downstream_scoring_v3.py:208: AssertionError
+---------------------------- Captured stdout call -----------------------------
+{"output": "C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-139/test_offline_report_refreshes_0/offline", "real_api_calls": 0, "historical_v2_structure_passed": false, "historical_v2_overall_passed": false, "v3_model_output": null, "retrieved_source_count": 4}
+=========================== short test summary info ===========================
+FAILED tests/test_downstream_scoring_v3.py::test_offline_report_refreshes_only_runbooks_and_refuses_overwrite
+1 failed, 599 passed in 81.81s (0:01:21)

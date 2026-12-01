@@ -1,0 +1,28 @@
+{
+  "binding_sha256": "8c2bbc5fb0dfd5c08f52eeb72ed99f45ed2a395a728e5598d55f08b62f1526f8",
+  "reviewer": "Codex manual evidence review",
+  "summary": {
+    "supported": true,
+    "rationale": "总结保留不确定性，可作为一般排查边界表述，不代表根因已定位。"
+  },
+  "conclusions": {
+    "method": {
+      "supported": false,
+      "rationale": "候选正文复述业务原因和证据缺口等提示要求，并未提出具体原因；证据只引用历史参考，没有测量支持。"
+    },
+    "candidate": {
+      "supported": false,
+      "rationale": "候选正文复述业务原因和证据缺口等提示要求，并未提出具体原因；证据只引用历史参考，没有测量支持。"
+    }
+  },
+  "citations": {
+    "method:0": {
+      "supported": false,
+      "rationale": "本例method语句要求比较正常时段及检测规则，所引limits只说不能确诊和转人工，没有支持这个具体比较步骤。"
+    },
+    "candidate:0": {
+      "supported": false,
+      "rationale": "候选正文复述业务原因和证据缺口等提示要求，并未提出具体原因；证据只引用历史参考，没有测量支持。"
+    }
+  }
+}

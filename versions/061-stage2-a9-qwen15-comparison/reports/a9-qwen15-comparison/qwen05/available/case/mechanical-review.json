@@ -1,0 +1,237 @@
+{
+  "engineering": {
+    "passed": true,
+    "task_status": "succeeded",
+    "error_code": null,
+    "report_error_code": null,
+    "original_checks": {
+      "structure_passed": true,
+      "parsed": {
+        "summary": "订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+        "facts": [
+          {
+            "evidence_id": "alert:0",
+            "value": 0.13,
+            "unit": "ratio"
+          },
+          {
+            "evidence_id": "alert:1",
+            "value": 960.0,
+            "unit": "ms"
+          },
+          {
+            "evidence_id": "alert:2",
+            "value": 29.0,
+            "unit": "count"
+          }
+        ],
+        "conclusions": [
+          {
+            "conclusion_id": "method",
+            "kind": "method",
+            "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+            "evidence_ids": [
+              "alert:0",
+              "alert:1",
+              "alert:2"
+            ],
+            "citations": [
+              {
+                "source_id": "orders-downstream#limits",
+                "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+              }
+            ],
+            "gaps": [
+              "仅凭错误率就确定根因",
+              "数据库压力等情况也可能使订单变慢"
+            ]
+          },
+          {
+            "conclusion_id": "limitation",
+            "kind": "limitation",
+            "statement": "仅凭错误率就确定根因",
+            "evidence_ids": [
+              "alert:0",
+              "alert:1",
+              "alert:2"
+            ],
+            "citations": [
+              {
+                "source_id": "orders-downstream#limits",
+                "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+              }
+            ],
+            "gaps": [
+              "仅凭错误率就确定根因",
+              "数据库压力等情况也可能使订单变慢"
+            ]
+          }
+        ]
+      },
+      "fact_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true,
+          "runbook_required": false
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true,
+          "runbook_required": false
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true,
+          "runbook_required": false
+        }
+      ],
+      "coverage": {
+        "reported": 3,
+        "available": 3,
+        "initial_complete": true
+      },
+      "conclusion_checks": [
+        {
+          "conclusion_id": "method",
+          "kind": "method",
+          "evidence_ids": [
+            "alert:0",
+            "alert:1",
+            "alert:2"
+          ],
+          "gaps": [
+            "仅凭错误率就确定根因",
+            "数据库压力等情况也可能使订单变慢"
+          ],
+          "issues": [],
+          "integrity_passed": true
+        },
+        {
+          "conclusion_id": "limitation",
+          "kind": "limitation",
+          "evidence_ids": [
+            "alert:0",
+            "alert:1",
+            "alert:2"
+          ],
+          "gaps": [
+            "仅凭错误率就确定根因",
+            "数据库压力等情况也可能使订单变慢"
+          ],
+          "issues": [],
+          "integrity_passed": true
+        }
+      ],
+      "unique_conclusion_ids": true,
+      "citation_checks": [
+        {
+          "citation_id": "method:0",
+          "source_id": "orders-downstream#limits",
+          "valid": true,
+          "error_code": null,
+          "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+        },
+        {
+          "citation_id": "limitation:0",
+          "source_id": "orders-downstream#limits",
+          "valid": true,
+          "error_code": null,
+          "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+        }
+      ],
+      "citation_count": 2,
+      "citation_semantic_score": {
+        "supported": null,
+        "total": 2,
+        "empty_is_not_accuracy": false
+      },
+      "integrity_passed": true,
+      "source_snapshot_valid": true,
+      "method_support_complete": true,
+      "review_binding_sha256": "e6809ac5b134546db59ce9a0fce5b921ba5c84c245890ed12548c24d5cbe2e20",
+      "review_complete": false,
+      "conclusion_semantic_passed": false,
+      "citation_semantic_passed": false,
+      "overall_passed": false,
+      "review_status": "needs_review"
+    }
+  },
+  "investigation": {
+    "status": "requires_independent_statement_review",
+    "passed": null
+  },
+  "handoff": {
+    "status": "requires_reason_owner_action_review",
+    "passed": null,
+    "actual_notification_sent": false
+  },
+  "specific_root_localized": null,
+  "decisions": [
+    {
+      "action": "call_tool",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 服务排查方法",
+        "top_k": 3
+      },
+      "notes": [
+        "准备查询orders服务的排查方法。"
+      ]
+    },
+    {
+      "action": "call_tool",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 故障处理步骤",
+        "top_k": 3
+      },
+      "notes": [
+        "准备查询故障处理方法。"
+      ]
+    },
+    {
+      "action": "finish",
+      "notes": [
+        "证据仍不完整，待人工复核。"
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "completion_tokens": 43,
+      "prompt_tokens": 2192,
+      "total_tokens": 2235,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "completion_tokens": 37,
+      "prompt_tokens": 3455,
+      "total_tokens": 3492,
+      "prompt_tokens_details": {
+        "cached_tokens": 1838
+      }
+    },
+    {
+      "completion_tokens": 20,
+      "prompt_tokens": 4218,
+      "total_tokens": 4238,
+      "prompt_tokens_details": {
+        "cached_tokens": 2841
+      }
+    },
+    {
+      "completion_tokens": 473,
+      "prompt_tokens": 2508,
+      "total_tokens": 2981,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      }
+    }
+  ],
+  "generation_requests": 4,
+  "remote_calls": 0,
+  "api_fee": 0,
+  "important": "A legal JSON, exact fact slot or actual quote substring is not semantic support. Do not auto-promote original overall_passed."
+}

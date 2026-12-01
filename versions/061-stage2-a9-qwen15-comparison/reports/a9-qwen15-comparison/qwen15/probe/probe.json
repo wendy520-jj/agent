@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "result": {
+    "text": "{\"ready\":true}",
+    "parsed": null,
+    "record": {
+      "request_id": "25980613-cfeb-42af-8389-944d2e976968",
+      "model": "aiops-local-qwen15-instruct",
+      "provider_model": "aiops-local-qwen15-instruct",
+      "task_id": null,
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 706.9574000779539,
+      "queue_ms": 0.04220008850097656,
+      "input_tokens": 40,
+      "output_tokens": 10,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    },
+    "finish_reason": "stop"
+  }
+}

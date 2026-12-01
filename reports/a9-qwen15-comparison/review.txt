@@ -1,0 +1,69 @@
+A9 冻结本机 Qwen 对照审查（2026-12-01）
+
+1. 范围与冻结
+基于 e4b51b0，新分支 experiment/a9-qwen15-frozen。冻结提交 578ae6f。
+freeze.json 封存112个文件：业务代码、测试、KB、提示构造、约束、运行器、独立案例、验收口径、原评分。
+实际生成前已冻结；final-integrity.json 验证全部未变。原报告/13轮历史均未覆盖。
+原 DiagnosisDraft/ReportFact/ReportConclusion/ReportReview/assess_report 的源码段与 e4b51b0 一致。
+
+2. 约束适用性审查及修正（不是针对新回答改评分）
+app/investigation/generation.py::report_generation_schema 原先把两项下游指标缺口和调用链/日志缺口写成固定枚举，未区分尚未查与真实不可得；现在保留原模型的自由文本缺口，不预写事实或答案。
+有手册就强制候选，会在证据不足时迫使猜测；第二槽允许 candidate 或 limitation，原评分对 candidate 的测量支持要求仍保留。
+不再从 #signals 名称判定语义支持，删除 report.py::local_report_prompt 未知章节默认“证据边界”的推断。
+候选/局限的正文及真实来源是否支持，仍须独立逐条审查。实际ID/数值/单位常量和已检索来源/原文配对属于程序约束，并非模型推理正确的证明。
+详见 constraint-audit.json、generation-schema-before/after.json、4份 initial-* 与 constraint-* 预览和新增测试。
+
+3. 模型、资源和下载
+官方 Qwen/Qwen2.5-1.5B-Instruct-GGUF；revision 91cad51170dc346986eccefdc2dd33a9da36ead9。
+文件 qwen2.5-1.5b-instruct-q4_k_m.gguf，1,117,320,736字节。
+SHA256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e；已完整验证。
+来源见 model-source.json/download.json；既有 llama.cpp b12774 CPU，不安装或升级依赖。
+下载前OS可见15.3135GiB，可用4.4626GiB，磁盘余量36.0523GiB；此前一次检查约3.25GiB可用，未冒充稳定值。
+保留大分段停滞、分段恢复及测试期间暂停的日志；download.json seconds只指最后恢复阶段，不是全部下载总时间。
+0.5B基线权重/别名/default保留，新1.5B用独立qwen15 profile。模型不入Git/ZIP。
+remote-config-integrity.json核对DeepSeek进程/用户/系统九项设置与原记录一致，只导出布尔结果。
+两组任务期间均无下载或测试并行；运行器只终止自己启动的隐藏服务。
+
+4. 冻结案例和停止约定
+四案分别用独立时间/数值、fresh temporary SQLite；同属现有orders知识库，是合成反事实场景，不是不同真实企业事故，不代表泛化集。
+available: 两项依赖观测；no_data: 依赖及历史查询为空（初始告警仍存在）；partial: 只有依赖耗时；tool_failure: 依赖源真实抛异常，注册器转为tool_failed。
+评分oracle/文件名/adapter模式不进入初始prompt；初始只含中性事件、服务、时间及告警指标。后续依赖观测须工具实际查询。
+offline-adapter-matrix.json实测注册器返回success(2)、empty(0)、success(1)、error(tool_failed)。离线结果不算模型调查成功。
+原预算：attempt40s/manager45s/graph60s/handler110s/lease135s；规划3次/工具2次；规划512/report2048 Token。
+每组1探针+最多4任务，每任务最多4生成，零自动重试；本轮还采用更保守的两组合计17次共享预留上限。
+先available，再no_data；第一例关键失败则停该组，其余标未验证，不为凑满案例而追加调用。
+
+5. 实际结果：0.5B
+准入通过，1请求。完整available任务4请求、73.41s（含启动/导出开销）。工程合同通过，原overall_passed仍False，未注入人工通过评分。
+实际动作：search_runbooks(orders 服务排查方法) → search_runbooks(orders 故障处理步骤) → finish → 诊断。
+事实3/3 ID/数值/单位一致且无重复，但只复述告警，没有取得新的测量；允许值由程序约束，不归功于模型独立纠错。
+method“只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障”由其实际limits引用支持，但只是边界说明，不是具体排查动作。
+limitation“仅凭错误率就确定根因”没有否定词，不构成可靠局限说明，其引用反而强调不能确认；不替模型补写。
+调查质量未通过：两个工具额度都用于手册，实际可查询的依赖观测未查。
+转人工质量未通过：未实际查得无数据/错误，缺口是泛化短语，没有具体缺项、未得原因、接手人和补查动作；没有发送通知。
+因此STOP，no_data/partial/tool_failure未运行。独立逐条评价在qwen05/available/review.json，原文在case/diagnosis-raw.txt。
+
+6. 实际结果：1.5B
+准入通过，1请求。available任务3请求、65.80s（含启动/导出），第三轮规划被60s图总时限取消。
+实际两个完整合法动作：search_runbooks(orders error_rate latency_ms db_connections) → search_runbooks(orders 服务排查方法)。仍未查询依赖。
+前两请求22.761s与20.817s；第三请求等待16.345s后CancelledError，无HTTP原文返回，usage未知。不是JSON格式校验失败。
+工程时限合同未通过，任务error_code=total_timeout，graph_deadline写入Trace。
+已执行步骤调查充分性未通过；报告层面的事实/引文/语义、转人工表述全部未到达、未验证，不给虚构0分或通过。
+没有诊断正文：diagnosis.json明确not_generated_reason，不伪造raw response。第三请求raw_response=null，保留原请求、取消记录、服务日志。
+STOP，其余三个模型案例未运行。不因1.5B超时推断其一般语言能力必然弱于0.5B；仅说明该CPU/冻结预算组合未完成本例。
+
+7. Token、内存、费用
+总生成请求9（0.5B 5；1.5B 4），上限17，零自动重试，无远程模型调用，API费用0。
+0.5B含probe已知输入12413/输出579 Token，usage完整。
+1.5B含probe已知输入5705/输出133 Token，第三次规划usage缺失；这些是已知下界，不是全部实际消耗。
+完整任务服务进程峰值工作集：0.5B 671.1MiB，1.5B 1886.4MiB；对应系统可用内存最低4.009GiB/2.839GiB。
+进程工作集不等于整机已用内存；采样1秒，并记录Windows进程峰值工作集计数。详细样本/模型hash/命令/时限在各runtime.json及case/budgets.json。
+不能把一例结果报成成功率或提升比例。没有根因定位成功或真实交接成功。
+
+8. 测试、历史和后续
+专项83通过；首次全量600通过。
+冻结后一次并发日志复测599通过/1失败：test_offline_report_refreshes_only_runbooks_and_refuses_overwrite会比较整个reports目录，下载日志并发写入导致失败。完整失败输出保留。
+暂停下载、输出改项目外、未改代码/断言后，冻结全量600通过（77.76s）。见test-summary.json。
+不再重跑模型、不加时、不放宽评分、不转远程、不进入A10。0.5B仅保留为部署基线，两种部署均未完成本轮业务验收。
+下一步若要继续，先由用户审查是否独立验证通用工具覆盖策略，或批准不同部署/时限；需要新冻结版本，不能追改这组结果。
+本轮无数据库结构变化，无旧数据迁移；模型试验临时库导出后删除。回溯可用578ae6f或e4b51b0，模型文件独立保留，默认profile未切换。

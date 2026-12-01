@@ -1,0 +1,99 @@
+{
+  "available": {
+    "query": {
+      "service": "orders",
+      "start": "2026-12-01T09:55:00+00:00",
+      "end": "2026-12-01T10:00:00+00:00",
+      "limit": 100
+    },
+    "result": {
+      "request_id": "55cc7409-6d68-486d-85f5-5dcc18578998",
+      "tool": "query_dependency_metrics",
+      "status": "success",
+      "items": [
+        {
+          "observation_id": "00000004-0000-4000-8000-000000000001",
+          "service": "orders",
+          "metric": "dependency_latency_ms",
+          "value": 820.0,
+          "unit": "ms",
+          "observed_at": "2026-12-01T10:00:00Z",
+          "source_kind": "simulated_observation"
+        },
+        {
+          "observation_id": "00000004-0000-4000-8000-000000000002",
+          "service": "orders",
+          "metric": "dependency_timeout_count",
+          "value": 7.0,
+          "unit": "count",
+          "observed_at": "2026-12-01T10:00:00Z",
+          "source_kind": "simulated_observation"
+        }
+      ],
+      "error_code": null,
+      "latency_ms": 0.3293000627309084
+    },
+    "model_generations": 0
+  },
+  "no_data": {
+    "query": {
+      "service": "orders",
+      "start": "2026-12-01T10:55:00+00:00",
+      "end": "2026-12-01T11:00:00+00:00",
+      "limit": 100
+    },
+    "result": {
+      "request_id": "b4bc7b19-6d67-4657-a5ee-564538a2f3d1",
+      "tool": "query_dependency_metrics",
+      "status": "empty",
+      "items": [],
+      "error_code": null,
+      "latency_ms": 0.09270012378692627
+    },
+    "model_generations": 0
+  },
+  "partial": {
+    "query": {
+      "service": "orders",
+      "start": "2026-12-01T11:55:00+00:00",
+      "end": "2026-12-01T12:00:00+00:00",
+      "limit": 100
+    },
+    "result": {
+      "request_id": "3a64b7a9-0b90-45f1-810c-b34f6be71991",
+      "tool": "query_dependency_metrics",
+      "status": "success",
+      "items": [
+        {
+          "observation_id": "00000006-0000-4000-8000-000000000001",
+          "service": "orders",
+          "metric": "dependency_latency_ms",
+          "value": 1160.0,
+          "unit": "ms",
+          "observed_at": "2026-12-01T12:00:00Z",
+          "source_kind": "simulated_observation"
+        }
+      ],
+      "error_code": null,
+      "latency_ms": 0.09939982555806637
+    },
+    "model_generations": 0
+  },
+  "tool_failure": {
+    "query": {
+      "service": "orders",
+      "start": "2026-12-01T12:55:00+00:00",
+      "end": "2026-12-01T13:00:00+00:00",
+      "limit": 100
+    },
+    "result": {
+      "request_id": "786c0611-1196-4400-bde4-4949f9ff652e",
+      "tool": "query_dependency_metrics",
+      "status": "error",
+      "items": [],
+      "error_code": "tool_failed",
+      "latency_ms": 0.07580011151731014
+    },
+    "model_generations": 0
+  }
+}

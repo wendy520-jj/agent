@@ -1,0 +1,877 @@
+{
+  "base": "829f563ecadfae8820602cbd4617462115870821",
+  "checked_count": 174,
+  "all_unchanged": true,
+  "files": [
+    {
+      "path": "reports/a6-retrieval.json",
+      "working_sha256": "2df8af697db3e057ddbb0c3969be0eecdff3e13f0d0084b73b38f95d4ccbb085",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a6-retrieval.md",
+      "working_sha256": "b1a18836a2a70682e6362b81da0eecd13b95c45cab6bfaad793d51ac53e388b3",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-deepseek-20261129/database-pressure.json",
+      "working_sha256": "8a64b22f31b5be73d0256507589a8cca1e8d838151665584b06c9f5090da7051",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-deepseek-20261129/downstream-timeout.json",
+      "working_sha256": "217b9f8a0d85579bdf00b4ed4ad15e0b8bd83468f56e80970c1da417d111ef98",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-deepseek-20261129/insufficient-evidence.json",
+      "working_sha256": "ecb3f020930ed05c8c2f29cc16e26a76bf50d5832c00da724e5f30a0112f869d",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-deepseek-20261129/ledger.json",
+      "working_sha256": "40359662c0dc031044ebe2720b88b0952d27479d04bfed22c06bacbbe6b911a8",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-deepseek-20261129/manual-review.json",
+      "working_sha256": "2bb93e736af92c2ac3af4998c93e7590aab550468391a8df03e4b5abd166b70a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-deepseek-20261129/review.md",
+      "working_sha256": "f7e2d0208c3f7ff1328256227d89927bfc3298d4d86a2ff784bfb49bb470fa15",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-deepseek-20261129/smoke.json",
+      "working_sha256": "6699e5cbb1e4f6bdb6847520d286c24b8f6c44cfff651108be7efbe485d735db",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-diagnosis-draft/credential-scan.json",
+      "working_sha256": "5814bac30cb469fa54b54f61b17e70baeb9ea6dcccc13a067b19fbd0ee971a0a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-diagnosis-draft/demo/found.json",
+      "working_sha256": "253fe9f68ed87a3b89c029e1d9428d9e755e20dc44a414a383a0f264e4bfa3ed",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-diagnosis-draft/demo/gate-counterexamples.json",
+      "working_sha256": "1377a15176ad1e72f78a04649ef2a0732c2222c6d474b47d7d12c30019b302a6",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-diagnosis-draft/demo/no-data.json",
+      "working_sha256": "cead608c3b4d4c214bfa22f26869179ed8ec9f1b4a955aef6a5feb0b3911cb00",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-diagnosis-draft/historical-integrity.json",
+      "working_sha256": "e0e6bdf06e5b21231433b4f50c72a337e8674547212dbb6f78ad466b54c3ae17",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-diagnosis-draft/offline-tests.json",
+      "working_sha256": "976a36aaeb35ccaf86fbffe0919a2e03ab75850279ca8321ddbc350cce4b5dcb",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-diagnosis-draft/offline-tests.txt",
+      "working_sha256": "f30e6d9c4356f6ea854325fcf8466e540ffb7b3816e25231ceb71876e4d56815",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-diagnosis-draft/review.md",
+      "working_sha256": "72fdafb3fac4094dda1aa04052e509aa48e3a62da388502ed1af6ea900308a1e",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-downstream-offline-v3/offline-review.json",
+      "working_sha256": "c7d7c5bf19693219ae8a5ba1301ded88c002904bfb5395e71afc7fc00a00a91f",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-downstream-offline-v3/offline-review.md",
+      "working_sha256": "049012d5a7fcb3c97299ff6767754b5ee2e74aeb07750f4fb286538654453945",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-downstream-offline-v3/prepared-prompt-v3.json",
+      "working_sha256": "7fd6d1b089ac15f7865190a78fb8b31b811ef62b64d6c5c8e7b32ef6dddc40bd",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-downstream-revision-v2/comparison-v2.json",
+      "working_sha256": "c7cbc8371880e8ec7727c7c458894a00bebcf73b5490293844f0d38925ab0881",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-downstream-revision-v2/comparison-v2.md",
+      "working_sha256": "4af9aae79672ff694544e7352fc00cf39d6b8634e3fe06bc8579c1806b543089",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-downstream-revision-v2/ledger-v2.json",
+      "working_sha256": "36038e4a51d7442a8710d79eb04d1b992e610ce8dd7edabae65984d3d7cb9710",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-downstream-revision-v2/request-response-v2.json",
+      "working_sha256": "9c6497c90cb981f4237104377f22fc57ff86d6ea2f328ee8d8550704c7a7437a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-downstream-revision-v2/rubric-v2.json",
+      "working_sha256": "eb017eb6a5f62888f1b6da565d2c5192e03a805bda2abd1e7b326cf2e3f9f70d",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/demo/found.json",
+      "working_sha256": "a45351b58aa278608845f17e2bce01ef31142caee15b0dfaeba31354f71c656a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/demo/graph.mmd",
+      "working_sha256": "7b3946af1fa817ba0db4a2e4b362b6900d6868f1e825cb9bcfb7acadf2b11b16",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/demo/no-data.json",
+      "working_sha256": "450107fe70a4de3bf665332cc90e5397773b94ed8d23a745689a687a717c6960",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/dependency-install.txt",
+      "working_sha256": "e54784a662e215d04d8418e05a3163119bb4753147b4b1336b1df434ea87df68",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/dependency-installed.json",
+      "working_sha256": "50a2505f4eb8c61183e10a0da22dfd21cf6161dae2993b3d3484536adc12d47f",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/dependency-plan.json",
+      "working_sha256": "6c24d0cea965a142b3d2fe83a149a9e8457d64186e5dea97b992fc1a0bc10f0a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/historical-integrity.json",
+      "working_sha256": "a6710c2d30291f0dee72c42efd0c16cd1aaeef751c7ebcbaed0d2fe3b481b76b",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/offline-tests.json",
+      "working_sha256": "2108eff2302a6f7244e635a93d320bd0e915177508604f5607dbb279a1c84013",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/offline-tests.txt",
+      "working_sha256": "5caa1188ecf0c1feef37d4daef7cdd50bc2c993f479e3ebb9f0d696a2e3959ec",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-minimal-langgraph/review.md",
+      "working_sha256": "290c6725297442ae63347d2d646810500e40cc576ac81051142117678713b400",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-neutral-input/found.json",
+      "working_sha256": "8b07726f8c845e944ba529b6d733dac2e1b82a099a06121f70795fea283c7ed0",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-neutral-input/historical-integrity.json",
+      "working_sha256": "9ce872236f34c6c63883ddd17532551227d3f7efca6bf2a8ec6af6944c9a2125",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-neutral-input/no-data.json",
+      "working_sha256": "e874f2940af24c1343366a02f47d540b1d4673ee271e8744e43f0c9a81fccf03",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-neutral-input/offline-tests.json",
+      "working_sha256": "f0a6f6a14c0daaf8769f69ff24cd9bcc5da3b7c60415ea88e00b0b1b0f67ab62",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-neutral-input/offline-tests.txt",
+      "working_sha256": "df7d8228c7d416ae6da01ab70a11fde0c92a6903fa494820a0a826d90d1f2ecb",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-neutral-input/review.md",
+      "working_sha256": "7740feb0ba4ea4aaded43b82366329eb02e52a0509d1289fab14b9eb208d8865",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/credential-scan.json",
+      "working_sha256": "22ef8a204ad00527b17fb75a9d87aabcc2aa83103974db55349d9e49259cb922",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/demo-final-output.txt",
+      "working_sha256": "11f7a4ef7f99be5b7ce551fee8454a49789027883c4e64118a68623067fbea7a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/demo-final/review-lifecycle.json",
+      "working_sha256": "4a09e16f0b24b579e5ee00d332f05a851f3faff2eba677a7a2e1f948cc17e1ec",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/demo-output.txt",
+      "working_sha256": "4a37e9aa1e0766d1d05456f128ea3193d6a9153c7091508c4f4a132b3ac761ac",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/demo/review-lifecycle.json",
+      "working_sha256": "60f4149c4e1f9af411e899b46317f47b3f81db81c136312a36e0cb9f37e4c765",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/historical-integrity.json",
+      "working_sha256": "7f504d03a6de08650cb186f49347410d4e0cf227fe64beb4fd0b81160c4ed0f2",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/offline-tests-final.json",
+      "working_sha256": "8d9052b4e39f816d9f113d9c705899b8864a3decc40522dfea94706cce74ce54",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/offline-tests-final.txt",
+      "working_sha256": "841a62eac41e2cafc901b87dc718dc1fa73ebc524c75d48ca6f0d1b38d5f47bf",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/offline-tests.json",
+      "working_sha256": "ea15088c190c66885c37a769512ba74ec9f45aff6f9d1c1c8acda745bc8aa400",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/offline-tests.txt",
+      "working_sha256": "bc9b6c551220108531deaf28f609f1b4ac8724e749e6c653a3a60c95699549f7",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-review-records/review.md",
+      "working_sha256": "8b6453494a519419bc62b8f1425563a7d396abe2f62125742e9cae223c4180bc",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-smoke-prepared.json",
+      "working_sha256": "dab33075e45aa44db43cf09a41322fe2a7110780699cddd7b3261fdc4bd204fe",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-evidence-contract/contract-report.json",
+      "working_sha256": "e9baa8d3dd9098dc0422eb6447bbf10738a2c1ea44dc0005f6ad9c659306170c",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-evidence-contract/historical-integrity.json",
+      "working_sha256": "de2eba2a47481f06434b24f30e21959ec8a138f4dd2bc5b8100f61869414bd34",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-evidence-contract/prepared-prompt-v3.json",
+      "working_sha256": "fba673a0b4566b59dea16016fe5b9cb06876c25482d0e92e98b3fa4bf3fadb7d",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-evidence-contract/retrieval.json",
+      "working_sha256": "9b92d9b986cdf5af60a4a2a240fe50be1cf6b38f1a23ad81fc50a38c3a6c9517",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-evidence-contract/retrieval.md",
+      "working_sha256": "db73fc713c2d440144ccd97523411964fe4a0a679c32ba0380415ce1c7ee7845",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-evidence-contract/review.md",
+      "working_sha256": "a0925eeed4722379f2c3cc9cfaaaa0bb609b0127d186b3fbc055cf095bb708a7",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-evidence-contract/saved-v2-review.json",
+      "working_sha256": "5eba0376ade5fd023ac8b21ff8ef0c1cad0ff616542d3249a5283871a73bad37",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-evidence-contract/tests.json",
+      "working_sha256": "c21f700aa1b5f55b03d20c22fd47f2cb6bab821f08e858113fab2e07538fdfb3",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-length-preflight.json",
+      "working_sha256": "3c6210701e9b10130f748b37d9dfa662b77ca2e91c1a469802a43f485b8e34aa",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/historical-integrity.json",
+      "working_sha256": "c0b66f805b357757e842afad8a34d4966ebad66e0a50deb426e9e30aeedadcae",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/ledger-v3.json",
+      "working_sha256": "a238a6298e3607cb2c16db6bbe3a947ba0f4ade3a05320b48644685e51ce90ca",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/manual-review-v3.json",
+      "working_sha256": "c5d401e76d29e5aeb87cb0618859ba918746091553169c16adcb651bf55f6514",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/offline-tests.json",
+      "working_sha256": "fa726f10771a514dff6a059408c4b43d0e582e02c887fa4b832d22e9ee455a5c",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/offline-tests.txt",
+      "working_sha256": "d5fe06d7ad8fc47adeda06398517904058b7174d94eda372ed47af4cf200a252",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/preflight.json",
+      "working_sha256": "3c6210701e9b10130f748b37d9dfa662b77ca2e91c1a469802a43f485b8e34aa",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/provider-reply.json",
+      "working_sha256": "5bee15ca71865e2fda20efaa1f20140a55894f465a0c6e87e2da78c43cb4ac56",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/request-response-v3.json",
+      "working_sha256": "a986b01671a3804e726f50e5c2e5079be143f2a64062e389c421a1d2bf1cae40",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/response-raw.txt",
+      "working_sha256": "90a21faae334a3b4c2e7dda0cdd913a93d9e65e3ba61c56d22e58dcdf5c9963f",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/review.md",
+      "working_sha256": "132700c2bdf6497a2d0f2f2f8a88ecafb1bdc5ccb4ffd7b551301b50ef5ed56b",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-v3-real-validation/reviewed-assessment-v3.json",
+      "working_sha256": "28cef79c5dc463850449c9f210e37fe193c72a47425dd617b1163701d5eb15ab",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/append-only-recheck.txt",
+      "working_sha256": "b966cf4a360784bb7630c4949d55125394c0dd51f5df2c4913a4314b6ab40b50",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/demo/found.json",
+      "working_sha256": "ef111afc85f3bcdcd9a90a332a887011735fd6c83f434e3cf394ba9aed2a6fff",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/demo/no-data.json",
+      "working_sha256": "9bf764b3552b3ad87ee85fbe106428c3a01bc90eeee300b468555c1dc087edfd",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/historical-integrity.json",
+      "working_sha256": "3b127d40578548abc2ed4c5f1a6ee7113727f0198f5fe116a67edd0b69cbcc01",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/offline-tests-final.json",
+      "working_sha256": "dd74c1d3f1c149f4b83ef0d74585ca282da5a764a3f8793a22f75cf2489722d4",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/offline-tests-final.txt",
+      "working_sha256": "27e4f7f9f625353df4250eebef159db035bf7ef682603173bc41472a419f9a74",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/offline-tests.json",
+      "working_sha256": "85ddbe731a7ae89ac8dba4fbcd7837cb29068d82802175dd6f4e94c7c8f93ec3",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/offline-tests.txt",
+      "working_sha256": "ca7bbec588246cd994068733bf0d7d335fe7de7cf8f84491d1a6f83ce05b71e7",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a7-worker-investigation/review.md",
+      "working_sha256": "53bc12d0def8d4fa3b7153d97339a90c0b43d37f73f83792b0642e7ec1ea594a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/credential-scan.json",
+      "working_sha256": "8a1fea91f570edd66fba4c199be16c18b625db19f255ebe271d5cfb5b0759429",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/demo.json",
+      "working_sha256": "0fb6600a90b78be900f45a79796e3447f5fd1d92655e73d5f2dfce5d8c638d2e",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/demo.txt",
+      "working_sha256": "a2eb1751cdf370cd5753e813bb4154db306acaacb3b19544dad1a415b2f02f44",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/demo/revocation-lifecycle.json",
+      "working_sha256": "6fa4fb9d9b9e3e4a3410f40a6d8ba6866b96e1c81210da579697238770dc5e8b",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/historical-integrity.json",
+      "working_sha256": "bbff5ffe7a60cf39c85105aabedb9e0b6f1a7bb6950b3a60dc1f5d3587888dcd",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/offline-tests.json",
+      "working_sha256": "304d0ebf106bf627487d8340fba08ef49d7710e5f6d84440f2b1a0d00f87edf1",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/offline-tests.txt",
+      "working_sha256": "c17ee394849154088c4cacf8fb0414746c1a5b12c1485d7e4f6dd926e727233e",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/review.md",
+      "working_sha256": "dc183b643b3aca01615851baef3289fd863b1234a203e9849840a5ea1ad46926",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/targeted-tests-final.json",
+      "working_sha256": "638ea819866d3156992cbc708cb43e28cf173e7ea79969da5be7b494c071cce5",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/targeted-tests-final.txt",
+      "working_sha256": "6fb098d9670aadd40faff03f1612b2ef96840d04051d41699fd3f5cbe4d5b388",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/targeted-tests.json",
+      "working_sha256": "1c685eef0e31b77b7526484550c6a702e937814db27ec27460393145d24c2eb7",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-approval-revocation/targeted-tests.txt",
+      "working_sha256": "0c8f27a7b2c93508b80e79424d811dbb359867f0fe8bc09284c18ce70d0bc999",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-fence/credential-scan.json",
+      "working_sha256": "b52a6ff905b60b99d777929d8c1e67c80ed31aab1c6ff29a318e0961bf3d741e",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-fence/historical-integrity.json",
+      "working_sha256": "9803aebaaabc735c058fb8aa6fb2653c2b54c350ebf51f306bf5c996ce5addc4",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-fence/offline-tests.json",
+      "working_sha256": "290492adaba12f7e2c298c2ea93dbd7b2580c049001c13444a18ec0ee2529b74",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-fence/offline-tests.txt",
+      "working_sha256": "155f3a9de779dbbb58b62f9a670df2428a52441d7b818c9db11de9c7be8f7508",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-fence/review.md",
+      "working_sha256": "4e55531cf004dc0f62f46d9262bebc35d1e46b3ccf799a8964ac90dd13a16548",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-fence/targeted-tests.json",
+      "working_sha256": "ecc003ec4806fd8103e0605aaa8a6c5be792b16370b24f2cbea2b8c7f399e981",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-fence/targeted-tests.txt",
+      "working_sha256": "be39dbae23398542dad974963e94b7402951d3fe666810d4b9af16da80c8d675",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/credential-scan.json",
+      "working_sha256": "91ce1a600e893b817b1a4c2cecbc323dd6959725eb649a3919409dd4b3b6b665",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/demo.json",
+      "working_sha256": "a1306d5e697d3650f576d9420719895b9dc977698d8bf89a16ca16abb0727ba8",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/demo.txt",
+      "working_sha256": "c0a76e42ead653e1f92673c8a65f21b744c1f93648826c28deb1d52003e51ade",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/demo/publication-approval-replay.json",
+      "working_sha256": "c18eb716ce6720ed0f6777d26a679546657b87956061269d2dc82708c3a43d9c",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/historical-integrity.json",
+      "working_sha256": "577c8cafaed12d50954785955a7da7be7fe9f8c016d0bcdd94e51f5c8092b174",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/offline-tests.json",
+      "working_sha256": "0550fca1a0ba0edf73485f7bb0fb4aab4f7bda048b304e4adb395eb847e7cab8",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/offline-tests.txt",
+      "working_sha256": "500e73734d377cf96374b76f99fae20d984dc1a3bc6fbddc6d3139dda7115aeb",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/review.md",
+      "working_sha256": "8dd3e0c5ff33c6b8e75b254b1e06ee36226b4053d4b689237c081999ca64396b",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/targeted-tests.json",
+      "working_sha256": "f554ec875a40aa284945b207a743eb2f557f847af816c87a07dea35a1d90b27b",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-knowledge-release-replay/targeted-tests.txt",
+      "working_sha256": "37528abbebd23f69b3b3d8f35e5baf1678f03fab92903e05ffd9903dfad864d5",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-local-notifications/credential-scan.json",
+      "working_sha256": "c2986fc4170944d78a2f15965bb726291d3a957abdf55657845f570c21e4adbb",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-local-notifications/demo-output.txt",
+      "working_sha256": "81c987e2a3c3fe90be8f98509a6ede94bd5224c0c995d14e8a17423bf29cac24",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-local-notifications/demo/notification-lifecycle.json",
+      "working_sha256": "47c5b9fea1d64a2a9a28fc299afb2b6a59a18fe935462de4a816de1547a77220",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-local-notifications/historical-integrity.json",
+      "working_sha256": "016663ab3b24ba299b15e0350c1c95619a13b9124c51e9588b6b3aad05b69d3f",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-local-notifications/initial-test-note.json",
+      "working_sha256": "02ccb0287bef1ba0224be065949cb0d26b5790b4e27da84ccf5e7c7aab64b476",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-local-notifications/offline-tests.json",
+      "working_sha256": "f52745c96cac22cd8b4bc9e1d02cd701d71d240d3a16794bd0aeea66629f3b75",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-local-notifications/offline-tests.txt",
+      "working_sha256": "7649ff8372d7e07de35d02abaf1e791fc6c249ebc008c3388252b3ab8eba4e37",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-local-notifications/review.md",
+      "working_sha256": "d519b09c60d6b26d0738eab650dee9dde3feefbd62cec412d7149952f46c51f0",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/before-fix-tests.json",
+      "working_sha256": "6840c814259e58e8f40ec3712cd29ae90d1e6bf7f4e72e5d208565a32eef9b7c",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/before-fix-tests.txt",
+      "working_sha256": "14a708a19eef0f22577129a77e05b50e24727aafc257ecdc7a7ed04b2de912ae",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/credential-scan.json",
+      "working_sha256": "f4ed432848c50132f7e15705fb1a8a39ed8fcdb87589f73698796be99d79c7fe",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/demo.json",
+      "working_sha256": "feadcc29cd35a0422e5853083c6d3f63931d33b3831a7215ee9f0f983959ae2a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/demo.txt",
+      "working_sha256": "0edeb9efef7d266db0ffbe6d36e736c752ab368316dc56fdd9ce043cead61b88",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/demo/recovery-lifecycle.json",
+      "working_sha256": "ab07195f022627472cafb97bdfb0d1f3373244ca3cc5ef1a775bf710d09a874d",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/historical-integrity.json",
+      "working_sha256": "995de38919eaa7ebd4f6135ed6101727423f2a743c1db616a3df2d568ed1c85a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/natural-recovery-compatibility.json",
+      "working_sha256": "605d0f8411d7efc904616b61950b1339728351302b553d77674fb6b6dc7250ab",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/offline-tests.json",
+      "working_sha256": "c8fd3e8f4e44f6f79bc80334c804f1b340518b6f599e317a413614a0643dc5df",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/offline-tests.txt",
+      "working_sha256": "7d391a40ffcae27404cefafae1703d745994cb680f1cf7648a35d62e26b142e2",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/review.md",
+      "working_sha256": "5315b143aafe54ef7a1163f7ee7251412bbc29ea7e5ff0bcc0fdd47537fe3586",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/targeted-tests.json",
+      "working_sha256": "3a55b9a51046372ddacaead512ea1f5fc919c4f6cc1f02a203303806d3632b15",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-conflicts/targeted-tests.txt",
+      "working_sha256": "b5f337a25eba32830cf37cb84c408bea836ab4b1a528f14cc45aef11d8ac102a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/credential-scan.json",
+      "working_sha256": "681a69d235cd50353f6ad35a9e61f1982fae78a29f2c92ee96ec9b76fa38a38a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/demo-final.json",
+      "working_sha256": "d7593d582e161aa71e07fbaeeb20ce89000b2b956adeebd5e08a344ec2adc9cc",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/demo-final.txt",
+      "working_sha256": "2663fdc21477853ab6d4962f5299922b6f3b790513eeb09b8ac51618b862cda4",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/demo-final/recovery-lifecycle.json",
+      "working_sha256": "40863afd78eb81405d54a3a8e7944333f75dbb80c919b447a10b96d6e0f019d6",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/demo.json",
+      "working_sha256": "67aa4a3a2973105d5b9ce1d7f28a9e6c3bc7784979666f46de33b9a99a24029f",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/demo.txt",
+      "working_sha256": "32871f4c7d0866df81a8176683bc474cb644212944995851959c33e63c9759b8",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/demo/recovery-lifecycle.json",
+      "working_sha256": "ab48bc0c029291269700253c759f4fe4bc8e4cfb82b1551f5274fc394d4a7c04",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/historical-integrity.json",
+      "working_sha256": "b87fcbb98b3c7e03ce51b9d374e6808c91b118119c7ca687466503f93feb4fd4",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/natural-recovery-compatibility.json",
+      "working_sha256": "7cdd36e2a4287a3d68bfaeaaff2ab70f0172a11fcc230f7595c1e378533ab8ba",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/offline-tests.json",
+      "working_sha256": "fb9afd4f6e95c15bc0b7c2aa3d6cc7579b0f7c6fe12abc4299b15c390c145dfe",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/offline-tests.txt",
+      "working_sha256": "9499a9e62838924312753c831c371b0c7f6a10aa6277926f1b57ce37c73293d7",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/review.md",
+      "working_sha256": "420f5ee90eb1afd466d0a5b3fe7145d9bc005b93ff3a5f217a253e1d9e17c748",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/targeted-tests-final.json",
+      "working_sha256": "d8a0e49b9a966b82b572c35ffd464a83062a4a219cf8603ecdeb0086c81d9ddb",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/targeted-tests-final.txt",
+      "working_sha256": "34565e925d44d42630ae02f7fd31803344de41d055d1df079ba2f44af13dd425",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/targeted-tests.json",
+      "working_sha256": "c1aa07c730455a107406e4dafe0d0e21cbc3b6ac2e75f87d6ce483733a4adcf2",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-recovery-verification/targeted-tests.txt",
+      "working_sha256": "c5d252ace8fe90def2150635cfca13e143cd082bb7c928d827b34cab93a63b8c",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-repair-approvals/credential-scan.json",
+      "working_sha256": "21108a939e920cbbb431cd39249c760230908c1581614e40669d542ce80e6ffd",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-repair-approvals/demo-output.txt",
+      "working_sha256": "72b35fb42cd0de99a0015c7a0d5b81616fab09849970a87af209919c2628647c",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-repair-approvals/demo/approval-lifecycle.json",
+      "working_sha256": "999fdc3b4faa8eddbcd4770677cc087c082e9cef0e4f21a338ef461b7d3b6f2d",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-repair-approvals/historical-integrity.json",
+      "working_sha256": "cd122e391a45a38face3adac12e2645be60d5d93745a7bfd3a9e45fb541d4ce2",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-repair-approvals/offline-tests.json",
+      "working_sha256": "a78a31ce3c84a627f6c29625568b56904d757857ef1dff7b86e56513e5fc21dc",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-repair-approvals/offline-tests.txt",
+      "working_sha256": "0c2f412245228f848ff763ef16f9100555d68c80708c8b40be3b363619021002",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-repair-approvals/review.md",
+      "working_sha256": "ee18ed35115cfb14949790d96e6362c8e6123afb26f9db67fdac33be2607717c",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/credential-scan.json",
+      "working_sha256": "cf4986e92b6871b71319cedfd4b84de9a24fb3d1830174b0c5ec6fdd5f00244a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/demo-final.json",
+      "working_sha256": "aab06064bd9472396b09c0de755fb037077684695bd731c16fb9313f421c2bd0",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/demo-final.txt",
+      "working_sha256": "77d75acb6c8962ef4ce948c970957cb4849112fd6b1712cd6752ae1bf349d0fa",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/demo-final/simulation-lifecycle.json",
+      "working_sha256": "dcfa8c9e2d5cfff40c7f7be34f6692ec80d96f64dc0812b4fe7ee3f043d9c1d9",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/demo.json",
+      "working_sha256": "06d9e072fb2e1ac626f01a7d0be062cba21de14ea975baa1706a6a7822b23d88",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/demo.txt",
+      "working_sha256": "46d9c980b40999a2f53889403e9837e20ad044b523f6790663556202f8083f1a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/demo/simulation-lifecycle.json",
+      "working_sha256": "8f69c693a0d45a713d0d7c989778cef9a80b0a72aca03a3655a235c775d2365a",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/historical-integrity.json",
+      "working_sha256": "e059189eb777665edd1be674d5a92c731cefce26e9dd7e08c7dce5017d5aec71",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/offline-tests-recheck.json",
+      "working_sha256": "66edaf7a234240ad02801f86177d5c00c6ed579571592ac1bee1fb80eaa1a8b6",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/offline-tests-recheck.txt",
+      "working_sha256": "2d7aede6968ebf217a8a5f6b8d5e3ca13f33ed4db482b0bc5117926c27600f59",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/offline-tests.json",
+      "working_sha256": "81170b59db6196011a7b072da4c722a0c5429038a2a4fa536b283bcd4f2f88cf",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/offline-tests.txt",
+      "working_sha256": "dfca96377ee733e92839e63830f3cd0936cd32904a8f0051554c2a32a91ff2de",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/review.md",
+      "working_sha256": "c020ffd7ee58f3b44d390a6ddd54e5eb3c45069039b75011cfa99aa32098a32e",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/targeted-tests-final.json",
+      "working_sha256": "0e1b86d63f11144cc5e9d054ccc81f8b0551f7c5813d6a9642abeef7665f957b",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/targeted-tests-final.txt",
+      "working_sha256": "065593ae34adf8d5620c3ece81c14bb4337fea2073fb14b659989be2beaa9fbb",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/targeted-tests-recheck.json",
+      "working_sha256": "bbc1464ba27a1a9cbfe1515d0afdf5842cb25253717ea3211642fce8d896d2ba",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/targeted-tests-recheck.txt",
+      "working_sha256": "d79ff303bd846865b1250aaf962443b483ad0f3650d7e5ebb1f372b887854fb7",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/targeted-tests.json",
+      "working_sha256": "f5c14002686f2bf7beef56bc3f3e41b7a89e74571281dba48c0719d73e69b6d6",
+      "unchanged_vs_base_after_lf_normalization": true
+    },
+    {
+      "path": "reports/a8-simulation-executor/targeted-tests.txt",
+      "working_sha256": "408f855e31cc63ddf5137539c74219027dd1ac0106c93badfccd6dd7d8ea24cc",
+      "unchanged_vs_base_after_lf_normalization": true
+    }
+  ]
+}

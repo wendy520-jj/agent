@@ -55,7 +55,7 @@ if target.exists():
     assert hashlib.file_digest(target.open("rb"), "sha256").hexdigest() == SHA
 else:
     total = 0
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         for result in as_completed([pool.submit(fetch, i) for i in range((SIZE + 1 * 1024**2 - 1) // (1 * 1024**2))]):
             total += result.result()
             print("Verified range bytes received:", total, "/", SIZE, flush=True)

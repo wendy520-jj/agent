@@ -1,0 +1,23 @@
+[
+  {
+    "index": 1,
+    "request": {
+      "model": "aiops-local-qwen05",
+      "messages": [
+        {
+          "role": "user",
+          "content": "只返回JSON对象：{\"ready\":true}。"
+        }
+      ],
+      "max_tokens": 32,
+      "temperature": 0,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "http_status": 200,
+    "raw_response": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"ready\\\":true}\"}}],\"created\":1796090928,\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":6,\"prompt_tokens\":40,\"total_tokens\":46,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-hgTgiYcgv7QydP2XNZkDfZfKU4iRzBxB\",\"timings\":{\"cache_n\":0,\"prompt_n\":40,\"prompt_ms\":211.296,\"prompt_per_token_ms\":5.2824,\"prompt_per_second\":189.30789035286992,\"predicted_n\":6,\"predicted_ms\":82.321,\"predicted_per_token_ms\":16.464199999999998,\"predicted_per_second\":60.73784332065937}}",
+    "error_type": null,
+    "latency_ms": 337.2979999985546
+  }
+]

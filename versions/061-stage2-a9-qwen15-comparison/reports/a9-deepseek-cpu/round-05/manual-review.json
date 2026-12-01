@@ -1,0 +1,55 @@
+{
+  "structure_passed": false,
+  "raw_numeric_fact_review": [
+    {
+      "evidence_id": "alert:0",
+      "value_matches": true,
+      "unit_matches": true,
+      "extra_fields": [
+        "kind",
+        "metric",
+        "observed_at"
+      ]
+    },
+    {
+      "evidence_id": "alert:1",
+      "value_matches": true,
+      "unit_matches": true,
+      "extra_fields": [
+        "kind",
+        "metric",
+        "observed_at"
+      ]
+    },
+    {
+      "evidence_id": "alert:2",
+      "value_matches": true,
+      "unit_matches": true,
+      "extra_fields": [
+        "kind",
+        "metric",
+        "observed_at"
+      ]
+    }
+  ],
+  "raw_numeric_facts_supported": 3,
+  "raw_numeric_facts_total": 3,
+  "raw_numeric_matches_do_not_override_structure": true,
+  "summary_supported": true,
+  "conclusions": [
+    {
+      "conclusion_id": "c1",
+      "supported": false,
+      "reason": "18%被称为low，无历史或健康对照；检测规则error_rate_high_v1阈值0.05，本次0.18高于告警阈值，且本轮未查工具。",
+      "source": "app/monitor/detector.py:15; round-05/case/initial-alert.json; round-05/case/trace.json"
+    }
+  ],
+  "citations": {
+    "count": 0,
+    "accuracy": null,
+    "no_citations_is_not_correct_citation_score": true
+  },
+  "dynamic_investigation_completed": false,
+  "overall_passed": false,
+  "formal_fact_and_citation_assessment": "not_reached_due_invalid_structure"
+}

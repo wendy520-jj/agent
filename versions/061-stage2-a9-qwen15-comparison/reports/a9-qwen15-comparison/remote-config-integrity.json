@@ -1,0 +1,17 @@
+{
+  "all_remote_settings_unchanged": true,
+  "per_scope_unchanged": {
+    "AIOPS_LLM_ENDPOINT:process": true,
+    "AIOPS_LLM_ENDPOINT:user": true,
+    "AIOPS_LLM_ENDPOINT:system": true,
+    "AIOPS_LLM_MODEL:process": true,
+    "AIOPS_LLM_MODEL:user": true,
+    "AIOPS_LLM_MODEL:system": true,
+    "AIOPS_LLM_API_KEY:process": true,
+    "AIOPS_LLM_API_KEY:user": true,
+    "AIOPS_LLM_API_KEY:system": true
+  },
+  "comparison": "Original SHA256(str(value)) convention, including absent value None. No fingerprints or configured values exported.",
+  "remote_model_calls": 0,
+  "api_fee": 0
+}

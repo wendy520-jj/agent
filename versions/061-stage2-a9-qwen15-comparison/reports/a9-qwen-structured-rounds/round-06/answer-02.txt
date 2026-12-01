@@ -1,0 +1,1 @@
+{"action":"call_tool","tool":"search_runbooks","parameters":{"query":"通用排查步骤"},"notes":["准备查询通用资料。"]}

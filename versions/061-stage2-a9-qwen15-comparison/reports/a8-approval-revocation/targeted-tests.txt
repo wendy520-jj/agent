@@ -1,0 +1,9 @@
+.................................................                        [100%]
+============================== warnings summary ===============================
+tests/test_approvals.py::test_revocation_binds_exact_request_hash_and_approval_id[approval]
+  C:\Users\46087\Desktop\win\aiops-agent\.venv\Lib\site-packages\pydantic\main.py:520: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `uuid` - serialized value may not be as expected [field_name='approval_decision_id', input_value='2df05265-352d-4ac3-9400-d40de63ce81c', input_type=str])
+    return self.__pydantic_serializer__.to_python(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+49 passed, 1 warning in 12.71s

@@ -1,0 +1,5 @@
+{"final_statuses": ["revoked", "approved"], "repair_executions": 0, "real_model_api_calls": 0, "incident_status": "open"}
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/de890912-7696-409b-86d1-783d96a83374/reviews "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/de890912-7696-409b-86d1-783d96a83374 "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/de890912-7696-409b-86d1-783d96a83374/notifications "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/v1/tasks/de890912-7696-409b-86d1-783d96a83374/repair-requests "HTTP/1.1 200 OK"
