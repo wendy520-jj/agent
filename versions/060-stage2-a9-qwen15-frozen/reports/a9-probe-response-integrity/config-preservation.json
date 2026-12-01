@@ -1,0 +1,17 @@
+{
+  "checked_names": [
+    "AIOPS_LLM_ENDPOINT",
+    "AIOPS_LLM_MODEL",
+    "AIOPS_LLM_API_KEY"
+  ],
+  "checked_scopes": [
+    "process",
+    "Windows user",
+    "Windows system"
+  ],
+  "before_after_equal": true,
+  "method": "Compare per-setting SHA256 only in memory; no values or digests saved to reports",
+  "remote_api_calls": 0,
+  "local_real_model_calls": 0,
+  "database_changes": false
+}

@@ -1,0 +1,7 @@
+{
+  "action": "call_tool",
+  "tool": "search_runbooks",
+  "parameters_schema_ref": "Available tools.search_runbooks.parameters",
+  "constraint": "使用符合schema且不与completed_queries等价的参数；原去重拦截仍生效。",
+  "notes": "在notes总结有来源的事实与仍缺失的确诊证据。"
+}

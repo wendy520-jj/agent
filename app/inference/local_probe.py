@@ -19,7 +19,9 @@ from app.inference.manager import CompatibleProvider, InferenceError, InferenceM
 
 MODEL_ALIAS = "aiops-local-qwen05"
 DEEPSEEK_ALIAS = "aiops-local-deepseek-r1-15b"
-LOCAL_MODEL_ALIASES = frozenset({MODEL_ALIAS, DEEPSEEK_ALIAS})
+QWEN15_ALIAS = "aiops-local-qwen15-instruct"
+QWEN_STRUCTURED_ALIASES = frozenset({MODEL_ALIAS, QWEN15_ALIAS})
+LOCAL_MODEL_ALIASES = frozenset({MODEL_ALIAS, DEEPSEEK_ALIAS, QWEN15_ALIAS})
 BASE_URL = "http://127.0.0.1:18080"
 PROMPT = "请用一句简短的中文说明：CPU使用率升高是否足以确定根因？不要使用工具，不要输出JSON。"
 

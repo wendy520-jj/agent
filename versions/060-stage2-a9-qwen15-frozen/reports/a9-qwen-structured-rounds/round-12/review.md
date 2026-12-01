@@ -1,0 +1,1 @@
+第12轮：候选使用可能存在表达，角色正确，但两结论ID均method，候选引文source_id=orders-downstream#signals却引用数据库signals正文，原唯一ID及来源检查拒绝invalid_report_evidence，未放宽。候选段落的类型提示取自实际检索章节，不用隐藏标签。专项74项通过。下一轮只将结论ID定到角色、来源与实际原文成对生成，原人工语义仍独立判定。

@@ -1,0 +1,4 @@
+{
+  "exit_code": 0,
+  "command": "python -B -m pytest -q -p no:cacheprovider tests/test_approvals.py"
+}

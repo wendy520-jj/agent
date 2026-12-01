@@ -1,0 +1,107 @@
+{
+  "structure_passed": true,
+  "parsed": {
+    "summary": "订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "value": 0.18,
+        "unit": "ratio"
+      },
+      {
+        "evidence_id": "alert:1",
+        "value": 1500.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "alert:2",
+        "value": 24.0,
+        "unit": "count"
+      }
+    ],
+    "conclusions": [
+      {
+        "conclusion_id": "method",
+        "kind": "method",
+        "statement": "应列出缺少的监控证据并转人工",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1",
+          "alert:2"
+        ],
+        "citations": [
+          {
+            "source_id": "orders-downstream#limits",
+            "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+          }
+        ],
+        "gaps": [
+          "尚未完成根因确认"
+        ]
+      }
+    ]
+  },
+  "fact_checks": [
+    {
+      "evidence_id": "alert:0",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "alert:1",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "alert:2",
+      "passed": true,
+      "runbook_required": false
+    }
+  ],
+  "coverage": {
+    "reported": 3,
+    "available": 3,
+    "initial_complete": true
+  },
+  "conclusion_checks": [
+    {
+      "conclusion_id": "method",
+      "kind": "method",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1",
+        "alert:2"
+      ],
+      "gaps": [
+        "尚未完成根因确认"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    }
+  ],
+  "unique_conclusion_ids": true,
+  "citation_checks": [
+    {
+      "citation_id": "method:0",
+      "source_id": "orders-downstream#limits",
+      "valid": true,
+      "error_code": null,
+      "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+    }
+  ],
+  "citation_count": 1,
+  "citation_semantic_score": {
+    "supported": 1,
+    "total": 1,
+    "empty_is_not_accuracy": false
+  },
+  "integrity_passed": true,
+  "source_snapshot_valid": true,
+  "method_support_complete": true,
+  "review_binding_sha256": "334d4c2129ccb535a55b04025efc6f060f2c7123869cf325a01d3a9cfac09ecd",
+  "review_complete": true,
+  "conclusion_semantic_passed": true,
+  "citation_semantic_passed": true,
+  "overall_passed": true,
+  "review_status": "passed"
+}

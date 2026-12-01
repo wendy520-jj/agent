@@ -16,7 +16,7 @@ from app.core.config import DATABASE_PATH
 from app.persistence.database import get_connection, initialize_database
 from app.tasks.service import TaskClaim, TaskService
 from app.inference.manager import CompatibleProvider, InferenceError, InferenceManager, ModelConfig, ModelSummary
-from app.inference.local_probe import MODEL_ALIAS, LOCAL_MODEL_ALIASES, LocalProbeProvider, require_local
+from app.inference.local_probe import MODEL_ALIAS, QWEN_STRUCTURED_ALIASES, LOCAL_MODEL_ALIASES, LocalProbeProvider, require_local
 from app.tools.investigation import READ_TOOLS, DependencyQuery, create_registry
 from app.tools.registry import ToolContext
 from app.rag.retrieval import RunbookRetriever
@@ -196,7 +196,7 @@ class Worker:
                 provider = LocalProbeProvider if self.local_graph else CompatibleProvider
                 manager = InferenceManager(provider(self.model_config, client))
                 graph = InvestigationGraph(manager, registry, limits=self.graph_limits, history_lookback=self.local_graph)
-                graph.structured_planning = self.local_graph and self.model_config.model == MODEL_ALIAS
+                graph.structured_planning = self.local_graph and self.model_config.model in QWEN_STRUCTURED_ALIASES
                 state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
                 result = self._investigation_result(claim, state, partial=False)
                 if state["status"] != "needs_review":

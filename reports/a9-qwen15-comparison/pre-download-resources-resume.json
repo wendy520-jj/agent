@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-01T02:06:12.423817+00:00",
+  "os_total_gib": 15.313533782958984,
+  "available_gib": 4.778949737548828,
+  "disk_free_gib": 35.9003791809082,
+  "model_bytes": 1117320736,
+  "download_buffer_mib_upper_bound": 4,
+  "load_not_authorized_by_resource_check": true
+}

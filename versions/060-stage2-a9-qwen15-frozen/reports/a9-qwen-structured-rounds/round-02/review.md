@@ -1,0 +1,1 @@
+追加第2轮：报告也使用原DiagnosisDraft Schema约束，结构通过；但事实ID重复、结论无evidence_ids、未检索手册，没有引用支持，原证据校验拒绝invalid_report_evidence。不能将结构合法当作诊断正确。两次真实查询+finish，报告语义仍未通过。专项69项通过。

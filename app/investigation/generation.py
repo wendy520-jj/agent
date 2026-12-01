@@ -8,18 +8,12 @@ def report_generation_schema(catalogue, original):
     facts = [{k: f[k] for k in ("evidence_id", "value", "unit")} for f in catalogue["facts"]]
     schema["$defs"]["ReportFact"] = {"anyOf": [{"const": f} for f in facts]}
     original_conclusion = deepcopy(schema["$defs"]["ReportConclusion"])
-    observed = {f["metric"] for f in catalogue["facts"]}
-    gaps = ["尚未完成根因确认", "尚缺调用链或错误日志等根因确认证据"]
-    gaps += ["尚缺" + metric + "观测" for metric in ["dependency_latency_ms", "dependency_timeout_count"] if metric not in observed]
-    if not catalogue["runbooks"]:
-        gaps.append("尚缺手册方法支持")
     branches = []
     for kind in ["observation", "candidate", "method", "limitation"]:
         branch = deepcopy(original_conclusion)
         properties = branch["properties"]
         properties["kind"] = {"const": kind}
         properties["conclusion_id"] = {"const": kind}
-        properties["gaps"]["items"] = {"enum": gaps}
         properties["evidence_ids"]["items"] = {"enum": [f["evidence_id"] for f in facts]}
         branch["required"] = list(properties)
         if kind in {"observation", "candidate"}:
@@ -36,16 +30,12 @@ def report_generation_schema(catalogue, original):
         method = deepcopy(branches[2])
         method["properties"]["citations"]["minItems"] = 1
         candidate = deepcopy(branches[1])
-        candidate["properties"]["statement"]["pattern"] = "^(可能存在|疑似存在).{1,150}$"
-        candidate["properties"]["gaps"]["items"] = {"enum": [g for g in gaps if g != "尚未完成根因确认"]}
-        signal_ids = [r["source_id"] for r in catalogue["runbooks"] if r["source_id"].endswith("#signals")]
-        if signal_ids:
-            citation = deepcopy(schema["$defs"]["Citation"])
-            citation["properties"]["source_id"] = {"enum": signal_ids}
-            candidate["properties"]["citations"]["items"] = citation
-            candidate["properties"]["citations"]["minItems"] = 1
-        for slot, sources in [(method, catalogue["runbooks"]), (candidate,
-                [r for r in catalogue["runbooks"] if not signal_ids or r["source_id"] in signal_ids])]:
+        candidate["properties"]["kind"] = {"enum": ["candidate", "limitation"]}
+        candidate["properties"]["conclusion_id"] = {"enum": ["candidate", "limitation"]}
+        candidate["properties"]["evidence_ids"]["minItems"] = 0
+        # A source identifier does not establish what a conclusion can claim.
+        for slot in [method, candidate]:
+            sources = catalogue["runbooks"]
             pairs = [{"const": {"source_id": r["source_id"], "quote": r["text"][:1000].rstrip()}} for r in sources]
             slot["properties"]["citations"]["items"] = {"anyOf": pairs}
             slot["properties"]["citations"]["minItems"] = 1
@@ -63,7 +53,7 @@ def generation_contract_issues(body, schema):
         if len(body["conclusions"]) != len(prefix):
             issues.append("conclusion_slot_count_mismatch")
         for index, expected in enumerate(prefix):
-            if index < len(body["conclusions"]) and body["conclusions"][index]["kind"] != expected["properties"]["kind"]["const"]:
+            if index < len(body["conclusions"]) and body["conclusions"][index]["kind"] not in expected["properties"]["kind"].get("enum", [expected["properties"]["kind"].get("const")]):
                 issues.append(f"conclusion_role_mismatch:{index}")
     allowed_facts = [option["const"] for option in schema["$defs"]["ReportFact"]["anyOf"]]
     for index, fact in enumerate(body["facts"]):
@@ -72,11 +62,11 @@ def generation_contract_issues(body, schema):
     branches = schema["$defs"]["ReportConclusion"]["anyOf"]
     for index, conclusion in enumerate(body["conclusions"]):
         branch = next(b for b in branches if b["properties"]["kind"]["const"] == conclusion["kind"])
-        allowed_gaps = branch["properties"]["gaps"]["items"]["enum"]
+        allowed_gaps = branch["properties"]["gaps"]["items"].get("enum")
         if prefix and index < len(prefix):
-            allowed_gaps = prefix[index]["properties"]["gaps"]["items"]["enum"]
+            allowed_gaps = prefix[index]["properties"]["gaps"]["items"].get("enum")
             properties = prefix[index]["properties"]
-            expected_id = properties["conclusion_id"].get("const")
+            expected_id = conclusion["kind"]
             if expected_id and conclusion["conclusion_id"] != expected_id:
                 issues.append(f"conclusion_id_mismatch:{index}")
             pattern = properties["statement"].get("pattern")
@@ -92,6 +82,6 @@ def generation_contract_issues(body, schema):
             allowed_sources = citation_schema.get("properties", {}).get("source_id", {}).get("enum")
             if allowed_sources and any(c["source_id"] not in allowed_sources for c in conclusion["citations"]):
                 issues.append(f"candidate_source_mismatch:{index}")
-        if any(gap not in allowed_gaps for gap in conclusion["gaps"]):
+        if allowed_gaps is not None and any(gap not in allowed_gaps for gap in conclusion["gaps"]):
             issues.append(f"gap_slot_mismatch:{index}")
     return issues

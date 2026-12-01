@@ -1,0 +1,18 @@
+{
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_diagnosis_report.py"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 10.729915000032634,
+  "only_offline_or_http_mock_tests": true,
+  "model_calls": 0
+}

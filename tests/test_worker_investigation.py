@@ -79,10 +79,10 @@ def test_local_graph_runs_through_manager_and_persists_report_with_mock(setup, m
                 by_kind["candidate"] = {"conclusion_id": "C1", "kind": "candidate",
                     "statement": "可能存在依赖调用异常，仍缺调用链证据。",
                     "evidence_ids": [f["evidence_id"] for f in answer["facts"]], "citations": [], "gaps": []}
-                answer["conclusions"] = [by_kind[s["properties"]["kind"]["const"]] for s in slots]
+                answer["conclusions"] = [by_kind[s["properties"]["kind"].get("const", "candidate")] for s in slots]
                 for conclusion, slot in zip(answer["conclusions"], slots):
-                    conclusion["conclusion_id"] = slot["properties"]["conclusion_id"]["const"]
-                    allowed = slot["properties"]["gaps"]["items"]["enum"]
+                    conclusion["conclusion_id"] = conclusion["kind"]
+                    allowed = slot["properties"]["gaps"]["items"].get("enum", ["尚缺调用链证据，需服务负责人核查日志"])
                     conclusion["gaps"] = [allowed[0]]
                     source_ids = slot["properties"]["citations"]["items"].get("properties", {}).get("source_id", {}).get("enum")
                     if source_ids:

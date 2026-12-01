@@ -204,11 +204,10 @@ def local_report_prompt(catalogue: dict) -> str:
               "metric": f["metric"], "kind": f["kind"]} for f in catalogue["facts"]]
     view = {"service": catalogue["service"], "facts": facts, "runbooks": catalogue["runbooks"],
             "tool_outcomes": catalogue["tool_outcomes"]}
-    view["handbook_roles"] = {r["source_id"]: ("候选信号依据" if r["source_id"].endswith("#signals") else
-        "排查方法" if r["source_id"].endswith("#checks") else "证据边界") for r in catalogue["runbooks"]}
     return ("只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。"
         "如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。"
         "已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。"
+        "证据不足以提出业务原因时用kind=limitation，不强行猜测。未查询、查询无数据、工具失败要区分；转人工应说明具体缺口、原因和下一步由谁获取何种证据。"
         "candidate要表达可能的业务原因及尚不能确诊的证据缺口，不能把‘应检查/转人工’这类排查动作当成原因。"
         "每条observation和candidate必须在evidence_ids列出实际支持它的观测ID。"
         "候选不能写成确诊，历史参考不代表健康；手册只支持排查方法。"
@@ -229,8 +228,8 @@ async def generate_report(manager: InferenceManager, state: dict, retriever: Run
         from app.inference.local_probe import DEEPSEEK_ALIAS
         result["request_prompt"] = report_prompt(result["catalogue"], explicit_shape=manager.config.model == DEEPSEEK_ALIAS)
         from app.inference.constraints import constrained_response
-        from app.inference.local_probe import MODEL_ALIAS, LocalProbeProvider
-        constrained = isinstance(manager.provider, LocalProbeProvider) and manager.config.model == MODEL_ALIAS
+        from app.inference.local_probe import QWEN_STRUCTURED_ALIASES, LocalProbeProvider
+        constrained = isinstance(manager.provider, LocalProbeProvider) and manager.config.model in QWEN_STRUCTURED_ALIASES
         if constrained:
             result["request_prompt"] = local_report_prompt(result["catalogue"])
         from app.investigation.generation import report_generation_schema

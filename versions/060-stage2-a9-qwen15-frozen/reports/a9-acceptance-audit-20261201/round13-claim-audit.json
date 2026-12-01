@@ -1,0 +1,49 @@
+{
+  "summary_support_scope": "一般手册原则成立，不代表本例归因完成",
+  "claims": [
+    {
+      "conclusion_id": "method",
+      "legacy_reason_was_wrongly_reused": true,
+      "content_support": "supported_by_another_already_retrieved_paragraph",
+      "declared_citation_support": "partial_not_complete",
+      "subclaims": [
+        {
+          "claim": "比较同一服务正常时段或已配置检测规则",
+          "current_limits_quote_support": false,
+          "already_retrieved_support": "orders-downstream#signals",
+          "source_file": "app/rag/runbooks/orders-downstream.md:7"
+        },
+        {
+          "claim": "不能凭某个数值确认下游根因",
+          "current_limits_quote_support": true,
+          "support_scope": "仅总指标不足确诊这一边界"
+        },
+        {
+          "claim": "数据库压力也可能使订单变慢",
+          "current_limits_quote_support": "not_explicit_for_this_relation",
+          "already_retrieved_support": "orders-downstream#signals",
+          "source_file": "app/rag/runbooks/orders-downstream.md:7"
+        }
+      ],
+      "original_quote_kept": "orders-downstream#limits",
+      "measurement_required_for_method": false,
+      "corrected_overall_for_as_written_conclusion": false
+    },
+    {
+      "conclusion_id": "candidate",
+      "concrete_cause_named": false,
+      "measurement_reference_present": false,
+      "references_are_repeated_historical_reference": true,
+      "citation_exists_and_topic_relevant": true,
+      "specific_claim_support": "not_established_no_concrete_hypothesis",
+      "corrected_overall_for_as_written_conclusion": false
+    }
+  ],
+  "numeric_value_unit_matches": 5,
+  "numeric_entries": 5,
+  "unique_fact_ids": 4,
+  "original_fact_check_passes": 4,
+  "original_fact_check_total": 5,
+  "duplicate_fact_id": "tool:0:0",
+  "overall_passed": false
+}

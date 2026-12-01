@@ -1,0 +1,27 @@
+{
+  "service": "orders",
+  "alert_at": "2026-12-01T11:00:00+00:00",
+  "alert_samples": [
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.21,
+      "observed_at": "2026-12-01T11:00:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 1820,
+      "observed_at": "2026-12-01T11:00:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 32,
+      "observed_at": "2026-12-01T11:00:00+00:00"
+    }
+  ],
+  "dependency_observations": [],
+  "historical_samples": [],
+  "dependency_mode": "available"
+}

@@ -13,7 +13,7 @@ from time import perf_counter
 
 import httpx
 
-from app.inference.local_probe import BASE_URL, MODEL_ALIAS, DEEPSEEK_ALIAS, LOCAL_MODEL_ALIASES, LocalRuntime
+from app.inference.local_probe import BASE_URL, MODEL_ALIAS, QWEN15_ALIAS, DEEPSEEK_ALIAS, LOCAL_MODEL_ALIASES, LocalRuntime
 from app.inference.manager import ModelConfig
 from app.investigation.graph import GraphLimits
 from app.investigation.inputs import build_initial_alert
@@ -89,6 +89,14 @@ class LocalRecordingTransport(httpx.AsyncHTTPTransport):
         await super().aclose()
 
 
+async def dependency_records(records: dict, query) -> list[dict]:
+    """Synthetic read adapter: failure and absence are actual distinct outcomes."""
+    if records.get("dependency_mode") == "failure":
+        raise RuntimeError("Synthetic observation source unavailable")
+    return [r for r in records["dependency_observations"] if r["service"] == query.service
+            and query.start <= datetime.fromisoformat(r["observed_at"]) <= query.end][:query.limit]
+
+
 def run_local_investigation(output: Path, records: dict, *, model: str = MODEL_ALIAS) -> dict:
     output.mkdir(parents=True, exist_ok=False)
     config, limits = local_investigation_config(model=model), graph_limits()
@@ -124,8 +132,7 @@ def run_local_investigation(output: Path, records: dict, *, model: str = MODEL_A
         (output / "initial-alert.json").write_text(alert.model_dump_json(indent=2) + "\n", encoding="utf-8")
 
         async def dependency(query):
-            return [r for r in records["dependency_observations"] if r["service"] == query.service
-                    and query.start <= datetime.fromisoformat(r["observed_at"]) <= query.end][:query.limit]
+            return await dependency_records(records, query)
 
         tasks = TaskService(path)
         task = tasks.enqueue(incident["id"])
@@ -158,10 +165,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--records", type=Path, default=Path(__file__).resolve().parents[2] / "tests/fixtures/a7_observation_records.json")
-    parser.add_argument("--profile", choices=["qwen", "deepseek"], default="qwen")
+    parser.add_argument("--profile", choices=["qwen", "qwen15", "deepseek"], default="qwen")
     args = parser.parse_args()
     outcome = run_local_investigation(args.output, json.loads(args.records.read_text(encoding="utf-8")),
-        model=DEEPSEEK_ALIAS if args.profile == "deepseek" else MODEL_ALIAS)
+        model={"deepseek": DEEPSEEK_ALIAS, "qwen15": QWEN15_ALIAS, "qwen": MODEL_ALIAS}[args.profile])
     print(json.dumps({"task_status": outcome["task"]["status"], "error_code": outcome["task"]["error_code"],
         "local_generation_calls": outcome["local_generation_calls"], "diagnosis_generated": outcome["diagnosis_generated"],
         "business_diagnosis_passed": False, "remote_model_calls": 0}))

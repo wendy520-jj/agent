@@ -1,0 +1,26 @@
+{
+  "base_commit": "e4b51b0",
+  "before_sha256": {
+    "app/investigation/generation.py": "d5e8d086dec1e788d23696c0d155e350d6b62647361323f2eee4280266abebff",
+    "app/investigation/report.py": "66ada96e305737a4a33aa13644a0846d45cf6f3acc065d642aa629f79f96bdc5"
+  },
+  "findings": [
+    {
+      "source": "app/investigation/generation.py",
+      "issue": "Hard-coded dependency metric gaps imply relevance and absence without querying; fixed trace/log gap not observation-derived.",
+      "fix": "Keep original schema free-text bounded gaps, no prewritten cause/evidence claim."
+    },
+    {
+      "source": "app/investigation/generation.py",
+      "issue": "Any runbook forced a candidate and #signals semantic role; unsafe when genuinely insufficient evidence.",
+      "fix": "Second slot permits candidate or explicit limitation; source names no longer assign support. Original evidence/semantic scoring unchanged."
+    },
+    {
+      "source": "app/investigation/report.py",
+      "issue": "Unknown section assigned boundary meaning.",
+      "fix": "Remove handbook role guessing; require exact statement-level support and explicit unqueried/no_data/error distinction."
+    }
+  ],
+  "not_leakage": "Runtime fact constants and retrieved source/quote pairs derive from actual evidence, not fixture labels. Baseline selection uses service/metric from neutral alert; original dedup guard unchanged.",
+  "preserved": "Old raw requests, answers, scores and version folders; original DiagnosisDraft/assess_report. No synthetic root answer added."
+}
