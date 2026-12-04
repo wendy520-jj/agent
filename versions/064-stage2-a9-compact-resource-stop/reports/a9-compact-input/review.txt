@@ -1,0 +1,9 @@
+组合调整后的单次运行尝试：2026-12-04
+旧ZIP28项差异：16项CRLF->LF、12项JSON格式化；112项原始摘要和ZIP MANIFEST均验证通过。逐项见prior-zip-correspondence.json。原冻结字节取versions/062，不能拿本次有意修改的graph当旧原件。旧包缺少跨清单映射，现补齐；并非28项原代码被篡改。
+本次实现app/investigation/compact.py；graph仅在已有structured_planning路径使用精简、无手册优先/示例的视图。删除service的可见属性和required，与_decision_schema及_prepare_tool的告警服务注入一致；原执行器跨服务拦截仍保留。baseline仅metric/lookback，其他观测仍需模型填写时间。原工具说明、动作空间、预算、评分及报告生成保持原实现。
+六份历史输入的投影保留断言及service对齐测试通过，全量601 passed in78.06s；未修改历史测试断言。不是新模型实验成功。
+freeze.json保存本轮代码和案例摘要，063保留快照。Git提交检查发现compact.py末尾多一空行（非功能问题）；命令未正确阻止其后的运行器，这是执行顺序问题，保留记录，不追改历史。模型加载门槛在生成前阻止运行。
+运行器用既有1.5B和同一available，单次最多4生成，无探针、零重试、费用0。启动时可用RAM2.7188568GiB，小于原3.5GiB门槛，立即STOP。没有启动模型或发出请求。
+因此本轮实际请求0、实际Token无、输入处理timings未产生、工具选择未发生、报告及诊断质量未验证。不得把历史timings或离线字符压缩率算成本次改善。
+resource runtime里的source_commit仍指798e1cd，因为提交未完成；有效工作树清单是freeze.json而非那个旧提交。最终审查提交包含工作树冻结、失败资源记录及此说明，不能声称旧提交已运行新代码。
+这是一轮“输入精简+去偏向+service可见Schema对齐”的组合调整尝试，无法归因单项，更没有成功率提升结果。失败即停，未重跑。是否释放内存后另行授权一次运行，等待用户确认。

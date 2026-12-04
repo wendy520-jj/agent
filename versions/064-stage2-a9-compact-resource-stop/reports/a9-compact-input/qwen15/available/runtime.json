@@ -1,0 +1,15 @@
+{
+  "model": "aiops-local-qwen15-instruct",
+  "case": "available",
+  "remote_calls": 0,
+  "api_fee": 0,
+  "retries": 0,
+  "shared_reserved_generations": 4,
+  "samples": [],
+  "owned_server_stopped": true,
+  "source_commit": "798e1cd0ee110d4314fd3888cf9c2efb85eacfef",
+  "available_gib_before_load": 2.7188568115234375,
+  "stop_reason": "Insufficient pre-load headroom (3.5 GiB)",
+  "elapsed_s": 0.0010516999755054712,
+  "generation_requests": 0
+}
