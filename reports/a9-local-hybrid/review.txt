@@ -1,0 +1,16 @@
+A9 本机混合调查最终验收（2026-12-04）
+基于53dea9e；冻结提交06a17d0；新增local_hybrid/--hybrid显式启用，原动态默认不变。不启用远程模式，不进入A10。
+程序首查策略只读initial_alert.service/alert_at，orders映射现有query_dependency_metrics，窗口告警前5分钟至告警时刻，非baseline严格告警前窗口。不读fixture/scenario/根因答案。观测fixture仅是原工具后端数据，不是策略输入。
+首查在LangGraph的60秒图时限内，经原_prepare_tool/_execute_tool：参数、服务scope、去重、checkpoint/fencing、超时及日志均复用。首查计一次工具，不计LLM请求。原2工具/3规划+1报告预算、40/45/60/110/135秒不变。剩余额度模型选其他查询或finish，无强制填成功。
+Worker仅允许local_hybrid依附local_graph；原工具状态映射不改：success->available、empty->no_data、error->unavailable。混合模式单独提示正常/可接受须适用阈值或验证基线，历史均值不自动证明健康。原DiagnosisDraft/ReportFact/ReportConclusion/ReportReview/assess_report源码段保持相同，评分未放宽。
+离线四状态均用真实ToolRegistry，分别返回两观测/空/一观测/tool_failed；每态验证finish、补查手册、重复首查共12组合。重复查询原规则拒绝，补查后总工具数2，结束仍是模型选择。原动态回归保留。
+测试：初始专项35通过，初始全量606通过。补充矩阵因Mock读错完成记录字段parameters而非model_parameters出现4失败/9通过；保留matrix-mock-error.txt。只修Mock字段，未改去重/评分；最终全量614通过，68.07s。
+真实唯一验证：现有Qwen2.5-1.5B-Instruct Q4_K_M、同一available，2生成、零重试/远程调用/费用。程序获得dependency_latency_ms820ms和dependency_timeout_count7count，均实际available；另有告警error_rate0.13、latency960ms、db29。
+模型首轮finish，notes为“未查/无数据/未完成查询”。“无数据”否认了真实已取得观测，未查只能用于其他尚未调用工具。模型工具数0，剩余一次额度未使用。
+报告五个ID/值/单位均正确，允许数值槽由程序约束，不是模型独立事实纠错。唯一结论写“错误率0.13，高于阈值0.1”。输入没有阈值0.1，alert:0仅证明测量0.13；即使另有代码规则恰为0.1，也不能倒填成模型已收到的证据。该具体比较结论语义不支持。
+没有手册、方法支持或引用；零引用不计算100%引用准确率。没有具体根因，没有排除替代假设。原overall_passed=false、method_support_complete=false，未覆盖原始诊断或注入通过评分。
+程序交接另存case/handoff.json并持久化到task result，标source=program:trace_and_catalogue_handoff_v1、not_model_diagnosis=true。事实来源/真实工具状态/未查工具/接手角色/下一步/未知与未确诊状态保留，不发送通知，不批准修复。
+自动逐条审查保存实际statement、fact_sources/citation_sources、gap及semantic_passed=null，不冒充语义验证。其normality标志仅检查正常/可接受类措辞，本次“阈值0.1”未自动捕获；此独立review.json明确不支持该结论。程序交接来源与取证事实合格，但需要人工复核，不能算模型交接质量通过。
+实际timings：规划输入1446tokens，prefill9179.62ms，decode1554.28ms/37tokens；报告API输入需看review.json（缓存后的服务新处理1131），prefill7327.37ms，decode8165.44ms/201tokens。HTTP约10.79/15.51秒，任务含启动导出31.47秒。只是一例，不报成功率或泛化提升。
+验收结论：程序取证及可追溯、安全兜底可用于本机工程演示；自主调查、诊断及模型转人工语义不通过。较纯动态新增观测来自程序，不能归功于模型。程序交接是显式人工复核材料，不是根因报告。停止本机模型调优，不追加生成或换模型，不自动扩时，不开始A10。
+无数据库结构变更或数据迁移，临时测试/运行库导出后删除。回溯53dea9e可恢复原动态代码，06a17d0保留本轮冻结版本，原动态模式也继续存在于当前代码。

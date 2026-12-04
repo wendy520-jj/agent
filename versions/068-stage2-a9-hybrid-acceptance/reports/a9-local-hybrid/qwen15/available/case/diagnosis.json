@@ -1,0 +1,195 @@
+{
+  "catalogue": {
+    "event_id": "14a982b1-b39d-405e-b612-0da0394cb6b4",
+    "service": "orders",
+    "alert_at": "2026-12-01T10:00:00+00:00",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "kind": "measurement",
+        "metric": "error_rate",
+        "value": 0.13,
+        "unit": "ratio",
+        "observed_at": "2026-12-01T10:00:00Z"
+      },
+      {
+        "evidence_id": "alert:1",
+        "kind": "measurement",
+        "metric": "latency_ms",
+        "value": 960.0,
+        "unit": "ms",
+        "observed_at": "2026-12-01T10:00:00Z"
+      },
+      {
+        "evidence_id": "alert:2",
+        "kind": "measurement",
+        "metric": "db_connections",
+        "value": 29.0,
+        "unit": "count",
+        "observed_at": "2026-12-01T10:00:00Z"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_latency_ms",
+        "value": 820.0,
+        "unit": "ms",
+        "observed_at": "2026-12-01T10:00:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:0"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_timeout_count",
+        "value": 7.0,
+        "unit": "count",
+        "observed_at": "2026-12-01T10:00:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:1"
+      }
+    ],
+    "runbooks": [],
+    "tool_outcomes": [
+      {
+        "tool_index": 0,
+        "tool": "query_dependency_metrics",
+        "availability": "available",
+        "error_code": null
+      }
+    ]
+  },
+  "request_prompt": "正常或可接受的判断须引用适用阈值或有依据的正常基线；仅有历史均值、未查、空结果或手册不能证明健康。逐条列支持来源和缺口，不支持则标未知。\n只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。证据不足以提出业务原因时用kind=limitation，不强行猜测。未查询、查询无数据、工具失败要区分；转人工应说明具体缺口、原因和下一步由谁获取何种证据。candidate要表达可能的业务原因及尚不能确诊的证据缺口，不能把‘应检查/转人工’这类排查动作当成原因。每条observation和candidate必须在evidence_ids列出实际支持它的观测ID。候选不能写成确诊，历史参考不代表健康；手册只支持排查方法。没有手册则明确缺少手册支持，不伪造引文；引文只能来自实际runbooks。Schema: {\"$defs\": {\"Citation\": {\"additionalProperties\": false, \"properties\": {\"source_id\": {\"maxLength\": 200, \"minLength\": 1, \"title\": \"Source Id\", \"type\": \"string\"}, \"quote\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}}, \"required\": [\"source_id\", \"quote\"], \"title\": \"Citation\", \"type\": \"object\"}, \"ReportConclusion\": {\"additionalProperties\": false, \"properties\": {\"conclusion_id\": {\"maxLength\": 40, \"minLength\": 1, \"title\": \"Conclusion Id\", \"type\": \"string\"}, \"kind\": {\"enum\": [\"observation\", \"candidate\", \"method\", \"limitation\"], \"title\": \"Kind\", \"type\": \"string\"}, \"statement\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Statement\", \"type\": \"string\"}, \"evidence_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 12, \"title\": \"Evidence Ids\", \"type\": \"array\"}, \"citations\": {\"items\": {\"$ref\": \"#/$defs/Citation\"}, \"maxItems\": 2, \"title\": \"Citations\", \"type\": \"array\"}, \"gaps\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Gaps\", \"type\": \"array\"}}, \"required\": [\"conclusion_id\", \"kind\", \"statement\", \"gaps\"], \"title\": \"ReportConclusion\", \"type\": \"object\"}, \"ReportFact\": {\"additionalProperties\": false, \"properties\": {\"evidence_id\": {\"maxLength\": 100, \"minLength\": 1, \"title\": \"Evidence Id\", \"type\": \"string\"}, \"value\": {\"minimum\": 0, \"title\": \"Value\", \"type\": \"number\"}, \"unit\": {\"enum\": [\"ratio\", \"ms\", \"count\", \"percent\"], \"title\": \"Unit\", \"type\": \"string\"}}, \"required\": [\"evidence_id\", \"value\", \"unit\"], \"title\": \"ReportFact\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"summary\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Summary\", \"type\": \"string\"}, \"facts\": {\"items\": {\"$ref\": \"#/$defs/ReportFact\"}, \"maxItems\": 12, \"title\": \"Facts\", \"type\": \"array\"}, \"conclusions\": {\"items\": {\"$ref\": \"#/$defs/ReportConclusion\"}, \"maxItems\": 8, \"minItems\": 1, \"title\": \"Conclusions\", \"type\": \"array\"}}, \"required\": [\"summary\", \"facts\", \"conclusions\"], \"title\": \"DiagnosisDraft\", \"type\": \"object\"}\nDiagnosis evidence: {\"service\": \"orders\", \"facts\": [{\"evidence_id\": \"alert:0\", \"value\": 0.13, \"unit\": \"ratio\", \"metric\": \"error_rate\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:1\", \"value\": 960.0, \"unit\": \"ms\", \"metric\": \"latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:2\", \"value\": 29.0, \"unit\": \"count\", \"metric\": \"db_connections\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:0\", \"value\": 820.0, \"unit\": \"ms\", \"metric\": \"dependency_latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:1\", \"value\": 7.0, \"unit\": \"count\", \"metric\": \"dependency_timeout_count\", \"kind\": \"measurement\"}], \"runbooks\": [], \"tool_outcomes\": [{\"tool_index\": 0, \"tool\": \"query_dependency_metrics\", \"availability\": \"available\", \"error_code\": null}]}",
+  "raw_output": "{\n  \"summary\": \"诊断报告\",\n  \"facts\": [\n    {\"evidence_id\":\"alert:0\",\"value\":0.13,\"unit\":\"ratio\"},\n    {\"evidence_id\":\"alert:1\",\"value\":960.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"alert:2\",\"value\":29.0,\"unit\":\"count\"},\n    {\"evidence_id\":\"tool:0:0\",\"value\":820.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"tool:0:1\",\"value\":7.0,\"unit\":\"count\"}\n  ],\n  \"conclusions\": [\n    {\"conclusion_id\":\"observation\", \"kind\":\"observation\", \"statement\":\"当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。\",\"evidence_ids\":[\"alert:0\"],\"citations\":[],\"gaps\":[\"无\"]}\n  ]\n}",
+  "finish_reason": "stop",
+  "model_call": {
+    "request_id": "19369add-9ef3-4e1f-b37d-1f5cde4a1e05",
+    "model": "aiops-local-qwen15-instruct",
+    "provider_model": "aiops-local-qwen15-instruct",
+    "task_id": "fda96c96-e078-4ea7-9294-1044977c18f8",
+    "status": "succeeded",
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 15514.106399999946,
+    "queue_ms": 0.02409999979136046,
+    "input_tokens": 1155,
+    "output_tokens": 201,
+    "cache_hit_tokens": null,
+    "cache_miss_tokens": null,
+    "usage_complete": true,
+    "estimated_cost_usd": 0.0
+  },
+  "checks": {
+    "structure_passed": true,
+    "parsed": {
+      "summary": "诊断报告",
+      "facts": [
+        {
+          "evidence_id": "alert:0",
+          "value": 0.13,
+          "unit": "ratio"
+        },
+        {
+          "evidence_id": "alert:1",
+          "value": 960.0,
+          "unit": "ms"
+        },
+        {
+          "evidence_id": "alert:2",
+          "value": 29.0,
+          "unit": "count"
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "value": 820.0,
+          "unit": "ms"
+        },
+        {
+          "evidence_id": "tool:0:1",
+          "value": 7.0,
+          "unit": "count"
+        }
+      ],
+      "conclusions": [
+        {
+          "conclusion_id": "observation",
+          "kind": "observation",
+          "statement": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+          "evidence_ids": [
+            "alert:0"
+          ],
+          "citations": [],
+          "gaps": [
+            "无"
+          ]
+        }
+      ]
+    },
+    "fact_checks": [
+      {
+        "evidence_id": "alert:0",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:1",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "alert:2",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "tool:0:0",
+        "passed": true,
+        "runbook_required": false
+      },
+      {
+        "evidence_id": "tool:0:1",
+        "passed": true,
+        "runbook_required": false
+      }
+    ],
+    "coverage": {
+      "reported": 5,
+      "available": 5,
+      "initial_complete": true
+    },
+    "conclusion_checks": [
+      {
+        "conclusion_id": "observation",
+        "kind": "observation",
+        "evidence_ids": [
+          "alert:0"
+        ],
+        "gaps": [
+          "无"
+        ],
+        "issues": [],
+        "integrity_passed": true
+      }
+    ],
+    "unique_conclusion_ids": true,
+    "citation_checks": [],
+    "citation_count": 0,
+    "citation_semantic_score": {
+      "supported": null,
+      "total": 0,
+      "empty_is_not_accuracy": true
+    },
+    "integrity_passed": true,
+    "source_snapshot_valid": true,
+    "method_support_complete": false,
+    "review_binding_sha256": "2ed0f41e0e463f28808c5771f4ba759c7fb80ace9f1ed0e37ce8f79581ee9c46",
+    "review_complete": false,
+    "conclusion_semantic_passed": false,
+    "citation_semantic_passed": false,
+    "overall_passed": false,
+    "review_status": "needs_evidence"
+  },
+  "error_code": null,
+  "generation_contract_checks": {
+    "passed": true,
+    "issues": []
+  }
+}

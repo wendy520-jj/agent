@@ -1,0 +1,278 @@
+{
+  "model": "aiops-local-qwen15-instruct",
+  "case": "available",
+  "remote_calls": 0,
+  "api_fee": 0,
+  "retries": 0,
+  "shared_reserved_generations": 4,
+  "samples": [
+    {
+      "elapsed_s": 0.0003486000000521017,
+      "system_available_gib": 8.096969604492188,
+      "working_set_mib": 1837.921875,
+      "peak_working_set_mib": 1837.921875
+    },
+    {
+      "elapsed_s": 1.000586099999964,
+      "system_available_gib": 8.036609649658203,
+      "working_set_mib": 1837.921875,
+      "peak_working_set_mib": 1837.921875
+    },
+    {
+      "elapsed_s": 2.000938600000154,
+      "system_available_gib": 8.0164794921875,
+      "working_set_mib": 1857.84765625,
+      "peak_working_set_mib": 1857.84765625
+    },
+    {
+      "elapsed_s": 3.0014562999999725,
+      "system_available_gib": 8.019351959228516,
+      "working_set_mib": 1858.23046875,
+      "peak_working_set_mib": 1858.23046875
+    },
+    {
+      "elapsed_s": 4.001739599999837,
+      "system_available_gib": 8.023860931396484,
+      "working_set_mib": 1858.5078125,
+      "peak_working_set_mib": 1858.5078125
+    },
+    {
+      "elapsed_s": 5.002025499999945,
+      "system_available_gib": 8.025840759277344,
+      "working_set_mib": 1858.8125,
+      "peak_working_set_mib": 1858.8125
+    },
+    {
+      "elapsed_s": 6.002225100000032,
+      "system_available_gib": 8.030872344970703,
+      "working_set_mib": 1858.89453125,
+      "peak_working_set_mib": 1858.89453125
+    },
+    {
+      "elapsed_s": 7.002537500000017,
+      "system_available_gib": 8.031192779541016,
+      "working_set_mib": 1858.9765625,
+      "peak_working_set_mib": 1858.9765625
+    },
+    {
+      "elapsed_s": 8.003143200000068,
+      "system_available_gib": 8.031360626220703,
+      "working_set_mib": 1859.0390625,
+      "peak_working_set_mib": 1859.0390625
+    },
+    {
+      "elapsed_s": 9.003717300000062,
+      "system_available_gib": 8.03841781616211,
+      "working_set_mib": 1859.1796875,
+      "peak_working_set_mib": 1859.1796875
+    },
+    {
+      "elapsed_s": 10.004405099999985,
+      "system_available_gib": 8.036483764648438,
+      "working_set_mib": 1859.390625,
+      "peak_working_set_mib": 1859.390625
+    },
+    {
+      "elapsed_s": 11.004697400000168,
+      "system_available_gib": 8.036930084228516,
+      "working_set_mib": 1859.9375,
+      "peak_working_set_mib": 1859.9375
+    },
+    {
+      "elapsed_s": 12.005109899999752,
+      "system_available_gib": 8.048454284667969,
+      "working_set_mib": 1863.0390625,
+      "peak_working_set_mib": 1883.41015625
+    },
+    {
+      "elapsed_s": 13.005337099999906,
+      "system_available_gib": 8.004989624023438,
+      "working_set_mib": 1902.77734375,
+      "peak_working_set_mib": 1904.24609375
+    },
+    {
+      "elapsed_s": 14.00566919999983,
+      "system_available_gib": 8.005321502685547,
+      "working_set_mib": 1902.89453125,
+      "peak_working_set_mib": 1904.24609375
+    },
+    {
+      "elapsed_s": 15.00581289999991,
+      "system_available_gib": 8.005126953125,
+      "working_set_mib": 1903.0234375,
+      "peak_working_set_mib": 1904.24609375
+    },
+    {
+      "elapsed_s": 16.006332699999803,
+      "system_available_gib": 8.004993438720703,
+      "working_set_mib": 1903.0390625,
+      "peak_working_set_mib": 1904.24609375
+    },
+    {
+      "elapsed_s": 17.00682719999986,
+      "system_available_gib": 8.000213623046875,
+      "working_set_mib": 1903.06640625,
+      "peak_working_set_mib": 1904.24609375
+    },
+    {
+      "elapsed_s": 18.007581599999867,
+      "system_available_gib": 7.998138427734375,
+      "working_set_mib": 1903.11328125,
+      "peak_working_set_mib": 1904.24609375
+    },
+    {
+      "elapsed_s": 19.008114899999782,
+      "system_available_gib": 7.996971130371094,
+      "working_set_mib": 1903.11328125,
+      "peak_working_set_mib": 1904.24609375
+    },
+    {
+      "elapsed_s": 20.00868709999986,
+      "system_available_gib": 7.995037078857422,
+      "working_set_mib": 1903.34375,
+      "peak_working_set_mib": 1904.24609375
+    },
+    {
+      "elapsed_s": 21.009210899999744,
+      "system_available_gib": 7.998004913330078,
+      "working_set_mib": 1904.90234375,
+      "peak_working_set_mib": 1926.0625
+    },
+    {
+      "elapsed_s": 22.00964780000004,
+      "system_available_gib": 8.000186920166016,
+      "working_set_mib": 1905.1796875,
+      "peak_working_set_mib": 1926.0625
+    },
+    {
+      "elapsed_s": 23.010035199999948,
+      "system_available_gib": 7.989398956298828,
+      "working_set_mib": 1905.11328125,
+      "peak_working_set_mib": 1926.0625
+    },
+    {
+      "elapsed_s": 24.010577099999864,
+      "system_available_gib": 7.995685577392578,
+      "working_set_mib": 1905.20703125,
+      "peak_working_set_mib": 1926.0625
+    },
+    {
+      "elapsed_s": 25.01109170000018,
+      "system_available_gib": 7.987281799316406,
+      "working_set_mib": 1905.20703125,
+      "peak_working_set_mib": 1926.0625
+    },
+    {
+      "elapsed_s": 26.011525299999903,
+      "system_available_gib": 7.980365753173828,
+      "working_set_mib": 1905.5,
+      "peak_working_set_mib": 1926.0625
+    },
+    {
+      "elapsed_s": 27.01196519999985,
+      "system_available_gib": 7.978797912597656,
+      "working_set_mib": 1905.53515625,
+      "peak_working_set_mib": 1926.0625
+    },
+    {
+      "elapsed_s": 28.01244910000014,
+      "system_available_gib": 7.988075256347656,
+      "working_set_mib": 1905.4453125,
+      "peak_working_set_mib": 1926.0625
+    }
+  ],
+  "owned_server_stopped": true,
+  "source_commit": "06a17d0545b085f0632643d9e0fd7f4c7b7e5528",
+  "available_gib_before_load": 9.880748748779297,
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "model_bytes": 1117320736,
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen15-instruct",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "models_response": {
+    "models": [
+      {
+        "name": "aiops-local-qwen15-instruct",
+        "model": "aiops-local-qwen15-instruct",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "aiops-local-qwen15-instruct",
+        "aliases": [
+          "aiops-local-qwen15-instruct"
+        ],
+        "tags": [],
+        "object": "model",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "created": 1796387306,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx": 8192,
+          "n_ctx_train": 32768,
+          "n_embd": 1536,
+          "n_params": 1777088000,
+          "size": 1111370240,
+          "ftype": "Q4_K - Medium"
+        }
+      }
+    ]
+  },
+  "child_exit": 0,
+  "elapsed_s": 31.47314180000012,
+  "generation_requests": 2
+}

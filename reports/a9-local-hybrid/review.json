@@ -1,0 +1,82 @@
+{
+  "acceptance": "Engineering hybrid evidence/fallback demonstrable; model autonomous investigation/diagnosis NOT accepted. Stop tuning after this run.",
+  "program_evidence": {
+    "passed": true,
+    "policy_source": "program:orders_dependency_window_v1",
+    "uses_fixture_answers": false,
+    "tool": "query_dependency_metrics",
+    "status": "success",
+    "availability": "available",
+    "observations": 2,
+    "program_tool_calls": 1,
+    "model_tool_calls": 0,
+    "unused_tool_budget": 1,
+    "trace_matches_actual_results": true
+  },
+  "model_judgement": {
+    "passed": false,
+    "decision": "finish",
+    "notes_无数据_supported": false,
+    "notes_未完成查询": "Only additional queries are unperformed; cannot deny the completed program query.",
+    "facts_exact": 5,
+    "facts_total": 5,
+    "numerical_slots_program_constrained": true,
+    "conclusion_reviews": [
+      {
+        "id": "observation",
+        "text": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+        "supported_parts": [
+          "error_rate = 0.13, from alert:0"
+        ],
+        "unsupported_parts": [
+          "threshold 0.1 is not in model evidence; alert:0 only supplies measured 0.13"
+        ],
+        "supported": false,
+        "note": "A threshold coinciding with another source file is not evidence delivered to the model; do not retrofit support."
+      }
+    ],
+    "method_support_complete": false,
+    "citation_accuracy": null,
+    "reason": "No runbook retrieved; zero citations are not 100% accuracy.",
+    "root_cause_confirmed": false,
+    "original_overall_passed": false
+  },
+  "program_handoff": {
+    "facts_and_sources_passed": true,
+    "labelled_not_model_diagnosis": true,
+    "unknowns_and_unqueried_tools_preserved": true,
+    "recipient_and_next_actions_present": true,
+    "semantic_gap": "Automated claim audit retains statement with semantic_passed=null; it does not specifically detect threshold0.1 as unsupported. This independent review identifies that defect. Not an automatic semantic verifier.",
+    "actual_delivery": false,
+    "requires_human_review": true,
+    "does_not_upgrade_model_quality": true
+  },
+  "usage": [
+    {
+      "completion_tokens": 37,
+      "prompt_tokens": 1446,
+      "total_tokens": 1483,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "completion_tokens": 201,
+      "prompt_tokens": 1155,
+      "total_tokens": 1356,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      }
+    }
+  ],
+  "input_tokens": 2601,
+  "output_tokens": 238,
+  "generations": 2,
+  "remote_calls": 0,
+  "retries": 0,
+  "fee": 0,
+  "task_status": "succeeded",
+  "elapsed_with_startup_s": 31.47314180000012,
+  "peak_working_set_mib": 1926.0625,
+  "min_available_gib": 7.978797912597656
+}
