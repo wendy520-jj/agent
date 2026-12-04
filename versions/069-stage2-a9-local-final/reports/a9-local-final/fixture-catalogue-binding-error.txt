@@ -1,0 +1,354 @@
+FFFF.                                                                    [100%]
+================================== FAILURES ===================================
+_ test_actual_api_and_detail_never_promote_failed_model[available-available-2] _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-148/test_actual_api_and_detail_nev0')
+case = 'available', status = 'available', count = 2
+
+    @pytest.mark.parametrize('case,status,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    def test_actual_api_and_detail_never_promote_failed_model(tmp_path,case,status,count):
+        records=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{case}.json').read_text(encoding='utf-8'))
+        path=tmp_path/'view.sqlite3';initialize_database(path)
+        at=datetime.fromisoformat(records['alert_at']);incidents=IncidentService(path)
+        incidents.process_sample(MetricSample('orders','error_rate',.13,at-timedelta(seconds=1)))
+        incident=incidents.process_sample(MetricSample('orders','error_rate',.13,at)).incident
+        tasks=TaskService(path);task=tasks.enqueue(incident['id']);claim=tasks.claim()
+        result=deepcopy(json.loads(RECORD.read_text(encoding='utf-8'))['task']['result'])
+        result['task_id']=task['id'];result['attempt']=claim.attempt
+        result['diagnosis_report']['catalogue']['event_id']=incident['id']
+        graph=result['graph_state'];graph['initial_alert']['event_id']=incident['id']
+        graph['initial_alert']['alert_at']=records['alert_at']
+        for fact in graph['initial_alert']['metrics']:fact['observed_at']=records['alert_at']
+        async def query():
+            async def adapter(q):return await dependency_records(records,q)
+            registry=create_registry(path,dependency_query=adapter)
+            params={'service':'orders','start':(at-timedelta(minutes=5)).isoformat(),'end':at.isoformat(),'limit':100}
+            actual=await registry.execute('query_dependency_metrics',params,ToolContext('orders',READ_TOOLS))
+            return {'event':'tool_completed','request':{'tool':'query_dependency_metrics','parameters':params},
+                    'result':actual.model_dump(mode='json')}
+        completed=asyncio.run(query())
+        # Keep original failed report/notes and deliberately stale available handoff.
+        graph['trace']=[x for x in graph['trace'] if x.get('event')!='tool_completed']+[completed]
+        original_raw=result['diagnosis_report']['raw_output'];assert '阈值0.1' in original_raw
+        assert tasks.finish(claim,result=result)
+        with TestClient(create_app(path)) as api:
+>           shown=api.get('/api/v1/tasks/'+task['id']).json()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_presentation.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx2\_client.py:1107: in get
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx2\_client.py:791: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx2\_client.py:988: in send
+    raise exc
+.venv\Lib\site-packages\httpx2\_client.py:982: in send
+    response.read()
+.venv\Lib\site-packages\httpx2\_models.py:890: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx2\_models.py:906: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx2\_models.py:961: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv\Lib\site-packages\httpx2\_client.py:138: in __iter__
+    yield from self._stream
+.venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+C:\Program Files\Python313\Lib\contextlib.py:627: in close
+    self.__exit__(None, None, None)
+C:\Program Files\Python313\Lib\contextlib.py:619: in __exit__
+    raise exc
+C:\Program Files\Python313\Lib\contextlib.py:604: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1375: in handle
+    await super().handle(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:289: in handle
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\routing.py:762: in app
+    raw_response = await run_endpoint_function(
+.venv\Lib\site-packages\fastapi\routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+.venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app\main.py:143: in get_task
+    return tasks.detail(task_id, include_draft=include_draft)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <app.tasks.service.TaskService object at 0x0000015E4825D450>
+task_id = 'd66f9dad-31ae-42c7-ace8-4c2b4cda773f'
+
+    def detail(self, task_id: str, *, include_draft: bool = False) -> dict:
+        """Public read view; internal get() retains original audit/approval input."""
+        from app.tasks.view import task_view
+        from datetime import datetime
+        from math import isfinite
+        task = self.get(task_id)
+        rule = None
+        if (task.get("result") or {}).get("investigation_mode") == "local_hybrid":
+            with get_connection(self.database_path) as connection:
+                connection.execute("BEGIN")
+                current = connection.execute("SELECT result_json FROM tasks WHERE id=?", (task_id,)).fetchone()
+>               row = connection.execute("SELECT d.* FROM detector_states d JOIN incidents i "
+                    "ON i.fingerprint=d.fingerprint AND i.rule_id=d.rule_id AND i.service=d.service "
+                    "WHERE i.id=?", (task["incident_id"],)).fetchone()
+E               sqlite3.OperationalError: no such column: i.rule_id
+
+app\tasks\service.py:95: OperationalError
+__ test_actual_api_and_detail_never_promote_failed_model[no_data-no_data-0] ___
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-148/test_actual_api_and_detail_nev1')
+case = 'no_data', status = 'no_data', count = 0
+
+    @pytest.mark.parametrize('case,status,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    def test_actual_api_and_detail_never_promote_failed_model(tmp_path,case,status,count):
+        records=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{case}.json').read_text(encoding='utf-8'))
+        path=tmp_path/'view.sqlite3';initialize_database(path)
+        at=datetime.fromisoformat(records['alert_at']);incidents=IncidentService(path)
+        incidents.process_sample(MetricSample('orders','error_rate',.13,at-timedelta(seconds=1)))
+        incident=incidents.process_sample(MetricSample('orders','error_rate',.13,at)).incident
+        tasks=TaskService(path);task=tasks.enqueue(incident['id']);claim=tasks.claim()
+        result=deepcopy(json.loads(RECORD.read_text(encoding='utf-8'))['task']['result'])
+        result['task_id']=task['id'];result['attempt']=claim.attempt
+        result['diagnosis_report']['catalogue']['event_id']=incident['id']
+        graph=result['graph_state'];graph['initial_alert']['event_id']=incident['id']
+        graph['initial_alert']['alert_at']=records['alert_at']
+        for fact in graph['initial_alert']['metrics']:fact['observed_at']=records['alert_at']
+        async def query():
+            async def adapter(q):return await dependency_records(records,q)
+            registry=create_registry(path,dependency_query=adapter)
+            params={'service':'orders','start':(at-timedelta(minutes=5)).isoformat(),'end':at.isoformat(),'limit':100}
+            actual=await registry.execute('query_dependency_metrics',params,ToolContext('orders',READ_TOOLS))
+            return {'event':'tool_completed','request':{'tool':'query_dependency_metrics','parameters':params},
+                    'result':actual.model_dump(mode='json')}
+        completed=asyncio.run(query())
+        # Keep original failed report/notes and deliberately stale available handoff.
+        graph['trace']=[x for x in graph['trace'] if x.get('event')!='tool_completed']+[completed]
+        original_raw=result['diagnosis_report']['raw_output'];assert '阈值0.1' in original_raw
+>       assert tasks.finish(claim,result=result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_presentation.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tasks\service.py:208: in finish
+    notification = draft_notification(result, task_id=claim.task_id, incident_id=claim.incident_id,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'approval_granted': False, 'attempt': 1, 'diagnosis_quality': 'not_evaluated', 'diagnosis_report': {'catalogue': {'al...y_is_not_accuracy': True, 'supported': None, 'total': 0}, ...}, 'error_code': None, 'finish_reason': 'stop', ...}, ...}
+
+    def draft_notification(result: dict | None, *, task_id: str, incident_id: str, attempt: int) -> dict | None:
+        """Pure preparation before entering the task's completion transaction.
+    
+        Only the Worker-produced, completed structured-report path emits a record.
+        This is not another semantic scorer: every notification remains unreviewed.
+        """
+        if not result or result.get('kind') != 'graph_investigation' or 'diagnosis_report' not in result:
+            return None
+        artifact = result['diagnosis_report']
+        if (result.get('task_id') != task_id or result.get('attempt') != attempt or result.get('partial') is not False
+                or result['graph_state']['status'] != 'needs_review' or artifact.get('error_code')
+                or artifact.get('finish_reason') != 'stop'):
+            raise ValueError('Notification requires the completed current report')
+        draft = DiagnosisDraft.model_validate_json(artifact['raw_output'])
+        catalogue = evidence_catalogue(result['graph_state'])
+        if catalogue['event_id'] != incident_id or catalogue != artifact['catalogue']:
+>           raise ValueError('Notification report and event evidence differ')
+E           ValueError: Notification report and event evidence differ
+
+app\notifications.py:28: ValueError
+_ test_actual_api_and_detail_never_promote_failed_model[partial-available-1] __
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-148/test_actual_api_and_detail_nev2')
+case = 'partial', status = 'available', count = 1
+
+    @pytest.mark.parametrize('case,status,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    def test_actual_api_and_detail_never_promote_failed_model(tmp_path,case,status,count):
+        records=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{case}.json').read_text(encoding='utf-8'))
+        path=tmp_path/'view.sqlite3';initialize_database(path)
+        at=datetime.fromisoformat(records['alert_at']);incidents=IncidentService(path)
+        incidents.process_sample(MetricSample('orders','error_rate',.13,at-timedelta(seconds=1)))
+        incident=incidents.process_sample(MetricSample('orders','error_rate',.13,at)).incident
+        tasks=TaskService(path);task=tasks.enqueue(incident['id']);claim=tasks.claim()
+        result=deepcopy(json.loads(RECORD.read_text(encoding='utf-8'))['task']['result'])
+        result['task_id']=task['id'];result['attempt']=claim.attempt
+        result['diagnosis_report']['catalogue']['event_id']=incident['id']
+        graph=result['graph_state'];graph['initial_alert']['event_id']=incident['id']
+        graph['initial_alert']['alert_at']=records['alert_at']
+        for fact in graph['initial_alert']['metrics']:fact['observed_at']=records['alert_at']
+        async def query():
+            async def adapter(q):return await dependency_records(records,q)
+            registry=create_registry(path,dependency_query=adapter)
+            params={'service':'orders','start':(at-timedelta(minutes=5)).isoformat(),'end':at.isoformat(),'limit':100}
+            actual=await registry.execute('query_dependency_metrics',params,ToolContext('orders',READ_TOOLS))
+            return {'event':'tool_completed','request':{'tool':'query_dependency_metrics','parameters':params},
+                    'result':actual.model_dump(mode='json')}
+        completed=asyncio.run(query())
+        # Keep original failed report/notes and deliberately stale available handoff.
+        graph['trace']=[x for x in graph['trace'] if x.get('event')!='tool_completed']+[completed]
+        original_raw=result['diagnosis_report']['raw_output'];assert '阈值0.1' in original_raw
+>       assert tasks.finish(claim,result=result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_presentation.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tasks\service.py:208: in finish
+    notification = draft_notification(result, task_id=claim.task_id, incident_id=claim.incident_id,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'approval_granted': False, 'attempt': 1, 'diagnosis_quality': 'not_evaluated', 'diagnosis_report': {'catalogue': {'al...y_is_not_accuracy': True, 'supported': None, 'total': 0}, ...}, 'error_code': None, 'finish_reason': 'stop', ...}, ...}
+
+    def draft_notification(result: dict | None, *, task_id: str, incident_id: str, attempt: int) -> dict | None:
+        """Pure preparation before entering the task's completion transaction.
+    
+        Only the Worker-produced, completed structured-report path emits a record.
+        This is not another semantic scorer: every notification remains unreviewed.
+        """
+        if not result or result.get('kind') != 'graph_investigation' or 'diagnosis_report' not in result:
+            return None
+        artifact = result['diagnosis_report']
+        if (result.get('task_id') != task_id or result.get('attempt') != attempt or result.get('partial') is not False
+                or result['graph_state']['status'] != 'needs_review' or artifact.get('error_code')
+                or artifact.get('finish_reason') != 'stop'):
+            raise ValueError('Notification requires the completed current report')
+        draft = DiagnosisDraft.model_validate_json(artifact['raw_output'])
+        catalogue = evidence_catalogue(result['graph_state'])
+        if catalogue['event_id'] != incident_id or catalogue != artifact['catalogue']:
+>           raise ValueError('Notification report and event evidence differ')
+E           ValueError: Notification report and event evidence differ
+
+app\notifications.py:28: ValueError
+_ test_actual_api_and_detail_never_promote_failed_model[tool_failure-unavailable-0] _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-148/test_actual_api_and_detail_nev3')
+case = 'tool_failure', status = 'unavailable', count = 0
+
+    @pytest.mark.parametrize('case,status,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    def test_actual_api_and_detail_never_promote_failed_model(tmp_path,case,status,count):
+        records=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{case}.json').read_text(encoding='utf-8'))
+        path=tmp_path/'view.sqlite3';initialize_database(path)
+        at=datetime.fromisoformat(records['alert_at']);incidents=IncidentService(path)
+        incidents.process_sample(MetricSample('orders','error_rate',.13,at-timedelta(seconds=1)))
+        incident=incidents.process_sample(MetricSample('orders','error_rate',.13,at)).incident
+        tasks=TaskService(path);task=tasks.enqueue(incident['id']);claim=tasks.claim()
+        result=deepcopy(json.loads(RECORD.read_text(encoding='utf-8'))['task']['result'])
+        result['task_id']=task['id'];result['attempt']=claim.attempt
+        result['diagnosis_report']['catalogue']['event_id']=incident['id']
+        graph=result['graph_state'];graph['initial_alert']['event_id']=incident['id']
+        graph['initial_alert']['alert_at']=records['alert_at']
+        for fact in graph['initial_alert']['metrics']:fact['observed_at']=records['alert_at']
+        async def query():
+            async def adapter(q):return await dependency_records(records,q)
+            registry=create_registry(path,dependency_query=adapter)
+            params={'service':'orders','start':(at-timedelta(minutes=5)).isoformat(),'end':at.isoformat(),'limit':100}
+            actual=await registry.execute('query_dependency_metrics',params,ToolContext('orders',READ_TOOLS))
+            return {'event':'tool_completed','request':{'tool':'query_dependency_metrics','parameters':params},
+                    'result':actual.model_dump(mode='json')}
+        completed=asyncio.run(query())
+        # Keep original failed report/notes and deliberately stale available handoff.
+        graph['trace']=[x for x in graph['trace'] if x.get('event')!='tool_completed']+[completed]
+        original_raw=result['diagnosis_report']['raw_output'];assert '阈值0.1' in original_raw
+>       assert tasks.finish(claim,result=result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_presentation.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tasks\service.py:208: in finish
+    notification = draft_notification(result, task_id=claim.task_id, incident_id=claim.incident_id,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'approval_granted': False, 'attempt': 1, 'diagnosis_quality': 'not_evaluated', 'diagnosis_report': {'catalogue': {'al...y_is_not_accuracy': True, 'supported': None, 'total': 0}, ...}, 'error_code': None, 'finish_reason': 'stop', ...}, ...}
+
+    def draft_notification(result: dict | None, *, task_id: str, incident_id: str, attempt: int) -> dict | None:
+        """Pure preparation before entering the task's completion transaction.
+    
+        Only the Worker-produced, completed structured-report path emits a record.
+        This is not another semantic scorer: every notification remains unreviewed.
+        """
+        if not result or result.get('kind') != 'graph_investigation' or 'diagnosis_report' not in result:
+            return None
+        artifact = result['diagnosis_report']
+        if (result.get('task_id') != task_id or result.get('attempt') != attempt or result.get('partial') is not False
+                or result['graph_state']['status'] != 'needs_review' or artifact.get('error_code')
+                or artifact.get('finish_reason') != 'stop'):
+            raise ValueError('Notification requires the completed current report')
+        draft = DiagnosisDraft.model_validate_json(artifact['raw_output'])
+        catalogue = evidence_catalogue(result['graph_state'])
+        if catalogue['event_id'] != incident_id or catalogue != artifact['catalogue']:
+>           raise ValueError('Notification report and event evidence differ')
+E           ValueError: Notification report and event evidence differ
+
+app\notifications.py:28: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_task_presentation.py::test_actual_api_and_detail_never_promote_failed_model[available-available-2]
+FAILED tests/test_task_presentation.py::test_actual_api_and_detail_never_promote_failed_model[no_data-no_data-0]
+FAILED tests/test_task_presentation.py::test_actual_api_and_detail_never_promote_failed_model[partial-available-1]
+FAILED tests/test_task_presentation.py::test_actual_api_and_detail_never_promote_failed_model[tool_failure-unavailable-0]
+4 failed, 1 passed in 2.85s

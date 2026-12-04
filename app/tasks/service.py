@@ -81,6 +81,30 @@ class TaskService:
             task["steps"].append(step)
         return task
 
+    def detail(self, task_id: str, *, include_draft: bool = False) -> dict:
+        """Public read view; internal get() retains original audit/approval input."""
+        from app.tasks.view import task_view
+        from math import isfinite
+        task = self.get(task_id)
+        rule = None
+        if (task.get("result") or {}).get("investigation_mode") == "local_hybrid":
+            with get_connection(self.database_path) as connection:
+                connection.execute("BEGIN")
+                current = connection.execute("SELECT result_json FROM tasks WHERE id=?", (task_id,)).fetchone()
+                row = connection.execute("SELECT d.* FROM detector_states d JOIN incidents i "
+                    "ON i.fingerprint=d.fingerprint AND i.service=d.service "
+                    "WHERE i.id=?", (task["incident_id"],)).fetchone()
+                if (row is not None and json.loads(current["result_json"] or "null") == task["result"]
+                        and task["result"]["graph_state"]["initial_alert"]["event_id"] == task["incident_id"]):
+                    config = json.loads(row["rule_json"])
+                    threshold = config.get("threshold")
+                    if type(threshold) in (int, float) and isfinite(threshold):
+                        rule = {"metric": row["metric"], "rule_id": row["rule_id"],
+                            "threshold": threshold, "observed_at": row["last_observed_at"],
+                            "service": row["service"], "source": "sqlite:detector_states/current_persisted_rule",
+                            "scope": "current rule matched to service/metric/rule and observation time"}
+        return task_view(task, rule=rule, include_draft=include_draft)
+
     def claim(self, lease_seconds: int = 30, *, step_name: str = "collect_evidence") -> TaskClaim | None:
         if type(lease_seconds) is not int or lease_seconds < 1:
             raise ValueError("Lease duration must be a positive integer")

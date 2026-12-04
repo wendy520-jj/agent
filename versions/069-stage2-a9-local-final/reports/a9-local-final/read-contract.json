@@ -1,0 +1,20 @@
+{
+  "source_commit": "7fede68",
+  "model_calls": 0,
+  "remote_calls": 0,
+  "fee": 0,
+  "full_tests": 619,
+  "original_report_scoring_file_unchanged": true,
+  "original_failed_record_sha256": "d200345469f0745e04313c0fb37c72c82094b1202412261b83a82de835e79bfa",
+  "original_failed_record_unchanged": true,
+  "database_schema_changed": false,
+  "final_status": "本机取证与交接可演示；模型自主诊断未通过",
+  "entrypoints": [
+    "GET /api/v1/tasks/{id}",
+    "TaskService.detail",
+    "python -m app.tasks.view --record PATH",
+    "local_investigation --hybrid stdout/user-view.json"
+  ],
+  "internal_raw_audit_retained": "TaskService.get and persisted task/step data unchanged",
+  "draft_access": "include_draft=true / --include-draft; explicitly unaccepted model draft"
+}

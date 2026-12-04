@@ -1,0 +1,236 @@
+FFFF.                                                                    [100%]
+================================== FAILURES ===================================
+_ test_actual_api_and_detail_never_promote_failed_model[available-available-2] _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-147/test_actual_api_and_detail_nev0')
+case = 'available', status = 'available', count = 2
+
+    @pytest.mark.parametrize('case,status,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    def test_actual_api_and_detail_never_promote_failed_model(tmp_path,case,status,count):
+        records=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{case}.json').read_text(encoding='utf-8'))
+        path=tmp_path/'view.sqlite3';initialize_database(path)
+        at=datetime.fromisoformat(records['alert_at']);incidents=IncidentService(path)
+        incidents.process_sample(MetricSample('orders','error_rate',.13,at-timedelta(seconds=1)))
+        incident=incidents.process_sample(MetricSample('orders','error_rate',.13,at)).incident
+        tasks=TaskService(path);task=tasks.enqueue(incident['id']);claim=tasks.claim()
+        result=deepcopy(json.loads(RECORD.read_text(encoding='utf-8'))['task']['result'])
+        graph=result['graph_state'];graph['initial_alert']['event_id']=incident['id']
+        graph['initial_alert']['alert_at']=records['alert_at']
+        for fact in graph['initial_alert']['metrics']:fact['observed_at']=records['alert_at']
+        async def query():
+            async def adapter(q):return await dependency_records(records,q)
+            registry=create_registry(path,dependency_query=adapter)
+            params={'service':'orders','start':(at-timedelta(minutes=5)).isoformat(),'end':at.isoformat(),'limit':100}
+            actual=await registry.execute('query_dependency_metrics',params,ToolContext('orders',READ_TOOLS))
+            return {'event':'tool_completed','request':{'tool':'query_dependency_metrics','parameters':params},
+                    'result':actual.model_dump(mode='json')}
+        completed=asyncio.run(query())
+        # Keep original failed report/notes and deliberately stale available handoff.
+        graph['trace']=[x for x in graph['trace'] if x.get('event')!='tool_completed']+[completed]
+        original_raw=result['diagnosis_report']['raw_output'];assert '阈值0.1' in original_raw
+>       assert tasks.finish(claim,result=result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_presentation.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tasks\service.py:208: in finish
+    notification = draft_notification(result, task_id=claim.task_id, incident_id=claim.incident_id,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'approval_granted': False, 'attempt': 1, 'diagnosis_quality': 'not_evaluated', 'diagnosis_report': {'catalogue': {'al...y_is_not_accuracy': True, 'supported': None, 'total': 0}, ...}, 'error_code': None, 'finish_reason': 'stop', ...}, ...}
+
+    def draft_notification(result: dict | None, *, task_id: str, incident_id: str, attempt: int) -> dict | None:
+        """Pure preparation before entering the task's completion transaction.
+    
+        Only the Worker-produced, completed structured-report path emits a record.
+        This is not another semantic scorer: every notification remains unreviewed.
+        """
+        if not result or result.get('kind') != 'graph_investigation' or 'diagnosis_report' not in result:
+            return None
+        artifact = result['diagnosis_report']
+        if (result.get('task_id') != task_id or result.get('attempt') != attempt or result.get('partial') is not False
+                or result['graph_state']['status'] != 'needs_review' or artifact.get('error_code')
+                or artifact.get('finish_reason') != 'stop'):
+>           raise ValueError('Notification requires the completed current report')
+E           ValueError: Notification requires the completed current report
+
+app\notifications.py:24: ValueError
+__ test_actual_api_and_detail_never_promote_failed_model[no_data-no_data-0] ___
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-147/test_actual_api_and_detail_nev1')
+case = 'no_data', status = 'no_data', count = 0
+
+    @pytest.mark.parametrize('case,status,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    def test_actual_api_and_detail_never_promote_failed_model(tmp_path,case,status,count):
+        records=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{case}.json').read_text(encoding='utf-8'))
+        path=tmp_path/'view.sqlite3';initialize_database(path)
+        at=datetime.fromisoformat(records['alert_at']);incidents=IncidentService(path)
+        incidents.process_sample(MetricSample('orders','error_rate',.13,at-timedelta(seconds=1)))
+        incident=incidents.process_sample(MetricSample('orders','error_rate',.13,at)).incident
+        tasks=TaskService(path);task=tasks.enqueue(incident['id']);claim=tasks.claim()
+        result=deepcopy(json.loads(RECORD.read_text(encoding='utf-8'))['task']['result'])
+        graph=result['graph_state'];graph['initial_alert']['event_id']=incident['id']
+        graph['initial_alert']['alert_at']=records['alert_at']
+        for fact in graph['initial_alert']['metrics']:fact['observed_at']=records['alert_at']
+        async def query():
+            async def adapter(q):return await dependency_records(records,q)
+            registry=create_registry(path,dependency_query=adapter)
+            params={'service':'orders','start':(at-timedelta(minutes=5)).isoformat(),'end':at.isoformat(),'limit':100}
+            actual=await registry.execute('query_dependency_metrics',params,ToolContext('orders',READ_TOOLS))
+            return {'event':'tool_completed','request':{'tool':'query_dependency_metrics','parameters':params},
+                    'result':actual.model_dump(mode='json')}
+        completed=asyncio.run(query())
+        # Keep original failed report/notes and deliberately stale available handoff.
+        graph['trace']=[x for x in graph['trace'] if x.get('event')!='tool_completed']+[completed]
+        original_raw=result['diagnosis_report']['raw_output'];assert '阈值0.1' in original_raw
+>       assert tasks.finish(claim,result=result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_presentation.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tasks\service.py:208: in finish
+    notification = draft_notification(result, task_id=claim.task_id, incident_id=claim.incident_id,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'approval_granted': False, 'attempt': 1, 'diagnosis_quality': 'not_evaluated', 'diagnosis_report': {'catalogue': {'al...y_is_not_accuracy': True, 'supported': None, 'total': 0}, ...}, 'error_code': None, 'finish_reason': 'stop', ...}, ...}
+
+    def draft_notification(result: dict | None, *, task_id: str, incident_id: str, attempt: int) -> dict | None:
+        """Pure preparation before entering the task's completion transaction.
+    
+        Only the Worker-produced, completed structured-report path emits a record.
+        This is not another semantic scorer: every notification remains unreviewed.
+        """
+        if not result or result.get('kind') != 'graph_investigation' or 'diagnosis_report' not in result:
+            return None
+        artifact = result['diagnosis_report']
+        if (result.get('task_id') != task_id or result.get('attempt') != attempt or result.get('partial') is not False
+                or result['graph_state']['status'] != 'needs_review' or artifact.get('error_code')
+                or artifact.get('finish_reason') != 'stop'):
+>           raise ValueError('Notification requires the completed current report')
+E           ValueError: Notification requires the completed current report
+
+app\notifications.py:24: ValueError
+_ test_actual_api_and_detail_never_promote_failed_model[partial-available-1] __
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-147/test_actual_api_and_detail_nev2')
+case = 'partial', status = 'available', count = 1
+
+    @pytest.mark.parametrize('case,status,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    def test_actual_api_and_detail_never_promote_failed_model(tmp_path,case,status,count):
+        records=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{case}.json').read_text(encoding='utf-8'))
+        path=tmp_path/'view.sqlite3';initialize_database(path)
+        at=datetime.fromisoformat(records['alert_at']);incidents=IncidentService(path)
+        incidents.process_sample(MetricSample('orders','error_rate',.13,at-timedelta(seconds=1)))
+        incident=incidents.process_sample(MetricSample('orders','error_rate',.13,at)).incident
+        tasks=TaskService(path);task=tasks.enqueue(incident['id']);claim=tasks.claim()
+        result=deepcopy(json.loads(RECORD.read_text(encoding='utf-8'))['task']['result'])
+        graph=result['graph_state'];graph['initial_alert']['event_id']=incident['id']
+        graph['initial_alert']['alert_at']=records['alert_at']
+        for fact in graph['initial_alert']['metrics']:fact['observed_at']=records['alert_at']
+        async def query():
+            async def adapter(q):return await dependency_records(records,q)
+            registry=create_registry(path,dependency_query=adapter)
+            params={'service':'orders','start':(at-timedelta(minutes=5)).isoformat(),'end':at.isoformat(),'limit':100}
+            actual=await registry.execute('query_dependency_metrics',params,ToolContext('orders',READ_TOOLS))
+            return {'event':'tool_completed','request':{'tool':'query_dependency_metrics','parameters':params},
+                    'result':actual.model_dump(mode='json')}
+        completed=asyncio.run(query())
+        # Keep original failed report/notes and deliberately stale available handoff.
+        graph['trace']=[x for x in graph['trace'] if x.get('event')!='tool_completed']+[completed]
+        original_raw=result['diagnosis_report']['raw_output'];assert '阈值0.1' in original_raw
+>       assert tasks.finish(claim,result=result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_presentation.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tasks\service.py:208: in finish
+    notification = draft_notification(result, task_id=claim.task_id, incident_id=claim.incident_id,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'approval_granted': False, 'attempt': 1, 'diagnosis_quality': 'not_evaluated', 'diagnosis_report': {'catalogue': {'al...y_is_not_accuracy': True, 'supported': None, 'total': 0}, ...}, 'error_code': None, 'finish_reason': 'stop', ...}, ...}
+
+    def draft_notification(result: dict | None, *, task_id: str, incident_id: str, attempt: int) -> dict | None:
+        """Pure preparation before entering the task's completion transaction.
+    
+        Only the Worker-produced, completed structured-report path emits a record.
+        This is not another semantic scorer: every notification remains unreviewed.
+        """
+        if not result or result.get('kind') != 'graph_investigation' or 'diagnosis_report' not in result:
+            return None
+        artifact = result['diagnosis_report']
+        if (result.get('task_id') != task_id or result.get('attempt') != attempt or result.get('partial') is not False
+                or result['graph_state']['status'] != 'needs_review' or artifact.get('error_code')
+                or artifact.get('finish_reason') != 'stop'):
+>           raise ValueError('Notification requires the completed current report')
+E           ValueError: Notification requires the completed current report
+
+app\notifications.py:24: ValueError
+_ test_actual_api_and_detail_never_promote_failed_model[tool_failure-unavailable-0] _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-147/test_actual_api_and_detail_nev3')
+case = 'tool_failure', status = 'unavailable', count = 0
+
+    @pytest.mark.parametrize('case,status,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    def test_actual_api_and_detail_never_promote_failed_model(tmp_path,case,status,count):
+        records=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{case}.json').read_text(encoding='utf-8'))
+        path=tmp_path/'view.sqlite3';initialize_database(path)
+        at=datetime.fromisoformat(records['alert_at']);incidents=IncidentService(path)
+        incidents.process_sample(MetricSample('orders','error_rate',.13,at-timedelta(seconds=1)))
+        incident=incidents.process_sample(MetricSample('orders','error_rate',.13,at)).incident
+        tasks=TaskService(path);task=tasks.enqueue(incident['id']);claim=tasks.claim()
+        result=deepcopy(json.loads(RECORD.read_text(encoding='utf-8'))['task']['result'])
+        graph=result['graph_state'];graph['initial_alert']['event_id']=incident['id']
+        graph['initial_alert']['alert_at']=records['alert_at']
+        for fact in graph['initial_alert']['metrics']:fact['observed_at']=records['alert_at']
+        async def query():
+            async def adapter(q):return await dependency_records(records,q)
+            registry=create_registry(path,dependency_query=adapter)
+            params={'service':'orders','start':(at-timedelta(minutes=5)).isoformat(),'end':at.isoformat(),'limit':100}
+            actual=await registry.execute('query_dependency_metrics',params,ToolContext('orders',READ_TOOLS))
+            return {'event':'tool_completed','request':{'tool':'query_dependency_metrics','parameters':params},
+                    'result':actual.model_dump(mode='json')}
+        completed=asyncio.run(query())
+        # Keep original failed report/notes and deliberately stale available handoff.
+        graph['trace']=[x for x in graph['trace'] if x.get('event')!='tool_completed']+[completed]
+        original_raw=result['diagnosis_report']['raw_output'];assert '阈值0.1' in original_raw
+>       assert tasks.finish(claim,result=result)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_task_presentation.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tasks\service.py:208: in finish
+    notification = draft_notification(result, task_id=claim.task_id, incident_id=claim.incident_id,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = {'approval_granted': False, 'attempt': 1, 'diagnosis_quality': 'not_evaluated', 'diagnosis_report': {'catalogue': {'al...y_is_not_accuracy': True, 'supported': None, 'total': 0}, ...}, 'error_code': None, 'finish_reason': 'stop', ...}, ...}
+
+    def draft_notification(result: dict | None, *, task_id: str, incident_id: str, attempt: int) -> dict | None:
+        """Pure preparation before entering the task's completion transaction.
+    
+        Only the Worker-produced, completed structured-report path emits a record.
+        This is not another semantic scorer: every notification remains unreviewed.
+        """
+        if not result or result.get('kind') != 'graph_investigation' or 'diagnosis_report' not in result:
+            return None
+        artifact = result['diagnosis_report']
+        if (result.get('task_id') != task_id or result.get('attempt') != attempt or result.get('partial') is not False
+                or result['graph_state']['status'] != 'needs_review' or artifact.get('error_code')
+                or artifact.get('finish_reason') != 'stop'):
+>           raise ValueError('Notification requires the completed current report')
+E           ValueError: Notification requires the completed current report
+
+app\notifications.py:24: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_task_presentation.py::test_actual_api_and_detail_never_promote_failed_model[available-available-2]
+FAILED tests/test_task_presentation.py::test_actual_api_and_detail_never_promote_failed_model[no_data-no_data-0]
+FAILED tests/test_task_presentation.py::test_actual_api_and_detail_never_promote_failed_model[partial-available-1]
+FAILED tests/test_task_presentation.py::test_actual_api_and_detail_never_promote_failed_model[tool_failure-unavailable-0]
+4 failed, 1 passed in 2.13s

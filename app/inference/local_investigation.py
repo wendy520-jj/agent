@@ -162,6 +162,9 @@ def run_local_investigation(output: Path, records: dict, *, model: str = MODEL_A
             (output / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if report and report.get("raw_output") is not None:
             (output / "diagnosis-raw.txt").write_text(report["raw_output"], encoding="utf-8")
+        if hybrid:
+            from app.tasks.view import task_view
+            (output / "user-view.json").write_text(json.dumps(task_view(task), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return outcome
 
 
@@ -174,6 +177,10 @@ def main() -> int:
     args = parser.parse_args()
     outcome = run_local_investigation(args.output, json.loads(args.records.read_text(encoding="utf-8")),
         model={"deepseek": DEEPSEEK_ALIAS, "qwen15": QWEN15_ALIAS, "qwen": MODEL_ALIAS}[args.profile], hybrid=args.hybrid)
+    if args.hybrid:
+        from app.tasks.view import task_view
+        print(json.dumps(task_view(outcome["task"]), ensure_ascii=False, indent=2))
+        return 0 if outcome["task"]["status"] == "succeeded" else 2
     print(json.dumps({"task_status": outcome["task"]["status"], "error_code": outcome["task"]["error_code"],
         "local_generation_calls": outcome["local_generation_calls"], "diagnosis_generated": outcome["diagnosis_generated"],
         "business_diagnosis_passed": False, "remote_model_calls": 0}))

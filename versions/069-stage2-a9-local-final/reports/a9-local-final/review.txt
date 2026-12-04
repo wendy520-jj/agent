@@ -1,0 +1,13 @@
+本机版收尾验收：2026-12-04，基于7fede68，模型调用0。
+问题：TaskService.get原本将result及step.result内部快照直接返回，GET任务详情也直接调用get；CLI虽保留失败报告，未提供明确的正式/草稿默认用户视图。notifications原本已有“草稿已生成待复核”标签，reviews为审查记录接口，不是正式诊断；本轮不改通知/审批语义。
+最小变更：app/tasks/view.py纯只读展示；TaskService.detail供用户读取，保留get作为审计/审批原始读取；GET任务路由改detail，include_draft默认为False。混合CLI输出及user-view.json使用同一视图，另有无模型读取CLI app.tasks.view可回放原始失败档案。原动态模式默认结果不变。
+正式事实：复用evidence_catalogue，只以initial_alert和Trace中tool_completed.result重建，不采纳模型notes、报告正文、旧handoff缓存中的状态/事实。已有handoff来源标签保留，正式视图只选程序生成的接手角色/下一步，模型结论及claim_review正文不复制到正式区。
+阈值：仅TaskService.detail从SQLite detector_states/incident/task读取。fingerprint原定义绑定service/metric/rule_id，匹配task当前result、事件ID、服务，并要求观测时间与规则状态时间一致，才允许程序计算value>threshold。来源明确是当前持久化规则，不重建未持久化的历史配置。缺规则、错时或文件回放无规则证据则comparison为空。比较仅说明数值是否超过适用规则，不推断正常/健康/恢复/根因。模型口述阈值0.1不被读取。规则的阈值若真实为0.1则不是被全局禁用的数字；阻止的是没有来源的比较。
+根因固定待确认；接手角色orders service owner/on-call operator，下一步明确核查实际状态、补查未查手册/基线及匹配时间窗调用链/错误日志。未发送通知，未批准修复。
+模型自由文本默认不显示，显式include_draft=true或--include-draft时，仅在“模型待审草稿（非正式结论）”区域返回原文及规划决策，accepted=false。正式展示不改变succeeded执行状态，但固定总状态文字区分执行完成与诊断成功。持久化原result/step及失败原文不覆盖，原report.py整文件及评分保持不变。
+测试：原始失败回答含“无数据”和“阈值0.1”，四状态用实际ToolRegistry返回available/no_data/partial/unavailable，回放到临时任务库，再从真实GET、TaskService.detail和独立CLI读取。故意留旧handoff/evidence缓存，仍按Trace显示。可得两观测/空/部分/失败均正确；待审原文可查但不能进入正式结论。API展示有来源的0.13>0.05；删除规则或改观测时间后不展示比较。文件回放不发明规则。默认CLI五项事实且available，无模型原文。
+初版回放错误把旧任务结果当新Worker完成，命中通知的任务/证据绑定保护；后改为读取边界临时数据库回放夹具，未放宽生产者校验。只读JOIN初版误引用不存在的incident.rule_id，按真实schema改用原有fingerprint关联；失败输出保留。最终全量619 passed，71.18秒，模型/远程调用0。
+演示（项目根目录）：.venv\Scripts\python.exe -X utf8 -B -m app.tasks.view --record reports/a9-local-hybrid/qwen15/available/case/outcome.json
+原文复核可在同一命令后追加--include-draft，不会改变正式结果。demo-output.json为本轮真实离线命令输出。
+验收：本机取证与交接可演示；模型自主诊断未通过。
+无DB结构变化、无迁移，旧数据不改写。回滚到7fede68恢复旧展示；原始结果和审查材料可继续回溯。停止模型与提示调优，不进入A10，不安排新模型运行。

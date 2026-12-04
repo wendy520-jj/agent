@@ -1,0 +1,165 @@
+{
+  "id": "fda96c96-e078-4ea7-9294-1044977c18f8",
+  "incident_id": "14a982b1-b39d-405e-b612-0da0394cb6b4",
+  "status": "succeeded",
+  "created_at": "2026-12-04T12:28:28.101645+00:00",
+  "updated_at": "2026-12-04T12:28:54.497574+00:00",
+  "attempt": 1,
+  "error_code": null,
+  "available_at": "2026-12-04T12:28:56.497574+00:00",
+  "lease_expires_at": null,
+  "max_attempts": 3,
+  "result": {
+    "formal": {
+      "source": "program:trace_and_catalogue_user_view_v1",
+      "final_status": "本机取证与交接可演示；模型自主诊断未通过",
+      "facts": [
+        {
+          "evidence_id": "alert:0",
+          "kind": "measurement",
+          "metric": "error_rate",
+          "value": 0.13,
+          "unit": "ratio",
+          "observed_at": "2026-12-01T10:00:00Z"
+        },
+        {
+          "evidence_id": "alert:1",
+          "kind": "measurement",
+          "metric": "latency_ms",
+          "value": 960.0,
+          "unit": "ms",
+          "observed_at": "2026-12-01T10:00:00Z"
+        },
+        {
+          "evidence_id": "alert:2",
+          "kind": "measurement",
+          "metric": "db_connections",
+          "value": 29.0,
+          "unit": "count",
+          "observed_at": "2026-12-01T10:00:00Z"
+        },
+        {
+          "kind": "measurement",
+          "metric": "dependency_latency_ms",
+          "value": 820.0,
+          "unit": "ms",
+          "observed_at": "2026-12-01T10:00:00Z",
+          "source_kind": "simulated_observation",
+          "evidence_id": "tool:0:0"
+        },
+        {
+          "kind": "measurement",
+          "metric": "dependency_timeout_count",
+          "value": 7.0,
+          "unit": "count",
+          "observed_at": "2026-12-01T10:00:00Z",
+          "source_kind": "simulated_observation",
+          "evidence_id": "tool:0:1"
+        }
+      ],
+      "queries": [
+        {
+          "tool_index": 0,
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null
+        }
+      ],
+      "comparisons": [],
+      "rule_gap": "缺少与该观测绑定的适用规则证据，不展示阈值比较",
+      "root_cause": "待确认",
+      "handoff": {
+        "source": "program:trace_and_catalogue_handoff_v1",
+        "recipient": "orders service owner / on-call operator",
+        "next_actions": [
+          "核查已记录查询状态；补查尚未查询的手册及基线，取得匹配时窗的调用链和错误日志，检验替代原因。"
+        ],
+        "unqueried_tools": [
+          "query_metric_baseline",
+          "query_metrics",
+          "search_runbooks"
+        ],
+        "notification_sent": false,
+        "approval_granted": false
+      }
+    },
+    "model_draft": {
+      "label": "模型待审草稿（非正式结论）",
+      "accepted": false
+    }
+  },
+  "steps": [
+    {
+      "attempt": 1,
+      "name": "investigate",
+      "status": "succeeded",
+      "started_at": "2026-12-04T12:28:28.114411+00:00",
+      "finished_at": "2026-12-04T12:28:54.497574+00:00",
+      "error_code": null
+    },
+    {
+      "attempt": 1,
+      "name": "investigation_event_000",
+      "status": "recorded",
+      "started_at": "2026-12-04T12:28:28.137598+00:00",
+      "finished_at": "2026-12-04T12:28:28.137598+00:00",
+      "error_code": null
+    },
+    {
+      "attempt": 1,
+      "name": "investigation_event_001",
+      "status": "recorded",
+      "started_at": "2026-12-04T12:28:28.137598+00:00",
+      "finished_at": "2026-12-04T12:28:28.137598+00:00",
+      "error_code": null
+    },
+    {
+      "attempt": 1,
+      "name": "investigation_progress",
+      "status": "succeeded",
+      "started_at": "2026-12-04T12:28:28.137598+00:00",
+      "finished_at": "2026-12-04T12:28:54.497574+00:00",
+      "error_code": null
+    },
+    {
+      "attempt": 1,
+      "name": "investigation_event_002",
+      "status": "recorded",
+      "started_at": "2026-12-04T12:28:28.146250+00:00",
+      "finished_at": "2026-12-04T12:28:28.146250+00:00",
+      "error_code": null
+    },
+    {
+      "attempt": 1,
+      "name": "investigation_event_003",
+      "status": "recorded",
+      "started_at": "2026-12-04T12:28:28.146250+00:00",
+      "finished_at": "2026-12-04T12:28:28.146250+00:00",
+      "error_code": null
+    },
+    {
+      "attempt": 1,
+      "name": "investigation_event_004",
+      "status": "recorded",
+      "started_at": "2026-12-04T12:28:38.953636+00:00",
+      "finished_at": "2026-12-04T12:28:38.953636+00:00",
+      "error_code": null
+    },
+    {
+      "attempt": 1,
+      "name": "investigation_event_005",
+      "status": "recorded",
+      "started_at": "2026-12-04T12:28:38.960603+00:00",
+      "finished_at": "2026-12-04T12:28:38.960603+00:00",
+      "error_code": null
+    },
+    {
+      "attempt": 1,
+      "name": "investigation_event_006",
+      "status": "recorded",
+      "started_at": "2026-12-04T12:28:54.487305+00:00",
+      "finished_at": "2026-12-04T12:28:54.487305+00:00",
+      "error_code": null
+    }
+  ]
+}

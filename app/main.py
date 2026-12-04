@@ -138,9 +138,9 @@ def create_app(
             raise HTTPException(status_code=404, detail=str(error)) from error
 
     @application.get("/api/v1/tasks/{task_id}", tags=["tasks"])
-    def get_task(task_id: str) -> dict[str, object]:
+    def get_task(task_id: str, include_draft: bool = False) -> dict[str, object]:
         try:
-            return tasks.get(task_id)
+            return tasks.detail(task_id, include_draft=include_draft)
         except LookupError as error:
             raise HTTPException(status_code=404, detail=str(error)) from error
 
