@@ -1,0 +1,422 @@
+........FFFF.                                                            [100%]
+================================== FAILURES ===================================
+_ test_real_bootstrap_outcomes_count_budget_and_preserve_source[duplicate-available-available-2] _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-145/test_real_bootstrap_outcomes_c8')
+name = 'available', availability = 'available', count = 2
+decision = 'duplicate'
+
+    @pytest.mark.parametrize('name,availability,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    @pytest.mark.parametrize('decision',['finish','search','duplicate'])
+    def test_real_bootstrap_outcomes_count_budget_and_preserve_source(tmp_path,name,availability,count,decision):
+        async def run():
+            r=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{name}.json').read_text(encoding='utf-8'))
+            async def dependency(q):return await dependency_records(r,q)
+            registry=create_registry(tmp_path/'unused.db',dependency_query=dependency)
+            def reply(request):
+                prompt=json.loads(request.content)['messages'][0]['content']
+                payload=json.loads(prompt.split('\nPlanning input: ',1)[1])
+                assert payload['remaining_tool_calls'] in [0,1]
+                assert payload['tool_evidence'][0]['availability']==availability
+                body={'action':'finish','notes':['需要人工补证']}
+                if payload['remaining_tool_calls']==1 and decision=='search':
+                    body={'action':'call_tool','tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3},'notes':[]}
+                if decision=='duplicate':
+                    body={'action':'call_tool','tool':'query_dependency_metrics',
+                          'parameters':payload['completed_queries'][0]['parameters'],'notes':[]}
+                    body['parameters'].pop('service',None)
+                return httpx.Response(200,json={'model':local_investigation_config().model,
+                    'choices':[{'finish_reason':'stop','message':{'content':json.dumps(body)}}]})
+            async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+                graph=InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(),client)),registry,
+                    limits=GraphLimits(max_tool_calls=2),history_lookback=True,hybrid=True)
+                graph.structured_planning=True
+                alert=build_initial_alert(event_id='00000000-0000-4000-8000-000000000001',service=r['service'],
+                    alert_at=datetime.fromisoformat(r['alert_at']),samples=r['alert_samples'])
+                state=await graph.run(alert)
+            assert state['tool_calls']==(2 if decision=='search' else 1)
+            assert state['model_calls']==(2 if decision=='search' else 1)
+            if decision=='duplicate': assert state['stop_reason']=='repeated_tool_request'
+            assert len(state['evidence'][0]['items'])==count
+            assert state['evidence'][0]['availability']==availability
+            assert state['trace'][0]['source']=='program:orders_dependency_window_v1'
+            if name=='tool_failure':assert state['evidence'][0]['error_code']=='tool_failed'
+            summary=handoff(state,None)
+            assert summary['actual_tool_outcomes'][0]['availability']==availability
+            assert summary['not_model_diagnosis'] and not summary['notification_sent']
+            assert summary['recipient'] and summary['next_actions']
+            report={'catalogue':None,'checks':{'parsed':{'conclusions':[{'conclusion_id':'x',
+                'statement':'延迟正常且可接受','evidence_ids':[],'citations':[]}]}}}
+            audit=handoff(state,report)
+            assert audit['claim_review'][0]['normality_claim_requires_threshold_or_valid_baseline']
+            assert audit['claim_review'][0]['semantic_passed'] is None
+            assert audit['required']
+            return state
+>       asyncio.run(run())
+
+tests\test_local_hybrid.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        r=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{name}.json').read_text(encoding='utf-8'))
+        async def dependency(q):return await dependency_records(r,q)
+        registry=create_registry(tmp_path/'unused.db',dependency_query=dependency)
+        def reply(request):
+            prompt=json.loads(request.content)['messages'][0]['content']
+            payload=json.loads(prompt.split('\nPlanning input: ',1)[1])
+            assert payload['remaining_tool_calls'] in [0,1]
+            assert payload['tool_evidence'][0]['availability']==availability
+            body={'action':'finish','notes':['需要人工补证']}
+            if payload['remaining_tool_calls']==1 and decision=='search':
+                body={'action':'call_tool','tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3},'notes':[]}
+            if decision=='duplicate':
+                body={'action':'call_tool','tool':'query_dependency_metrics',
+                      'parameters':payload['completed_queries'][0]['parameters'],'notes':[]}
+                body['parameters'].pop('service',None)
+            return httpx.Response(200,json={'model':local_investigation_config().model,
+                'choices':[{'finish_reason':'stop','message':{'content':json.dumps(body)}}]})
+        async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+            graph=InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(),client)),registry,
+                limits=GraphLimits(max_tool_calls=2),history_lookback=True,hybrid=True)
+            graph.structured_planning=True
+            alert=build_initial_alert(event_id='00000000-0000-4000-8000-000000000001',service=r['service'],
+                alert_at=datetime.fromisoformat(r['alert_at']),samples=r['alert_samples'])
+            state=await graph.run(alert)
+        assert state['tool_calls']==(2 if decision=='search' else 1)
+        assert state['model_calls']==(2 if decision=='search' else 1)
+>       if decision=='duplicate': assert state['stop_reason']=='repeated_tool_request'
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'provider_error' == 'repeated_tool_request'
+E         
+E         - repeated_tool_request
+E         + provider_error
+
+tests\test_local_hybrid.py:48: AssertionError
+_ test_real_bootstrap_outcomes_count_budget_and_preserve_source[duplicate-no_data-no_data-0] _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-145/test_real_bootstrap_outcomes_c9')
+name = 'no_data', availability = 'no_data', count = 0, decision = 'duplicate'
+
+    @pytest.mark.parametrize('name,availability,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    @pytest.mark.parametrize('decision',['finish','search','duplicate'])
+    def test_real_bootstrap_outcomes_count_budget_and_preserve_source(tmp_path,name,availability,count,decision):
+        async def run():
+            r=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{name}.json').read_text(encoding='utf-8'))
+            async def dependency(q):return await dependency_records(r,q)
+            registry=create_registry(tmp_path/'unused.db',dependency_query=dependency)
+            def reply(request):
+                prompt=json.loads(request.content)['messages'][0]['content']
+                payload=json.loads(prompt.split('\nPlanning input: ',1)[1])
+                assert payload['remaining_tool_calls'] in [0,1]
+                assert payload['tool_evidence'][0]['availability']==availability
+                body={'action':'finish','notes':['需要人工补证']}
+                if payload['remaining_tool_calls']==1 and decision=='search':
+                    body={'action':'call_tool','tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3},'notes':[]}
+                if decision=='duplicate':
+                    body={'action':'call_tool','tool':'query_dependency_metrics',
+                          'parameters':payload['completed_queries'][0]['parameters'],'notes':[]}
+                    body['parameters'].pop('service',None)
+                return httpx.Response(200,json={'model':local_investigation_config().model,
+                    'choices':[{'finish_reason':'stop','message':{'content':json.dumps(body)}}]})
+            async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+                graph=InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(),client)),registry,
+                    limits=GraphLimits(max_tool_calls=2),history_lookback=True,hybrid=True)
+                graph.structured_planning=True
+                alert=build_initial_alert(event_id='00000000-0000-4000-8000-000000000001',service=r['service'],
+                    alert_at=datetime.fromisoformat(r['alert_at']),samples=r['alert_samples'])
+                state=await graph.run(alert)
+            assert state['tool_calls']==(2 if decision=='search' else 1)
+            assert state['model_calls']==(2 if decision=='search' else 1)
+            if decision=='duplicate': assert state['stop_reason']=='repeated_tool_request'
+            assert len(state['evidence'][0]['items'])==count
+            assert state['evidence'][0]['availability']==availability
+            assert state['trace'][0]['source']=='program:orders_dependency_window_v1'
+            if name=='tool_failure':assert state['evidence'][0]['error_code']=='tool_failed'
+            summary=handoff(state,None)
+            assert summary['actual_tool_outcomes'][0]['availability']==availability
+            assert summary['not_model_diagnosis'] and not summary['notification_sent']
+            assert summary['recipient'] and summary['next_actions']
+            report={'catalogue':None,'checks':{'parsed':{'conclusions':[{'conclusion_id':'x',
+                'statement':'延迟正常且可接受','evidence_ids':[],'citations':[]}]}}}
+            audit=handoff(state,report)
+            assert audit['claim_review'][0]['normality_claim_requires_threshold_or_valid_baseline']
+            assert audit['claim_review'][0]['semantic_passed'] is None
+            assert audit['required']
+            return state
+>       asyncio.run(run())
+
+tests\test_local_hybrid.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        r=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{name}.json').read_text(encoding='utf-8'))
+        async def dependency(q):return await dependency_records(r,q)
+        registry=create_registry(tmp_path/'unused.db',dependency_query=dependency)
+        def reply(request):
+            prompt=json.loads(request.content)['messages'][0]['content']
+            payload=json.loads(prompt.split('\nPlanning input: ',1)[1])
+            assert payload['remaining_tool_calls'] in [0,1]
+            assert payload['tool_evidence'][0]['availability']==availability
+            body={'action':'finish','notes':['需要人工补证']}
+            if payload['remaining_tool_calls']==1 and decision=='search':
+                body={'action':'call_tool','tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3},'notes':[]}
+            if decision=='duplicate':
+                body={'action':'call_tool','tool':'query_dependency_metrics',
+                      'parameters':payload['completed_queries'][0]['parameters'],'notes':[]}
+                body['parameters'].pop('service',None)
+            return httpx.Response(200,json={'model':local_investigation_config().model,
+                'choices':[{'finish_reason':'stop','message':{'content':json.dumps(body)}}]})
+        async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+            graph=InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(),client)),registry,
+                limits=GraphLimits(max_tool_calls=2),history_lookback=True,hybrid=True)
+            graph.structured_planning=True
+            alert=build_initial_alert(event_id='00000000-0000-4000-8000-000000000001',service=r['service'],
+                alert_at=datetime.fromisoformat(r['alert_at']),samples=r['alert_samples'])
+            state=await graph.run(alert)
+        assert state['tool_calls']==(2 if decision=='search' else 1)
+        assert state['model_calls']==(2 if decision=='search' else 1)
+>       if decision=='duplicate': assert state['stop_reason']=='repeated_tool_request'
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'provider_error' == 'repeated_tool_request'
+E         
+E         - repeated_tool_request
+E         + provider_error
+
+tests\test_local_hybrid.py:48: AssertionError
+_ test_real_bootstrap_outcomes_count_budget_and_preserve_source[duplicate-partial-available-1] _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-145/test_real_bootstrap_outcomes_c10')
+name = 'partial', availability = 'available', count = 1, decision = 'duplicate'
+
+    @pytest.mark.parametrize('name,availability,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    @pytest.mark.parametrize('decision',['finish','search','duplicate'])
+    def test_real_bootstrap_outcomes_count_budget_and_preserve_source(tmp_path,name,availability,count,decision):
+        async def run():
+            r=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{name}.json').read_text(encoding='utf-8'))
+            async def dependency(q):return await dependency_records(r,q)
+            registry=create_registry(tmp_path/'unused.db',dependency_query=dependency)
+            def reply(request):
+                prompt=json.loads(request.content)['messages'][0]['content']
+                payload=json.loads(prompt.split('\nPlanning input: ',1)[1])
+                assert payload['remaining_tool_calls'] in [0,1]
+                assert payload['tool_evidence'][0]['availability']==availability
+                body={'action':'finish','notes':['需要人工补证']}
+                if payload['remaining_tool_calls']==1 and decision=='search':
+                    body={'action':'call_tool','tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3},'notes':[]}
+                if decision=='duplicate':
+                    body={'action':'call_tool','tool':'query_dependency_metrics',
+                          'parameters':payload['completed_queries'][0]['parameters'],'notes':[]}
+                    body['parameters'].pop('service',None)
+                return httpx.Response(200,json={'model':local_investigation_config().model,
+                    'choices':[{'finish_reason':'stop','message':{'content':json.dumps(body)}}]})
+            async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+                graph=InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(),client)),registry,
+                    limits=GraphLimits(max_tool_calls=2),history_lookback=True,hybrid=True)
+                graph.structured_planning=True
+                alert=build_initial_alert(event_id='00000000-0000-4000-8000-000000000001',service=r['service'],
+                    alert_at=datetime.fromisoformat(r['alert_at']),samples=r['alert_samples'])
+                state=await graph.run(alert)
+            assert state['tool_calls']==(2 if decision=='search' else 1)
+            assert state['model_calls']==(2 if decision=='search' else 1)
+            if decision=='duplicate': assert state['stop_reason']=='repeated_tool_request'
+            assert len(state['evidence'][0]['items'])==count
+            assert state['evidence'][0]['availability']==availability
+            assert state['trace'][0]['source']=='program:orders_dependency_window_v1'
+            if name=='tool_failure':assert state['evidence'][0]['error_code']=='tool_failed'
+            summary=handoff(state,None)
+            assert summary['actual_tool_outcomes'][0]['availability']==availability
+            assert summary['not_model_diagnosis'] and not summary['notification_sent']
+            assert summary['recipient'] and summary['next_actions']
+            report={'catalogue':None,'checks':{'parsed':{'conclusions':[{'conclusion_id':'x',
+                'statement':'延迟正常且可接受','evidence_ids':[],'citations':[]}]}}}
+            audit=handoff(state,report)
+            assert audit['claim_review'][0]['normality_claim_requires_threshold_or_valid_baseline']
+            assert audit['claim_review'][0]['semantic_passed'] is None
+            assert audit['required']
+            return state
+>       asyncio.run(run())
+
+tests\test_local_hybrid.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        r=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{name}.json').read_text(encoding='utf-8'))
+        async def dependency(q):return await dependency_records(r,q)
+        registry=create_registry(tmp_path/'unused.db',dependency_query=dependency)
+        def reply(request):
+            prompt=json.loads(request.content)['messages'][0]['content']
+            payload=json.loads(prompt.split('\nPlanning input: ',1)[1])
+            assert payload['remaining_tool_calls'] in [0,1]
+            assert payload['tool_evidence'][0]['availability']==availability
+            body={'action':'finish','notes':['需要人工补证']}
+            if payload['remaining_tool_calls']==1 and decision=='search':
+                body={'action':'call_tool','tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3},'notes':[]}
+            if decision=='duplicate':
+                body={'action':'call_tool','tool':'query_dependency_metrics',
+                      'parameters':payload['completed_queries'][0]['parameters'],'notes':[]}
+                body['parameters'].pop('service',None)
+            return httpx.Response(200,json={'model':local_investigation_config().model,
+                'choices':[{'finish_reason':'stop','message':{'content':json.dumps(body)}}]})
+        async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+            graph=InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(),client)),registry,
+                limits=GraphLimits(max_tool_calls=2),history_lookback=True,hybrid=True)
+            graph.structured_planning=True
+            alert=build_initial_alert(event_id='00000000-0000-4000-8000-000000000001',service=r['service'],
+                alert_at=datetime.fromisoformat(r['alert_at']),samples=r['alert_samples'])
+            state=await graph.run(alert)
+        assert state['tool_calls']==(2 if decision=='search' else 1)
+        assert state['model_calls']==(2 if decision=='search' else 1)
+>       if decision=='duplicate': assert state['stop_reason']=='repeated_tool_request'
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'provider_error' == 'repeated_tool_request'
+E         
+E         - repeated_tool_request
+E         + provider_error
+
+tests\test_local_hybrid.py:48: AssertionError
+_ test_real_bootstrap_outcomes_count_budget_and_preserve_source[duplicate-tool_failure-unavailable-0] _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-145/test_real_bootstrap_outcomes_c11')
+name = 'tool_failure', availability = 'unavailable', count = 0
+decision = 'duplicate'
+
+    @pytest.mark.parametrize('name,availability,count',[
+        ('available','available',2),('no_data','no_data',0),
+        ('partial','available',1),('tool_failure','unavailable',0)])
+    @pytest.mark.parametrize('decision',['finish','search','duplicate'])
+    def test_real_bootstrap_outcomes_count_budget_and_preserve_source(tmp_path,name,availability,count,decision):
+        async def run():
+            r=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{name}.json').read_text(encoding='utf-8'))
+            async def dependency(q):return await dependency_records(r,q)
+            registry=create_registry(tmp_path/'unused.db',dependency_query=dependency)
+            def reply(request):
+                prompt=json.loads(request.content)['messages'][0]['content']
+                payload=json.loads(prompt.split('\nPlanning input: ',1)[1])
+                assert payload['remaining_tool_calls'] in [0,1]
+                assert payload['tool_evidence'][0]['availability']==availability
+                body={'action':'finish','notes':['需要人工补证']}
+                if payload['remaining_tool_calls']==1 and decision=='search':
+                    body={'action':'call_tool','tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3},'notes':[]}
+                if decision=='duplicate':
+                    body={'action':'call_tool','tool':'query_dependency_metrics',
+                          'parameters':payload['completed_queries'][0]['parameters'],'notes':[]}
+                    body['parameters'].pop('service',None)
+                return httpx.Response(200,json={'model':local_investigation_config().model,
+                    'choices':[{'finish_reason':'stop','message':{'content':json.dumps(body)}}]})
+            async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+                graph=InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(),client)),registry,
+                    limits=GraphLimits(max_tool_calls=2),history_lookback=True,hybrid=True)
+                graph.structured_planning=True
+                alert=build_initial_alert(event_id='00000000-0000-4000-8000-000000000001',service=r['service'],
+                    alert_at=datetime.fromisoformat(r['alert_at']),samples=r['alert_samples'])
+                state=await graph.run(alert)
+            assert state['tool_calls']==(2 if decision=='search' else 1)
+            assert state['model_calls']==(2 if decision=='search' else 1)
+            if decision=='duplicate': assert state['stop_reason']=='repeated_tool_request'
+            assert len(state['evidence'][0]['items'])==count
+            assert state['evidence'][0]['availability']==availability
+            assert state['trace'][0]['source']=='program:orders_dependency_window_v1'
+            if name=='tool_failure':assert state['evidence'][0]['error_code']=='tool_failed'
+            summary=handoff(state,None)
+            assert summary['actual_tool_outcomes'][0]['availability']==availability
+            assert summary['not_model_diagnosis'] and not summary['notification_sent']
+            assert summary['recipient'] and summary['next_actions']
+            report={'catalogue':None,'checks':{'parsed':{'conclusions':[{'conclusion_id':'x',
+                'statement':'延迟正常且可接受','evidence_ids':[],'citations':[]}]}}}
+            audit=handoff(state,report)
+            assert audit['claim_review'][0]['normality_claim_requires_threshold_or_valid_baseline']
+            assert audit['claim_review'][0]['semantic_passed'] is None
+            assert audit['required']
+            return state
+>       asyncio.run(run())
+
+tests\test_local_hybrid.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def run():
+        r=json.loads(Path(f'reports/a9-qwen15-comparison/cases/{name}.json').read_text(encoding='utf-8'))
+        async def dependency(q):return await dependency_records(r,q)
+        registry=create_registry(tmp_path/'unused.db',dependency_query=dependency)
+        def reply(request):
+            prompt=json.loads(request.content)['messages'][0]['content']
+            payload=json.loads(prompt.split('\nPlanning input: ',1)[1])
+            assert payload['remaining_tool_calls'] in [0,1]
+            assert payload['tool_evidence'][0]['availability']==availability
+            body={'action':'finish','notes':['需要人工补证']}
+            if payload['remaining_tool_calls']==1 and decision=='search':
+                body={'action':'call_tool','tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3},'notes':[]}
+            if decision=='duplicate':
+                body={'action':'call_tool','tool':'query_dependency_metrics',
+                      'parameters':payload['completed_queries'][0]['parameters'],'notes':[]}
+                body['parameters'].pop('service',None)
+            return httpx.Response(200,json={'model':local_investigation_config().model,
+                'choices':[{'finish_reason':'stop','message':{'content':json.dumps(body)}}]})
+        async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+            graph=InvestigationGraph(InferenceManager(LocalProbeProvider(local_investigation_config(),client)),registry,
+                limits=GraphLimits(max_tool_calls=2),history_lookback=True,hybrid=True)
+            graph.structured_planning=True
+            alert=build_initial_alert(event_id='00000000-0000-4000-8000-000000000001',service=r['service'],
+                alert_at=datetime.fromisoformat(r['alert_at']),samples=r['alert_samples'])
+            state=await graph.run(alert)
+        assert state['tool_calls']==(2 if decision=='search' else 1)
+        assert state['model_calls']==(2 if decision=='search' else 1)
+>       if decision=='duplicate': assert state['stop_reason']=='repeated_tool_request'
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'provider_error' == 'repeated_tool_request'
+E         
+E         - repeated_tool_request
+E         + provider_error
+
+tests\test_local_hybrid.py:48: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_local_hybrid.py::test_real_bootstrap_outcomes_count_budget_and_preserve_source[duplicate-available-available-2]
+FAILED tests/test_local_hybrid.py::test_real_bootstrap_outcomes_count_budget_and_preserve_source[duplicate-no_data-no_data-0]
+FAILED tests/test_local_hybrid.py::test_real_bootstrap_outcomes_count_budget_and_preserve_source[duplicate-partial-available-1]
+FAILED tests/test_local_hybrid.py::test_real_bootstrap_outcomes_count_budget_and_preserve_source[duplicate-tool_failure-unavailable-0]
+4 failed, 9 passed in 1.27s

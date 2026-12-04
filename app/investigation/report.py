@@ -216,7 +216,7 @@ def local_report_prompt(catalogue: dict) -> str:
         + "\nDiagnosis evidence: " + json.dumps(view, ensure_ascii=False))
 
 
-async def generate_report(manager: InferenceManager, state: dict, retriever: RunbookRetriever, task_id: str) -> dict:
+async def generate_report(manager: InferenceManager, state: dict, retriever: RunbookRetriever, task_id: str, *, require_health_support: bool = False) -> dict:
     result = {"catalogue": None, "request_prompt": None, "raw_output": None, "finish_reason": None, "model_call": None,
               "checks": None, "error_code": None}
     try:
@@ -232,6 +232,10 @@ async def generate_report(manager: InferenceManager, state: dict, retriever: Run
         constrained = isinstance(manager.provider, LocalProbeProvider) and manager.config.model in QWEN_STRUCTURED_ALIASES
         if constrained:
             result["request_prompt"] = local_report_prompt(result["catalogue"])
+        if require_health_support:
+            result["request_prompt"] = ("正常或可接受的判断须引用适用阈值或有依据的正常基线；"
+                "仅有历史均值、未查、空结果或手册不能证明健康。逐条列支持来源和缺口，不支持则标未知。\n"
+                + result["request_prompt"])
         from app.investigation.generation import report_generation_schema
         schema = report_generation_schema(result["catalogue"], DiagnosisDraft.model_json_schema()) if constrained else None
         with constrained_response(schema):

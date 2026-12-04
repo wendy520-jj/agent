@@ -52,7 +52,11 @@ class Worker:
         dependency_query: Callable[[DependencyQuery], Awaitable[list[dict[str, object]]]] | None = None,
         report_mode: bool = False,
         local_graph: bool = False,
+        local_hybrid: bool = False,
     ) -> None:
+        if local_hybrid and not local_graph:
+            raise ValueError("Hybrid investigation is local-only")
+        self.local_hybrid = local_hybrid
         self.tasks = tasks
         if report_mode and not graph_mode:
             raise ValueError("Report mode requires graph_mode")
@@ -172,11 +176,16 @@ class Worker:
                     "tool_calls": [metrics.model_dump(), runbooks.model_dump()]}
 
     def _investigation_result(self, claim: TaskClaim, state: dict, *, partial: bool) -> dict:
-        return {"kind": "graph_investigation", "task_id": claim.task_id, "attempt": claim.attempt,
+        result = {"kind": "graph_investigation", "task_id": claim.task_id, "attempt": claim.attempt,
                 "partial": partial, "graph_state": state, "review_status": "needs_review",
                 "diagnosis_quality": "not_evaluated", "approval_granted": False,
                 "execution_mode": "local_cpu_model" if self.local_graph and not isinstance(
                     self.model_transport, httpx.MockTransport) else "http_mock_only"}
+        if self.local_hybrid:
+            from app.investigation.hybrid import handoff
+            result["investigation_mode"] = "local_hybrid"
+            result["handoff_summary"] = handoff(state, None)
+        return result
 
     def investigate(self, claim: TaskClaim) -> dict:
         return asyncio.run(self._investigate(claim))
@@ -195,7 +204,7 @@ class Worker:
             async with httpx.AsyncClient(transport=self.model_transport, trust_env=False) as client:
                 provider = LocalProbeProvider if self.local_graph else CompatibleProvider
                 manager = InferenceManager(provider(self.model_config, client))
-                graph = InvestigationGraph(manager, registry, limits=self.graph_limits, history_lookback=self.local_graph)
+                graph = InvestigationGraph(manager, registry, limits=self.graph_limits, history_lookback=self.local_graph, hybrid=self.local_hybrid)
                 graph.structured_planning = self.local_graph and self.model_config.model in QWEN_STRUCTURED_ALIASES
                 state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
                 result = self._investigation_result(claim, state, partial=False)
@@ -213,8 +222,11 @@ class Worker:
                     if not owned:
                         state.update(status="failed", stop_reason="task_ownership_lost")
                         raise InvestigationTaskError(result)
-                    report = await generate_report(manager, state, retriever, claim.task_id)
+                    report = await generate_report(manager, state, retriever, claim.task_id, require_health_support=self.local_hybrid)
                     result["diagnosis_report"] = report
+                    if self.local_hybrid:
+                        from app.investigation.hybrid import handoff
+                        result["handoff_summary"] = handoff(state, report)
                     state["trace"].append({"phase": "diagnosis_report", "event": "report_model_completed",
                         "model_call": report["model_call"], "error_code": report["error_code"]})
                     if report["error_code"]:

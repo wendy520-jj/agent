@@ -97,7 +97,7 @@ async def dependency_records(records: dict, query) -> list[dict]:
             and query.start <= datetime.fromisoformat(r["observed_at"]) <= query.end][:query.limit]
 
 
-def run_local_investigation(output: Path, records: dict, *, model: str = MODEL_ALIAS) -> dict:
+def run_local_investigation(output: Path, records: dict, *, model: str = MODEL_ALIAS, hybrid: bool = False) -> dict:
     output.mkdir(parents=True, exist_ok=False)
     config, limits = local_investigation_config(model=model), graph_limits()
     budgets = {"model_attempt_seconds": config.attempt_timeout, "model_total_seconds": config.total_timeout,
@@ -136,7 +136,7 @@ def run_local_investigation(output: Path, records: dict, *, model: str = MODEL_A
 
         tasks = TaskService(path)
         task = tasks.enqueue(incident["id"])
-        worker = Worker(tasks, graph_mode=True, report_mode=True, local_graph=True,
+        worker = Worker(tasks, graph_mode=True, report_mode=True, local_graph=True, local_hybrid=hybrid,
                         model_config=config, model_transport=transport, graph_limits=limits,
                         handler_budget=HANDLER_SECONDS, lease_seconds=LEASE_SECONDS, dependency_query=dependency)
         start = perf_counter()
@@ -145,6 +145,10 @@ def run_local_investigation(output: Path, records: dict, *, model: str = MODEL_A
         result = task["result"] or {}
         state = result.get("graph_state", {})
         report = result.get("diagnosis_report")
+        if hybrid:
+            from app.investigation.hybrid import handoff
+            (output / "handoff.json").write_text(json.dumps(result.get("handoff_summary") or handoff(state, report),
+                ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         with get_connection(path) as connection:
             incident_status = connection.execute("SELECT status FROM incidents WHERE id=?", (incident["id"],)).fetchone()[0]
         outcome = {"mode": "real_local_cpu_model_with_synthetic_observations", "claimed": claimed,
@@ -166,9 +170,10 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--records", type=Path, default=Path(__file__).resolve().parents[2] / "tests/fixtures/a7_observation_records.json")
     parser.add_argument("--profile", choices=["qwen", "qwen15", "deepseek"], default="qwen")
+    parser.add_argument("--hybrid", action="store_true")
     args = parser.parse_args()
     outcome = run_local_investigation(args.output, json.loads(args.records.read_text(encoding="utf-8")),
-        model={"deepseek": DEEPSEEK_ALIAS, "qwen15": QWEN15_ALIAS, "qwen": MODEL_ALIAS}[args.profile])
+        model={"deepseek": DEEPSEEK_ALIAS, "qwen15": QWEN15_ALIAS, "qwen": MODEL_ALIAS}[args.profile], hybrid=args.hybrid)
     print(json.dumps({"task_status": outcome["task"]["status"], "error_code": outcome["task"]["error_code"],
         "local_generation_calls": outcome["local_generation_calls"], "diagnosis_generated": outcome["diagnosis_generated"],
         "business_diagnosis_passed": False, "remote_model_calls": 0}))
