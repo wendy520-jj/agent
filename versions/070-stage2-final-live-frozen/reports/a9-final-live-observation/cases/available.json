@@ -1,0 +1,83 @@
+{
+  "service": "orders",
+  "alert_at": "2026-12-01T10:00:00+00:00",
+  "alert_samples": [
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.13,
+      "observed_at": "2026-12-01T10:00:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 960,
+      "observed_at": "2026-12-01T10:00:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 29,
+      "observed_at": "2026-12-01T10:00:00+00:00"
+    }
+  ],
+  "dependency_observations": [
+    {
+      "observation_id": "00000004-0000-4000-8000-000000000001",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 820.0,
+      "unit": "ms",
+      "observed_at": "2026-12-01T10:00:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "00000004-0000-4000-8000-000000000002",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 7.0,
+      "unit": "count",
+      "observed_at": "2026-12-01T10:00:00+00:00",
+      "source_kind": "simulated_observation"
+    }
+  ],
+  "historical_samples": [
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.00963,
+      "observed_at": "2026-12-01T09:55:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.01177,
+      "observed_at": "2026-12-01T09:56:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 94.16,
+      "observed_at": "2026-12-01T09:55:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 98.44,
+      "observed_at": "2026-12-01T09:56:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 24.61,
+      "observed_at": "2026-12-01T09:55:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 26.75,
+      "observed_at": "2026-12-01T09:56:00+00:00"
+    }
+  ],
+  "dependency_mode": "available"
+}
