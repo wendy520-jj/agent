@@ -1,0 +1,32 @@
+[
+  {
+    "phase": "prompt eval time",
+    "ms": 10434.53,
+    "tokens": 1448
+  },
+  {
+    "phase": "eval time",
+    "ms": 1609.91,
+    "tokens": 37
+  },
+  {
+    "phase": "total time",
+    "ms": 12044.44,
+    "tokens": 1485
+  },
+  {
+    "phase": "prompt eval time",
+    "ms": 8204.63,
+    "tokens": 1131
+  },
+  {
+    "phase": "eval time",
+    "ms": 8470.84,
+    "tokens": 201
+  },
+  {
+    "phase": "total time",
+    "ms": 16675.47,
+    "tokens": 1332
+  }
+]

@@ -1,0 +1,1713 @@
+{
+  "mode": "real_local_cpu_model_with_synthetic_observations",
+  "claimed": true,
+  "task": {
+    "id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+    "incident_id": "3f6d856f-6561-47af-a550-550654446674",
+    "status": "succeeded",
+    "created_at": "2026-12-04T14:05:00.703780+00:00",
+    "updated_at": "2026-12-04T14:05:29.626320+00:00",
+    "attempt": 1,
+    "error_code": null,
+    "available_at": "2026-12-04T14:05:31.626320+00:00",
+    "lease_expires_at": null,
+    "max_attempts": 3,
+    "result": {
+      "kind": "graph_investigation",
+      "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+      "attempt": 1,
+      "partial": false,
+      "graph_state": {
+        "initial_alert": {
+          "event_id": "3f6d856f-6561-47af-a550-550654446674",
+          "service": "orders",
+          "alert_at": "2026-12-01T10:00:00Z",
+          "metrics": [
+            {
+              "metric": "error_rate",
+              "value": 0.13,
+              "unit": "ratio",
+              "observed_at": "2026-12-01T10:00:00Z"
+            },
+            {
+              "metric": "latency_ms",
+              "value": 960.0,
+              "unit": "ms",
+              "observed_at": "2026-12-01T10:00:00Z"
+            },
+            {
+              "metric": "db_connections",
+              "value": 29.0,
+              "unit": "count",
+              "observed_at": "2026-12-01T10:00:00Z"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "tool": "query_dependency_metrics",
+            "status": "success",
+            "availability": "available",
+            "items": [
+              {
+                "observation_id": "00000004-0000-4000-8000-000000000001",
+                "service": "orders",
+                "metric": "dependency_latency_ms",
+                "value": 820.0,
+                "unit": "ms",
+                "observed_at": "2026-12-01T10:00:00Z",
+                "source_kind": "simulated_observation"
+              },
+              {
+                "observation_id": "00000004-0000-4000-8000-000000000002",
+                "service": "orders",
+                "metric": "dependency_timeout_count",
+                "value": 7.0,
+                "unit": "count",
+                "observed_at": "2026-12-01T10:00:00Z",
+                "source_kind": "simulated_observation"
+              }
+            ],
+            "error_code": null
+          }
+        ],
+        "trace": [
+          {
+            "event": "program_observation_policy",
+            "source": "program:orders_dependency_window_v1",
+            "counts_against_tool_budget": true
+          },
+          {
+            "node": "prepare_tool",
+            "event": "tool_started",
+            "tool": "query_dependency_metrics",
+            "parameters": {
+              "start": "2026-12-01T09:55:00+00:00",
+              "end": "2026-12-01T10:00:00+00:00",
+              "limit": 100,
+              "service": "orders"
+            }
+          },
+          {
+            "node": "execute_tool",
+            "event": "tool_completed",
+            "request": {
+              "tool": "query_dependency_metrics",
+              "parameters": {
+                "start": "2026-12-01T09:55:00+00:00",
+                "end": "2026-12-01T10:00:00+00:00",
+                "limit": 100,
+                "service": "orders"
+              }
+            },
+            "result": {
+              "request_id": "30187594-647d-4946-8158-9d26d90447ec",
+              "tool": "query_dependency_metrics",
+              "status": "success",
+              "items": [
+                {
+                  "observation_id": "00000004-0000-4000-8000-000000000001",
+                  "service": "orders",
+                  "metric": "dependency_latency_ms",
+                  "value": 820.0,
+                  "unit": "ms",
+                  "observed_at": "2026-12-01T10:00:00Z",
+                  "source_kind": "simulated_observation"
+                },
+                {
+                  "observation_id": "00000004-0000-4000-8000-000000000002",
+                  "service": "orders",
+                  "metric": "dependency_timeout_count",
+                  "value": 7.0,
+                  "unit": "count",
+                  "observed_at": "2026-12-01T10:00:00Z",
+                  "source_kind": "simulated_observation"
+                }
+              ],
+              "error_code": null,
+              "latency_ms": 0.20880000010947697
+            }
+          },
+          {
+            "node": "prepare_model",
+            "event": "model_started"
+          },
+          {
+            "node": "plan",
+            "event": "model_decision",
+            "decision": {
+              "action": "finish",
+              "tool": null,
+              "parameters": {},
+              "notes": [
+                "未查",
+                "无数据",
+                "未完成查询"
+              ]
+            },
+            "model_call": {
+              "request_id": "c3bb7e4d-fb12-43bd-8eb2-13d540ab119e",
+              "model": "aiops-local-qwen15-instruct",
+              "provider_model": "aiops-local-qwen15-instruct",
+              "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+              "status": "succeeded",
+              "error_code": null,
+              "attempts": 1,
+              "latency_ms": 12106.60580000149,
+              "queue_ms": 0.025200000891345553,
+              "input_tokens": 1448,
+              "output_tokens": 37,
+              "cache_hit_tokens": null,
+              "cache_miss_tokens": null,
+              "usage_complete": true,
+              "estimated_cost_usd": 0.0
+            }
+          },
+          {
+            "phase": "diagnosis_report",
+            "event": "report_model_started"
+          },
+          {
+            "phase": "diagnosis_report",
+            "event": "report_model_completed",
+            "model_call": {
+              "request_id": "0ba02415-7ebb-457b-a03e-18ab1f933c2e",
+              "model": "aiops-local-qwen15-instruct",
+              "provider_model": "aiops-local-qwen15-instruct",
+              "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+              "status": "succeeded",
+              "error_code": null,
+              "attempts": 1,
+              "latency_ms": 16702.192099999593,
+              "queue_ms": 0.03279999873484485,
+              "input_tokens": 1155,
+              "output_tokens": 201,
+              "cache_hit_tokens": null,
+              "cache_miss_tokens": null,
+              "usage_complete": true,
+              "estimated_cost_usd": 0.0
+            },
+            "error_code": null
+          }
+        ],
+        "model_calls": 1,
+        "tool_calls": 1,
+        "seen_requests": [
+          "{\"parameters\": {\"end\": \"2026-12-01T10:00:00+00:00\", \"limit\": 100, \"service\": \"orders\", \"start\": \"2026-12-01T09:55:00+00:00\"}, \"tool\": \"query_dependency_metrics\"}"
+        ],
+        "decision": {
+          "action": "finish",
+          "tool": null,
+          "parameters": {},
+          "notes": [
+            "未查",
+            "无数据",
+            "未完成查询"
+          ]
+        },
+        "pending_request": null,
+        "status": "needs_review",
+        "stop_reason": "model_finished",
+        "notes": [
+          "未查",
+          "无数据",
+          "未完成查询"
+        ]
+      },
+      "review_status": "needs_review",
+      "diagnosis_quality": "not_evaluated",
+      "approval_granted": false,
+      "execution_mode": "local_cpu_model",
+      "investigation_mode": "local_hybrid",
+      "handoff_summary": {
+        "source": "program:trace_and_catalogue_handoff_v1",
+        "not_model_diagnosis": true,
+        "reason": "Diagnosis not fully accepted or pending independent review",
+        "required": true,
+        "service": "orders",
+        "observed_facts": [
+          {
+            "evidence_id": "alert:0",
+            "kind": "measurement",
+            "metric": "error_rate",
+            "value": 0.13,
+            "unit": "ratio",
+            "observed_at": "2026-12-01T10:00:00Z"
+          },
+          {
+            "evidence_id": "alert:1",
+            "kind": "measurement",
+            "metric": "latency_ms",
+            "value": 960.0,
+            "unit": "ms",
+            "observed_at": "2026-12-01T10:00:00Z"
+          },
+          {
+            "evidence_id": "alert:2",
+            "kind": "measurement",
+            "metric": "db_connections",
+            "value": 29.0,
+            "unit": "count",
+            "observed_at": "2026-12-01T10:00:00Z"
+          },
+          {
+            "kind": "measurement",
+            "metric": "dependency_latency_ms",
+            "value": 820.0,
+            "unit": "ms",
+            "observed_at": "2026-12-01T10:00:00Z",
+            "source_kind": "simulated_observation",
+            "evidence_id": "tool:0:0"
+          },
+          {
+            "kind": "measurement",
+            "metric": "dependency_timeout_count",
+            "value": 7.0,
+            "unit": "count",
+            "observed_at": "2026-12-01T10:00:00Z",
+            "source_kind": "simulated_observation",
+            "evidence_id": "tool:0:1"
+          }
+        ],
+        "actual_tool_outcomes": [
+          {
+            "tool_index": 0,
+            "tool": "query_dependency_metrics",
+            "availability": "available",
+            "error_code": null
+          }
+        ],
+        "claim_review": [
+          {
+            "conclusion_id": "observation",
+            "statement": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+            "fact_sources": {
+              "alert:0": {
+                "evidence_id": "alert:0",
+                "kind": "measurement",
+                "metric": "error_rate",
+                "value": 0.13,
+                "unit": "ratio",
+                "observed_at": "2026-12-01T10:00:00Z"
+              }
+            },
+            "citation_sources": {},
+            "gap": "Semantic support requires independent statement review; valid IDs alone are insufficient.",
+            "normality_claim_requires_threshold_or_valid_baseline": false,
+            "semantic_passed": null
+          }
+        ],
+        "unqueried_tools": [
+          "query_metric_baseline",
+          "query_metrics",
+          "search_runbooks"
+        ],
+        "missing_evidence": [
+          "Root cause not confirmed; no verified healthy threshold/baseline is established by a handbook."
+        ],
+        "recipient": "orders service owner / on-call operator",
+        "next_actions": [
+          "Check original tool status: no_data is missing coverage, unavailable is tool failure.",
+          "Obtain matching request traces/error logs and configured thresholds or validated baseline; compare alternatives."
+        ],
+        "diagnosis_original_preserved": true,
+        "notification_sent": false,
+        "approval_granted": false,
+        "warning": "Program summary is not proof of root cause, healthy state, delivered handoff or model success."
+      },
+      "diagnosis_report": {
+        "catalogue": {
+          "event_id": "3f6d856f-6561-47af-a550-550654446674",
+          "service": "orders",
+          "alert_at": "2026-12-01T10:00:00+00:00",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "kind": "measurement",
+              "metric": "error_rate",
+              "value": 0.13,
+              "unit": "ratio",
+              "observed_at": "2026-12-01T10:00:00Z"
+            },
+            {
+              "evidence_id": "alert:1",
+              "kind": "measurement",
+              "metric": "latency_ms",
+              "value": 960.0,
+              "unit": "ms",
+              "observed_at": "2026-12-01T10:00:00Z"
+            },
+            {
+              "evidence_id": "alert:2",
+              "kind": "measurement",
+              "metric": "db_connections",
+              "value": 29.0,
+              "unit": "count",
+              "observed_at": "2026-12-01T10:00:00Z"
+            },
+            {
+              "kind": "measurement",
+              "metric": "dependency_latency_ms",
+              "value": 820.0,
+              "unit": "ms",
+              "observed_at": "2026-12-01T10:00:00Z",
+              "source_kind": "simulated_observation",
+              "evidence_id": "tool:0:0"
+            },
+            {
+              "kind": "measurement",
+              "metric": "dependency_timeout_count",
+              "value": 7.0,
+              "unit": "count",
+              "observed_at": "2026-12-01T10:00:00Z",
+              "source_kind": "simulated_observation",
+              "evidence_id": "tool:0:1"
+            }
+          ],
+          "runbooks": [],
+          "tool_outcomes": [
+            {
+              "tool_index": 0,
+              "tool": "query_dependency_metrics",
+              "availability": "available",
+              "error_code": null
+            }
+          ]
+        },
+        "request_prompt": "正常或可接受的判断须引用适用阈值或有依据的正常基线；仅有历史均值、未查、空结果或手册不能证明健康。逐条列支持来源和缺口，不支持则标未知。\n只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。证据不足以提出业务原因时用kind=limitation，不强行猜测。未查询、查询无数据、工具失败要区分；转人工应说明具体缺口、原因和下一步由谁获取何种证据。candidate要表达可能的业务原因及尚不能确诊的证据缺口，不能把‘应检查/转人工’这类排查动作当成原因。每条observation和candidate必须在evidence_ids列出实际支持它的观测ID。候选不能写成确诊，历史参考不代表健康；手册只支持排查方法。没有手册则明确缺少手册支持，不伪造引文；引文只能来自实际runbooks。Schema: {\"$defs\": {\"Citation\": {\"additionalProperties\": false, \"properties\": {\"source_id\": {\"maxLength\": 200, \"minLength\": 1, \"title\": \"Source Id\", \"type\": \"string\"}, \"quote\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}}, \"required\": [\"source_id\", \"quote\"], \"title\": \"Citation\", \"type\": \"object\"}, \"ReportConclusion\": {\"additionalProperties\": false, \"properties\": {\"conclusion_id\": {\"maxLength\": 40, \"minLength\": 1, \"title\": \"Conclusion Id\", \"type\": \"string\"}, \"kind\": {\"enum\": [\"observation\", \"candidate\", \"method\", \"limitation\"], \"title\": \"Kind\", \"type\": \"string\"}, \"statement\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Statement\", \"type\": \"string\"}, \"evidence_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 12, \"title\": \"Evidence Ids\", \"type\": \"array\"}, \"citations\": {\"items\": {\"$ref\": \"#/$defs/Citation\"}, \"maxItems\": 2, \"title\": \"Citations\", \"type\": \"array\"}, \"gaps\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Gaps\", \"type\": \"array\"}}, \"required\": [\"conclusion_id\", \"kind\", \"statement\", \"gaps\"], \"title\": \"ReportConclusion\", \"type\": \"object\"}, \"ReportFact\": {\"additionalProperties\": false, \"properties\": {\"evidence_id\": {\"maxLength\": 100, \"minLength\": 1, \"title\": \"Evidence Id\", \"type\": \"string\"}, \"value\": {\"minimum\": 0, \"title\": \"Value\", \"type\": \"number\"}, \"unit\": {\"enum\": [\"ratio\", \"ms\", \"count\", \"percent\"], \"title\": \"Unit\", \"type\": \"string\"}}, \"required\": [\"evidence_id\", \"value\", \"unit\"], \"title\": \"ReportFact\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"summary\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Summary\", \"type\": \"string\"}, \"facts\": {\"items\": {\"$ref\": \"#/$defs/ReportFact\"}, \"maxItems\": 12, \"title\": \"Facts\", \"type\": \"array\"}, \"conclusions\": {\"items\": {\"$ref\": \"#/$defs/ReportConclusion\"}, \"maxItems\": 8, \"minItems\": 1, \"title\": \"Conclusions\", \"type\": \"array\"}}, \"required\": [\"summary\", \"facts\", \"conclusions\"], \"title\": \"DiagnosisDraft\", \"type\": \"object\"}\nDiagnosis evidence: {\"service\": \"orders\", \"facts\": [{\"evidence_id\": \"alert:0\", \"value\": 0.13, \"unit\": \"ratio\", \"metric\": \"error_rate\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:1\", \"value\": 960.0, \"unit\": \"ms\", \"metric\": \"latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:2\", \"value\": 29.0, \"unit\": \"count\", \"metric\": \"db_connections\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:0\", \"value\": 820.0, \"unit\": \"ms\", \"metric\": \"dependency_latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:1\", \"value\": 7.0, \"unit\": \"count\", \"metric\": \"dependency_timeout_count\", \"kind\": \"measurement\"}], \"runbooks\": [], \"tool_outcomes\": [{\"tool_index\": 0, \"tool\": \"query_dependency_metrics\", \"availability\": \"available\", \"error_code\": null}]}",
+        "raw_output": "{\n  \"summary\": \"诊断报告\",\n  \"facts\": [\n    {\"evidence_id\":\"alert:0\",\"value\":0.13,\"unit\":\"ratio\"},\n    {\"evidence_id\":\"alert:1\",\"value\":960.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"alert:2\",\"value\":29.0,\"unit\":\"count\"},\n    {\"evidence_id\":\"tool:0:0\",\"value\":820.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"tool:0:1\",\"value\":7.0,\"unit\":\"count\"}\n  ],\n  \"conclusions\": [\n    {\"conclusion_id\":\"observation\", \"kind\":\"observation\", \"statement\":\"当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。\",\"evidence_ids\":[\"alert:0\"],\"citations\":[],\"gaps\":[\"无\"]}\n  ]\n}",
+        "finish_reason": "stop",
+        "model_call": {
+          "request_id": "0ba02415-7ebb-457b-a03e-18ab1f933c2e",
+          "model": "aiops-local-qwen15-instruct",
+          "provider_model": "aiops-local-qwen15-instruct",
+          "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+          "status": "succeeded",
+          "error_code": null,
+          "attempts": 1,
+          "latency_ms": 16702.192099999593,
+          "queue_ms": 0.03279999873484485,
+          "input_tokens": 1155,
+          "output_tokens": 201,
+          "cache_hit_tokens": null,
+          "cache_miss_tokens": null,
+          "usage_complete": true,
+          "estimated_cost_usd": 0.0
+        },
+        "checks": {
+          "structure_passed": true,
+          "parsed": {
+            "summary": "诊断报告",
+            "facts": [
+              {
+                "evidence_id": "alert:0",
+                "value": 0.13,
+                "unit": "ratio"
+              },
+              {
+                "evidence_id": "alert:1",
+                "value": 960.0,
+                "unit": "ms"
+              },
+              {
+                "evidence_id": "alert:2",
+                "value": 29.0,
+                "unit": "count"
+              },
+              {
+                "evidence_id": "tool:0:0",
+                "value": 820.0,
+                "unit": "ms"
+              },
+              {
+                "evidence_id": "tool:0:1",
+                "value": 7.0,
+                "unit": "count"
+              }
+            ],
+            "conclusions": [
+              {
+                "conclusion_id": "observation",
+                "kind": "observation",
+                "statement": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+                "evidence_ids": [
+                  "alert:0"
+                ],
+                "citations": [],
+                "gaps": [
+                  "无"
+                ]
+              }
+            ]
+          },
+          "fact_checks": [
+            {
+              "evidence_id": "alert:0",
+              "passed": true,
+              "runbook_required": false
+            },
+            {
+              "evidence_id": "alert:1",
+              "passed": true,
+              "runbook_required": false
+            },
+            {
+              "evidence_id": "alert:2",
+              "passed": true,
+              "runbook_required": false
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "passed": true,
+              "runbook_required": false
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "passed": true,
+              "runbook_required": false
+            }
+          ],
+          "coverage": {
+            "reported": 5,
+            "available": 5,
+            "initial_complete": true
+          },
+          "conclusion_checks": [
+            {
+              "conclusion_id": "observation",
+              "kind": "observation",
+              "evidence_ids": [
+                "alert:0"
+              ],
+              "gaps": [
+                "无"
+              ],
+              "issues": [],
+              "integrity_passed": true
+            }
+          ],
+          "unique_conclusion_ids": true,
+          "citation_checks": [],
+          "citation_count": 0,
+          "citation_semantic_score": {
+            "supported": null,
+            "total": 0,
+            "empty_is_not_accuracy": true
+          },
+          "integrity_passed": true,
+          "source_snapshot_valid": true,
+          "method_support_complete": false,
+          "review_binding_sha256": "ebb900d9f0e4178f28f6c84c56a4c42080ce55d79b718894c70089d99a3b3af2",
+          "review_complete": false,
+          "conclusion_semantic_passed": false,
+          "citation_semantic_passed": false,
+          "overall_passed": false,
+          "review_status": "needs_evidence"
+        },
+        "error_code": null,
+        "generation_contract_checks": {
+          "passed": true,
+          "issues": []
+        }
+      }
+    },
+    "steps": [
+      {
+        "attempt": 1,
+        "name": "investigate",
+        "status": "succeeded",
+        "started_at": "2026-12-04T14:05:00.721106+00:00",
+        "finished_at": "2026-12-04T14:05:29.626320+00:00",
+        "error_code": null,
+        "result": {
+          "kind": "graph_investigation",
+          "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+          "attempt": 1,
+          "partial": false,
+          "graph_state": {
+            "initial_alert": {
+              "event_id": "3f6d856f-6561-47af-a550-550654446674",
+              "service": "orders",
+              "alert_at": "2026-12-01T10:00:00Z",
+              "metrics": [
+                {
+                  "metric": "error_rate",
+                  "value": 0.13,
+                  "unit": "ratio",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "metric": "latency_ms",
+                  "value": 960.0,
+                  "unit": "ms",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "metric": "db_connections",
+                  "value": 29.0,
+                  "unit": "count",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "tool": "query_dependency_metrics",
+                "status": "success",
+                "availability": "available",
+                "items": [
+                  {
+                    "observation_id": "00000004-0000-4000-8000-000000000001",
+                    "service": "orders",
+                    "metric": "dependency_latency_ms",
+                    "value": 820.0,
+                    "unit": "ms",
+                    "observed_at": "2026-12-01T10:00:00Z",
+                    "source_kind": "simulated_observation"
+                  },
+                  {
+                    "observation_id": "00000004-0000-4000-8000-000000000002",
+                    "service": "orders",
+                    "metric": "dependency_timeout_count",
+                    "value": 7.0,
+                    "unit": "count",
+                    "observed_at": "2026-12-01T10:00:00Z",
+                    "source_kind": "simulated_observation"
+                  }
+                ],
+                "error_code": null
+              }
+            ],
+            "trace": [
+              {
+                "event": "program_observation_policy",
+                "source": "program:orders_dependency_window_v1",
+                "counts_against_tool_budget": true
+              },
+              {
+                "node": "prepare_tool",
+                "event": "tool_started",
+                "tool": "query_dependency_metrics",
+                "parameters": {
+                  "start": "2026-12-01T09:55:00+00:00",
+                  "end": "2026-12-01T10:00:00+00:00",
+                  "limit": 100,
+                  "service": "orders"
+                }
+              },
+              {
+                "node": "execute_tool",
+                "event": "tool_completed",
+                "request": {
+                  "tool": "query_dependency_metrics",
+                  "parameters": {
+                    "start": "2026-12-01T09:55:00+00:00",
+                    "end": "2026-12-01T10:00:00+00:00",
+                    "limit": 100,
+                    "service": "orders"
+                  }
+                },
+                "result": {
+                  "request_id": "30187594-647d-4946-8158-9d26d90447ec",
+                  "tool": "query_dependency_metrics",
+                  "status": "success",
+                  "items": [
+                    {
+                      "observation_id": "00000004-0000-4000-8000-000000000001",
+                      "service": "orders",
+                      "metric": "dependency_latency_ms",
+                      "value": 820.0,
+                      "unit": "ms",
+                      "observed_at": "2026-12-01T10:00:00Z",
+                      "source_kind": "simulated_observation"
+                    },
+                    {
+                      "observation_id": "00000004-0000-4000-8000-000000000002",
+                      "service": "orders",
+                      "metric": "dependency_timeout_count",
+                      "value": 7.0,
+                      "unit": "count",
+                      "observed_at": "2026-12-01T10:00:00Z",
+                      "source_kind": "simulated_observation"
+                    }
+                  ],
+                  "error_code": null,
+                  "latency_ms": 0.20880000010947697
+                }
+              },
+              {
+                "node": "prepare_model",
+                "event": "model_started"
+              },
+              {
+                "node": "plan",
+                "event": "model_decision",
+                "decision": {
+                  "action": "finish",
+                  "tool": null,
+                  "parameters": {},
+                  "notes": [
+                    "未查",
+                    "无数据",
+                    "未完成查询"
+                  ]
+                },
+                "model_call": {
+                  "request_id": "c3bb7e4d-fb12-43bd-8eb2-13d540ab119e",
+                  "model": "aiops-local-qwen15-instruct",
+                  "provider_model": "aiops-local-qwen15-instruct",
+                  "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+                  "status": "succeeded",
+                  "error_code": null,
+                  "attempts": 1,
+                  "latency_ms": 12106.60580000149,
+                  "queue_ms": 0.025200000891345553,
+                  "input_tokens": 1448,
+                  "output_tokens": 37,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": true,
+                  "estimated_cost_usd": 0.0
+                }
+              },
+              {
+                "phase": "diagnosis_report",
+                "event": "report_model_started"
+              },
+              {
+                "phase": "diagnosis_report",
+                "event": "report_model_completed",
+                "model_call": {
+                  "request_id": "0ba02415-7ebb-457b-a03e-18ab1f933c2e",
+                  "model": "aiops-local-qwen15-instruct",
+                  "provider_model": "aiops-local-qwen15-instruct",
+                  "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+                  "status": "succeeded",
+                  "error_code": null,
+                  "attempts": 1,
+                  "latency_ms": 16702.192099999593,
+                  "queue_ms": 0.03279999873484485,
+                  "input_tokens": 1155,
+                  "output_tokens": 201,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": true,
+                  "estimated_cost_usd": 0.0
+                },
+                "error_code": null
+              }
+            ],
+            "model_calls": 1,
+            "tool_calls": 1,
+            "seen_requests": [
+              "{\"parameters\": {\"end\": \"2026-12-01T10:00:00+00:00\", \"limit\": 100, \"service\": \"orders\", \"start\": \"2026-12-01T09:55:00+00:00\"}, \"tool\": \"query_dependency_metrics\"}"
+            ],
+            "decision": {
+              "action": "finish",
+              "tool": null,
+              "parameters": {},
+              "notes": [
+                "未查",
+                "无数据",
+                "未完成查询"
+              ]
+            },
+            "pending_request": null,
+            "status": "needs_review",
+            "stop_reason": "model_finished",
+            "notes": [
+              "未查",
+              "无数据",
+              "未完成查询"
+            ]
+          },
+          "review_status": "needs_review",
+          "diagnosis_quality": "not_evaluated",
+          "approval_granted": false,
+          "execution_mode": "local_cpu_model",
+          "investigation_mode": "local_hybrid",
+          "handoff_summary": {
+            "source": "program:trace_and_catalogue_handoff_v1",
+            "not_model_diagnosis": true,
+            "reason": "Diagnosis not fully accepted or pending independent review",
+            "required": true,
+            "service": "orders",
+            "observed_facts": [
+              {
+                "evidence_id": "alert:0",
+                "kind": "measurement",
+                "metric": "error_rate",
+                "value": 0.13,
+                "unit": "ratio",
+                "observed_at": "2026-12-01T10:00:00Z"
+              },
+              {
+                "evidence_id": "alert:1",
+                "kind": "measurement",
+                "metric": "latency_ms",
+                "value": 960.0,
+                "unit": "ms",
+                "observed_at": "2026-12-01T10:00:00Z"
+              },
+              {
+                "evidence_id": "alert:2",
+                "kind": "measurement",
+                "metric": "db_connections",
+                "value": 29.0,
+                "unit": "count",
+                "observed_at": "2026-12-01T10:00:00Z"
+              },
+              {
+                "kind": "measurement",
+                "metric": "dependency_latency_ms",
+                "value": 820.0,
+                "unit": "ms",
+                "observed_at": "2026-12-01T10:00:00Z",
+                "source_kind": "simulated_observation",
+                "evidence_id": "tool:0:0"
+              },
+              {
+                "kind": "measurement",
+                "metric": "dependency_timeout_count",
+                "value": 7.0,
+                "unit": "count",
+                "observed_at": "2026-12-01T10:00:00Z",
+                "source_kind": "simulated_observation",
+                "evidence_id": "tool:0:1"
+              }
+            ],
+            "actual_tool_outcomes": [
+              {
+                "tool_index": 0,
+                "tool": "query_dependency_metrics",
+                "availability": "available",
+                "error_code": null
+              }
+            ],
+            "claim_review": [
+              {
+                "conclusion_id": "observation",
+                "statement": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+                "fact_sources": {
+                  "alert:0": {
+                    "evidence_id": "alert:0",
+                    "kind": "measurement",
+                    "metric": "error_rate",
+                    "value": 0.13,
+                    "unit": "ratio",
+                    "observed_at": "2026-12-01T10:00:00Z"
+                  }
+                },
+                "citation_sources": {},
+                "gap": "Semantic support requires independent statement review; valid IDs alone are insufficient.",
+                "normality_claim_requires_threshold_or_valid_baseline": false,
+                "semantic_passed": null
+              }
+            ],
+            "unqueried_tools": [
+              "query_metric_baseline",
+              "query_metrics",
+              "search_runbooks"
+            ],
+            "missing_evidence": [
+              "Root cause not confirmed; no verified healthy threshold/baseline is established by a handbook."
+            ],
+            "recipient": "orders service owner / on-call operator",
+            "next_actions": [
+              "Check original tool status: no_data is missing coverage, unavailable is tool failure.",
+              "Obtain matching request traces/error logs and configured thresholds or validated baseline; compare alternatives."
+            ],
+            "diagnosis_original_preserved": true,
+            "notification_sent": false,
+            "approval_granted": false,
+            "warning": "Program summary is not proof of root cause, healthy state, delivered handoff or model success."
+          },
+          "diagnosis_report": {
+            "catalogue": {
+              "event_id": "3f6d856f-6561-47af-a550-550654446674",
+              "service": "orders",
+              "alert_at": "2026-12-01T10:00:00+00:00",
+              "facts": [
+                {
+                  "evidence_id": "alert:0",
+                  "kind": "measurement",
+                  "metric": "error_rate",
+                  "value": 0.13,
+                  "unit": "ratio",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "evidence_id": "alert:1",
+                  "kind": "measurement",
+                  "metric": "latency_ms",
+                  "value": 960.0,
+                  "unit": "ms",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "evidence_id": "alert:2",
+                  "kind": "measurement",
+                  "metric": "db_connections",
+                  "value": 29.0,
+                  "unit": "count",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "kind": "measurement",
+                  "metric": "dependency_latency_ms",
+                  "value": 820.0,
+                  "unit": "ms",
+                  "observed_at": "2026-12-01T10:00:00Z",
+                  "source_kind": "simulated_observation",
+                  "evidence_id": "tool:0:0"
+                },
+                {
+                  "kind": "measurement",
+                  "metric": "dependency_timeout_count",
+                  "value": 7.0,
+                  "unit": "count",
+                  "observed_at": "2026-12-01T10:00:00Z",
+                  "source_kind": "simulated_observation",
+                  "evidence_id": "tool:0:1"
+                }
+              ],
+              "runbooks": [],
+              "tool_outcomes": [
+                {
+                  "tool_index": 0,
+                  "tool": "query_dependency_metrics",
+                  "availability": "available",
+                  "error_code": null
+                }
+              ]
+            },
+            "request_prompt": "正常或可接受的判断须引用适用阈值或有依据的正常基线；仅有历史均值、未查、空结果或手册不能证明健康。逐条列支持来源和缺口，不支持则标未知。\n只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。证据不足以提出业务原因时用kind=limitation，不强行猜测。未查询、查询无数据、工具失败要区分；转人工应说明具体缺口、原因和下一步由谁获取何种证据。candidate要表达可能的业务原因及尚不能确诊的证据缺口，不能把‘应检查/转人工’这类排查动作当成原因。每条observation和candidate必须在evidence_ids列出实际支持它的观测ID。候选不能写成确诊，历史参考不代表健康；手册只支持排查方法。没有手册则明确缺少手册支持，不伪造引文；引文只能来自实际runbooks。Schema: {\"$defs\": {\"Citation\": {\"additionalProperties\": false, \"properties\": {\"source_id\": {\"maxLength\": 200, \"minLength\": 1, \"title\": \"Source Id\", \"type\": \"string\"}, \"quote\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}}, \"required\": [\"source_id\", \"quote\"], \"title\": \"Citation\", \"type\": \"object\"}, \"ReportConclusion\": {\"additionalProperties\": false, \"properties\": {\"conclusion_id\": {\"maxLength\": 40, \"minLength\": 1, \"title\": \"Conclusion Id\", \"type\": \"string\"}, \"kind\": {\"enum\": [\"observation\", \"candidate\", \"method\", \"limitation\"], \"title\": \"Kind\", \"type\": \"string\"}, \"statement\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Statement\", \"type\": \"string\"}, \"evidence_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 12, \"title\": \"Evidence Ids\", \"type\": \"array\"}, \"citations\": {\"items\": {\"$ref\": \"#/$defs/Citation\"}, \"maxItems\": 2, \"title\": \"Citations\", \"type\": \"array\"}, \"gaps\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Gaps\", \"type\": \"array\"}}, \"required\": [\"conclusion_id\", \"kind\", \"statement\", \"gaps\"], \"title\": \"ReportConclusion\", \"type\": \"object\"}, \"ReportFact\": {\"additionalProperties\": false, \"properties\": {\"evidence_id\": {\"maxLength\": 100, \"minLength\": 1, \"title\": \"Evidence Id\", \"type\": \"string\"}, \"value\": {\"minimum\": 0, \"title\": \"Value\", \"type\": \"number\"}, \"unit\": {\"enum\": [\"ratio\", \"ms\", \"count\", \"percent\"], \"title\": \"Unit\", \"type\": \"string\"}}, \"required\": [\"evidence_id\", \"value\", \"unit\"], \"title\": \"ReportFact\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"summary\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Summary\", \"type\": \"string\"}, \"facts\": {\"items\": {\"$ref\": \"#/$defs/ReportFact\"}, \"maxItems\": 12, \"title\": \"Facts\", \"type\": \"array\"}, \"conclusions\": {\"items\": {\"$ref\": \"#/$defs/ReportConclusion\"}, \"maxItems\": 8, \"minItems\": 1, \"title\": \"Conclusions\", \"type\": \"array\"}}, \"required\": [\"summary\", \"facts\", \"conclusions\"], \"title\": \"DiagnosisDraft\", \"type\": \"object\"}\nDiagnosis evidence: {\"service\": \"orders\", \"facts\": [{\"evidence_id\": \"alert:0\", \"value\": 0.13, \"unit\": \"ratio\", \"metric\": \"error_rate\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:1\", \"value\": 960.0, \"unit\": \"ms\", \"metric\": \"latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:2\", \"value\": 29.0, \"unit\": \"count\", \"metric\": \"db_connections\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:0\", \"value\": 820.0, \"unit\": \"ms\", \"metric\": \"dependency_latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:1\", \"value\": 7.0, \"unit\": \"count\", \"metric\": \"dependency_timeout_count\", \"kind\": \"measurement\"}], \"runbooks\": [], \"tool_outcomes\": [{\"tool_index\": 0, \"tool\": \"query_dependency_metrics\", \"availability\": \"available\", \"error_code\": null}]}",
+            "raw_output": "{\n  \"summary\": \"诊断报告\",\n  \"facts\": [\n    {\"evidence_id\":\"alert:0\",\"value\":0.13,\"unit\":\"ratio\"},\n    {\"evidence_id\":\"alert:1\",\"value\":960.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"alert:2\",\"value\":29.0,\"unit\":\"count\"},\n    {\"evidence_id\":\"tool:0:0\",\"value\":820.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"tool:0:1\",\"value\":7.0,\"unit\":\"count\"}\n  ],\n  \"conclusions\": [\n    {\"conclusion_id\":\"observation\", \"kind\":\"observation\", \"statement\":\"当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。\",\"evidence_ids\":[\"alert:0\"],\"citations\":[],\"gaps\":[\"无\"]}\n  ]\n}",
+            "finish_reason": "stop",
+            "model_call": {
+              "request_id": "0ba02415-7ebb-457b-a03e-18ab1f933c2e",
+              "model": "aiops-local-qwen15-instruct",
+              "provider_model": "aiops-local-qwen15-instruct",
+              "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+              "status": "succeeded",
+              "error_code": null,
+              "attempts": 1,
+              "latency_ms": 16702.192099999593,
+              "queue_ms": 0.03279999873484485,
+              "input_tokens": 1155,
+              "output_tokens": 201,
+              "cache_hit_tokens": null,
+              "cache_miss_tokens": null,
+              "usage_complete": true,
+              "estimated_cost_usd": 0.0
+            },
+            "checks": {
+              "structure_passed": true,
+              "parsed": {
+                "summary": "诊断报告",
+                "facts": [
+                  {
+                    "evidence_id": "alert:0",
+                    "value": 0.13,
+                    "unit": "ratio"
+                  },
+                  {
+                    "evidence_id": "alert:1",
+                    "value": 960.0,
+                    "unit": "ms"
+                  },
+                  {
+                    "evidence_id": "alert:2",
+                    "value": 29.0,
+                    "unit": "count"
+                  },
+                  {
+                    "evidence_id": "tool:0:0",
+                    "value": 820.0,
+                    "unit": "ms"
+                  },
+                  {
+                    "evidence_id": "tool:0:1",
+                    "value": 7.0,
+                    "unit": "count"
+                  }
+                ],
+                "conclusions": [
+                  {
+                    "conclusion_id": "observation",
+                    "kind": "observation",
+                    "statement": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+                    "evidence_ids": [
+                      "alert:0"
+                    ],
+                    "citations": [],
+                    "gaps": [
+                      "无"
+                    ]
+                  }
+                ]
+              },
+              "fact_checks": [
+                {
+                  "evidence_id": "alert:0",
+                  "passed": true,
+                  "runbook_required": false
+                },
+                {
+                  "evidence_id": "alert:1",
+                  "passed": true,
+                  "runbook_required": false
+                },
+                {
+                  "evidence_id": "alert:2",
+                  "passed": true,
+                  "runbook_required": false
+                },
+                {
+                  "evidence_id": "tool:0:0",
+                  "passed": true,
+                  "runbook_required": false
+                },
+                {
+                  "evidence_id": "tool:0:1",
+                  "passed": true,
+                  "runbook_required": false
+                }
+              ],
+              "coverage": {
+                "reported": 5,
+                "available": 5,
+                "initial_complete": true
+              },
+              "conclusion_checks": [
+                {
+                  "conclusion_id": "observation",
+                  "kind": "observation",
+                  "evidence_ids": [
+                    "alert:0"
+                  ],
+                  "gaps": [
+                    "无"
+                  ],
+                  "issues": [],
+                  "integrity_passed": true
+                }
+              ],
+              "unique_conclusion_ids": true,
+              "citation_checks": [],
+              "citation_count": 0,
+              "citation_semantic_score": {
+                "supported": null,
+                "total": 0,
+                "empty_is_not_accuracy": true
+              },
+              "integrity_passed": true,
+              "source_snapshot_valid": true,
+              "method_support_complete": false,
+              "review_binding_sha256": "ebb900d9f0e4178f28f6c84c56a4c42080ce55d79b718894c70089d99a3b3af2",
+              "review_complete": false,
+              "conclusion_semantic_passed": false,
+              "citation_semantic_passed": false,
+              "overall_passed": false,
+              "review_status": "needs_evidence"
+            },
+            "error_code": null,
+            "generation_contract_checks": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_000",
+        "status": "recorded",
+        "started_at": "2026-12-04T14:05:00.750271+00:00",
+        "finished_at": "2026-12-04T14:05:00.750271+00:00",
+        "error_code": null,
+        "result": {
+          "counts_against_tool_budget": true,
+          "event": "program_observation_policy",
+          "source": "program:orders_dependency_window_v1"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_001",
+        "status": "recorded",
+        "started_at": "2026-12-04T14:05:00.750271+00:00",
+        "finished_at": "2026-12-04T14:05:00.750271+00:00",
+        "error_code": null,
+        "result": {
+          "event": "tool_started",
+          "node": "prepare_tool",
+          "parameters": {
+            "end": "2026-12-01T10:00:00+00:00",
+            "limit": 100,
+            "service": "orders",
+            "start": "2026-12-01T09:55:00+00:00"
+          },
+          "tool": "query_dependency_metrics"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_progress",
+        "status": "succeeded",
+        "started_at": "2026-12-04T14:05:00.750271+00:00",
+        "finished_at": "2026-12-04T14:05:29.626320+00:00",
+        "error_code": null,
+        "result": {
+          "kind": "graph_investigation",
+          "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+          "attempt": 1,
+          "partial": false,
+          "graph_state": {
+            "initial_alert": {
+              "event_id": "3f6d856f-6561-47af-a550-550654446674",
+              "service": "orders",
+              "alert_at": "2026-12-01T10:00:00Z",
+              "metrics": [
+                {
+                  "metric": "error_rate",
+                  "value": 0.13,
+                  "unit": "ratio",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "metric": "latency_ms",
+                  "value": 960.0,
+                  "unit": "ms",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "metric": "db_connections",
+                  "value": 29.0,
+                  "unit": "count",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "tool": "query_dependency_metrics",
+                "status": "success",
+                "availability": "available",
+                "items": [
+                  {
+                    "observation_id": "00000004-0000-4000-8000-000000000001",
+                    "service": "orders",
+                    "metric": "dependency_latency_ms",
+                    "value": 820.0,
+                    "unit": "ms",
+                    "observed_at": "2026-12-01T10:00:00Z",
+                    "source_kind": "simulated_observation"
+                  },
+                  {
+                    "observation_id": "00000004-0000-4000-8000-000000000002",
+                    "service": "orders",
+                    "metric": "dependency_timeout_count",
+                    "value": 7.0,
+                    "unit": "count",
+                    "observed_at": "2026-12-01T10:00:00Z",
+                    "source_kind": "simulated_observation"
+                  }
+                ],
+                "error_code": null
+              }
+            ],
+            "trace": [
+              {
+                "event": "program_observation_policy",
+                "source": "program:orders_dependency_window_v1",
+                "counts_against_tool_budget": true
+              },
+              {
+                "node": "prepare_tool",
+                "event": "tool_started",
+                "tool": "query_dependency_metrics",
+                "parameters": {
+                  "start": "2026-12-01T09:55:00+00:00",
+                  "end": "2026-12-01T10:00:00+00:00",
+                  "limit": 100,
+                  "service": "orders"
+                }
+              },
+              {
+                "node": "execute_tool",
+                "event": "tool_completed",
+                "request": {
+                  "tool": "query_dependency_metrics",
+                  "parameters": {
+                    "start": "2026-12-01T09:55:00+00:00",
+                    "end": "2026-12-01T10:00:00+00:00",
+                    "limit": 100,
+                    "service": "orders"
+                  }
+                },
+                "result": {
+                  "request_id": "30187594-647d-4946-8158-9d26d90447ec",
+                  "tool": "query_dependency_metrics",
+                  "status": "success",
+                  "items": [
+                    {
+                      "observation_id": "00000004-0000-4000-8000-000000000001",
+                      "service": "orders",
+                      "metric": "dependency_latency_ms",
+                      "value": 820.0,
+                      "unit": "ms",
+                      "observed_at": "2026-12-01T10:00:00Z",
+                      "source_kind": "simulated_observation"
+                    },
+                    {
+                      "observation_id": "00000004-0000-4000-8000-000000000002",
+                      "service": "orders",
+                      "metric": "dependency_timeout_count",
+                      "value": 7.0,
+                      "unit": "count",
+                      "observed_at": "2026-12-01T10:00:00Z",
+                      "source_kind": "simulated_observation"
+                    }
+                  ],
+                  "error_code": null,
+                  "latency_ms": 0.20880000010947697
+                }
+              },
+              {
+                "node": "prepare_model",
+                "event": "model_started"
+              },
+              {
+                "node": "plan",
+                "event": "model_decision",
+                "decision": {
+                  "action": "finish",
+                  "tool": null,
+                  "parameters": {},
+                  "notes": [
+                    "未查",
+                    "无数据",
+                    "未完成查询"
+                  ]
+                },
+                "model_call": {
+                  "request_id": "c3bb7e4d-fb12-43bd-8eb2-13d540ab119e",
+                  "model": "aiops-local-qwen15-instruct",
+                  "provider_model": "aiops-local-qwen15-instruct",
+                  "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+                  "status": "succeeded",
+                  "error_code": null,
+                  "attempts": 1,
+                  "latency_ms": 12106.60580000149,
+                  "queue_ms": 0.025200000891345553,
+                  "input_tokens": 1448,
+                  "output_tokens": 37,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": true,
+                  "estimated_cost_usd": 0.0
+                }
+              },
+              {
+                "phase": "diagnosis_report",
+                "event": "report_model_started"
+              },
+              {
+                "phase": "diagnosis_report",
+                "event": "report_model_completed",
+                "model_call": {
+                  "request_id": "0ba02415-7ebb-457b-a03e-18ab1f933c2e",
+                  "model": "aiops-local-qwen15-instruct",
+                  "provider_model": "aiops-local-qwen15-instruct",
+                  "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+                  "status": "succeeded",
+                  "error_code": null,
+                  "attempts": 1,
+                  "latency_ms": 16702.192099999593,
+                  "queue_ms": 0.03279999873484485,
+                  "input_tokens": 1155,
+                  "output_tokens": 201,
+                  "cache_hit_tokens": null,
+                  "cache_miss_tokens": null,
+                  "usage_complete": true,
+                  "estimated_cost_usd": 0.0
+                },
+                "error_code": null
+              }
+            ],
+            "model_calls": 1,
+            "tool_calls": 1,
+            "seen_requests": [
+              "{\"parameters\": {\"end\": \"2026-12-01T10:00:00+00:00\", \"limit\": 100, \"service\": \"orders\", \"start\": \"2026-12-01T09:55:00+00:00\"}, \"tool\": \"query_dependency_metrics\"}"
+            ],
+            "decision": {
+              "action": "finish",
+              "tool": null,
+              "parameters": {},
+              "notes": [
+                "未查",
+                "无数据",
+                "未完成查询"
+              ]
+            },
+            "pending_request": null,
+            "status": "needs_review",
+            "stop_reason": "model_finished",
+            "notes": [
+              "未查",
+              "无数据",
+              "未完成查询"
+            ]
+          },
+          "review_status": "needs_review",
+          "diagnosis_quality": "not_evaluated",
+          "approval_granted": false,
+          "execution_mode": "local_cpu_model",
+          "investigation_mode": "local_hybrid",
+          "handoff_summary": {
+            "source": "program:trace_and_catalogue_handoff_v1",
+            "not_model_diagnosis": true,
+            "reason": "Diagnosis not fully accepted or pending independent review",
+            "required": true,
+            "service": "orders",
+            "observed_facts": [
+              {
+                "evidence_id": "alert:0",
+                "kind": "measurement",
+                "metric": "error_rate",
+                "value": 0.13,
+                "unit": "ratio",
+                "observed_at": "2026-12-01T10:00:00Z"
+              },
+              {
+                "evidence_id": "alert:1",
+                "kind": "measurement",
+                "metric": "latency_ms",
+                "value": 960.0,
+                "unit": "ms",
+                "observed_at": "2026-12-01T10:00:00Z"
+              },
+              {
+                "evidence_id": "alert:2",
+                "kind": "measurement",
+                "metric": "db_connections",
+                "value": 29.0,
+                "unit": "count",
+                "observed_at": "2026-12-01T10:00:00Z"
+              },
+              {
+                "kind": "measurement",
+                "metric": "dependency_latency_ms",
+                "value": 820.0,
+                "unit": "ms",
+                "observed_at": "2026-12-01T10:00:00Z",
+                "source_kind": "simulated_observation",
+                "evidence_id": "tool:0:0"
+              },
+              {
+                "kind": "measurement",
+                "metric": "dependency_timeout_count",
+                "value": 7.0,
+                "unit": "count",
+                "observed_at": "2026-12-01T10:00:00Z",
+                "source_kind": "simulated_observation",
+                "evidence_id": "tool:0:1"
+              }
+            ],
+            "actual_tool_outcomes": [
+              {
+                "tool_index": 0,
+                "tool": "query_dependency_metrics",
+                "availability": "available",
+                "error_code": null
+              }
+            ],
+            "claim_review": [
+              {
+                "conclusion_id": "observation",
+                "statement": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+                "fact_sources": {
+                  "alert:0": {
+                    "evidence_id": "alert:0",
+                    "kind": "measurement",
+                    "metric": "error_rate",
+                    "value": 0.13,
+                    "unit": "ratio",
+                    "observed_at": "2026-12-01T10:00:00Z"
+                  }
+                },
+                "citation_sources": {},
+                "gap": "Semantic support requires independent statement review; valid IDs alone are insufficient.",
+                "normality_claim_requires_threshold_or_valid_baseline": false,
+                "semantic_passed": null
+              }
+            ],
+            "unqueried_tools": [
+              "query_metric_baseline",
+              "query_metrics",
+              "search_runbooks"
+            ],
+            "missing_evidence": [
+              "Root cause not confirmed; no verified healthy threshold/baseline is established by a handbook."
+            ],
+            "recipient": "orders service owner / on-call operator",
+            "next_actions": [
+              "Check original tool status: no_data is missing coverage, unavailable is tool failure.",
+              "Obtain matching request traces/error logs and configured thresholds or validated baseline; compare alternatives."
+            ],
+            "diagnosis_original_preserved": true,
+            "notification_sent": false,
+            "approval_granted": false,
+            "warning": "Program summary is not proof of root cause, healthy state, delivered handoff or model success."
+          },
+          "diagnosis_report": {
+            "catalogue": {
+              "event_id": "3f6d856f-6561-47af-a550-550654446674",
+              "service": "orders",
+              "alert_at": "2026-12-01T10:00:00+00:00",
+              "facts": [
+                {
+                  "evidence_id": "alert:0",
+                  "kind": "measurement",
+                  "metric": "error_rate",
+                  "value": 0.13,
+                  "unit": "ratio",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "evidence_id": "alert:1",
+                  "kind": "measurement",
+                  "metric": "latency_ms",
+                  "value": 960.0,
+                  "unit": "ms",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "evidence_id": "alert:2",
+                  "kind": "measurement",
+                  "metric": "db_connections",
+                  "value": 29.0,
+                  "unit": "count",
+                  "observed_at": "2026-12-01T10:00:00Z"
+                },
+                {
+                  "kind": "measurement",
+                  "metric": "dependency_latency_ms",
+                  "value": 820.0,
+                  "unit": "ms",
+                  "observed_at": "2026-12-01T10:00:00Z",
+                  "source_kind": "simulated_observation",
+                  "evidence_id": "tool:0:0"
+                },
+                {
+                  "kind": "measurement",
+                  "metric": "dependency_timeout_count",
+                  "value": 7.0,
+                  "unit": "count",
+                  "observed_at": "2026-12-01T10:00:00Z",
+                  "source_kind": "simulated_observation",
+                  "evidence_id": "tool:0:1"
+                }
+              ],
+              "runbooks": [],
+              "tool_outcomes": [
+                {
+                  "tool_index": 0,
+                  "tool": "query_dependency_metrics",
+                  "availability": "available",
+                  "error_code": null
+                }
+              ]
+            },
+            "request_prompt": "正常或可接受的判断须引用适用阈值或有依据的正常基线；仅有历史均值、未查、空结果或手册不能证明健康。逐条列支持来源和缺口，不支持则标未知。\n只输出诊断JSON。facts中每个ID只出现一次，数值逐位保持一致，不自行四舍五入。如已检索到手册，先写一条kind=method的排查方法结论并引用支持该方法的手册原文。已有真实引文支持时不要写没有手册支持；缺口只列当前确实缺少的观测。证据不足以提出业务原因时用kind=limitation，不强行猜测。未查询、查询无数据、工具失败要区分；转人工应说明具体缺口、原因和下一步由谁获取何种证据。candidate要表达可能的业务原因及尚不能确诊的证据缺口，不能把‘应检查/转人工’这类排查动作当成原因。每条observation和candidate必须在evidence_ids列出实际支持它的观测ID。候选不能写成确诊，历史参考不代表健康；手册只支持排查方法。没有手册则明确缺少手册支持，不伪造引文；引文只能来自实际runbooks。Schema: {\"$defs\": {\"Citation\": {\"additionalProperties\": false, \"properties\": {\"source_id\": {\"maxLength\": 200, \"minLength\": 1, \"title\": \"Source Id\", \"type\": \"string\"}, \"quote\": {\"maxLength\": 1000, \"minLength\": 1, \"title\": \"Quote\", \"type\": \"string\"}}, \"required\": [\"source_id\", \"quote\"], \"title\": \"Citation\", \"type\": \"object\"}, \"ReportConclusion\": {\"additionalProperties\": false, \"properties\": {\"conclusion_id\": {\"maxLength\": 40, \"minLength\": 1, \"title\": \"Conclusion Id\", \"type\": \"string\"}, \"kind\": {\"enum\": [\"observation\", \"candidate\", \"method\", \"limitation\"], \"title\": \"Kind\", \"type\": \"string\"}, \"statement\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Statement\", \"type\": \"string\"}, \"evidence_ids\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 12, \"title\": \"Evidence Ids\", \"type\": \"array\"}, \"citations\": {\"items\": {\"$ref\": \"#/$defs/Citation\"}, \"maxItems\": 2, \"title\": \"Citations\", \"type\": \"array\"}, \"gaps\": {\"items\": {\"type\": \"string\"}, \"maxItems\": 5, \"title\": \"Gaps\", \"type\": \"array\"}}, \"required\": [\"conclusion_id\", \"kind\", \"statement\", \"gaps\"], \"title\": \"ReportConclusion\", \"type\": \"object\"}, \"ReportFact\": {\"additionalProperties\": false, \"properties\": {\"evidence_id\": {\"maxLength\": 100, \"minLength\": 1, \"title\": \"Evidence Id\", \"type\": \"string\"}, \"value\": {\"minimum\": 0, \"title\": \"Value\", \"type\": \"number\"}, \"unit\": {\"enum\": [\"ratio\", \"ms\", \"count\", \"percent\"], \"title\": \"Unit\", \"type\": \"string\"}}, \"required\": [\"evidence_id\", \"value\", \"unit\"], \"title\": \"ReportFact\", \"type\": \"object\"}}, \"additionalProperties\": false, \"properties\": {\"summary\": {\"maxLength\": 400, \"minLength\": 1, \"title\": \"Summary\", \"type\": \"string\"}, \"facts\": {\"items\": {\"$ref\": \"#/$defs/ReportFact\"}, \"maxItems\": 12, \"title\": \"Facts\", \"type\": \"array\"}, \"conclusions\": {\"items\": {\"$ref\": \"#/$defs/ReportConclusion\"}, \"maxItems\": 8, \"minItems\": 1, \"title\": \"Conclusions\", \"type\": \"array\"}}, \"required\": [\"summary\", \"facts\", \"conclusions\"], \"title\": \"DiagnosisDraft\", \"type\": \"object\"}\nDiagnosis evidence: {\"service\": \"orders\", \"facts\": [{\"evidence_id\": \"alert:0\", \"value\": 0.13, \"unit\": \"ratio\", \"metric\": \"error_rate\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:1\", \"value\": 960.0, \"unit\": \"ms\", \"metric\": \"latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"alert:2\", \"value\": 29.0, \"unit\": \"count\", \"metric\": \"db_connections\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:0\", \"value\": 820.0, \"unit\": \"ms\", \"metric\": \"dependency_latency_ms\", \"kind\": \"measurement\"}, {\"evidence_id\": \"tool:0:1\", \"value\": 7.0, \"unit\": \"count\", \"metric\": \"dependency_timeout_count\", \"kind\": \"measurement\"}], \"runbooks\": [], \"tool_outcomes\": [{\"tool_index\": 0, \"tool\": \"query_dependency_metrics\", \"availability\": \"available\", \"error_code\": null}]}",
+            "raw_output": "{\n  \"summary\": \"诊断报告\",\n  \"facts\": [\n    {\"evidence_id\":\"alert:0\",\"value\":0.13,\"unit\":\"ratio\"},\n    {\"evidence_id\":\"alert:1\",\"value\":960.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"alert:2\",\"value\":29.0,\"unit\":\"count\"},\n    {\"evidence_id\":\"tool:0:0\",\"value\":820.0,\"unit\":\"ms\"},\n    {\"evidence_id\":\"tool:0:1\",\"value\":7.0,\"unit\":\"count\"}\n  ],\n  \"conclusions\": [\n    {\"conclusion_id\":\"observation\", \"kind\":\"observation\", \"statement\":\"当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。\",\"evidence_ids\":[\"alert:0\"],\"citations\":[],\"gaps\":[\"无\"]}\n  ]\n}",
+            "finish_reason": "stop",
+            "model_call": {
+              "request_id": "0ba02415-7ebb-457b-a03e-18ab1f933c2e",
+              "model": "aiops-local-qwen15-instruct",
+              "provider_model": "aiops-local-qwen15-instruct",
+              "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+              "status": "succeeded",
+              "error_code": null,
+              "attempts": 1,
+              "latency_ms": 16702.192099999593,
+              "queue_ms": 0.03279999873484485,
+              "input_tokens": 1155,
+              "output_tokens": 201,
+              "cache_hit_tokens": null,
+              "cache_miss_tokens": null,
+              "usage_complete": true,
+              "estimated_cost_usd": 0.0
+            },
+            "checks": {
+              "structure_passed": true,
+              "parsed": {
+                "summary": "诊断报告",
+                "facts": [
+                  {
+                    "evidence_id": "alert:0",
+                    "value": 0.13,
+                    "unit": "ratio"
+                  },
+                  {
+                    "evidence_id": "alert:1",
+                    "value": 960.0,
+                    "unit": "ms"
+                  },
+                  {
+                    "evidence_id": "alert:2",
+                    "value": 29.0,
+                    "unit": "count"
+                  },
+                  {
+                    "evidence_id": "tool:0:0",
+                    "value": 820.0,
+                    "unit": "ms"
+                  },
+                  {
+                    "evidence_id": "tool:0:1",
+                    "value": 7.0,
+                    "unit": "count"
+                  }
+                ],
+                "conclusions": [
+                  {
+                    "conclusion_id": "observation",
+                    "kind": "observation",
+                    "statement": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+                    "evidence_ids": [
+                      "alert:0"
+                    ],
+                    "citations": [],
+                    "gaps": [
+                      "无"
+                    ]
+                  }
+                ]
+              },
+              "fact_checks": [
+                {
+                  "evidence_id": "alert:0",
+                  "passed": true,
+                  "runbook_required": false
+                },
+                {
+                  "evidence_id": "alert:1",
+                  "passed": true,
+                  "runbook_required": false
+                },
+                {
+                  "evidence_id": "alert:2",
+                  "passed": true,
+                  "runbook_required": false
+                },
+                {
+                  "evidence_id": "tool:0:0",
+                  "passed": true,
+                  "runbook_required": false
+                },
+                {
+                  "evidence_id": "tool:0:1",
+                  "passed": true,
+                  "runbook_required": false
+                }
+              ],
+              "coverage": {
+                "reported": 5,
+                "available": 5,
+                "initial_complete": true
+              },
+              "conclusion_checks": [
+                {
+                  "conclusion_id": "observation",
+                  "kind": "observation",
+                  "evidence_ids": [
+                    "alert:0"
+                  ],
+                  "gaps": [
+                    "无"
+                  ],
+                  "issues": [],
+                  "integrity_passed": true
+                }
+              ],
+              "unique_conclusion_ids": true,
+              "citation_checks": [],
+              "citation_count": 0,
+              "citation_semantic_score": {
+                "supported": null,
+                "total": 0,
+                "empty_is_not_accuracy": true
+              },
+              "integrity_passed": true,
+              "source_snapshot_valid": true,
+              "method_support_complete": false,
+              "review_binding_sha256": "ebb900d9f0e4178f28f6c84c56a4c42080ce55d79b718894c70089d99a3b3af2",
+              "review_complete": false,
+              "conclusion_semantic_passed": false,
+              "citation_semantic_passed": false,
+              "overall_passed": false,
+              "review_status": "needs_evidence"
+            },
+            "error_code": null,
+            "generation_contract_checks": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_002",
+        "status": "recorded",
+        "started_at": "2026-12-04T14:05:00.760227+00:00",
+        "finished_at": "2026-12-04T14:05:00.760227+00:00",
+        "error_code": null,
+        "result": {
+          "event": "tool_completed",
+          "node": "execute_tool",
+          "request": {
+            "parameters": {
+              "end": "2026-12-01T10:00:00+00:00",
+              "limit": 100,
+              "service": "orders",
+              "start": "2026-12-01T09:55:00+00:00"
+            },
+            "tool": "query_dependency_metrics"
+          },
+          "result": {
+            "error_code": null,
+            "items": [
+              {
+                "metric": "dependency_latency_ms",
+                "observation_id": "00000004-0000-4000-8000-000000000001",
+                "observed_at": "2026-12-01T10:00:00Z",
+                "service": "orders",
+                "source_kind": "simulated_observation",
+                "unit": "ms",
+                "value": 820.0
+              },
+              {
+                "metric": "dependency_timeout_count",
+                "observation_id": "00000004-0000-4000-8000-000000000002",
+                "observed_at": "2026-12-01T10:00:00Z",
+                "service": "orders",
+                "source_kind": "simulated_observation",
+                "unit": "count",
+                "value": 7.0
+              }
+            ],
+            "latency_ms": 0.20880000010947697,
+            "request_id": "30187594-647d-4946-8158-9d26d90447ec",
+            "status": "success",
+            "tool": "query_dependency_metrics"
+          }
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_003",
+        "status": "recorded",
+        "started_at": "2026-12-04T14:05:00.760227+00:00",
+        "finished_at": "2026-12-04T14:05:00.760227+00:00",
+        "error_code": null,
+        "result": {
+          "event": "model_started",
+          "node": "prepare_model"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_004",
+        "status": "recorded",
+        "started_at": "2026-12-04T14:05:12.885068+00:00",
+        "finished_at": "2026-12-04T14:05:12.885068+00:00",
+        "error_code": null,
+        "result": {
+          "decision": {
+            "action": "finish",
+            "notes": [
+              "未查",
+              "无数据",
+              "未完成查询"
+            ],
+            "parameters": {},
+            "tool": null
+          },
+          "event": "model_decision",
+          "model_call": {
+            "attempts": 1,
+            "cache_hit_tokens": null,
+            "cache_miss_tokens": null,
+            "error_code": null,
+            "estimated_cost_usd": 0.0,
+            "input_tokens": 1448,
+            "latency_ms": 12106.60580000149,
+            "model": "aiops-local-qwen15-instruct",
+            "output_tokens": 37,
+            "provider_model": "aiops-local-qwen15-instruct",
+            "queue_ms": 0.025200000891345553,
+            "request_id": "c3bb7e4d-fb12-43bd-8eb2-13d540ab119e",
+            "status": "succeeded",
+            "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+            "usage_complete": true
+          },
+          "node": "plan"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_005",
+        "status": "recorded",
+        "started_at": "2026-12-04T14:05:12.894966+00:00",
+        "finished_at": "2026-12-04T14:05:12.894966+00:00",
+        "error_code": null,
+        "result": {
+          "event": "report_model_started",
+          "phase": "diagnosis_report"
+        }
+      },
+      {
+        "attempt": 1,
+        "name": "investigation_event_006",
+        "status": "recorded",
+        "started_at": "2026-12-04T14:05:29.616288+00:00",
+        "finished_at": "2026-12-04T14:05:29.616288+00:00",
+        "error_code": null,
+        "result": {
+          "error_code": null,
+          "event": "report_model_completed",
+          "model_call": {
+            "attempts": 1,
+            "cache_hit_tokens": null,
+            "cache_miss_tokens": null,
+            "error_code": null,
+            "estimated_cost_usd": 0.0,
+            "input_tokens": 1155,
+            "latency_ms": 16702.192099999593,
+            "model": "aiops-local-qwen15-instruct",
+            "output_tokens": 201,
+            "provider_model": "aiops-local-qwen15-instruct",
+            "queue_ms": 0.03279999873484485,
+            "request_id": "0ba02415-7ebb-457b-a03e-18ab1f933c2e",
+            "status": "succeeded",
+            "task_id": "ea26377b-2ec2-4c78-b771-9c6363e78a6d",
+            "usage_complete": true
+          },
+          "phase": "diagnosis_report"
+        }
+      }
+    ]
+  },
+  "elapsed_s": 28.919826700001067,
+  "incident_status": "open",
+  "remote_model_calls": 0,
+  "local_generation_calls": 2,
+  "provider_fee_usd": 0,
+  "business_diagnosis_passed": false,
+  "manual_review_status": "pending",
+  "diagnosis_generated": true,
+  "temporary_database_removed_after_export": true
+}

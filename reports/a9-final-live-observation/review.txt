@@ -1,0 +1,10 @@
+当前最终本机版的新单次真实观察（2026-12-04）
+业务基准281e1a3，工作区干净，新运行冻结c2d61e8。未修改业务实现、提示、约束、评分或预算。独立目录reports/a9-final-live-observation，保留此前全部失败。
+资源初查可用约9.28GiB；实际加载前数据见review.json/runtime.json。现有Qwen2.5-1.5B-Instruct Q4_K_M，完整官方SHA再次校验，CPU上下文8192，attempt40/manager45/graph60/handler110/lease135秒，2工具最多3规划+1报告，不添加探针，不重试或转远程。
+同一available模拟监控夹具，是新真实本机模型运行，不是新真实生产事故。程序首查query_dependency_metrics通过原工具层实际获得820ms与7次观测，计入工具预算；模型选择finish，没有补查，仍有1工具额度。
+执行完成：CLI退出0，Worker succeeded，2次模型生成，耗时约33.70秒含启动/导出。真实请求/响应及模型原文在case/model-calls.json、diagnosis-raw.txt；工具结果在trace.json。usage和prefill/decode在review.json/timings.json，服务原日志保留。零自动重试、远程调用/费用0。
+诊断未通过：notes“未查/无数据/未完成查询”中“无数据”与已得到available观测矛盾。正文五项事实数值/单位/ID准确，但唯一结论包含没有输入来源的阈值0.1。不能借其他源代码事后补证。没有方法引用/进一步调查/根因确认。原overall_passed=false未改，method_support_complete=false。
+兜底展示正确：实际保存user-view.json仅正式展示五项有来源事实、Trace查询available、无适用规则则comparison为空、根因待确认、明确接手角色及补查行动。没有“无数据”或无来源阈值0.1进入正式结论。模型仅标“待审草稿（非正式结论）”、accepted=false，默认不返回正文。原始失败回答仍完整保留，不等同于通知已发送或修复已批准。
+再次从实际app.tasks.view CLI读取新outcome.json，退出0，输出与真实运行保存的user-view.json逐对象一致；CLI回放输出另存cli-replay-output.json。该步骤只读，不增加模型调用。
+当前运行冻结文件摘要全部未变；本轮无代码修改，因此不重复上轮619项全量，执行实际产物及读取入口一致性校验。没有数据库结构修改或迁移，运行临时库导出后删除。
+三项结论：执行完成；诊断未通过；程序兜底用户展示正确。整体保持：本机取证与交接可演示；模型自主诊断未通过。此次运行后直接收尾，不调优或追加实验，不进入A10。

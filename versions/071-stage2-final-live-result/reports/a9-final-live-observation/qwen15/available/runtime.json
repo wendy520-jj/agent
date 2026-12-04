@@ -1,0 +1,290 @@
+{
+  "model": "aiops-local-qwen15-instruct",
+  "case": "available",
+  "remote_calls": 0,
+  "api_fee": 0,
+  "retries": 0,
+  "shared_reserved_generations": 4,
+  "samples": [
+    {
+      "elapsed_s": 0.0003525000010995427,
+      "system_available_gib": 7.342548370361328,
+      "working_set_mib": 1837.7421875,
+      "peak_working_set_mib": 1837.7421875
+    },
+    {
+      "elapsed_s": 1.0007698999997956,
+      "system_available_gib": 7.2939453125,
+      "working_set_mib": 1837.7421875,
+      "peak_working_set_mib": 1837.7421875
+    },
+    {
+      "elapsed_s": 2.0012274000000616,
+      "system_available_gib": 7.284221649169922,
+      "working_set_mib": 1838.390625,
+      "peak_working_set_mib": 1838.390625
+    },
+    {
+      "elapsed_s": 3.001527899999928,
+      "system_available_gib": 7.279674530029297,
+      "working_set_mib": 1857.796875,
+      "peak_working_set_mib": 1857.796875
+    },
+    {
+      "elapsed_s": 4.002127499999915,
+      "system_available_gib": 7.279975891113281,
+      "working_set_mib": 1858.078125,
+      "peak_working_set_mib": 1858.078125
+    },
+    {
+      "elapsed_s": 5.002357999999731,
+      "system_available_gib": 7.262905120849609,
+      "working_set_mib": 1858.171875,
+      "peak_working_set_mib": 1858.171875
+    },
+    {
+      "elapsed_s": 6.002681699999812,
+      "system_available_gib": 7.26861572265625,
+      "working_set_mib": 1858.3828125,
+      "peak_working_set_mib": 1858.3828125
+    },
+    {
+      "elapsed_s": 7.003364899999724,
+      "system_available_gib": 7.266002655029297,
+      "working_set_mib": 1858.453125,
+      "peak_working_set_mib": 1858.453125
+    },
+    {
+      "elapsed_s": 8.003659800000605,
+      "system_available_gib": 7.2763519287109375,
+      "working_set_mib": 1858.53515625,
+      "peak_working_set_mib": 1858.53515625
+    },
+    {
+      "elapsed_s": 9.004097000000911,
+      "system_available_gib": 7.277809143066406,
+      "working_set_mib": 1858.72265625,
+      "peak_working_set_mib": 1858.72265625
+    },
+    {
+      "elapsed_s": 10.00468230000115,
+      "system_available_gib": 7.278617858886719,
+      "working_set_mib": 1858.7421875,
+      "peak_working_set_mib": 1858.7421875
+    },
+    {
+      "elapsed_s": 11.00525800000105,
+      "system_available_gib": 7.278831481933594,
+      "working_set_mib": 1858.9453125,
+      "peak_working_set_mib": 1858.9453125
+    },
+    {
+      "elapsed_s": 12.005391800001235,
+      "system_available_gib": 7.278621673583984,
+      "working_set_mib": 1859.5390625,
+      "peak_working_set_mib": 1859.5390625
+    },
+    {
+      "elapsed_s": 13.00605010000072,
+      "system_available_gib": 7.281890869140625,
+      "working_set_mib": 1863.0078125,
+      "peak_working_set_mib": 1883.1796875
+    },
+    {
+      "elapsed_s": 14.00660390000121,
+      "system_available_gib": 7.276180267333984,
+      "working_set_mib": 1862.61328125,
+      "peak_working_set_mib": 1883.1796875
+    },
+    {
+      "elapsed_s": 15.006980300000578,
+      "system_available_gib": 7.242687225341797,
+      "working_set_mib": 1902.421875,
+      "peak_working_set_mib": 1903.77734375
+    },
+    {
+      "elapsed_s": 16.007488700000977,
+      "system_available_gib": 7.242805480957031,
+      "working_set_mib": 1902.49609375,
+      "peak_working_set_mib": 1903.77734375
+    },
+    {
+      "elapsed_s": 17.00780510000004,
+      "system_available_gib": 7.242473602294922,
+      "working_set_mib": 1902.55078125,
+      "peak_working_set_mib": 1903.77734375
+    },
+    {
+      "elapsed_s": 18.00803369999994,
+      "system_available_gib": 7.242916107177734,
+      "working_set_mib": 1902.56640625,
+      "peak_working_set_mib": 1903.77734375
+    },
+    {
+      "elapsed_s": 19.00827019999997,
+      "system_available_gib": 7.242473602294922,
+      "working_set_mib": 1902.59375,
+      "peak_working_set_mib": 1903.77734375
+    },
+    {
+      "elapsed_s": 20.008510400000887,
+      "system_available_gib": 7.242259979248047,
+      "working_set_mib": 1902.640625,
+      "peak_working_set_mib": 1903.77734375
+    },
+    {
+      "elapsed_s": 21.009239900000466,
+      "system_available_gib": 7.241828918457031,
+      "working_set_mib": 1902.640625,
+      "peak_working_set_mib": 1903.77734375
+    },
+    {
+      "elapsed_s": 22.009377500000483,
+      "system_available_gib": 7.241752624511719,
+      "working_set_mib": 1902.87890625,
+      "peak_working_set_mib": 1903.77734375
+    },
+    {
+      "elapsed_s": 23.009863999999652,
+      "system_available_gib": 7.2402496337890625,
+      "working_set_mib": 1905.12890625,
+      "peak_working_set_mib": 1905.12890625
+    },
+    {
+      "elapsed_s": 24.01032380000106,
+      "system_available_gib": 7.246814727783203,
+      "working_set_mib": 1904.98046875,
+      "peak_working_set_mib": 1925.69921875
+    },
+    {
+      "elapsed_s": 25.01067990000047,
+      "system_available_gib": 7.236072540283203,
+      "working_set_mib": 1905.15625,
+      "peak_working_set_mib": 1925.69921875
+    },
+    {
+      "elapsed_s": 26.01105749999988,
+      "system_available_gib": 7.236549377441406,
+      "working_set_mib": 1905.15625,
+      "peak_working_set_mib": 1925.69921875
+    },
+    {
+      "elapsed_s": 27.01171550000072,
+      "system_available_gib": 7.236873626708984,
+      "working_set_mib": 1905.3203125,
+      "peak_working_set_mib": 1925.69921875
+    },
+    {
+      "elapsed_s": 28.012245199999597,
+      "system_available_gib": 7.236274719238281,
+      "working_set_mib": 1905.32421875,
+      "peak_working_set_mib": 1925.69921875
+    },
+    {
+      "elapsed_s": 29.01251179999963,
+      "system_available_gib": 7.228736877441406,
+      "working_set_mib": 1905.30078125,
+      "peak_working_set_mib": 1925.69921875
+    },
+    {
+      "elapsed_s": 30.012814300000173,
+      "system_available_gib": 7.2353515625,
+      "working_set_mib": 1905.3125,
+      "peak_working_set_mib": 1925.69921875
+    }
+  ],
+  "owned_server_stopped": true,
+  "source_commit": "c2d61e86822db59390fe53ab109651ff48acaa1d",
+  "available_gib_before_load": 9.152137756347656,
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "model_bytes": 1117320736,
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen15-instruct",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "models_response": {
+    "models": [
+      {
+        "name": "aiops-local-qwen15-instruct",
+        "model": "aiops-local-qwen15-instruct",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "aiops-local-qwen15-instruct",
+        "aliases": [
+          "aiops-local-qwen15-instruct"
+        ],
+        "tags": [],
+        "object": "model",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "created": 1796393098,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx": 8192,
+          "n_ctx_train": 32768,
+          "n_embd": 1536,
+          "n_params": 1777088000,
+          "size": 1111370240,
+          "ftype": "Q4_K - Medium"
+        }
+      }
+    ]
+  },
+  "child_exit": 0,
+  "elapsed_s": 33.7048950999997,
+  "generation_requests": 2
+}

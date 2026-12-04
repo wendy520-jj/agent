@@ -1,0 +1,76 @@
+{
+  "base_final_version": "281e1a3",
+  "frozen_observation_commit": "c2d61e8",
+  "business_code_changed": false,
+  "execution_completed": true,
+  "execution_exit_code": 0,
+  "diagnosis_passed": false,
+  "fallback_display_correct": true,
+  "program_evidence": {
+    "tool": "query_dependency_metrics",
+    "result": "success",
+    "availability": "available",
+    "rows": 2,
+    "total_tools_used": 1,
+    "model_tools_used": 0,
+    "unused_tool_budget": 1
+  },
+  "model_review": {
+    "facts_exact": 5,
+    "facts_total": 5,
+    "notes_无数据_supported": false,
+    "reason": "Already acquired actual observations; unqueried other tools do not imply no_data.",
+    "claim": "当前的错误率（error_rate）为0.13，高于阈值0.1，需关注。",
+    "claim_supported": false,
+    "claim_gap": "alert:0 supplies0.13, not threshold0.1; no applicable rule evidence was supplied to model.",
+    "method_support_complete": false,
+    "original_overall_passed": false
+  },
+  "fallback_review": {
+    "facts_from_trace_and_alert": true,
+    "available_not_overridden_by_model": true,
+    "unsupported_threshold_not_in_formal": true,
+    "root_cause_pending": true,
+    "recipient_and_next_steps": true,
+    "model_draft_label": "模型待审草稿（非正式结论）",
+    "accepted": false,
+    "raw_model_prose_not_in_default_view": true,
+    "actual_notification_sent": false,
+    "approval_granted": false,
+    "actual_cli_replay_matches_saved_user_view": true,
+    "final_status": "本机取证与交接可演示；模型自主诊断未通过"
+  },
+  "generations": 2,
+  "max_generations": 4,
+  "automatic_retries": 0,
+  "remote_calls": 0,
+  "fee": 0,
+  "usage": [
+    {
+      "completion_tokens": 37,
+      "prompt_tokens": 1448,
+      "total_tokens": 1485,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    {
+      "completion_tokens": 201,
+      "prompt_tokens": 1155,
+      "total_tokens": 1356,
+      "prompt_tokens_details": {
+        "cached_tokens": 24
+      }
+    }
+  ],
+  "input_tokens": 2603,
+  "output_tokens": 238,
+  "elapsed_with_startup_s": 33.7048950999997,
+  "before_load_available_gib": 9.152137756347656,
+  "minimum_available_gib": 7.228736877441406,
+  "peak_server_working_set_mib": 1925.69921875,
+  "owned_server_stopped": true,
+  "all_frozen_files_unchanged": true,
+  "database_migration": false,
+  "stop": "New authorized run complete; no follow-up generation or tuning"
+}
