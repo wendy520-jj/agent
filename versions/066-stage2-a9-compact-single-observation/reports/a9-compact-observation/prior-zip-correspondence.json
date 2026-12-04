@@ -1,0 +1,898 @@
+[
+  {
+    "original_path": "app/approvals.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/approvals.py",
+    "original_sha256": "f2482ecf0240e22fc04cb9301d0c329a6c6c5e2e43c71d877f97a79ede6ba1aa",
+    "export_sha256": "f2482ecf0240e22fc04cb9301d0c329a6c6c5e2e43c71d877f97a79ede6ba1aa",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/approval_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/approval_demo.py",
+    "original_sha256": "a1d15973329b1b91f4b3c0b26fe8acd276310d27151d2e7525def2ea04c8c3e9",
+    "export_sha256": "a1d15973329b1b91f4b3c0b26fe8acd276310d27151d2e7525def2ea04c8c3e9",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/knowledge_release_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/knowledge_release_demo.py",
+    "original_sha256": "754f4e4240b01a667f96006b2ea376e9c0c121225e32a745b7d5c05d72419761",
+    "export_sha256": "754f4e4240b01a667f96006b2ea376e9c0c121225e32a745b7d5c05d72419761",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/main.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/main.py",
+    "original_sha256": "67dd2f2654ee9d712efb5c78a9dfb636abab751496e1be9858a22c010ad734fc",
+    "export_sha256": "67dd2f2654ee9d712efb5c78a9dfb636abab751496e1be9858a22c010ad734fc",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/notifications.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/notifications.py",
+    "original_sha256": "33addf85f8d674551112b9230369ff70a9733c8d0d8f0073405e97dd48d8ddf2",
+    "export_sha256": "33addf85f8d674551112b9230369ff70a9733c8d0d8f0073405e97dd48d8ddf2",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/notification_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/notification_demo.py",
+    "original_sha256": "dc6211d322139d4b910b031932b5c533441e4d4b1be71e93b4a9add9ab5fbfb5",
+    "export_sha256": "dc6211d322139d4b910b031932b5c533441e4d4b1be71e93b4a9add9ab5fbfb5",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/recovery.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/recovery.py",
+    "original_sha256": "b821b52e2128afe9e956cd3ad1a268f5c1fce0e3fefc7db04a71d752a1ff76d9",
+    "export_sha256": "b821b52e2128afe9e956cd3ad1a268f5c1fce0e3fefc7db04a71d752a1ff76d9",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/recovery_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/recovery_demo.py",
+    "original_sha256": "4ea5c3454f69ee3faffece3a640fd417fae0f10c92f0a153c42859f19627ec8b",
+    "export_sha256": "4ea5c3454f69ee3faffece3a640fd417fae0f10c92f0a153c42859f19627ec8b",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/revocation_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/revocation_demo.py",
+    "original_sha256": "916338a3db26a70c7bfda47c495b0d340e86086d853e774a101f483b9dca12e9",
+    "export_sha256": "916338a3db26a70c7bfda47c495b0d340e86086d853e774a101f483b9dca12e9",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/simulation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/simulation.py",
+    "original_sha256": "25e9b53ce9e16bb6b8a419b6fd6c19a6a8d5c87be9ff850060c50bf5c4b2fe3e",
+    "export_sha256": "25e9b53ce9e16bb6b8a419b6fd6c19a6a8d5c87be9ff850060c50bf5c4b2fe3e",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/simulation_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/simulation_demo.py",
+    "original_sha256": "d96546b8b2dd315b045a23a7bca65828c9ef765635953a06b1a5ac40a49bc5ec",
+    "export_sha256": "d96546b8b2dd315b045a23a7bca65828c9ef765635953a06b1a5ac40a49bc5ec",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/worker.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/worker.py",
+    "original_sha256": "832a87eac8c28ffd260707fe13ba03055738fd628f6e95b39d3ad5d4dd1d0d90",
+    "export_sha256": "2e9bd01f6f3b1998d247a8eb0e677b9c77aac10f0fb865a6b9e394418ce273fe",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/__init__.py",
+    "original_sha256": "a0a9ecc2093503513be9ae923a8196f1aeaad7ef956771b64092539db051b702",
+    "export_sha256": "a0a9ecc2093503513be9ae923a8196f1aeaad7ef956771b64092539db051b702",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/api/infrastructure.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/api/infrastructure.py",
+    "original_sha256": "63e61acb02448ddff10ebaa247eab2afccd7b4aa39231ad1259e81045e2be657",
+    "export_sha256": "63e61acb02448ddff10ebaa247eab2afccd7b4aa39231ad1259e81045e2be657",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/api/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/api/__init__.py",
+    "original_sha256": "4d2cc772736ad410852e722a9b7cc159952e7b10d33261b6d893972a390c72d9",
+    "export_sha256": "4d2cc772736ad410852e722a9b7cc159952e7b10d33261b6d893972a390c72d9",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/core/config.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/core/config.py",
+    "original_sha256": "ec41db74cec835260df6f3ff6aff5d0b67388b0eb9d14fb4f5671c0135738976",
+    "export_sha256": "ec41db74cec835260df6f3ff6aff5d0b67388b0eb9d14fb4f5671c0135738976",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/core/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/core/__init__.py",
+    "original_sha256": "1e2c66b9f13dd145ec891cbb867ae75a1a388a67b073c1aed9290c3a593c6da6",
+    "export_sha256": "1e2c66b9f13dd145ec891cbb867ae75a1a388a67b073c1aed9290c3a593c6da6",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/constraints.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/constraints.py",
+    "original_sha256": "f80af633d9b52f6b5f4e7e2e335baa58592d0de6679d657e0da308eb294fbdb6",
+    "export_sha256": "f80af633d9b52f6b5f4e7e2e335baa58592d0de6679d657e0da308eb294fbdb6",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/deepseek_validation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/deepseek_validation.py",
+    "original_sha256": "9b8fd626110135221c792c97a31b582dab14dffb361a65ef185337c450e08679",
+    "export_sha256": "9b8fd626110135221c792c97a31b582dab14dffb361a65ef185337c450e08679",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/downstream_contract_v3.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/downstream_contract_v3.py",
+    "original_sha256": "65ce68df77f1dcea1ba25b69c81902c9b25273f147623c02a2867679af55521b",
+    "export_sha256": "65ce68df77f1dcea1ba25b69c81902c9b25273f147623c02a2867679af55521b",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/downstream_offline_review.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/downstream_offline_review.py",
+    "original_sha256": "cb19c7c491a79725b6a7e0f0428af1266949118b4a7d0873b3950da205a9de4f",
+    "export_sha256": "cb19c7c491a79725b6a7e0f0428af1266949118b4a7d0873b3950da205a9de4f",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/downstream_revision.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/downstream_revision.py",
+    "original_sha256": "bdf7382c17456f375eb1a70cd2c6e31c86f61309079d0916da5922f776a8e4d5",
+    "export_sha256": "bdf7382c17456f375eb1a70cd2c6e31c86f61309079d0916da5922f776a8e4d5",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/downstream_scoring_v3.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/downstream_scoring_v3.py",
+    "original_sha256": "d18077662dfc40e5f56476ae7d0f635ea4871a62d274b8e2f95c339f71e6861b",
+    "export_sha256": "d18077662dfc40e5f56476ae7d0f635ea4871a62d274b8e2f95c339f71e6861b",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/downstream_validation_v3.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/downstream_validation_v3.py",
+    "original_sha256": "ef6e00e43f5bb8741679e22737f174fa6d85a40b689e389d254012102a156639",
+    "export_sha256": "ef6e00e43f5bb8741679e22737f174fa6d85a40b689e389d254012102a156639",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/local_investigation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/local_investigation.py",
+    "original_sha256": "5ec74286f03b0c210ad0050786dba7920a8246906a22df85a0dea7bc9120f461",
+    "export_sha256": "1eb82845dd8d6dcbba3032452681e6f8632dd379460b3a85fd0efd4ca62ae946",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/local_probe.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/local_probe.py",
+    "original_sha256": "2219b1e770eaa6c6de3a053a0243647c622cb594823ded5e7029a03142741d5b",
+    "export_sha256": "724c272458a31ed112f8afe7a400bec6148676d7fedc96e870ed82e1fab3a0d4",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/manager.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/manager.py",
+    "original_sha256": "99d7f32737048136f5d66e25ef248198b90177d8eb5b46453ae6a1ad88e09683",
+    "export_sha256": "99d7f32737048136f5d66e25ef248198b90177d8eb5b46453ae6a1ad88e09683",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/second_plan_ab.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/second_plan_ab.py",
+    "original_sha256": "244a2847585b4c011c6c0a0032634abc5880278b2078a4de9416f3cd0a9c8fb1",
+    "export_sha256": "244a2847585b4c011c6c0a0032634abc5880278b2078a4de9416f3cd0a9c8fb1",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/smoke.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/smoke.py",
+    "original_sha256": "8f827ae83579878c4e63a8e2e940268f0ad57ac94a1d3105f8d0c7478988b805",
+    "export_sha256": "8f827ae83579878c4e63a8e2e940268f0ad57ac94a1d3105f8d0c7478988b805",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/inference/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/inference/__init__.py",
+    "original_sha256": "bad42203a08513d55aaf67eb9bcb45b8f5b93ccc1af3740cc0411758239510cb",
+    "export_sha256": "bad42203a08513d55aaf67eb9bcb45b8f5b93ccc1af3740cc0411758239510cb",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/generation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/generation.py",
+    "original_sha256": "e3b75fa310b26e7c3a19a2e57a5e656eee4d84b8c30de08421f6c3856daa346d",
+    "export_sha256": "85c7f40ffe1a5b06ae864aa82653509ae2dbd865e8c158fc29c7847da7efb3a2",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/graph.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/graph.py",
+    "original_sha256": "6ca1961101fa734dd5017dfc23a1fa0c48bfd5de15431cfdadcd0055784e582d",
+    "export_sha256": "1ebfc7c061788b68cfbd028ac80785f586857b877f70ee05373fb4babb0d95c4",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/graph_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/graph_demo.py",
+    "original_sha256": "98fa1eea118bfac475b6d8b6f8e406e04c68946aa9ed6002298b339ed6ff2b1d",
+    "export_sha256": "98fa1eea118bfac475b6d8b6f8e406e04c68946aa9ed6002298b339ed6ff2b1d",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/inputs.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/inputs.py",
+    "original_sha256": "846f9271b09fa2cd1893f1631f0ce52b2d9f240522befa9033bac8c8806d3ddb",
+    "export_sha256": "846f9271b09fa2cd1893f1631f0ce52b2d9f240522befa9033bac8c8806d3ddb",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/offline_examples.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/offline_examples.py",
+    "original_sha256": "a8d237ea932edf7d8ccbb6b644030f7a449b273f069096a54ab7e45e95444516",
+    "export_sha256": "a8d237ea932edf7d8ccbb6b644030f7a449b273f069096a54ab7e45e95444516",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/report.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/report.py",
+    "original_sha256": "98c660b75874fc91729247d5a1de728b109ee88274d5ed4813030379a6a19b61",
+    "export_sha256": "b915c6854102da340c87642e023c4c5a6e5c0efb6f25030ea887f3af32c3b5ff",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/report_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/report_demo.py",
+    "original_sha256": "669c7c91d1e422317d09fe4a045e7a4a83d88e38793d6921e4aa47c107948f5e",
+    "export_sha256": "669c7c91d1e422317d09fe4a045e7a4a83d88e38793d6921e4aa47c107948f5e",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/report_mock.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/report_mock.py",
+    "original_sha256": "60ef6a1982b8385adfcb788eb566731363b4c43ea00503ac5c7d11d4318f7d4d",
+    "export_sha256": "60ef6a1982b8385adfcb788eb566731363b4c43ea00503ac5c7d11d4318f7d4d",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/reviews.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/reviews.py",
+    "original_sha256": "a66febc37995926fd57ea3dd52781e54161c623e48de6a59fbb41afd88d1fef9",
+    "export_sha256": "a66febc37995926fd57ea3dd52781e54161c623e48de6a59fbb41afd88d1fef9",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/review_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/review_demo.py",
+    "original_sha256": "e085ae266563434d7a35df71611052b43936e837d274474addcd3d3332a2be79",
+    "export_sha256": "e085ae266563434d7a35df71611052b43936e837d274474addcd3d3332a2be79",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/worker_demo.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/worker_demo.py",
+    "original_sha256": "31f9e98642612945a3fa5ad1cddb09d94c60549078ad7991ee630a75e8f14e9b",
+    "export_sha256": "31f9e98642612945a3fa5ad1cddb09d94c60549078ad7991ee630a75e8f14e9b",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/investigation/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/investigation/__init__.py",
+    "original_sha256": "743fd53f2bf084280b4a03e78e258d04e5a08ef0d9b6c36d804dccc43fc0efcf",
+    "export_sha256": "743fd53f2bf084280b4a03e78e258d04e5a08ef0d9b6c36d804dccc43fc0efcf",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/monitor/detector.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/monitor/detector.py",
+    "original_sha256": "26b12eb1f9de97773266d46348ceb0c9678656d2295f5d1fcc5650707306ef11",
+    "export_sha256": "26b12eb1f9de97773266d46348ceb0c9678656d2295f5d1fcc5650707306ef11",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/monitor/incidents.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/monitor/incidents.py",
+    "original_sha256": "a466bdd0ad7e9e7dcd3e86a04e1bab46eed05aa191090313cea57b6a997d9131",
+    "export_sha256": "a466bdd0ad7e9e7dcd3e86a04e1bab46eed05aa191090313cea57b6a997d9131",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/monitor/simulator.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/monitor/simulator.py",
+    "original_sha256": "cf0063673703dd8930fcbc6a74fe6f2eeb49c432aca4050741cf655c1083f801",
+    "export_sha256": "cf0063673703dd8930fcbc6a74fe6f2eeb49c432aca4050741cf655c1083f801",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/monitor/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/monitor/__init__.py",
+    "original_sha256": "775a211aa04e847cc00f5f97ffd879ce5bb17c4abbcbef1bcec5e8cd5ec5ce18",
+    "export_sha256": "775a211aa04e847cc00f5f97ffd879ce5bb17c4abbcbef1bcec5e8cd5ec5ce18",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/persistence/database.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/persistence/database.py",
+    "original_sha256": "4e8be011c7e8b3162369cd8eccbdd3a02aa59ec3e7a8dabed5b674c48972c028",
+    "export_sha256": "4e8be011c7e8b3162369cd8eccbdd3a02aa59ec3e7a8dabed5b674c48972c028",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/persistence/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/persistence/__init__.py",
+    "original_sha256": "69b8d00c9486177c981bea24408049f16272f9095ed805f7bf4215890438d35d",
+    "export_sha256": "69b8d00c9486177c981bea24408049f16272f9095ed805f7bf4215890438d35d",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/rag/evaluate.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/rag/evaluate.py",
+    "original_sha256": "2a33996a907bc5d7b475fb484fd31bf4d655bac36f6789f3656bb48734ec99f5",
+    "export_sha256": "2a33996a907bc5d7b475fb484fd31bf4d655bac36f6789f3656bb48734ec99f5",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/rag/evaluation_cases.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/rag/evaluation_cases.json",
+    "original_sha256": "bf76a3a1b8c55bf3d9f75258991402d9731c634daca6079f1381329847579f52",
+    "export_sha256": "399fb98b4dca8170c7f5f43bccfb8656dbd4317b9ff1575b2aed4840ee0bea03",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/rag/publications.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/rag/publications.py",
+    "original_sha256": "5c3e5f8cc6f036d21270a4d6405d7759dee46d60c5fd3f58d4dc0649a26ad805",
+    "export_sha256": "5c3e5f8cc6f036d21270a4d6405d7759dee46d60c5fd3f58d4dc0649a26ad805",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/rag/retrieval.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/rag/retrieval.py",
+    "original_sha256": "2d7a5d16fa9bed5b16d21a2f430507a6c7adf8de281fec06f2d77c4e92fb9324",
+    "export_sha256": "2d7a5d16fa9bed5b16d21a2f430507a6c7adf8de281fec06f2d77c4e92fb9324",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/rag/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/rag/__init__.py",
+    "original_sha256": "14e1eafb2fc543d9bc46f20a4ba1bf47946ddd944ab55aae41d39a0718c347ae",
+    "export_sha256": "14e1eafb2fc543d9bc46f20a4ba1bf47946ddd944ab55aae41d39a0718c347ae",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/tasks/service.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/tasks/service.py",
+    "original_sha256": "3b50a73b8a445b19f8769e606915bdd2078e49380a1f23e531245b1cfd2055d7",
+    "export_sha256": "3b50a73b8a445b19f8769e606915bdd2078e49380a1f23e531245b1cfd2055d7",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/tasks/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/tasks/__init__.py",
+    "original_sha256": "f8d0b7a3821096c045bd295f4c74bc7c0542b5c7c3ed2fcdc4208114cc23ce37",
+    "export_sha256": "f8d0b7a3821096c045bd295f4c74bc7c0542b5c7c3ed2fcdc4208114cc23ce37",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/tools/investigation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/tools/investigation.py",
+    "original_sha256": "af90890c46a7ad0663fb3bdac50b5a7d5114481410878e0765428a7ac775c84d",
+    "export_sha256": "af90890c46a7ad0663fb3bdac50b5a7d5114481410878e0765428a7ac775c84d",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/tools/registry.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/tools/registry.py",
+    "original_sha256": "a7d35bd8d9688f3d71056901dee5d59ce2d15dd02e35b28461104248ea16f0f1",
+    "export_sha256": "a7d35bd8d9688f3d71056901dee5d59ce2d15dd02e35b28461104248ea16f0f1",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/tools/__init__.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/tools/__init__.py",
+    "original_sha256": "147e67a290c17a76943063057449ea0c54d3618bb07386b99aa7c7418a8cb4dd",
+    "export_sha256": "147e67a290c17a76943063057449ea0c54d3618bb07386b99aa7c7418a8cb4dd",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/rag/runbooks/orders-database.md",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/rag/runbooks/orders-database.md",
+    "original_sha256": "da5810595581b015d9906114340d60c72b24a610e1828c82291d639fa82a7f64",
+    "export_sha256": "da5810595581b015d9906114340d60c72b24a610e1828c82291d639fa82a7f64",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "app/rag/runbooks/orders-downstream.md",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/app/rag/runbooks/orders-downstream.md",
+    "original_sha256": "abeea0158510d3dd40ee809029ef1e3de01dbcdd5c0ee16921cfa01668937e45",
+    "export_sha256": "abeea0158510d3dd40ee809029ef1e3de01dbcdd5c0ee16921cfa01668937e45",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_approvals.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_approvals.py",
+    "original_sha256": "9dff40a99d81b6cee099de31fb3648734964ad3e18d09b81ee288e25399a934c",
+    "export_sha256": "9dff40a99d81b6cee099de31fb3648734964ad3e18d09b81ee288e25399a934c",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_completed_query_planning.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_completed_query_planning.py",
+    "original_sha256": "8e6aa3711a6cae3b8c6c1b25705cfd827b5c70b969fed2b2f34148d5667e0c82",
+    "export_sha256": "326586744a80af3e24305a612109328f2f379dc76030ade8642861a005502283",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_deepseek_local.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_deepseek_local.py",
+    "original_sha256": "c8ec180b0c43fa96b58a55c553b7b70628222a0e59207153a39c31f49586a9aa",
+    "export_sha256": "c8ec180b0c43fa96b58a55c553b7b70628222a0e59207153a39c31f49586a9aa",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_deepseek_validation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_deepseek_validation.py",
+    "original_sha256": "1fe211198bbf179eeb7eb95533c1f19193512135d7ed00f89c1af626d012a930",
+    "export_sha256": "1fe211198bbf179eeb7eb95533c1f19193512135d7ed00f89c1af626d012a930",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_detector.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_detector.py",
+    "original_sha256": "05dd6c2f631dfdfabaefd3520379d946e3dcdecdb453292add8e18269386a083",
+    "export_sha256": "05dd6c2f631dfdfabaefd3520379d946e3dcdecdb453292add8e18269386a083",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_diagnosis_report.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_diagnosis_report.py",
+    "original_sha256": "6df22a44e231b36afc511b3d09943ad9a9bcb56692c974bb265a73558bf05329",
+    "export_sha256": "6df22a44e231b36afc511b3d09943ad9a9bcb56692c974bb265a73558bf05329",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_downstream_contract_v3.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_downstream_contract_v3.py",
+    "original_sha256": "e6fb475eb294b76bcba90e7edf9a644a93dc02f3623ffc1914632a7aee615497",
+    "export_sha256": "e6fb475eb294b76bcba90e7edf9a644a93dc02f3623ffc1914632a7aee615497",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_downstream_revision.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_downstream_revision.py",
+    "original_sha256": "a5ca462b1a21543028e14ad3600950a63e52f12eaca3aabc65a12b9d9edfbdc5",
+    "export_sha256": "a5ca462b1a21543028e14ad3600950a63e52f12eaca3aabc65a12b9d9edfbdc5",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_downstream_scoring_v3.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_downstream_scoring_v3.py",
+    "original_sha256": "f54868d9d0d7b1df54f6a45a46419ffd7e70d1627cb265219cb591ac659af0e6",
+    "export_sha256": "f54868d9d0d7b1df54f6a45a46419ffd7e70d1627cb265219cb591ac659af0e6",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_downstream_validation_v3.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_downstream_validation_v3.py",
+    "original_sha256": "aec6ae42a4ea4ae8d881d1e68277954ec1dfa500208cba05f336c36470b902ea",
+    "export_sha256": "aec6ae42a4ea4ae8d881d1e68277954ec1dfa500208cba05f336c36470b902ea",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_history_lookback.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_history_lookback.py",
+    "original_sha256": "fa42657c1a4c9fde9af1dafa659086f8e9ac5cb01408f0984b7f7203fe39670e",
+    "export_sha256": "fa42657c1a4c9fde9af1dafa659086f8e9ac5cb01408f0984b7f7203fe39670e",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_incidents.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_incidents.py",
+    "original_sha256": "8aa0aae6a99f29318fa4b664bb306ac1f55012e11b6662c838d05253e770bfb5",
+    "export_sha256": "8aa0aae6a99f29318fa4b664bb306ac1f55012e11b6662c838d05253e770bfb5",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_inference.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_inference.py",
+    "original_sha256": "32d12385c4869249c0e940b264f357d41039b615ecc72856dbd38cee74f0c404",
+    "export_sha256": "32d12385c4869249c0e940b264f357d41039b615ecc72856dbd38cee74f0c404",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_investigation_graph.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_investigation_graph.py",
+    "original_sha256": "d6a777263d44285d7fd0d85a035241a36afde1eca27110674cc771a8d057c52d",
+    "export_sha256": "d6a777263d44285d7fd0d85a035241a36afde1eca27110674cc771a8d057c52d",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_investigation_inputs.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_investigation_inputs.py",
+    "original_sha256": "5e0079b59d592c6a8f2d52abff42e85c2a60dd9926e1b8bc03274c4ac1854cc2",
+    "export_sha256": "5e0079b59d592c6a8f2d52abff42e85c2a60dd9926e1b8bc03274c4ac1854cc2",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_local_constraints.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_local_constraints.py",
+    "original_sha256": "a1f226f5a3e4114377ee16f883861f21e6e897bad824d11737e7817ac56cfb30",
+    "export_sha256": "9a9b434858ba27f5961f97b8ebd5dd318dd1c889ad5b6d65ce47bd7220a10636",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_local_investigation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_local_investigation.py",
+    "original_sha256": "e4915a472952260b4635563a8437eb681481b757d240b5f8e6baca59cd347566",
+    "export_sha256": "e4915a472952260b4635563a8437eb681481b757d240b5f8e6baca59cd347566",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_local_probe.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_local_probe.py",
+    "original_sha256": "15e63c686815504b2855bee65efe7c810566fb699a781c142840173de35e6b6a",
+    "export_sha256": "15e63c686815504b2855bee65efe7c810566fb699a781c142840173de35e6b6a",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_notifications.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_notifications.py",
+    "original_sha256": "2433324798923a18f39753b92332c5144e203d5c03e4df2a9285471159034c32",
+    "export_sha256": "2433324798923a18f39753b92332c5144e203d5c03e4df2a9285471159034c32",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_planning_input.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_planning_input.py",
+    "original_sha256": "6898219731ea62b277c7c62700ee0e249c69dc99eb7d52173c2b44d0bc328cb8",
+    "export_sha256": "2b399eddd3c20cc62c2cf56d4a001d60ca680c3aab63e059385ee072187ec9a0",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_qwen15_comparison.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_qwen15_comparison.py",
+    "original_sha256": "611f67e4349b4799306858e38d57a3f01e9263de1241723b77081159f5a2b133",
+    "export_sha256": "611f67e4349b4799306858e38d57a3f01e9263de1241723b77081159f5a2b133",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_real_smoke.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_real_smoke.py",
+    "original_sha256": "74043673d41ed81d17dc0801fc749dbbf6d668949dafd35348f24c252ec1ca97",
+    "export_sha256": "74043673d41ed81d17dc0801fc749dbbf6d668949dafd35348f24c252ec1ca97",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_recovery.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_recovery.py",
+    "original_sha256": "56fd0cf7028482c0b6546080806f632a40485ffde2fb4a7132f128abcb5707dd",
+    "export_sha256": "9fa715fa495bd924476616ff26c4fc45a4a4f1f4e08aa6c8093bc7e912a60aed",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_retrieval.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_retrieval.py",
+    "original_sha256": "009c4291d316366a4a44cfe733d7cf9b8f18291ebd7ad713d268d0f4b1163f2b",
+    "export_sha256": "009c4291d316366a4a44cfe733d7cf9b8f18291ebd7ad713d268d0f4b1163f2b",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_retrieval_outputs.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_retrieval_outputs.py",
+    "original_sha256": "1de38317cc2c5eff6f7d63b9590a946dc52c461f099c8b3672a8203aeb8b498b",
+    "export_sha256": "1de38317cc2c5eff6f7d63b9590a946dc52c461f099c8b3672a8203aeb8b498b",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_review_records.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_review_records.py",
+    "original_sha256": "f8699e55fca56eef707c8c8745022342bffe8dabd3d7d82b4e7357ec524551ea",
+    "export_sha256": "f8699e55fca56eef707c8c8745022342bffe8dabd3d7d82b4e7357ec524551ea",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_second_plan_ab.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_second_plan_ab.py",
+    "original_sha256": "8dd9026e8873dddf906b17fbe864d0e9261a7bdb34e551904c2cffe04f06bc4f",
+    "export_sha256": "8dd9026e8873dddf906b17fbe864d0e9261a7bdb34e551904c2cffe04f06bc4f",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_simulation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_simulation.py",
+    "original_sha256": "ea624f9f3196cdfa11cedcf5459de5f5199f7adda919f682421a768802befd6f",
+    "export_sha256": "ea624f9f3196cdfa11cedcf5459de5f5199f7adda919f682421a768802befd6f",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_stage1.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_stage1.py",
+    "original_sha256": "c4705dd5115001de7b736adff48955e168f1c6a1cdd32f4c7efb0e189ecaf82a",
+    "export_sha256": "c4705dd5115001de7b736adff48955e168f1c6a1cdd32f4c7efb0e189ecaf82a",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_tasks.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_tasks.py",
+    "original_sha256": "0e431bbc9c22307f2323bfa2a463d23e6378fdbf2e0a6c3172237a4c8fb32c73",
+    "export_sha256": "0e431bbc9c22307f2323bfa2a463d23e6378fdbf2e0a6c3172237a4c8fb32c73",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_tools.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_tools.py",
+    "original_sha256": "984868e444e94389bd9be35dd8d0f0a40448d11ba7fa85288430c6bd66a3de12",
+    "export_sha256": "984868e444e94389bd9be35dd8d0f0a40448d11ba7fa85288430c6bd66a3de12",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/test_worker_investigation.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/test_worker_investigation.py",
+    "original_sha256": "60cf0deb4d1be92e1f000e75729bb3aebc003db7a7fcbabe0fa645820c81059e",
+    "export_sha256": "86fb55276c6165a77dc17a51e4836a4712d03c23eb3711b80fef9df8ba9e437a",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "tests/fixtures/a7_observation_records.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/tests/fixtures/a7_observation_records.json",
+    "original_sha256": "50649ad49aea5e4c6ec01060191dc1f445f5083bfcedc08f4d7ba544c077d2fc",
+    "export_sha256": "ac9f0a97be24678318ded300a19839e2f4d9e9f2b8f13e079c48701f1e1c9a73",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/cases/available.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/cases/available.json",
+    "original_sha256": "72b75460b92d534d9a5fccd02fd89d3924040a3adeb675a549c7303ba89d473b",
+    "export_sha256": "d90e6e7f8d8aae5975f6519c567cde606a18d452c497a01912e79519f92a43c7",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/cases/no_data.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/cases/no_data.json",
+    "original_sha256": "8bee470bf8dfac35712eb24b5b3ed10b438b1902e14baaa37ec9468d7032b9c0",
+    "export_sha256": "06964c58810f53b2f33477ca81cd2aaba3f36beb268540025f58f56a8c0731d6",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/cases/partial.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/cases/partial.json",
+    "original_sha256": "52f6d3ff4b2efd34806cd84187ccc79e7bf06f66da73431b9b1f8bbc9dedefc4",
+    "export_sha256": "2f68f85b69bc56186410f9d468ad95a939efb8658713d7366845435b50d16b99",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/cases/tool_failure.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/cases/tool_failure.json",
+    "original_sha256": "cd9cad9dab2929d47acccc9ea28da50d3fc431619dc5b50e6a146231b1130cf7",
+    "export_sha256": "5e8bed2062602e8d26c50af07ba7713c384627aa09d932561f6d70ee1c872af5",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/initial-available.txt",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/initial-available.txt",
+    "original_sha256": "fbb56cf41c913f05c9a7482ce21f4aae92766476b8ceb104c2275555eaef497e",
+    "export_sha256": "7bd2e931bcbf163f5a1e1186c4d6521d5dd46237453761a947ef2d0b2b7ed5e2",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/constraint-available.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/constraint-available.json",
+    "original_sha256": "8a75c874ee255bee7e07b96089f539c7d4446b7afd1a5ad090ade74e9f98d5d5",
+    "export_sha256": "030bbdcfc9af60b3f1c885307be2ea8595d91e189cfcc24084db29c8f7c18389",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/initial-no_data.txt",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/initial-no_data.txt",
+    "original_sha256": "d7be8bcf92f61f52e473a55da6930f224a0c4133349d56d1e10c3c5d4ab650f0",
+    "export_sha256": "d505bdadc7d66be83d1ae5574006454f6fee2706c0a8753d1386dbe10e584603",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/constraint-no_data.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/constraint-no_data.json",
+    "original_sha256": "8a75c874ee255bee7e07b96089f539c7d4446b7afd1a5ad090ade74e9f98d5d5",
+    "export_sha256": "030bbdcfc9af60b3f1c885307be2ea8595d91e189cfcc24084db29c8f7c18389",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/initial-partial.txt",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/initial-partial.txt",
+    "original_sha256": "ee21cc5c857013ceb7a2b4a54bb2a68bf90310c6496ca05fff13ea10d0f94f37",
+    "export_sha256": "8aaedd4f99b5cff1bc493323ff91ab49fad1f5f4cc1c724b3d9671c49a66283c",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/constraint-partial.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/constraint-partial.json",
+    "original_sha256": "8a75c874ee255bee7e07b96089f539c7d4446b7afd1a5ad090ade74e9f98d5d5",
+    "export_sha256": "030bbdcfc9af60b3f1c885307be2ea8595d91e189cfcc24084db29c8f7c18389",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/initial-tool_failure.txt",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/initial-tool_failure.txt",
+    "original_sha256": "3f18b7e18af478782398258f7509027f121885f3ea9af2ad9dd1df21806db40b",
+    "export_sha256": "01ad0a7b429725fdfc7a55b7de398d2874e1f2431ba9124208a782bf74308159",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/constraint-tool_failure.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/constraint-tool_failure.json",
+    "original_sha256": "8a75c874ee255bee7e07b96089f539c7d4446b7afd1a5ad090ade74e9f98d5d5",
+    "export_sha256": "030bbdcfc9af60b3f1c885307be2ea8595d91e189cfcc24084db29c8f7c18389",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/oracles.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/oracles.json",
+    "original_sha256": "67def681cc7abe5cb9d8ef33a423cb01b860a3ac94d4c40152a5431e487838dc",
+    "export_sha256": "f6217f85d0ea760c7b8264c6200ae3770676495e0686a44149259236a4566e27",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/accepted-criteria.json",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/accepted-criteria.json",
+    "original_sha256": "93bfddffbcb13e595ec93ac1d493161cf6b89a7e30d28d35e0c8ca36423b1e27",
+    "export_sha256": "f5dbabbe5ae14502b281b320de9193baead8a02a1c395bd603520959fef2c1b4",
+    "reason": "JSON formatting only",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/run_group.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/run_group.py",
+    "original_sha256": "b6c8f74e7b6eab19863312a1de648aef545bbf9a8cfcf129c59a8b8cd3a008f4",
+    "export_sha256": "b6c8f74e7b6eab19863312a1de648aef545bbf9a8cfcf129c59a8b8cd3a008f4",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/inspect_case.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/inspect_case.py",
+    "original_sha256": "4c04208a936628cf237f382287539a39eef8eb5f3444636017e12c7d6d898ac0",
+    "export_sha256": "4c04208a936628cf237f382287539a39eef8eb5f3444636017e12c7d6d898ac0",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "reports/a9-qwen15-comparison/prepare_freeze.py",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/reports/a9-qwen15-comparison/prepare_freeze.py",
+    "original_sha256": "f8fa579710d26e15103f3fdcb18ec190ccf5d638c8285462cdd949e5739b74fe",
+    "export_sha256": "f8fa579710d26e15103f3fdcb18ec190ccf5d638c8285462cdd949e5739b74fe",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "pyproject.toml",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/pyproject.toml",
+    "original_sha256": "b90627087b9e4d9901cf19d9203efe4192bba8560437ac501405f3f4fa656d57",
+    "export_sha256": "b90627087b9e4d9901cf19d9203efe4192bba8560437ac501405f3f4fa656d57",
+    "reason": "byte_identical",
+    "both_verified": true
+  },
+  {
+    "original_path": "requirements-dev.lock",
+    "original_copy": "versions/062-stage2-a9-tool-affordance-review/requirements-dev.lock",
+    "original_sha256": "859bfe2cc391876c12c75ffcf35e7fa87008a65aed77d1e1f1d3d36769da841f",
+    "export_sha256": "5605c20eb71bd34f6a8a43189c9a15c08c3559284d911e62f0e2fb43185ca1aa",
+    "reason": "CRLF to LF only",
+    "both_verified": true
+  }
+]

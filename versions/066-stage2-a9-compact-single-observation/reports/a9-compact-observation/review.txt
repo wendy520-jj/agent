@@ -1,0 +1,13 @@
+2026-12-04：组合调整后的单次观察
+基于749d920已有精简/去偏向/service视图对齐实现，未重新改实现；新观察冻结提交e93a34a，独立目录保留历史。
+28项旧ZIP差异16项仅CRLF->LF、12项仅JSON格式化。112个原始/导出摘要和等价性已重新核验；prior-zip-correspondence.json逐项对应原件版本062与旧ZIP导出。
+模型可见参数不含service属性/required，实际生成Schema同样不含；_prepare_tool仍按告警注入并拒绝跨服务上下文。42项专项通过；同一冻结实现此前全量601通过。此次未重新跑全量，未修改代码或评分。
+使用既有Qwen2.5-1.5B-Instruct Q4_K_M，SHA在runtime.json。原40/45/60/110/135秒、最多4生成、零重试、远程费用0，未加探针。实际2请求，均stop。
+规划869输入/62输出Token；报告998输入/164输出Token，合计1867输入/226输出。报告缓存24Token，实际新处理974。
+服务prompt eval：规划6345.41ms/869 tokens；报告7209.96ms/974 tokens。decode2578.95ms和7595.85ms。HTTP8981.86ms和14824.35ms。含服务启动导出总耗时30.13秒。
+与旧1.5B首轮2191输入、19288.46ms输入处理相比，新首轮869输入、6345.41ms。只可记录本次输入/耗时变化；模型从连续RAG改为立即finish，总任务短还因为跳过工具与后续规划，不能称诊断效率或能力提升，且多项输入调整不能单因素归因。
+实际动作：finish，未调用任何工具。notes声称“No data available for the specified time window.”和“The latency is within acceptable limits.”，均缺乏查询/健康基线支持；前者把未查当无数据。available实际仍可查到两项依赖观测。
+报告三项事实ID/数值/单位正确，只有告警复述；没有新增观测和手册引用，gaps=无错误。模型没有定位根因，没有具体交接对象/行动，通知未发送。
+执行完成，structure/integrity通过；method_support_complete=false，原overall_passed=false保持不变。调查质量、转人工质量未通过；0引用不计算100%引用准确率。逐条审查见review.json。
+程序提供动作空间/参数/额度/数值和引用边界；finish是本轮模型实际选择，不是额度0所迫。没有覆盖规则强迫补证，也未替换动作制造成功。
+失败即停，无后续生成。原始请求响应、诊断、Trace、timings、资源均保留。新ZIP将附原始字节/导出字节映射，避免把格式变换误判为代码篡改。无需数据库升级或迁移。

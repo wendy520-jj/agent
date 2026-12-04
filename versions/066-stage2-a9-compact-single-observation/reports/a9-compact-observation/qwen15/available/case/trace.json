@@ -1,0 +1,64 @@
+[
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_decision",
+    "decision": {
+      "action": "finish",
+      "tool": null,
+      "parameters": {},
+      "notes": [
+        "No additional evidence found.",
+        "No data available for the specified time window.",
+        "The service is not healthy as evidenced by the error rate.",
+        "The latency is within acceptable limits."
+      ]
+    },
+    "model_call": {
+      "request_id": "c3f00d32-91d6-41ab-b5b1-ac48acdeb10e",
+      "model": "aiops-local-qwen15-instruct",
+      "provider_model": "aiops-local-qwen15-instruct",
+      "task_id": "4863fc5a-d23d-4024-ac83-b5c79f21a306",
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 8984.18619999984,
+      "queue_ms": 0.03680000008898787,
+      "input_tokens": 869,
+      "output_tokens": 62,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    }
+  },
+  {
+    "phase": "diagnosis_report",
+    "event": "report_model_started"
+  },
+  {
+    "phase": "diagnosis_report",
+    "event": "report_model_completed",
+    "model_call": {
+      "request_id": "88af9834-1f60-41d5-8eb8-a874bda0baeb",
+      "model": "aiops-local-qwen15-instruct",
+      "provider_model": "aiops-local-qwen15-instruct",
+      "task_id": "4863fc5a-d23d-4024-ac83-b5c79f21a306",
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 14826.729100000193,
+      "queue_ms": 0.03999999989900971,
+      "input_tokens": 998,
+      "output_tokens": 164,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": 0.0
+    },
+    "error_code": null
+  }
+]

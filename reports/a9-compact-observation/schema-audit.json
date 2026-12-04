@@ -1,0 +1,7 @@
+{
+  "actual_visible_tools_service_omitted": true,
+  "actual_generation_schema_service_omitted": true,
+  "execution_injection_unchanged_from_749d920": true,
+  "live_injection_exercised": false,
+  "reason": "Model chose finish; scope/injection covered by offline regression, not this live task."
+}
