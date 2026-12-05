@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05",
+  "authorization": "User approved direct dynamic investigation, skip report pretest",
+  "request_model": "deepseek-flash",
+  "official_documented_version": "DeepSeek-V4.1-Flash-1017",
+  "thinking": "disabled",
+  "case": "synthetic available; identifiers neutral, no user business data",
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "peak_cny_per_million": {
+    "input_miss": 2,
+    "output": 8
+  },
+  "budget_cny": 1,
+  "max_paid_calls": 4,
+  "planning": 3,
+  "tools": 2,
+  "reports": 1,
+  "automatic_retries": 0,
+  "limits_s": {
+    "attempt": 40,
+    "manager": 45,
+    "graph": 60,
+    "overall": 110
+  },
+  "difference": "Cloud json_object vs local json_schema; local generation constraints not moved into prompt. Same original decision/tool/report validators and scoring. Compact planning input retained.",
+  "boundary": "Standalone LangGraph + existing tool registry + original report evaluation; no production Worker remote unlock; no worker lease claimed.",
+  "stop": "Any model/protocol/tool failure or budget refusal stops; no additional retries or experiment",
+  "grading_separate": true,
+  "main_A9_status_unchanged": "本机取证与交接可演示；模型自主诊断未通过"
+}
