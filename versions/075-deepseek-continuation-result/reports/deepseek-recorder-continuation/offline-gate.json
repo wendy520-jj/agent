@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "meaning": "Original validator + separately bound manual review passes simulated report; NOT model performance",
+  "first_request_exact": true,
+  "baseline_query_real_sqlite": true,
+  "baseline_mean": 0.0107,
+  "sequence": [
+    "saved real decision",
+    "real baseline query",
+    "SIMULATED search decision",
+    "real handbook query",
+    "SIMULATED finish",
+    "SIMULATED report"
+  ],
+  "tools": 2,
+  "planning_calls_including_replay": 3,
+  "new_paid_calls": 0,
+  "original_runtime_score_preserved": true
+}

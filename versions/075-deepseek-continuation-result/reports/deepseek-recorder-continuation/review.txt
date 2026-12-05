@@ -1,0 +1,11 @@
+DeepSeek记录器修复、离线门槛与自主续跑（2026-12-05）
+基于6fe22e5；修复/续跑冻结0187e8b。已有记录器只加response.request=request一行，在原raise_for_status之前绑定，保留HTTP错误拦截、预算和原评分。未改app业务代码或本机A9。
+原失败记录保留，包括原RuntimeError/空usage字段及原始HTTP200响应；不覆盖。原复现test_postmortem.py保留历史（它预期旧错误，不当作修复版通过测试）。新test_fix明确以未绑定request的200/500响应回归；与原预算测试共9通过。
+离线完整LangGraph：首轮body与原请求逐字段完全一致，回放原真实响应，实际SQLite查询error_rate30分钟基线，均值.0107（2样本，未验证健康）；后续明确标SIMULATED的查手册/结束/报告，手册检索也是真实工具执行。Mock引用实际orders-database#signals并忠实说明未查依赖与根因未知，包含接手角色和下一步。
+模拟报告原runtime评分仍保持未人工复核状态；另存绑定正文/目录摘要的独立offline-review和offline-scored，通过原assess_report整体标准。offline-gate.json同时验证请求一致、真实基线、两工具/三规划/一报告。模拟通过只证明代码链路，不算模型成绩。
+新授权续跑：首轮只回放，不再发API；累计账本逐项复制原第一条，原0.044172元预留继续占用。PaidTransport共4条限制意味着最多新增3条，原40/45秒调用预算保留，graph60/handler110扣除原首轮已花.787768秒。零自动重试。云端输入断言无SIMULATED，离线模拟答案没有进入付费输入。
+真实云端模型自主选择：第一轮基线（原真实回答回放）→新查询依赖观测→finish→报告。实际工具2次：基线.0107，依赖820ms和7次超时。并未遵循离线Mock的查手册路径，证明Mock答案未替代自主选择。新增3次、累计4次调用，均HTTP200/stop，模型字段均deepseek-flash；记录器usage和费用记录完整。云端json_object不具有本机json_schema生成约束，原客户端校验/评分保留。
+模型报告事实6/6准确，区分告警/历史参考/模拟依赖，未声称正常或引用虚构阈值，诚实标明未查手册。仍未通过原验收：method_support_complete=false（runbooks为空），c4“依赖延迟升高”缺依赖基线或序列支持，只能说观测到820ms和7次超时。候选因果贡献仍可列假设，但升高不能作为已有事实。正文下一步具体，但没有明确接手角色。逐条绑定复核见cloud-review.json，原assess_report结果cloud-scored.json为false；原cloud/diagnosis.json不覆盖。0引用不记100%正确率，未放宽门槛。
+程序是否修好：是，真实未绑定底层响应正常通过记账及状态检查，并完成实际LangGraph至报告。模型诊断是否通过：否，主要障碍为缺手册方法支持及候选比较措辞无依据。程序离线通过不能替代云端实际评分。
+累计usage/费用见summary.json，各请求前输入上界、最大输出、余额、预留、原始响应均在cloud/cumulative-ledger.json。费用按官方价格与usage估算，非账单实扣；保守账本仍包含原预留，不把预留当扣费，不把回放当新调用。超额未发生。
+原有price/非思考模式/零重试/不联网工具限制保持。未充值、未追加调用，执行完成后停止，不进入新调优。无DB结构修改，临时库删除。原本机状态仍“本机取证与交接可演示；模型自主诊断未通过”。

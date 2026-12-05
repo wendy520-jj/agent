@@ -1,0 +1,15 @@
+{
+  "source": "CLOUD_CONTINUATION",
+  "failure": null,
+  "graph_status": "needs_review",
+  "tools": 2,
+  "model_calls_including_replay": 3,
+  "new_paid_requests": 3,
+  "cumulative_real_paid_requests": 4,
+  "conservative_spent_or_reserved_cny": "0.060444",
+  "original_call_not_rebilled": true,
+  "graph_remaining_seconds": 59.212231699995755,
+  "handler_remaining_seconds": 109.21223169999575,
+  "no_new_automatic_retry": true,
+  "local_A9_unchanged": true
+}

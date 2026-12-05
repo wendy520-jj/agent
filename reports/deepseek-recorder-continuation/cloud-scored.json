@@ -1,0 +1,236 @@
+{
+  "structure_passed": true,
+  "parsed": {
+    "summary": "orders 服务在 2026-12-01T10:00:00Z 出现错误率 0.13、延迟 960ms 的告警，同时观测到依赖延迟 820ms 与依赖超时 7 次；历史错误率 0.0107 仅为未验证健康的历史参考，不能作为正常基线，且无适用阈值与手册，根因尚未确诊。",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "value": 0.13,
+        "unit": "ratio"
+      },
+      {
+        "evidence_id": "alert:1",
+        "value": 960.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "alert:2",
+        "value": 29.0,
+        "unit": "count"
+      },
+      {
+        "evidence_id": "tool:0:0",
+        "value": 0.0107,
+        "unit": "ratio"
+      },
+      {
+        "evidence_id": "tool:1:0",
+        "value": 820.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "tool:1:1",
+        "value": 7.0,
+        "unit": "count"
+      }
+    ],
+    "conclusions": [
+      {
+        "conclusion_id": "c1",
+        "kind": "observation",
+        "statement": "告警时刻 orders 错误率为 0.13、延迟为 960ms、数据库连接数为 29，均来自告警观测。",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1",
+          "alert:2"
+        ],
+        "citations": [],
+        "gaps": [
+          "缺少适用错误率/延迟阈值，无法判定是否超出正常范围",
+          "缺少数据库连接池上限配置"
+        ]
+      },
+      {
+        "conclusion_id": "c2",
+        "kind": "observation",
+        "statement": "同一时刻依赖延迟为 820ms、依赖超时计数为 7，来源标注为模拟观测。",
+        "evidence_ids": [
+          "tool:1:0",
+          "tool:1:1"
+        ],
+        "citations": [],
+        "gaps": [
+          "模拟观测未经真实依赖监控核实",
+          "缺少依赖延迟与超时的适用阈值"
+        ]
+      },
+      {
+        "conclusion_id": "c3",
+        "kind": "limitation",
+        "statement": "历史错误率 0.0107 仅基于 2 个样本且标注为未验证健康，不能作为正常基线或健康证明。",
+        "evidence_ids": [
+          "tool:0:0"
+        ],
+        "citations": [],
+        "gaps": [
+          "历史参考样本量过小且未验证健康",
+          "缺少有依据的正常基线或阈值"
+        ]
+      },
+      {
+        "conclusion_id": "c4",
+        "kind": "candidate",
+        "statement": "依赖延迟升高与依赖超时可能贡献了 orders 的延迟与错误率上升，但尚无根因证据，未确诊。",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1",
+          "tool:1:0",
+          "tool:1:1"
+        ],
+        "citations": [],
+        "gaps": [
+          "缺少依赖调用链与错误分布证据",
+          "缺少依赖侧健康基线",
+          "未排除数据库连接等其他因素"
+        ]
+      },
+      {
+        "conclusion_id": "c5",
+        "kind": "method",
+        "statement": "后续应查询适用阈值或经核实的正常基线，并获取依赖调用链与错误分类以验证候选根因。",
+        "evidence_ids": [],
+        "citations": [],
+        "gaps": [
+          "runbooks 为空，无手册支持排查方法",
+          "缺少阈值与基线查询结果"
+        ]
+      }
+    ]
+  },
+  "fact_checks": [
+    {
+      "evidence_id": "alert:0",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "alert:1",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "alert:2",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "tool:0:0",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "tool:1:0",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "tool:1:1",
+      "passed": true,
+      "runbook_required": false
+    }
+  ],
+  "coverage": {
+    "reported": 6,
+    "available": 6,
+    "initial_complete": true
+  },
+  "conclusion_checks": [
+    {
+      "conclusion_id": "c1",
+      "kind": "observation",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1",
+        "alert:2"
+      ],
+      "gaps": [
+        "缺少适用错误率/延迟阈值，无法判定是否超出正常范围",
+        "缺少数据库连接池上限配置"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    },
+    {
+      "conclusion_id": "c2",
+      "kind": "observation",
+      "evidence_ids": [
+        "tool:1:0",
+        "tool:1:1"
+      ],
+      "gaps": [
+        "模拟观测未经真实依赖监控核实",
+        "缺少依赖延迟与超时的适用阈值"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    },
+    {
+      "conclusion_id": "c3",
+      "kind": "limitation",
+      "evidence_ids": [
+        "tool:0:0"
+      ],
+      "gaps": [
+        "历史参考样本量过小且未验证健康",
+        "缺少有依据的正常基线或阈值"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    },
+    {
+      "conclusion_id": "c4",
+      "kind": "candidate",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1",
+        "tool:1:0",
+        "tool:1:1"
+      ],
+      "gaps": [
+        "缺少依赖调用链与错误分布证据",
+        "缺少依赖侧健康基线",
+        "未排除数据库连接等其他因素"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    },
+    {
+      "conclusion_id": "c5",
+      "kind": "method",
+      "evidence_ids": [],
+      "gaps": [
+        "runbooks 为空，无手册支持排查方法",
+        "缺少阈值与基线查询结果"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    }
+  ],
+  "unique_conclusion_ids": true,
+  "citation_checks": [],
+  "citation_count": 0,
+  "citation_semantic_score": {
+    "supported": 0,
+    "total": 0,
+    "empty_is_not_accuracy": true
+  },
+  "integrity_passed": true,
+  "source_snapshot_valid": true,
+  "method_support_complete": false,
+  "review_binding_sha256": "637476d8aadf36c02393a5e8c64b72977a7323eeaf39d609388e5bd60170da83",
+  "review_complete": true,
+  "conclusion_semantic_passed": false,
+  "citation_semantic_passed": true,
+  "overall_passed": false,
+  "review_status": "needs_evidence"
+}

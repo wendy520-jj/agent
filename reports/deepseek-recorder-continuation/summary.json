@@ -1,0 +1,48 @@
+{
+  "recorder_fixed": true,
+  "fix": "One-line response.request binding, HTTP status error interception retained",
+  "offline_simulation_gate_passed": true,
+  "offline_is_not_model_score": true,
+  "first_request_exact_match": true,
+  "first_real_response_replayed_not_rebilled": true,
+  "original_failure_ledger_unchanged": true,
+  "new_paid_calls": 3,
+  "cumulative_real_paid_calls": 4,
+  "max_cumulative_cny": 1,
+  "conservative_ledger_reserved_cny": "0.060444",
+  "input_tokens_cumulative": 5052,
+  "output_tokens_cumulative": 1090,
+  "cache_hit_tokens_cumulative": 1536,
+  "fee_estimate_peak_no_cache_cny": "0.018824",
+  "fee_estimate_weekend_with_cache_cny": "0.00790672",
+  "invoice_queried": false,
+  "fee_note": "Original pre-reserve0.044172 remains held in ledger, not actual charge; usage cost independently estimated.",
+  "execution_completed": true,
+  "diagnosis_passed": false,
+  "facts_correct": 6,
+  "facts_total": 6,
+  "method_support_complete": false,
+  "unsupported_conclusion_id": "c4",
+  "missing_handoff_detail": "Next queries are explicit, but report does not name a concrete receiving role.",
+  "model_choices": [
+    "original real baseline decision replayed",
+    "new cloud dependency query",
+    "new cloud finish",
+    "new cloud report"
+  ],
+  "tools_executed": [
+    "query_metric_baseline",
+    "query_dependency_metrics"
+  ],
+  "tool_results_from_real_registry": true,
+  "actual_models": [
+    "deepseek-flash",
+    "deepseek-flash",
+    "deepseek-flash",
+    "deepseek-flash"
+  ],
+  "json_constraint_difference": "Cloud json_object, no local finite JSON grammar; original validators and scoring unchanged",
+  "local_A9_status": "本机取证与交接可演示；模型自主诊断未通过",
+  "all_frozen_files_unchanged": true,
+  "stop": "Completed authorized continuation; no further paid testing or tuning"
+}

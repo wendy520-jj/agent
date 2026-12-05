@@ -1,0 +1,28 @@
+{
+  "binding_sha256": "60988a5c95b5f92e4ffa573ffc6b8847309e078a857e76dd94d56d56e1fd14e8",
+  "reviewer": "Codex offline fixture review; SIMULATED report is not a cloud model score",
+  "summary": {
+    "supported": true,
+    "rationale": "Trace actually contains baseline and handbook, with root cause still unknown; owner handoff is a recommendation."
+  },
+  "conclusions": {
+    "observed": {
+      "supported": true,
+      "rationale": "Exact alert0=.13 and tool0 mean=.0107; historical_reference_not_verified_healthy explicitly retained."
+    },
+    "method": {
+      "supported": true,
+      "rationale": "The actual orders-database#signals quote instructs comparison with pool configuration and same-service normal-time observations. No cause is asserted."
+    },
+    "gap": {
+      "supported": true,
+      "rationale": "Trace has only baseline and runbook, no dependency query, no traces/logs/rules; says unqueried, not unavailable, and proposes concrete owner actions."
+    }
+  },
+  "citations": {
+    "method:0": {
+      "supported": true,
+      "rationale": "Quoted actual database signals paragraph supports the specific comparison method, not an incident root cause."
+    }
+  }
+}
