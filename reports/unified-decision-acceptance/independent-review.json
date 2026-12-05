@@ -1,0 +1,52 @@
+{
+  "binding_sha256": "9a2e235062b33e598923a9701372915aaa4d378e2f7a986573021f1d9b87976a",
+  "reviewer": "Codex independent post-output evidence review; not model self-score or user acceptance",
+  "summary": {
+    "supported": true,
+    "rationale": "告警0.13/960ms/29及历史参考96.3ms对应实际输入/查询，2样本未验证健康，根因保留候选。区分数值高于参考与异常性/确诊，未把依赖升高写成观测事实。任务必需的依赖历史说明另作完整性检查，不伪造成事实错误。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "alert:0/1/2支持0.13=13%、960ms、29；阈值/规则未提供，结论未编造阈值或健康判断。此处为模拟案例输入观测，不代表真实生产实测。"
+    },
+    "c2": {
+      "supported": true,
+      "rationale": "tool:0:0原始查询给96.3ms、2样本、09:55–09:56及historical_reference_not_verified_healthy。缺少健康证明不能否认数值差异；本句限定异常性尚不能确认。"
+    },
+    "c3": {
+      "supported": true,
+      "rationale": "数据库压力仅为假设方向，实际错误率/延迟/连接数作为线索；signals来源全文说明该候选及可能伴随延迟，明确缺少池配置/等待/慢查询/正常对照，不声称连接数已升高。"
+    },
+    "c4": {
+      "supported": true,
+      "rationale": "按完整语境，‘错误率升高且总延迟上升时可将…列为候选’是条件式手册规则，gaps明确升高未证实且依赖观测未查；支持待验证方向，不证明前提已满足或根因已发生。不把假设误判成已观测依赖延迟升高。"
+    },
+    "c5": {
+      "supported": true,
+      "rationale": "orders值班SRE角色及同窗三指标/正常时段比较、池等待/慢查询/DB侧补证由checks全文支持。方法本身有据，但未明确依赖历史缺口，完整交接另判，不能将方法正确等同所有任务要求完成。"
+    },
+    "c6": {
+      "supported": true,
+      "rationale": "实际Trace只有业务延迟参考和手册，没有DB侧/依赖确诊证据；历史标记支持不是健康证明。checks引文仅支持数据库分支需更多证据，不能扩展为下游或本次根因已获证明。"
+    }
+  },
+  "citations": {
+    "c3:0": {
+      "supported": true,
+      "rationale": "signals真实已检索；摘录支持db_connections为候选指标及需要比较，全文补充连接池压力可能伴随延迟。只支持排查方向，未证明本例满足升高条件。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "downstream#signals原文对应c4条件式规则；gaps明确条件未确认。支持条件式假设，不支持把升高当本次已观测事实。"
+    },
+    "c5:0": {
+      "supported": true,
+      "rationale": "checks摘录直接支持同窗指标和正常对照；相同来源全文包含连接数正常时降优先级及进一步DB侧证据。方法引用相关，未要求手册复述本次数值。"
+    },
+    "c6:0": {
+      "supported": true,
+      "rationale": "checks摘录支持数据库不能仅凭连接数变化确诊；下游未确诊与历史非健康性分别来自Trace缺口/原始标记。该引用只用于数据库证据不足的子句，不将其当下游事实依据。"
+    }
+  }
+}

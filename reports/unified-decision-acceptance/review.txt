@@ -1,0 +1,17 @@
+a0bea04单次完整真实验收（2026-12-05）
+一、授权与冻结
+用户明确批准仅本次5次/1元。新授权execution-approval.json绑定独立run-freeze.json；原a0bea04全部72项冻结文件校验通过，付费前准备提交d86cbdc。直接复用已测RecordingTransport，新增一次性薄入口，不修改Agent、提示、模型配置、工具能力或评分，也未做追加离线调优。case目录拒绝覆盖。Key只在内存用于请求，配置与记录不含Key/Authorization头。官方价格页当日复核，原2/8元每百万高峰无缓存保守费率仍适用。
+二、真实执行
+模型/接口返回标识均deepseek-flash，关闭思考，JSONObject云端约束，零网络自动重试。新中性事件ID从原始告警error_rate0.13、latency_ms960ms、db_connections29开始，未发案例根因标签。第1次模型选择延迟历史参考30分钟，实际工具得到96.3ms/2样本/未验证健康；第2次模型检索手册，实际返回database#signals、database#checks、downstream#signals。依赖查询未执行，不能写成查询无数据。
+第3次规划选择finish，但多出type=json_object。notes各141/132/144/107/71字，未超200。这一额外字段触发一次显式纠正，第4次调用删除type、修改notes[2]（144→101字），action/tool/parameters的原存在性和值未改变，完整原Schema通过。机器记录semantic_preservation_proven=false；文本变化不能被称为程序证明语义保持。第5次生成正式结构的诊断草稿，stop结束、没有截断。总5次/2工具/1纠正/1报告，执行8.819秒，完成后停止，没有新增调用或实验。
+三、分层结果，避免把不同评分混为一谈
+报告已生成；结构、4项事实数值/单位/ID、来源版本、4条实际引文均通过。独立逐条复核覆盖6条结论与4条引文，不复用method/candidate理由；原assess_report在绑定复核记录后overall_passed=true。原始case/diagnosis.json仍保留生成当时needs_review结果，没有覆盖。
+候选按全文语境判定：c3为数据库压力方向，明确缺池配置/等待/慢查询/正常对照；c4引用‘错误率升高且总延迟上升时可列下游超时’的条件式规则，gaps明确前提未证实且依赖未查。因此不把该条件式假设误判为本次已观测依赖延迟升高，也不据此宣称根因确诊。c6引文仅支持数据库证据不足的子句，不能把它扩展为下游事实来源；下游未查由真实Trace支持。引文摘录及对应完整已检索段落一起复核。
+完整任务交接未通过：c5有明确orders值班SRE角色、同窗指标/正常对照/连接池等待/慢查询/DB侧具体行动，c4也承认未查依赖延迟与超时数；但冻结报告请求第一段明确要求‘依赖历史缺失须如实说明’，报告没有说明缺少同依赖可比历史/多时间点时序这一独立缺口，交接行动也未清楚带出该对照需求。这不是要求命中固定词；等价的可比依赖时序说明也可以。仅写当前依赖观测未查不足以明确该历史对照缺口。
+最终diagnosis_passed=false定位于最终交接完整性复核，不是HTTP、纠正或报告Schema失败，也不是因为根因仍待确认。task-contract-review.json把已有自然语言任务要求的完整性复核与原assess_report分开，未修改评分实现、未伪造原assess_report失败；原报告评分通过与完整任务未通过同时如实保留。用户可逐项复核独立判断。根因待确认本身允许，不作为失败理由。
+四、费用与资源
+实际输入7973、输出1757，缓存命中1152/未命中6821。高峰不计缓存估算0.030002元；本次周末并按已报缓存估算0.01387204元；账单未查询，不能称为实扣。共享保守预留0.258394元是输入上界预算占用，不是实付。原attempt40/Manager45/图60/任务110及报告预留不变。本轮未触发不足45秒的动态缩短分支，相关机制仅沿用既有离线证据，不扩大真实验证结论。
+五、记录与测试
+case/paid-calls.json保存完整实际JSON请求及原始HTTP回答、模型标识、usage、时延；case/graph-state.json/trace.json保存真实工具结果；case/budget.json保留原失败及纠正计数。planning-failed-raw.txt、correction-raw.txt、correction-review.json提供改前/改后和字段差异，case/diagnosis-raw.txt保留正式回答。independent-review.json/assessed-with-review.json/task-contract-review.json分别保存依据与分层结论，acceptance.json汇总最终验收。
+新增3项仅只读已存结果的回归，3 passed in0.58s；全量718 passed in84.08s。无真实模型测试追加；原始结果及历史评分未改变。无数据库迁移，业务数据仅临时SQLite，未改生产库或系统配置。a0bea04应用未改动。
+结论：本次程序完整执行并生成报告，原报告证据及语义评分通过，但完整任务因依赖历史交接缺口未通过。单次观察不代表稳定成功率。本机A9仍为‘本机取证与交接可演示；模型自主诊断未通过’，未被本次云端结果替代。本轮授权已使用5次，就此停止，不自动修提示、不再调用、不追加实验。

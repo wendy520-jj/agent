@@ -1,0 +1,24 @@
+{
+  "trigger": "extra top-level type=json_object; no notes length failure this run",
+  "original_notes_lengths": [
+    141,
+    132,
+    144,
+    107,
+    71
+  ],
+  "corrected_notes_lengths": [
+    141,
+    132,
+    101,
+    107,
+    71
+  ],
+  "changed_notes_indices": [
+    2
+  ],
+  "changed_note_description": "notes[2] removes query_metrics/query_dependency_metrics function names, retains unqueried measurements and missing DB evidence. Original type removed.",
+  "controls_unchanged_programmatically_checked": true,
+  "semantic_preservation_proven": false,
+  "audit_policy": "The field diff documents text changes; no programmatic semantic equivalence or diagnostic success claim."
+}

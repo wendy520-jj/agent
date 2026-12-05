@@ -1,0 +1,29 @@
+{
+  "frozen_implementation_commit": "a0bea04",
+  "run_commit": "d86cbdc456ff2a1adeaef2b4e38cecf8d8fd5618",
+  "error": null,
+  "graph_status": "needs_review",
+  "stop_reason": "model_finished",
+  "report_generated": true,
+  "diagnosis_passed_before_independent_review": false,
+  "paid_requests": 5,
+  "phases": [
+    "planning",
+    "planning",
+    "planning",
+    "correction",
+    "report"
+  ],
+  "explicit_corrections": 1,
+  "tool_calls": 2,
+  "reserved_cny": "0.258394",
+  "elapsed_seconds": 8.819117200000619,
+  "max_paid_calls": 5,
+  "budget_cny": 1,
+  "network_retries": 0,
+  "report_contract": true,
+  "uniform_format_correction": true,
+  "worker_used": false,
+  "interface_note": "Cloud JSON object mode, original client schema and report scoring; no local schema grammar."
+}
+

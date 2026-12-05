@@ -1,0 +1,1 @@
+Version087: one authorized live a0bea04 run,5 calls,1 correction,1 report,2 tools. Report assessor passes; full task completeness fails missing explicit dependency-history gap in handoff. Original inputs/outputs untouched. Restore full repo via Git; snapshot tests use root historical fixtures. No extra experiments.
