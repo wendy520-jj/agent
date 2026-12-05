@@ -1,0 +1,19 @@
+{
+  "source_commit": "eed7234",
+  "freeze_sha256": "a6fb1f02e093dab249a275569bdbff8815b3dce2baa2391313fa5a4319d2ad57",
+  "checked_at_utc": "2026-12-05T14:24:49.031139+00:00",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "key_present": true,
+  "network_retries": 0,
+  "tasks": 16,
+  "max_calls": 56,
+  "max_cny": "8",
+  "official_price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "checked_date": "2026-12-05",
+  "peak_input_no_cache_cny_per_million": "2",
+  "peak_output_cny_per_million": "8",
+  "rates_not_above_frozen_budget": true,
+  "no_reruns": true,
+  "review_after_batch_only": true
+}
