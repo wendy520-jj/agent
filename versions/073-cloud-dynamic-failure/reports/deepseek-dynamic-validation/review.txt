@@ -1,0 +1,12 @@
+DeepSeek 云端动态调查：失败即停审查（2026-12-05）
+授权最多3规划/2工具/1报告、最多4付费调用、1元、非思考、零重试。从中性原始告警开始，未做程序首查，未做同证据报告预试。仅模拟监控数据。已知错误/评分答案未进入请求。
+冻结731a149；本地产品/app/tests/评分和A9状态均未修改。独立验证脚本直接复用真实LangGraph、工具注册器、临时SQLite和原评分；不绕过Worker安全限制，未使用生产Worker，没有声称实际租约。原40/45/60/110秒时限保留。
+请求前按UTF-8消息字节+16384帧余量预留输入上界20038Token、最大输出512Token，按官方高峰缓存未命中2元/百万输入、8元/百万输出计，预留0.044172元；余额1元足够才发起。此上界是保守的字节级预留而非精确分词；usage核验原逻辑本应检查是否超界。官方价格2026-12-05查询，protocol.json记录。
+接口差异：云端json_object仅保证JSON，不具备本机json_schema的有限动作/事实值/引文配对生成约束。使用相同compact规划输入，原客户端Pydantic、工具参数/权限/去重与评分保持；没有将正确动作/结论写进提示。不启用云端搜索/联网工具。
+实际仅发1次，HTTP200，模型返回deepseek-flash，system_fingerprint记录在原响应；别名不等于锁定特定权重版本。请求显式thinking.disabled。返回stop，JSON符合原InvestigationDecision，选择query_metric_baseline，metric=error_rate，lookback_minutes=30，离线参数合法。
+模型notes指出尚无工具证据、历史参考不等于健康证明，并拟比较历史；这是初步计划，不是已完成调查或根因结论。
+失败具体发生在本地PaidTransport.handle_async_request：HTTP底层响应返回时request尚未绑定，调用response.raise_for_status()产生RuntimeError。原离线Mock主动绑定request，未覆盖这个底层合同，故25项离线测试通过仍漏掉。离线以httpx.Response(200).raise_for_status复现相同异常，记录在offline-failure-reproduction.json。
+错误发生在原响应已写入raw_response、但actual_model/usage字段尚未填充以及返回给InferenceManager之前。Manager泛化为provider_error；这不是DeepSeek HTTP失败，也不是模型输出不合法。未执行工具、未生成报告，未形成有证据支持的诊断。诊断事实/结论/下一步均未验证，不按模型失败计0分。原ledger行保持不变，后续review从原始响应独立恢复模型标识、usage和费用，不覆盖历史。
+usage：输入876、输出100、合计976，缓存命中0。按高峰价保守估算0.002552元；按服务端created时间的周末空闲价估算0.001276元。均非账单实扣，未额外查询余额/账单。原0.044172元是费用预留不是扣费；无usage缺失，不把未知计0。每项原数据在case/paid-calls.json。
+失败即停：没有第二次请求、没有修复后重跑、没有工具执行或报告。保留全部原始请求、回答、trace、outcome和冻结脚本。该脚本当前已知存在此错误，不能再次直接运行；本轮不改冻结脚本或进一步实验。
+独立结论：云端动态调查未完成，失败位置是本地HTTP记录器响应合同；只有首轮规划合法，不足以认定云端诊断通过。本机A9继续“本机取证与交接可演示；模型自主诊断未通过”，不被云端结果替换，不进入A10。

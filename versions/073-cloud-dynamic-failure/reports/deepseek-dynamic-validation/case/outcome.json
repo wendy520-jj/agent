@@ -1,0 +1,25 @@
+{
+  "completed_graph": false,
+  "failure": "provider_error",
+  "diagnosis_generated": false,
+  "elapsed_s": 0.841402999998536,
+  "paid_requests": 1,
+  "conservative_known_or_reserved_cny": "0.044172",
+  "budget_cny": 1,
+  "automatic_retries": 0,
+  "program_first_query": false,
+  "worker_used": false,
+  "lease_note": "Standalone temporary single-graph validation; no worker lease claimed.",
+  "limits": {
+    "planning": 3,
+    "tools": 2,
+    "report": 1,
+    "paid_calls": 4,
+    "attempt_s": 40,
+    "manager_s": 45,
+    "graph_s": 60,
+    "total_s": 110
+  },
+  "source_commit": "731a149b07288743f5623400e0bf4ac3a1ef5fcb",
+  "interface_difference": "json_object only; no local json_schema grammar or finite numeric/citation generation constraints; original client validation and scoring retained"
+}

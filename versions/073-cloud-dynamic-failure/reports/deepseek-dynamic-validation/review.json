@@ -1,0 +1,60 @@
+{
+  "result": "No evidence-supported diagnosis formed; investigation not completed. Stop after first request.",
+  "paid_requests": 1,
+  "retries": 0,
+  "max_paid_calls": 4,
+  "budget_cny": 1,
+  "model_requested": "deepseek-flash",
+  "thinking_requested": "disabled",
+  "actual_model_returned": "deepseek-flash",
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "http_status": 200,
+  "finish_reason": "stop",
+  "planning_json_valid": true,
+  "selected_decision": {
+    "action": "call_tool",
+    "tool": "query_metric_baseline",
+    "parameters": {
+      "metric": "error_rate",
+      "lookback_minutes": 30
+    },
+    "notes": [
+      "告警显示 error_rate 0.13、latency 960ms、db_connections 29，需与历史基线对比判断是否异常。",
+      "尚无工具证据；先取 error_rate 基线，历史参考不等于健康证明。",
+      "剩余2次调用，后续可查依赖指标或运行手册。"
+    ]
+  },
+  "selected_parameters_offline_valid": true,
+  "tool_executions": 0,
+  "report_generations": 0,
+  "failure_stage": "Local PaidTransport.handle_async_request response.raise_for_status before request bound; before usage bookkeeping and graph decision dispatch.",
+  "failure_reproduction": {
+    "reproduced": true,
+    "exception_type": "RuntimeError",
+    "message": "Cannot call `raise_for_status` as the request instance has not been set on this response."
+  },
+  "failure_is_not_cloud_model_semantic_rejection": true,
+  "usage_original": {
+    "prompt_tokens": 876,
+    "completion_tokens": 100,
+    "total_tokens": 976,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 876
+  },
+  "fee_estimate_cny_peak_no_cache": "0.002552",
+  "fee_estimate_cny_schedule_no_cache": "0.001276",
+  "server_created_beijing": "2026-12-05T09:39:24+08:00",
+  "billing_receipt_queried": false,
+  "fee_note": "Usage-based estimate, not invoice. Original ledger reservation0.044172 retained unchanged; reservation is not charge.",
+  "diagnosis_facts": null,
+  "diagnosis_conclusion_support": null,
+  "diagnosis_next_steps": null,
+  "unreached_steps": "No tool result or report exists; do not score as 0 or claim pass. First planning JSON selection alone is not task success.",
+  "local_A9_status": "本机取证与交接可演示；模型自主诊断未通过",
+  "local_product_changed": false,
+  "original_record_unchanged": true,
+  "no_more_generation_after_failure": true
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_failed",
+    "error_code": "provider_error",
+    "model_call": {
+      "request_id": "93c9e98d-b73c-4a1d-930b-c670406091ac",
+      "model": "deepseek-flash",
+      "provider_model": null,
+      "task_id": null,
+      "status": "failed",
+      "error_code": "provider_error",
+      "attempts": 1,
+      "latency_ms": 789.426999996067,
+      "queue_ms": 0.027799993404187262,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": false,
+      "estimated_cost_usd": null
+    }
+  }
+]

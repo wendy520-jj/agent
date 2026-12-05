@@ -1,0 +1,5 @@
+{
+  "reproduced": true,
+  "exception_type": "RuntimeError",
+  "message": "Cannot call `raise_for_status` as the request instance has not been set on this response."
+}
