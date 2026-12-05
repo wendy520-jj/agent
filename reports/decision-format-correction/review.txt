@@ -1,0 +1,18 @@
+统一 InvestigationDecision 格式纠正审查（2026-12-05）
+实现基础392446c；工作树父提交071ac36保留最新281字失败记录。修改前干净，独立分支fix/decision-format-correction。无依赖安装、无数据库结构变更、无真实模型调用。历史请求/响应/评分均未覆盖。
+一、notes用途与200来源
+notes是模型规划备注，_plan/_correct_format保存到状态与Trace，Worker持久化graph_state，local_hybrid用户视图在待审草稿展示；其他模式可读原始任务记录，不代表人工语义批准。_prepare_tool只读action/tool/parameters；evidence_catalogue从初始告警与真实工具结果构造正式报告证据，不把notes当事实。200最早见096fa4b有界只读循环；源码没有说明为什么恰好200，也没有发现API/业务强制要求。它是项目限长约束，Python len计字符，不是Token。继续保留最多5项/每项200；本轮仅补齐JSON Schema items.maxLength=200，原运行时validator未放宽。notes角色说明只加在显式报告路径，默认旧提示对照保持字节一致。
+二、统一资格判定
+不再按type字段名或某一条错误消息打补丁。先严格解析可靠JSON对象，再用原Decision校验原始action/tool/parameters（notes默认空）以隔离控制字段。控制字段合法后，剩余Schema错误只能在notes或顶层extras；因此允许删除顶层多余字段，并在服务器原始证据上下文中重写notes的列表类型、项类型、项数和长度。字段缺失/非法action、call_tool缺tool、非法tool/parameters类型/长度、finish带非空执行字段均停止。notes缺失本身合法（原默认[]），不为正常决策额外调用。
+重复键、非有限数、代码围栏、残缺JSON、非对象不在纠正入口中猜测或提取控制字段。此严格可靠解析限定在纠正路径；普通有效响应仍走原InferenceManager/Pydantic合同，不声称本轮重写了全局JSON解析器。工具参数对象通过Decision层不等于业务参数有效，原registry/schema/权限/service范围/去重/历史窗口/工具额度仍随后执行，纠正不得改参来绕过。
+三、纠正请求与审计
+Graph只传入evidence_catalogue实际初始事实/实际工具结果和Trace查询参数/状态，不读取夹具答案或评分。原答复与证据正文标为数据。最多一次，零网络自动重试。原合法action/tool/parameters的存在性、JSON值和类型全部锁定，重排对象键不影响比较；不得凭空补字段或换工具。notes允许按原证据简写；无服务器证据时只允许删extras且notes保持原样，不能重写失效notes。
+新回答重新经过原Decision模型、action_fields与200字检查，之后继续原执行守卫与报告验收。纠正仍非法、控制字段变化即停，不再纠正。保存原文、纠正文与field_diff（字段存在性/before/after）；无法解析的纠正文差异为null，原文仍保留。审计区分structure_passed、controls_unchanged；semantic_preservation_proven始终false，notes语义需独立审查。程序能证明控制字段一致，不能证明简写后的事实/不确定性/缺口语义保持，更不能把格式成功算成诊断通过。一次Mock刻意写出“所有服务健康”仍仅被视为待审notes，未进入正式报告证据，未获得诊断通过。
+四、预算与截止
+复用392446c共享计数/费用账本与动态截止：每次图生成时限=min(Manager45秒,图剩余,任务剩余-报告45秒)。有效时限<=0不请求；取消传播到底层await，未知usage保留全额费用预留，失败/纠正均计数。始终预留报告1次及0.147456元（原冻结费率保守上界）。Graph60/任务110、attempt40、Manager45、总最多3规划+1纠正+1报告、2工具、1元均不增加。输入超过16000字符/65536保守输入上界停止，不截断证据。规划/纠正max512输出并不承诺可装满5x200字，须简短；若仍截断或非法就停，不自动扩预算。
+五、离线验证
+classification.json覆盖8类可纠正、18类不可纠正；两份已存真实失败原文分别回放，在真实临时SQLite历史查询/手册检索后，经明确MOCK的notes重写进入原报告流程，各5次Mock调用。不是实际模型成功，历史281字和多余type原文仍被原Schema拒绝，历史失败不改判。saved_*审计保存完整差异。
+同两份输入均覆盖次数/费用/截止不足、剩20秒可完成、约100ms真实asyncio取消、再次非法、控制字段改变和输出截断。权限、service、非法历史参数及重复请求在纠正后仍被原图拦截；未把重复改成成功。旧付费批准因冻结代码不一致，在读Key前被拒绝。原正式报告模型/assess_report/人工语义验收未改，所有离线diagnosis_passed=false。
+首次全量709通过/1失败，原因是notes职责提示无意改变默认历史提示对照；已将职责提示限定report_contract=True，保留该首次输出用于审查。最终专项89 passed in6.02s，全量715 passed in89.47s。未调整历史报告或削弱旧对照断言。
+六、适用边界与后续
+这是有限的决策表示纠正，不是诊断反思或业务重规划。锁不住控制字段、工具/报告业务错误、HTTP错误、截断、预算或截止耗尽均不能靠格式纠正继续；notes改写不保证语义，需要独立复核。未来真实验收仍须新授权并冻结新清单，旧5次/1元批准不能直接复用。final-run-config.json为未授权规划配置，本轮零付费，未改DeepSeek环境配置。停止于离线完整修复供审查。

@@ -1,0 +1,221 @@
+[
+  {
+    "case": "saved_extra_type",
+    "eligible_with_server_evidence": true,
+    "detail": {
+      "notes_invalid": false,
+      "extra_fields": [
+        "type"
+      ],
+      "locked_controls": {
+        "action": "finish"
+      }
+    }
+  },
+  {
+    "case": "saved_281_notes",
+    "eligible_with_server_evidence": true,
+    "detail": {
+      "notes_invalid": true,
+      "extra_fields": [],
+      "locked_controls": {
+        "action": "finish"
+      }
+    }
+  },
+  {
+    "case": "notes_string",
+    "eligible_with_server_evidence": true,
+    "detail": {
+      "notes_invalid": true,
+      "extra_fields": [],
+      "locked_controls": {
+        "action": "finish"
+      }
+    }
+  },
+  {
+    "case": "notes_null",
+    "eligible_with_server_evidence": true,
+    "detail": {
+      "notes_invalid": true,
+      "extra_fields": [],
+      "locked_controls": {
+        "action": "finish"
+      }
+    }
+  },
+  {
+    "case": "notes_object",
+    "eligible_with_server_evidence": true,
+    "detail": {
+      "notes_invalid": true,
+      "extra_fields": [],
+      "locked_controls": {
+        "action": "finish"
+      }
+    }
+  },
+  {
+    "case": "notes_nonstring_item",
+    "eligible_with_server_evidence": true,
+    "detail": {
+      "notes_invalid": true,
+      "extra_fields": [],
+      "locked_controls": {
+        "action": "finish"
+      }
+    }
+  },
+  {
+    "case": "notes_too_many",
+    "eligible_with_server_evidence": true,
+    "detail": {
+      "notes_invalid": true,
+      "extra_fields": [],
+      "locked_controls": {
+        "action": "finish"
+      }
+    }
+  },
+  {
+    "case": "combined_extras_and_notes",
+    "eligible_with_server_evidence": true,
+    "detail": {
+      "notes_invalid": true,
+      "extra_fields": [
+        "metadata",
+        "type"
+      ],
+      "locked_controls": {
+        "action": "finish"
+      }
+    }
+  },
+  {
+    "case": "missing_action",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "bad_action",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "action_type",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "tool_missing",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "tool_type",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "tool_empty",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "tool_too_long",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "parameters_type",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "parameters_null",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "parameters_too_many",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "finish_has_tool",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "finish_has_parameters",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Invalid action/tool/parameters; controls must not be inferred or repaired"
+    }
+  },
+  {
+    "case": "broken_json",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Unreliable JSON object; execution controls cannot be locked"
+    }
+  },
+  {
+    "case": "markdown_fence",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Unreliable JSON object; execution controls cannot be locked"
+    }
+  },
+  {
+    "case": "root_list",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Unreliable JSON object; execution controls cannot be locked"
+    }
+  },
+  {
+    "case": "duplicate_key",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Unreliable JSON object; execution controls cannot be locked"
+    }
+  },
+  {
+    "case": "nonfinite",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Unreliable JSON object; execution controls cannot be locked"
+    }
+  },
+  {
+    "case": "overflow",
+    "eligible_with_server_evidence": false,
+    "detail": {
+      "reason": "Unreliable JSON object; execution controls cannot be locked"
+    }
+  }
+]

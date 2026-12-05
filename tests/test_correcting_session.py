@@ -20,7 +20,7 @@ SAVED = Path('reports/cloud-contract-acceptance-preparation/case/paid-calls.json
 FIXTURE = Path('reports/cloud-contract-acceptance-preparation/available.json')
 
 
-async def replay(tmp_path, mode='success', *, enabled=True):
+async def replay(tmp_path, mode='success', *, enabled=True, raw_override=None, correction_override=None):
     originals = json.loads(SAVED.read_text(encoding='utf-8'))
     records = json.loads(FIXTURE.read_text(encoding='utf-8'))
     db = tmp_path / 'temporary.sqlite3'
@@ -54,6 +54,10 @@ async def replay(tmp_path, mode='success', *, enabled=True):
                     answer['type'] = 'json_object'
                 payload['choices'][0]['message']['content'] = json.dumps(answer, ensure_ascii=False)
             if n == 3:
+                if raw_override is not None:
+                    payload['choices'][0]['message']['content'] = raw_override
+                if mode == 'truncated':
+                    payload['choices'][0]['finish_reason'] = 'length'
                 if mode == 'money':
                     ledger.cny_cap = ledger.reserved_cny + Decimal('.15')
                 if mode == 'time':
@@ -77,10 +81,12 @@ async def replay(tmp_path, mode='success', *, enabled=True):
             assert snapshots[-1]['model_calls'] == 4  # committed/checkpointed before correction await
             answer = json.loads(originals[2]['raw_response'])['choices'][0]['message']['content']
             answer = {k: v for k, v in json.loads(answer).items() if k != 'type'}
+            if correction_override is not None:
+                answer = correction_override
             if mode == 'invalid':
                 answer['type'] = 'json_object'
             elif mode == 'changed':
-                answer['notes'] = ['MOCK changed legal content']
+                answer = {'action':'call_tool','tool':'search_runbooks','parameters':{'query':'MOCK'},'notes':[]}
             elif mode == 'added':
                 answer['parameters'] = {}  # valid schema, but not deletion-only
             elif mode == 'correction_http':
@@ -168,13 +174,12 @@ def test_full_flow_correction_deadline_cancels_without_report_or_refund(tmp_path
 
 @pytest.mark.parametrize('mode,expected_calls,reason', [
     ('invalid', 4, 'invalid_model_output'),
-    ('changed', 4, 'Legal field content changed during correction'),
-    ('added', 4, 'Legal field content changed during correction'),
+    ('changed', 4, 'Locked action/tool/parameters changed during correction'),
+    ('added', 4, 'Locked action/tool/parameters changed during correction'),
     ('calls', 3, 'shared_call_budget_insufficient'),
     ('money', 3, 'shared_money_budget_insufficient'),
     ('time', 3, 'shared_time_budget_insufficient'),
     ('missing', 3, 'invalid_model_output'),
-    ('nested', 3, 'invalid_model_output'),
     ('json', 3, 'invalid_model_output'),
     ('finish_tool', 3, 'invalid_model_output'),
     ('http', 3, 'provider_http_500'),

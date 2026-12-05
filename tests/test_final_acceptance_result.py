@@ -13,7 +13,7 @@ from app.investigation.format_correction import correction_prompt, CorrectionSto
 ROOT = Path('reports/final-five-call-acceptance/case')
 
 
-def test_saved_finish_is_not_eligible_for_top_level_extra_correction():
+def test_saved_finish_stays_invalid_and_new_policy_requires_original_evidence():
     calls = json.loads((ROOT/'paid-calls.json').read_text(encoding='utf-8'))
     raw = json.loads(calls[2]['raw_response'])['choices'][0]['message']['content']
     answer = json.loads(raw)
@@ -23,8 +23,11 @@ def test_saved_finish_is_not_eligible_for_top_level_extra_correction():
     with pytest.raises(ValidationError) as error:
         InvestigationDecision.model_validate_json(raw)
     assert all(issue['type'] == 'value_error' for issue in error.value.errors())
-    with pytest.raises(CorrectionStopped, match='Only top-level extra-field'):
+    with pytest.raises(CorrectionStopped, match='Trusted evidence required'):
         correction_prompt(raw)
+    from app.investigation.report import evidence_catalogue
+    state = json.loads((ROOT/'graph-state.json').read_text(encoding='utf-8'))
+    assert 'Server evidence:' in correction_prompt(raw,evidence={'catalogue':evidence_catalogue(state)})
     outcome = json.loads((ROOT/'outcome.json').read_text(encoding='utf-8'))
     assert outcome['stop_reason'] == 'invalid_model_output'
     assert not outcome['graph_completed'] and not outcome['diagnosis_generated']

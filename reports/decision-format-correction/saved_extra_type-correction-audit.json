@@ -1,0 +1,67 @@
+{
+  "event": "format_corrected",
+  "decision": {
+    "action": "finish",
+    "tool": null,
+    "parameters": {},
+    "notes": [
+      "MOCK：历史参考96.3ms不是健康证明；根因待核实。"
+    ]
+  },
+  "raw_correction": "{\"action\": \"finish\", \"notes\": [\"MOCK：历史参考96.3ms不是健康证明；根因待核实。\"]}",
+  "original_raw_preserved": "{\"type\":\"json_object\",\"action\":\"finish\",\"notes\":[\"事实：告警时点 orders error_rate=0.13、latency_ms=960ms、db_connections=29（来源 alert:0/1/2）。\",\"事实：历史参考 latency_ms 均值96.3ms（2样本，09:55–09:56，非健康验证），与告警值差异明显但样本极少。\",\"方法（手册 orders-database#checks）：先查同服务同故障窗 error_rate、db_connections、latency_ms，再与正常时段比较；连接数正常则降低数据库压力假设优先级。\",\"方法（手册 orders-downstream#limits）：仅有总延迟/错误率无法区分数据库压力、下游超时等；无依赖明细不能确认下游超时，应列缺口转人工。\",\"缺口：未查依赖窗口观测（额度已用尽，remaining_tool_calls=0）；连接池等待、慢查询、数据库侧证据缺失。根因待确认，建议由 orders 值班/SRE 补查依赖与连接池指标。\"]}",
+  "original_schema_rechecked": true,
+  "locked_controls_unchanged": true,
+  "correction_audit": {
+    "original_raw": "{\"type\":\"json_object\",\"action\":\"finish\",\"notes\":[\"事实：告警时点 orders error_rate=0.13、latency_ms=960ms、db_connections=29（来源 alert:0/1/2）。\",\"事实：历史参考 latency_ms 均值96.3ms（2样本，09:55–09:56，非健康验证），与告警值差异明显但样本极少。\",\"方法（手册 orders-database#checks）：先查同服务同故障窗 error_rate、db_connections、latency_ms，再与正常时段比较；连接数正常则降低数据库压力假设优先级。\",\"方法（手册 orders-downstream#limits）：仅有总延迟/错误率无法区分数据库压力、下游超时等；无依赖明细不能确认下游超时，应列缺口转人工。\",\"缺口：未查依赖窗口观测（额度已用尽，remaining_tool_calls=0）；连接池等待、慢查询、数据库侧证据缺失。根因待确认，建议由 orders 值班/SRE 补查依赖与连接池指标。\"]}",
+    "corrected_raw": "{\"action\": \"finish\", \"notes\": [\"MOCK：历史参考96.3ms不是健康证明；根因待核实。\"]}",
+    "field_diff": [
+      {
+        "field": "notes",
+        "before_present": true,
+        "after_present": true,
+        "before": [
+          "事实：告警时点 orders error_rate=0.13、latency_ms=960ms、db_connections=29（来源 alert:0/1/2）。",
+          "事实：历史参考 latency_ms 均值96.3ms（2样本，09:55–09:56，非健康验证），与告警值差异明显但样本极少。",
+          "方法（手册 orders-database#checks）：先查同服务同故障窗 error_rate、db_connections、latency_ms，再与正常时段比较；连接数正常则降低数据库压力假设优先级。",
+          "方法（手册 orders-downstream#limits）：仅有总延迟/错误率无法区分数据库压力、下游超时等；无依赖明细不能确认下游超时，应列缺口转人工。",
+          "缺口：未查依赖窗口观测（额度已用尽，remaining_tool_calls=0）；连接池等待、慢查询、数据库侧证据缺失。根因待确认，建议由 orders 值班/SRE 补查依赖与连接池指标。"
+        ],
+        "after": [
+          "MOCK：历史参考96.3ms不是健康证明；根因待核实。"
+        ]
+      },
+      {
+        "field": "type",
+        "before_present": true,
+        "after_present": false,
+        "before": "json_object",
+        "after": null
+      }
+    ],
+    "structure_passed": true,
+    "controls_unchanged": true,
+    "semantic_preservation_proven": false,
+    "semantic_review_status": "needs_independent_review"
+  },
+  "next_gate": "Original routing/parameter/scope/dedup and report checks; notes semantic review remains separate.",
+  "diagnosis_passed": false,
+  "reserved_cny": "0.049882",
+  "model_call": {
+    "request_id": "14b613bf-a3c1-4b9a-b709-517990ea6476",
+    "model": "deepseek-flash",
+    "provider_model": "MOCK_REPLAY_NOT_MODEL_SCORE",
+    "task_id": "explicit-investigation",
+    "status": "succeeded",
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 0.42379999649710953,
+    "queue_ms": 0.008299997716676444,
+    "input_tokens": 10,
+    "output_tokens": 10,
+    "cache_hit_tokens": null,
+    "cache_miss_tokens": null,
+    "usage_complete": true,
+    "estimated_cost_usd": null
+  }
+}

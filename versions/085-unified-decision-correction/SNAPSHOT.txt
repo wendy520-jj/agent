@@ -1,0 +1,1 @@
+Version085: uniform format correction, locked controls and evidence-backed notes rewrite with independent semantic review. No paid calls. Restore full repository via Git; snapshot tests depend on root historical report fixtures.

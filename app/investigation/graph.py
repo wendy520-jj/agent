@@ -23,7 +23,8 @@ class InvestigationDecision(BaseModel):
     action: Literal["call_tool", "finish"]
     tool: str | None = Field(default=None, min_length=1, max_length=80)
     parameters: dict[str, object] = Field(default_factory=dict, max_length=12)
-    notes: list[str] = Field(default_factory=list, max_length=5)
+    notes: list[str] = Field(default_factory=list, max_length=5,
+                            json_schema_extra={"items": {"type": "string", "maxLength": 200}})
 
     @model_validator(mode="after")
     def action_fields(self):
@@ -342,18 +343,22 @@ class InvestigationGraph:
                 result = await self.manager.generate(self._prompt(state), max_tokens=512,
                                                      output_model=InvestigationDecision, task_id=runtime.context.task_id)
         except InferenceError as error:
+            correction_policy = None
             if self.format_correction is not None and error.code == "invalid_model_output" and error.raw_output:
                 from app.investigation.format_correction import correction_prompt, CorrectionStopped
                 try:
-                    correction_prompt(error.raw_output)
-                except CorrectionStopped:
-                    pass
+                    correction_prompt(error.raw_output, evidence=self._correction_evidence(state))
+                except ValueError as policy_error:
+                    correction_policy = {"eligible": False, "reason": str(policy_error)
+                        if isinstance(policy_error, CorrectionStopped) else "correction_evidence_invalid"}
                 else:
                     return {"stop_reason": "format_correction_pending", "trace": state["trace"] + [{
                         "node": "plan", "event": "model_failed", "error_code": error.code,
                         "raw_output": error.raw_output, "model_call": error.record.model_dump() if error.record else None}]}
             return {**self._stop("failed", error.code), "trace": state["trace"] + [{
                 "node": "plan", "event": "model_failed", "error_code": error.code,
+                **({"raw_output": error.raw_output} if self.format_correction is not None else {}),
+                **({"correction_policy": correction_policy} if correction_policy is not None else {}),
                 "model_call": error.record.model_dump() if error.record else None}]}
         except ValueError:
             return {**self._stop("failed", "invalid_model_request"), "trace": state["trace"] + [{
@@ -365,14 +370,22 @@ class InvestigationGraph:
             update.update(self._stop("needs_review", "model_finished"))
         return update
 
+    @staticmethod
+    def _correction_evidence(state):
+        from app.investigation.report import evidence_catalogue
+        return {"catalogue": evidence_catalogue(state), "queries": [
+            {"request": t["request"], "status": t["result"]["status"], "error_code": t["result"]["error_code"]}
+            for t in state["trace"] if t.get("event") == "tool_completed"]}
+
     def _prepare_correction(self, state):
         from app.investigation.format_correction import CorrectionStopped
         if any(t.get("event") == "correction_started" for t in state["trace"]):
             return self._stop("failed", "correction_already_attempted")
         try:
-            self.format_correction.check_request(state["trace"][-1]["raw_output"], correction=True)
-        except CorrectionStopped as error:
-            return self._stop("failed", str(error))
+            self.format_correction.check_request(state["trace"][-1]["raw_output"], correction=True,
+                                                  evidence=self._correction_evidence(state))
+        except ValueError as error:
+            return self._stop("failed", str(error) if isinstance(error, CorrectionStopped) else "correction_evidence_invalid")
         return {"model_calls": state["model_calls"] + 1, "stop_reason": None,
                 "trace": state["trace"] + [{"node": "prepare_correction", "event": "correction_started"}]}
 
@@ -385,11 +398,14 @@ class InvestigationGraph:
         try:
             self.format_correction.correcting = True
             result = await correct_once(self.manager, raw, self.format_correction.correction_budget(),
-                                        task_id=runtime.context.task_id)
-        except (CorrectionStopped, InferenceError) as error:
-            return {**self._stop("failed", error.code if isinstance(error, InferenceError) else str(error)),
+                                        task_id=runtime.context.task_id, evidence=self._correction_evidence(state))
+        except (ValueError, InferenceError) as error:
+            reason = (error.code if isinstance(error, InferenceError) else str(error)
+                      if isinstance(error, CorrectionStopped) else "correction_evidence_invalid")
+            return {**self._stop("failed", reason),
                     "trace": state["trace"] + [{"event": "correction_failed",
                         "raw_output": getattr(error, "raw_output", None),
+                        "correction_audit": getattr(error, "correction_audit", None),
                         "model_call": error.record.model_dump() if getattr(error, "record", None) else None}]}
         finally:
             self.format_correction.correcting = False

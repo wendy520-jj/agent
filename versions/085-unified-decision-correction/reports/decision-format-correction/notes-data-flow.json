@@ -1,0 +1,44 @@
+{
+  "limit_origin_commit": "096fa4b",
+  "limit_unit": "Python len Unicode code points, not output tokens",
+  "existing_limits": {
+    "items": 5,
+    "characters_each": 200
+  },
+  "business_or_api_200_requirement_found": false,
+  "uses": [
+    {
+      "file": "app/investigation/graph.py",
+      "functions": [
+        "_plan",
+        "_correct_format"
+      ],
+      "purpose": "Store planning remarks in state.notes and Trace; control fields determine actual tool dispatch."
+    },
+    {
+      "file": "app/worker.py",
+      "functions": [
+        "_investigation_result"
+      ],
+      "purpose": "Persist graph state in task result."
+    },
+    {
+      "file": "app/tasks/view.py",
+      "functions": [
+        "task_view"
+      ],
+      "purpose": "Local hybrid includes notes only in explicitly requested pending model draft. Other modes expose raw task record, not an independent semantic approval."
+    },
+    {
+      "file": "app/investigation/report.py",
+      "functions": [
+        "evidence_catalogue",
+        "generate_report"
+      ],
+      "purpose": "Facts/method sources come from original alert and actual tool results; notes are not report evidence."
+    }
+  ],
+  "schema_fix": "Advertise existing maxLength200 in JSON Schema; retain original runtime validator and accepted range.",
+  "prompt_scope": "Notes-role clarification limited to report_contract=True; default historical planning prompt remains byte-identical.",
+  "semantic_claim": "Only unchanged controls are programmatically checked. Rewritten notes require independent review."
+}

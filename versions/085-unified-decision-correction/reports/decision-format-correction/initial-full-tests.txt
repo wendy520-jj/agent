@@ -1,0 +1,68 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+..........................F............................................. [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 81%]
+........................................................................ [ 91%]
+..............................................................           [100%]
+================================== FAILURES ===================================
+______________ test_offline_real_tools_contract_and_budget_paths ______________
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-175/test_offline_real_tools_contra0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001AB13E0BBF0>
+
+    def test_offline_real_tools_contract_and_budget_paths(tmp_path,monkeypatch):
+        module=importlib.import_module('reports.diagnosis-contract-alignment.offline')
+        monkeypatch.setattr(module,'ROOT',tmp_path)
+>       asyncio.run(module.main())
+
+tests\test_diagnosis_contract.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python313\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    async def main():
+        record=Path('reports/deepseek-recorder-continuation/cloud/diagnosis.json')
+        original_hash=hashlib.sha256(record.read_bytes()).hexdigest()
+        records=json.loads(Path('reports/deepseek-dynamic-validation/available.json').read_text(encoding='utf-8'))
+        first=json.loads(Path('reports/deepseek-dynamic-validation/case/paid-calls.json').read_text(encoding='utf-8'))[0]
+        source=json.loads(Path('reports/deepseek-recorder-continuation/cloud/state.json').read_text(encoding='utf-8'))
+        initial={'initial_alert':source['initial_alert'],'evidence':[],'trace':[],'model_calls':0,'tool_calls':0,
+                 'seen_requests':[],'decision':None,'pending_request':None,'status':'running','stop_reason':None,'notes':[]}
+        at=datetime.fromisoformat(records['alert_at'])
+        actions={
+            'baseline':{'tool':'query_metric_baseline','parameters':{'metric':'error_rate','lookback_minutes':30}},
+            'dependency':{'tool':'query_dependency_metrics','parameters':{'start':(at-timedelta(minutes=30)).isoformat(),'end':at.isoformat(),'limit':100}},
+            'manual':{'tool':'search_runbooks','parameters':{'query':'orders 服务排查方法','top_k':3}}}
+        results={}
+        with TemporaryDirectory(prefix='diagnosis-contract-offline-') as temp:
+            path=Path(temp)/'tools.db';initialize_database(path)
+            with get_connection(path) as conn:
+                conn.executemany('INSERT INTO metric_samples(service,metric,value,observed_at) VALUES(?,?,?,?)',
+                    [(x['service'],x['metric'],x['value'],x['observed_at']) for x in records['historical_samples']+records['alert_samples']])
+            async def dependency(q):return await dependency_records(records,q)
+            retriever=RunbookRetriever.from_directory();registry=create_registry(path,dependency_query=dependency,retriever=retriever)
+            def forbidden(request):raise AssertionError('No model requests permitted')
+            async with httpx.AsyncClient(transport=httpx.MockTransport(forbidden)) as client:
+                manager=InferenceManager(CompatibleProvider(ModelConfig(retries=0),client))
+                old=InvestigationGraph(manager,registry,limits=GraphLimits(max_tool_calls=2),history_lookback=True)
+                old.structured_planning=True
+>               assert old._prompt(initial)==first['request']['messages'][0]['content']
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError
+
+reports\diagnosis-contract-alignment\offline.py:54: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_diagnosis_contract.py::test_offline_real_tools_contract_and_budget_paths
+1 failed, 709 passed in 85.36s (0:01:25)

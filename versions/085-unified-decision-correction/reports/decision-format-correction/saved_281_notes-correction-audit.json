@@ -1,0 +1,60 @@
+{
+  "event": "format_corrected",
+  "decision": {
+    "action": "finish",
+    "tool": null,
+    "parameters": {},
+    "notes": [
+      "MOCK：历史参考96.3ms不是健康证明；根因待核实。"
+    ]
+  },
+  "raw_correction": "{\"action\": \"finish\", \"notes\": [\"MOCK：历史参考96.3ms不是健康证明；根因待核实。\"]}",
+  "original_raw_preserved": "{\"action\":\"finish\",\"notes\":[\"告警事实（alert:0/1/2，2026-12-01T10:00Z，orders）：error_rate=0.13、latency_ms=960ms、db_connections=29。\",\"基线查询（result:0，query_metric_baseline，latency_ms，30分钟）：仅2个样本，均值96.3ms（94.16–98.44），09:55–09:56，标记为historical_reference_not_verified_healthy；样本少且非健康证明，不能据此确认延迟升高幅度或根因。\",\"手册检索（result:1）命中方法：orders-database#signals 指出 db_connections 应与同服务正常时段及连接池配置比较，连接池压力可伴随 latency_ms 升高，但仅支持假设；orders-database#checks 要求先查同一故障时间窗的 error_rate、db_connections、latency_ms 再比正常时段，连接数正常则降低数据库压力假设优先级，确认数据库故障还需连接池等待、慢查询或数据库侧证据；orders-downstream#limits 指出无依赖明细不能把下游超时写成已确认原因。\",\"缺口：未查 query_dependency_metrics（依赖窗口观测）与 query_metrics（同窗 error_rate/db_connections 明细）；工具额度为0，无法补查。db_connections=29 无正常时段对照，连接池配置未知。\",\"下一步（待接手，建议 orders 服务值班/数据库SRE）：补查同故障窗 error_rate、db_connections、latency_ms 及连接池等待/慢查询/数据库侧指标与依赖明细；在此之前仅保留条件式假设，不确诊根因。\"]}",
+  "original_schema_rechecked": true,
+  "locked_controls_unchanged": true,
+  "correction_audit": {
+    "original_raw": "{\"action\":\"finish\",\"notes\":[\"告警事实（alert:0/1/2，2026-12-01T10:00Z，orders）：error_rate=0.13、latency_ms=960ms、db_connections=29。\",\"基线查询（result:0，query_metric_baseline，latency_ms，30分钟）：仅2个样本，均值96.3ms（94.16–98.44），09:55–09:56，标记为historical_reference_not_verified_healthy；样本少且非健康证明，不能据此确认延迟升高幅度或根因。\",\"手册检索（result:1）命中方法：orders-database#signals 指出 db_connections 应与同服务正常时段及连接池配置比较，连接池压力可伴随 latency_ms 升高，但仅支持假设；orders-database#checks 要求先查同一故障时间窗的 error_rate、db_connections、latency_ms 再比正常时段，连接数正常则降低数据库压力假设优先级，确认数据库故障还需连接池等待、慢查询或数据库侧证据；orders-downstream#limits 指出无依赖明细不能把下游超时写成已确认原因。\",\"缺口：未查 query_dependency_metrics（依赖窗口观测）与 query_metrics（同窗 error_rate/db_connections 明细）；工具额度为0，无法补查。db_connections=29 无正常时段对照，连接池配置未知。\",\"下一步（待接手，建议 orders 服务值班/数据库SRE）：补查同故障窗 error_rate、db_connections、latency_ms 及连接池等待/慢查询/数据库侧指标与依赖明细；在此之前仅保留条件式假设，不确诊根因。\"]}",
+    "corrected_raw": "{\"action\": \"finish\", \"notes\": [\"MOCK：历史参考96.3ms不是健康证明；根因待核实。\"]}",
+    "field_diff": [
+      {
+        "field": "notes",
+        "before_present": true,
+        "after_present": true,
+        "before": [
+          "告警事实（alert:0/1/2，2026-12-01T10:00Z，orders）：error_rate=0.13、latency_ms=960ms、db_connections=29。",
+          "基线查询（result:0，query_metric_baseline，latency_ms，30分钟）：仅2个样本，均值96.3ms（94.16–98.44），09:55–09:56，标记为historical_reference_not_verified_healthy；样本少且非健康证明，不能据此确认延迟升高幅度或根因。",
+          "手册检索（result:1）命中方法：orders-database#signals 指出 db_connections 应与同服务正常时段及连接池配置比较，连接池压力可伴随 latency_ms 升高，但仅支持假设；orders-database#checks 要求先查同一故障时间窗的 error_rate、db_connections、latency_ms 再比正常时段，连接数正常则降低数据库压力假设优先级，确认数据库故障还需连接池等待、慢查询或数据库侧证据；orders-downstream#limits 指出无依赖明细不能把下游超时写成已确认原因。",
+          "缺口：未查 query_dependency_metrics（依赖窗口观测）与 query_metrics（同窗 error_rate/db_connections 明细）；工具额度为0，无法补查。db_connections=29 无正常时段对照，连接池配置未知。",
+          "下一步（待接手，建议 orders 服务值班/数据库SRE）：补查同故障窗 error_rate、db_connections、latency_ms 及连接池等待/慢查询/数据库侧指标与依赖明细；在此之前仅保留条件式假设，不确诊根因。"
+        ],
+        "after": [
+          "MOCK：历史参考96.3ms不是健康证明；根因待核实。"
+        ]
+      }
+    ],
+    "structure_passed": true,
+    "controls_unchanged": true,
+    "semantic_preservation_proven": false,
+    "semantic_review_status": "needs_independent_review"
+  },
+  "next_gate": "Original routing/parameter/scope/dedup and report checks; notes semantic review remains separate.",
+  "diagnosis_passed": false,
+  "reserved_cny": "0.051058",
+  "model_call": {
+    "request_id": "7e3ce6f6-d843-439a-80bd-7d8ec2ba4bbd",
+    "model": "deepseek-flash",
+    "provider_model": "MOCK_REPLAY_NOT_MODEL_SCORE",
+    "task_id": "explicit-investigation",
+    "status": "succeeded",
+    "error_code": null,
+    "attempts": 1,
+    "latency_ms": 0.4619999963324517,
+    "queue_ms": 0.00809999619377777,
+    "input_tokens": 10,
+    "output_tokens": 10,
+    "cache_hit_tokens": null,
+    "cache_miss_tokens": null,
+    "usage_complete": true,
+    "estimated_cost_usd": null
+  }
+}

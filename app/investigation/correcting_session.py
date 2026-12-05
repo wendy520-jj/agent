@@ -41,9 +41,9 @@ class BudgetedManager:
         self.reporting = False
         self.correcting = False
 
-    def check_request(self, prompt, *, correction=False, max_tokens=512):
+    def check_request(self, prompt, *, correction=False, max_tokens=512, evidence=None):
         if correction:
-            prompt = correction_prompt(prompt)
+            prompt = correction_prompt(prompt, evidence=evidence)
         upper = len(json.dumps([{'role': 'user', 'content': prompt}], ensure_ascii=False).encode()) + 16384
         reserve = (Decimal(upper) * 2 + Decimal(max_tokens) * 8) / 1000000
         future = 0 if self.reporting else 1
