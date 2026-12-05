@@ -1,0 +1,10 @@
+{
+  "explicit_user_approval": true,
+  "user_message": "批准基于 a0bea04 执行一次完整真实验收，最多5次模型调用、人民币1元。按已冻结方案执行，完成或失败即停。授权仅限本次任务，不自动追加实验。",
+  "date": "2026-12-05",
+  "max_paid_calls": 5,
+  "budget_cny": 1,
+  "network_retries": 0,
+  "max_explicit_format_corrections": 1,
+  "run_freeze_sha256": "f72b3e09241bb23ba5fc0e3b94d5a01ca7fbd50a7b51189667959aaebb0bf3c4"
+}
