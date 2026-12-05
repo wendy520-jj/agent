@@ -1,0 +1,13 @@
+{
+  "status": "post_batch_offline_sensitivity_analysis_not_replacement_score",
+  "scope": "same saved reports from both arms; identical rule; frozen runtime validator unchanged",
+  "numeric_rule": "Exact Decimal(str(value)) equality first. Otherwise finite nonnegative JSON numbers, same valid evidence ID and unit and unique ID, positive non-count only: math.nextafter(actual, expected) == expected.",
+  "rationale": "Binary64 adjacent-value equivalence, bounded to one representable step. Observed 95.55 vs 95.55000000000001 differ by exactly one step (1.4210854715202004e-14 ms); Decimal display difference is 1e-14 ms. This is representation noise, not a measurement-error allowance.",
+  "zero_count_policy": "Zero and count values remain exact. Units and IDs cannot be converted or guessed. No percent-to-ratio conversion, decimal-place rounding or arbitrary relative tolerance.",
+  "unchanged_checks": ["schema", "source version and service", "duplicate IDs", "initial fact completeness", "literal quote", "review binding", "semantic claims", "semantic citation support", "handoff"],
+  "derived_recompute_only": ["fact checks", "invalid_fact_reference", "fact coverage", "integrity", "overall conjunction"],
+  "prohibited_uses": ["threshold decisions", "permission checks", "count normalization", "rewriting old reports", "loosening semantic or quotation judgments"],
+  "limitations": "Not a universal error bound for long sums, arbitrary rounding or high-precision decimals. Larger errors require a separate documented arithmetic contract and new version; do not widen to pass individual cases.",
+  "original_artifacts": "reports/a11-multicase preserved byte-for-byte; hashes recorded in analysis.json",
+  "new_model_calls": 0
+}
