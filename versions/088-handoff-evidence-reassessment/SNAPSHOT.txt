@@ -1,0 +1,1 @@
+Review-only version088. Application a0bea04 unchanged. Original4753bb9 report/scores/negative acceptance retained. Append-only reassessment retracts the unsupported unconditional history-gap failure; supports evidence report and handoff, not confirmed root. Zero model calls. Restore complete records via Git.

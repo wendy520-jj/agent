@@ -1,0 +1,23 @@
+{
+  "supersedes_interpretation_in_commit": "4753bb9",
+  "original_acceptance_path": "reports/unified-decision-acceptance/acceptance.json",
+  "original_acceptance_preserved": true,
+  "original_handoff_passed": false,
+  "original_diagnosis_passed": false,
+  "report_generated": true,
+  "original_report_assess_overall_passed": true,
+  "facts_passed": true,
+  "citations_passed": true,
+  "conditional_candidates_passed": true,
+  "handoff_passed_on_reassessment": true,
+  "diagnosis_task_passed_on_reassessment": true,
+  "reason": "The report accurately acknowledges dependency observations unqueried, gives comparison caveats and a concrete handoff, and leaves root unconfirmed. The previous sole hard failure demanded a more specific history-gap statement without a case-specific known absence state; withdraw that unconditional completeness penalty, retaining the specificity concern as improvement.",
+  "supported_scope": "This single simulated cloud case: evidence-supported investigation report and reasonable human handoff.",
+  "root_cause_confirmed": false,
+  "known_missing_dependency_history_proven": false,
+  "new_model_calls": 0,
+  "old_report_modified": false,
+  "model_success_rate_inferred": false,
+  "local_A9_status_changed": false,
+  "reviewer": "Codex independent offline reassessment; final user acceptance remains subject to review"
+}

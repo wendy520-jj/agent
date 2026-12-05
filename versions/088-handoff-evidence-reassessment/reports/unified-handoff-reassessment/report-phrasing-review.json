@@ -1,0 +1,37 @@
+{
+  "original_report_not_rewritten": true,
+  "findings": [
+    {
+      "id": "dependency_unqueried",
+      "source": "case/diagnosis.json checks.parsed.conclusions[c4].gaps; original lines196-211",
+      "quote": "未查询下游依赖的调用延迟与超时计数",
+      "finding": "Accurately states unqueried observations. Does not assert no_data or global history absence."
+    },
+    {
+      "id": "comparison_evidence",
+      "source": "case/diagnosis.json checks.parsed.conclusions[c4].gaps",
+      "quote": "延迟是否真正升高缺乏健康基线对照",
+      "finding": "Acknowledges comparison uncertainty; refers to service latency in context, not proof about dependency history."
+    },
+    {
+      "id": "existing_reference_insufficient",
+      "source": "case/diagnosis.json checks.parsed.conclusions[c2]; original lines162-171",
+      "quote": "历史延迟参考 96.3ms 仅含 2 个样本、时间窗为 09:55–09:56，且标注为未验证健康，不能作为正常基线，故不能据此断言延迟已异常升高。",
+      "finding": "Describes existing service-reference data and its insufficiency, rather than falsely calling it absent."
+    },
+    {
+      "id": "other_comparison_wording",
+      "source": "case/diagnosis.json checks.parsed.conclusions[c6].gaps; original line250",
+      "quote": "缺少经确认健康的基线",
+      "finding": "States a lack of confirmed healthy comparison, not lack of all observations or dependency history."
+    },
+    {
+      "id": "handoff",
+      "source": "case/diagnosis.json checks.parsed.conclusions[c5].statement; original line217",
+      "quote": "接手角色（orders 服务值班 SRE）应按 runbook 顺序补证：先取同一故障时间窗的 error_rate、db_connections、latency_ms 并与正常时段比较；连接数正常则降低数据库压力假设优先级；连接数升高仍需连接池等待、慢查询或数据库侧证据。",
+      "finding": "Concrete role, time-window comparison and DB evidence collection are specified; dependency measurements remain a named gap in c4."
+    }
+  ],
+  "not_in_report": "No explicit dependency-history absence assertion; that is appropriate for unknown/unqueried state.",
+  "remaining_improvement": "More explicit downstream time-series/normal-comparison follow-up would improve specificity; not a demonstrated omission of a model-known absence state."
+}

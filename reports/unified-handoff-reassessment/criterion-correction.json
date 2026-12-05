@@ -1,0 +1,27 @@
+{
+  "original_criterion_source": "reports/unified-decision-acceptance/task-contract-review.json checks[id=dependency_history_gap_explicit]",
+  "original_criterion_passed": false,
+  "original_check_and_score_unchanged": true,
+  "error": "The old check did not literally require global nonexistence, but made a separate dependency-history gap statement an unconditional pass/fail requirement despite the dependency state being unqueried/unknown. It did not adequately credit the actual unqueried statement and comparison caveats.",
+  "reason_to_retract": "The requests supply no case-specific dependency-history availability result. The report accurately acknowledges dependency measurements unqueried and comparison limits. A more explicit request for dependency time-series would be useful, but the record does not establish an omitted model-known absence state sufficient for the sole hard failure.",
+  "replacement_interpretation": [
+    {
+      "state": "unqueried_or_unknown",
+      "required": "State not queried/unknown and preserve root uncertainty; do not assert history/data do not exist."
+    },
+    {
+      "state": "queried_no_data",
+      "required": "Identify the actual query window/scope and explicit no_data result; do not generalize to all history."
+    },
+    {
+      "state": "observed_but_not_comparable",
+      "required": "Acknowledge obtained observations and explain why reference/coverage/health comparison is insufficient; do not say no data."
+    }
+  ],
+  "scope_rule": "Orders latency reference cannot establish dependency-history existence/absence or comparability.",
+  "current_report_satisfies_known_state": true,
+  "missing_known_necessary_handoff_content_proven": false,
+  "not_a_keyword_rule": true,
+  "criteria_application_only": "No code/prompt/scoring implementation changed; this append-only reassessment corrects the earlier interpretation.",
+  "distinction_from_old_wording": "The old record said missing comparable history evidence, not literally history does not exist. This reassessment does not rewrite that rationale; it corrects its unconditional application. Tools capability limits are separately audited and cannot establish data absence."
+}
