@@ -1,0 +1,37 @@
+{
+  "source_commit": "55edf49",
+  "original_request_file": "reports\\cloud-contract-acceptance-preparation\\case\\paid-calls.json",
+  "source_sha256_before": "c9df732615d7afbb5ab9028e09223fd8e9c0452556ecbd4d6f66374dcf821b2e",
+  "api_response_format": {
+    "type": "json_object"
+  },
+  "json_object_in_messages": false,
+  "response_format_in_messages": false,
+  "top_level_type_in_body_instruction": false,
+  "tool_schema_type_fields_present": true,
+  "old_prompt_stale_finish_instructions": {
+    "tools_still_described": 4,
+    "remaining_tool_calls": 0,
+    "final_decision_rule_mentions_removed_choices": true
+  },
+  "provenance_conclusion": "No application serialization of response_format into model-visible content. Exact model/backend cause cannot be established from this sample. Extra field corresponds to transport configuration, possibly metadata/answer confusion, not proven copy origin.",
+  "original_schema_errors": [
+    {
+      "type": "extra_forbidden",
+      "loc": [
+        "type"
+      ],
+      "msg": "Extra inputs are not permitted"
+    }
+  ],
+  "schema_relaxed": false,
+  "raw_failure_still_rejected": true,
+  "proposed_finish_tools": [],
+  "proposed_unqueried_capabilities": [
+    "query_dependency_metrics",
+    "query_metrics"
+  ],
+  "model_calls": 0,
+  "correction_model_grade": false,
+  "source_sha256_after": "c9df732615d7afbb5ab9028e09223fd8e9c0452556ecbd4d6f66374dcf821b2e"
+}

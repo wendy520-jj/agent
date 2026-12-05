@@ -1,0 +1,42 @@
+{
+  "status": "OFFLINE_COMPONENT_ONLY_NOT_CONNECTED_TO_PAID_ENTRY",
+  "eligible": "Planning extra_forbidden only; valid JSON with semantic errors, other structure failures and report failures are not repaired here",
+  "max_attempts": 1,
+  "feedback": "Original output as untrusted data, original schema and only error type/location/message; no diagnosis verdict, evidence answer or correct tool suggestion",
+  "after_correction": [
+    "Original InvestigationDecision validation again",
+    "Known valid field content must remain unchanged",
+    "Original routing/parameter/service-scope/dedup gates still required by caller",
+    "Original report generation and semantic/citation scoring still required"
+  ],
+  "shared_budget": "Caller must supply actual global remaining calls/money, never fresh standalone allowance; existing PaidTransport remains financial authority",
+  "current_case": {
+    "used_calls": 3,
+    "total_cap": 4,
+    "remaining": 1,
+    "minimum_remaining_needed": 2,
+    "correction_allowed": false,
+    "reason": "Preserve mandatory report call; stop without request"
+  },
+  "worst_case_future": {
+    "normal_planning": 3,
+    "format_correction": 1,
+    "report": 1,
+    "total_paid_cap": 5,
+    "planning_phase_generations_including_correction": 4,
+    "additional_to_original_cap": 1,
+    "requires_new_user_authorization": true,
+    "cny_cap": 1,
+    "max_input_upper_tokens": 65536,
+    "planning_or_correction_max_output": 512,
+    "report_max_output": 2048,
+    "max_conservative_total_cny": "0.688128"
+  },
+  "deadline": "Future caller must run correction inside original graph/handler deadlines and reserve remaining report time; no reset or automatic timeout extension. This component is not wired into live state machine.",
+  "insufficient_calls_or_money_or_time": "Preserve original raw failure, skip correction and stop, output handoff/needs-review rather than claim diagnosis passed",
+  "failure_or_semantic_change_on_correction": "Spent attempt remains counted/reserved, no second correction, stop",
+  "runtime_default": "Existing graph still fails invalid output; no automatic paid retry enabled",
+  "real_model_calls_this_round": 0,
+  "future_reservation_note": "Caller computes all remaining planning/finish/report slots and money; reserve_future_calls>=1 is only a minimum report floor, not proof every tool-call path can complete. Still subject to same PaidTransport/deadlines.",
+  "offline_scope_regression": "A structurally corrected cross-service tool request is still refused by original _prepare_tool invalid_tool_context; no tool execution."
+}

@@ -1,0 +1,11 @@
+finish额外type字段来源与一次纠正离线审查（2026-12-05）
+基准55edf49。原第三轮完整输入/外层API配置/原答复已核对，source-audit.json与original-third-prompt.txt保留。
+结论：应用未把response_format配置混进messages；正文不含json_object/response_format。外层response_format={type:json_object}是接口配置，不是回答Schema。Tool参数Schema有合法的type:object/string元数据，不要求输出顶层type。原InvestigationDecision extra=forbid、finish校验与本机生成Schema均不接受该字段。云端JSONObject只保证JSON，不保证业务Schema。
+不能从单次回答证明词来自接口、服务端隐藏JSON模式包装、预训练模式还是工具Schema混淆；不声称已定位到唯一模型内部原因。可确认的是回答元数据混入且应用严格拒绝。原文完整保留，原评分未改。
+提示确有适用性问题：额度0仍发送四工具完整参数Schema、final_decision_rule还指向已被精简掉的next_history_choices，制造无用复杂度与冲突。最小修复仅在额度0时省略不可执行参数Schema，强调finish正文恰含action/notes，并给中性格式示例；保留完整事实/查询/来源/手册正文。删除过时规则提醒，unqueried_tools按全部能力减已查工具计算，避免额度0把未查能力错误显示为空。未改变可执行工具、去重、参数/权限或原评分。
+改动app/investigation/compact.py；新增app/investigation/format_correction.py为显式调用、未接入付费入口的一次结构纠正组件。只支持本例extra_forbidden，不修业务错误，不自动重写报告。原失败raw校验仍失败，不用程序删字段后冒充模型成功。
+纠正流程：保留原答复和错误→只提供原Schema/结构错误路径/不可信原输出→按同一个任务预算预留1次调用及费用→一次模型回答→再跑原Pydantic校验→合法字段内容不得改变→仍须走原路由/工具参数/scope/去重→报告原验收。纠正再次不合法或改变业务内容即停，无第二次尝试，不算诊断通过。
+默认manager必须retries=0，纠正标记与费用在await前占用，失败/超时不退回计数或自动再试。调用方必须提供真实全局账本，并按当前动作预留后续所需规划/finish/报告调用及费用，至少保留报告，不能仅把一个报告槽当作任何路径的充分预算；现组件仅离线验证，没有接入Graph自动重试节点，不会绕过PaidTransport。未来接入还需在同一图/任务deadline内执行并预留报告时间，不能重置时间预算或忽略原规划计数。
+本次已3次、原cap4，剩1不足纠正+报告2次，即使钱足够仍需停止。最坏增加一次模型预算：3正常规划+1纠正+1报告=5，规划阶段总生成也要计为4，须明确新授权；不把纠正当免费调用。若更早失败且原4次中仍有足够剩余，则可消耗原额度，不必固定用满5。现金仍可设1元，按65536输入上界、512纠正/规划、2048报告及2/8元每百万保守最高0.688128元，执行前应复核价格。该估算不授权任何请求。
+离线验证：原失败仍extra_forbidden(type)；重呈现第三轮保留全部工具证据和事实，不再有Tools参数Schema及失效选项提醒；纠正Mock仅删额外字段的模拟回答可通过原Schema，返回diagnosis_passed=false。若Mock再多字段则原invalid_model_output；若合法notes内容变更则CorrectionStopped；只剩1次或费用不足时网络前停止；第二次纠正请求被拒绝。Mock回包不是模型成绩，原始回答不覆盖。
+全量630 passed in75.89s；强化异常类型和原服务scope回归后专项7 passed。原HTTP接口、收费账本和原事实/引用/语义评分未放宽。本轮真实付费/本机模型调用均0。新提示是否减少实际发生率尚未验证，不做效果保证，不再执行付费测试。

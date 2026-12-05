@@ -46,6 +46,16 @@ def project(prompt, *, report_contract=False):
         if tool['name'] != 'query_metric_baseline':
             tool['parameters']['properties'].pop('service',None)
             tool['parameters']['required']=[k for k in tool['parameters'].get('required',[]) if k!='service']
+    if compact['remaining_tool_calls'] == 0:
+        # Historical capabilities are not currently executable actions.
+        compact['unqueried_tools'] = sorted({t['name'] for t in tools}
+            - {r['tool'] for r in compact['tool_evidence']})
+        compact.pop('remaining_information', None)
+        compact.pop('final_decision_rule', None)
+        instructions += ('【本轮唯一回答格式】工具额度为0，只能返回finish决策。'
+            '正文顶层恰好包含action和notes；不输出任何接口选项或Schema元数据。'
+            '格式示例（不是调查结论）：{"action":"finish","notes":["填写已有事实和实际缺口"]}。\n')
+        tools = []  # Keep actual evidence; omit unusable parameter schemas at finish.
     candidate=instructions+'Tools:'+json.dumps(strip_titles(tools),ensure_ascii=False,separators=(',',':'))+'\nPlanning input: '+json.dumps(compact,ensure_ascii=False,separators=(',',':'))
     # Loss checks: exact initial facts, actual query context, statuses, evidence
     # IDs, source IDs and full text retained; no substring truncation permitted.
