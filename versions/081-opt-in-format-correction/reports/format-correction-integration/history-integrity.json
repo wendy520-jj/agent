@@ -1,0 +1,8 @@
+{
+  "original_file": "reports\\cloud-contract-acceptance-preparation\\case\\paid-calls.json",
+  "original_sha256": "c9df732615d7afbb5ab9028e09223fd8e9c0452556ecbd4d6f66374dcf821b2e",
+  "same_as_prior_audit": true,
+  "historical_scores_changed": false,
+  "new_paid_calls": 0,
+  "new_local_generations": 0
+}

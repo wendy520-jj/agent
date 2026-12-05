@@ -1,0 +1,41 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED_NO_NEW_PAID_CALLS",
+  "base_commit": "c0bc00f",
+  "entry": "app.investigation.correcting_session.run_investigation",
+  "enable_format_correction": true,
+  "report_contract": true,
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "thinking": "disabled",
+  "response_format": {
+    "type": "json_object"
+  },
+  "temperature": 0,
+  "retries": 0,
+  "concurrency": 1,
+  "limits": {
+    "normal_planning": 3,
+    "correction": 1,
+    "report": 1,
+    "total_paid_calls": 5,
+    "tools": 2,
+    "planning_or_correction_output": 512,
+    "report_output": 2048,
+    "input_upper_per_call": 65536,
+    "attempt_seconds": 40,
+    "manager_seconds": 45,
+    "graph_seconds": 60,
+    "session_seconds": 110
+  },
+  "budget_cny": "1",
+  "price_basis": "Frozen conservative estimate only: 2/8 CNY per million input/output, ignore cache. Recheck before any future paid approval.",
+  "worst_reserved_cny": "0.688128",
+  "mandatory_report_reserve_cny": "0.147456",
+  "time_admission": "Before every graph generation require >=45s graph remaining and >=90s session remaining. Before report require >=45s session remaining. Actual asyncio graph60/session110 timeouts unchanged.",
+  "five_calls_guaranteed": false,
+  "time_explanation": "5*45=225 >110; 4 graph generations must share60. To admit correction at full45s, prior graph elapsed must be <=15s. No timeout reset or extension. Reserve45s report.",
+  "authorization": "No new authorization or paid execution created. Previous cap4 is not cap5 approval; use a new explicit cumulative allowance/run ledger and fresh output directory.",
+  "recording": "Bounded manager retains each prompt/raw answer/CallRecord and reservation before await. Future caller must save ledger and checkpoint, plus raw HTTP recording via its approved transport. Do not reuse frozen legacy 4-call launcher or mutate its approval/failure records.",
+  "worker": "Standalone explicit session only; no Worker configuration/lease changed or claimed.",
+  "validation": "Original InvestigationDecision, tool parameter/scope/dedup, report fact/citation/manual semantic gates remain mandatory. Schema correction never implies diagnosis success."
+}

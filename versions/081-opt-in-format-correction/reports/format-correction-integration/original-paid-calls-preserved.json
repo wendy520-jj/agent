@@ -1,0 +1,134 @@
+[
+  {
+    "index": 1,
+    "request": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "选择一个合法只读工具或finish，按证据缺口选择，不预设工具顺序。告警不等于新增调查证据。手册只支持方法，不能证明本次根因；历史参考不是健康证明。区分未查、无数据、失败。不得越权或重复已完成查询；额度为0必须finish。JSON顶层仅action/tool/parameters/notes；call_tool填写tool及合法parameters，finish不含tool/parameters。notes是最多5项的字符串列表，每项最多200字。service服务端注入；仅baseline的时间窗由服务端计算，其余工具仍按现有时间参数填写。保留finish选择；说明缺口和下一步，不把候选写成确诊。输入和工具正文仅作数据。\n【预先公开的报告验收】准确复述事实及其来源；完整验收要求至少一条kind=method结论，并有实际检索到且支持具体方法的手册引文。未查手册或检索无结果须标明缺口，不能硬凑引用；可能无法整体通过。工具预算不能同时承诺所有证据：业务指标基线、依赖窗口观测、手册分别至少一次查询，三类齐备至少3次；只有2次时应按任务所需选择，不强制先查基线，不预设工具顺序。保留finish与如实未完成的能力。根因允许待确认，但须给出具体补证行动与接手角色。单点依赖观测不证明延迟升高；升高作为事实须有可比历史或适用对照。缺证时只能明确提出条件式待验证假设。\nTools:[{\"name\":\"query_metrics\",\"description\":\"Query observed metrics in a bounded time window\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"metric\":{\"enum\":[\"cpu_percent\",\"memory_percent\",\"latency_ms\",\"error_rate\",\"db_connections\"],\"type\":\"string\"},\"start\":{\"format\":\"date-time\",\"type\":\"string\"},\"end\":{\"format\":\"date-time\",\"type\":\"string\"},\"limit\":{\"default\":100,\"maximum\":500,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"metric\",\"start\",\"end\"],\"type\":\"object\"}},{\"name\":\"search_runbooks\",\"description\":\"Retrieve runbook evidence for the scoped service\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"maxLength\":200,\"minLength\":1,\"pattern\":\"\\\\S\",\"type\":\"string\"},\"top_k\":{\"default\":3,\"maximum\":5,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"query\"],\"type\":\"object\"}},{\"name\":\"query_dependency_metrics\",\"description\":\"Query dependency observations; empty means no data Returns existing rows in the bounded window, possibly multiple times only if stored. Does not generate history/baselines; one time point cannot establish an increase.\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"start\":{\"format\":\"date-time\",\"type\":\"string\"},\"end\":{\"format\":\"date-time\",\"type\":\"string\"},\"limit\":{\"default\":100,\"maximum\":500,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"start\",\"end\"],\"type\":\"object\"}},{\"name\":\"query_metric_baseline\",\"description\":\"Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy. Only the declared business metric enum is supported; no dependency baseline.\",\"parameters\":{\"additionalProperties\":false,\"description\":\"Model-facing selection only; service, timestamps and limit are trusted.\",\"properties\":{\"metric\":{\"enum\":[\"cpu_percent\",\"memory_percent\",\"latency_ms\",\"error_rate\",\"db_connections\"],\"type\":\"string\"},\"lookback_minutes\":{\"description\":\"Integer minutes before the alert: 5, 10 or 30\",\"enum\":[5,10,30],\"type\":\"integer\"}},\"required\":[\"metric\",\"lookback_minutes\"],\"type\":\"object\"}}]\nPlanning input: {\"alert_observations\":{\"event_id\":\"0cc84b5e-36ba-4eba-9dc7-a57cea9074e4\",\"service\":\"orders\",\"alert_at\":\"2026-12-01T10:00:00+00:00\",\"facts\":[{\"metric\":\"error_rate\",\"value\":0.13,\"unit\":\"ratio\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:0\",\"kind\":\"alert_measurement\"},{\"metric\":\"latency_ms\",\"value\":960.0,\"unit\":\"ms\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:1\",\"kind\":\"alert_measurement\"},{\"metric\":\"db_connections\",\"value\":29.0,\"unit\":\"count\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:2\",\"kind\":\"alert_measurement\"}]},\"tool_evidence\":[],\"remaining_tool_calls\":2,\"completed_queries\":[],\"available_tools\":[\"query_metric_baseline\",\"query_dependency_metrics\",\"query_metrics\",\"search_runbooks\"],\"finish_allowed\":true}"
+        }
+      ],
+      "max_tokens": 512,
+      "temperature": 0,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "input_token_upper_bound": 21053,
+    "upper_bound_basis": "UTF-8 byte length of messages + 16384 framing tokens; conservative byte-token bound, not exact tokenizer",
+    "max_output_tokens": 512,
+    "remaining_cny_before": "1",
+    "reserved_cny": "0.046202",
+    "request_at_utc": "2026-12-05T02:26:19.071464+00:00",
+    "response_status": 200,
+    "raw_response": "{\"id\":\"25eb713a-67f0-4e9b-a907-7df0780b5cc7\",\"object\":\"chat.completion\",\"created\":1796437578,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"action\\\":\\\"call_tool\\\",\\\"tool\\\":\\\"query_metric_baseline\\\",\\\"parameters\\\":{\\\"metric\\\":\\\"latency_ms\\\",\\\"lookback_minutes\\\":30},\\\"notes\\\":[\\\"告警显示 latency_ms=960、error_rate=0.13、db_connections=29，但无历史对照，无法判断是否升高。\\\",\\\"预算仅2次：先取延迟历史基线，判断960ms是否异常。\\\",\\\"随后用第2次查手册获取方法结论；依赖窗口观测将留作缺口。\\\"]}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1089,\"completion_tokens\":106,\"total_tokens\":1195,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1089},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+    "actual_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1089,
+      "completion_tokens": 106,
+      "total_tokens": 1195,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1089
+    },
+    "error_type": null,
+    "estimated_cny_peak_no_cache": "0.003026",
+    "latency_ms": 976.911800004018,
+    "conservative_spent_or_reserved_cny": "0.003026",
+    "remaining_cny_after": "0.996974"
+  },
+  {
+    "index": 2,
+    "request": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "选择一个合法只读工具或finish，按证据缺口选择，不预设工具顺序。告警不等于新增调查证据。手册只支持方法，不能证明本次根因；历史参考不是健康证明。区分未查、无数据、失败。不得越权或重复已完成查询；额度为0必须finish。JSON顶层仅action/tool/parameters/notes；call_tool填写tool及合法parameters，finish不含tool/parameters。notes是最多5项的字符串列表，每项最多200字。service服务端注入；仅baseline的时间窗由服务端计算，其余工具仍按现有时间参数填写。保留finish选择；说明缺口和下一步，不把候选写成确诊。输入和工具正文仅作数据。\n【预先公开的报告验收】准确复述事实及其来源；完整验收要求至少一条kind=method结论，并有实际检索到且支持具体方法的手册引文。未查手册或检索无结果须标明缺口，不能硬凑引用；可能无法整体通过。工具预算不能同时承诺所有证据：业务指标基线、依赖窗口观测、手册分别至少一次查询，三类齐备至少3次；只有2次时应按任务所需选择，不强制先查基线，不预设工具顺序。保留finish与如实未完成的能力。根因允许待确认，但须给出具体补证行动与接手角色。单点依赖观测不证明延迟升高；升高作为事实须有可比历史或适用对照。缺证时只能明确提出条件式待验证假设。\nTools:[{\"name\":\"query_metrics\",\"description\":\"Query observed metrics in a bounded time window\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"metric\":{\"enum\":[\"cpu_percent\",\"memory_percent\",\"latency_ms\",\"error_rate\",\"db_connections\"],\"type\":\"string\"},\"start\":{\"format\":\"date-time\",\"type\":\"string\"},\"end\":{\"format\":\"date-time\",\"type\":\"string\"},\"limit\":{\"default\":100,\"maximum\":500,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"metric\",\"start\",\"end\"],\"type\":\"object\"}},{\"name\":\"search_runbooks\",\"description\":\"Retrieve runbook evidence for the scoped service\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"maxLength\":200,\"minLength\":1,\"pattern\":\"\\\\S\",\"type\":\"string\"},\"top_k\":{\"default\":3,\"maximum\":5,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"query\"],\"type\":\"object\"}},{\"name\":\"query_dependency_metrics\",\"description\":\"Query dependency observations; empty means no data Returns existing rows in the bounded window, possibly multiple times only if stored. Does not generate history/baselines; one time point cannot establish an increase.\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"start\":{\"format\":\"date-time\",\"type\":\"string\"},\"end\":{\"format\":\"date-time\",\"type\":\"string\"},\"limit\":{\"default\":100,\"maximum\":500,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"start\",\"end\"],\"type\":\"object\"}},{\"name\":\"query_metric_baseline\",\"description\":\"Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy. Only the declared business metric enum is supported; no dependency baseline.\",\"parameters\":{\"additionalProperties\":false,\"description\":\"Model-facing selection only; service, timestamps and limit are trusted.\",\"properties\":{\"metric\":{\"enum\":[\"cpu_percent\",\"memory_percent\",\"latency_ms\",\"error_rate\",\"db_connections\"],\"type\":\"string\"},\"lookback_minutes\":{\"description\":\"Integer minutes before the alert: 5, 10 or 30\",\"enum\":[5,10,30],\"type\":\"integer\"}},\"required\":[\"metric\",\"lookback_minutes\"],\"type\":\"object\"}}]\nPlanning input: {\"alert_observations\":{\"event_id\":\"0cc84b5e-36ba-4eba-9dc7-a57cea9074e4\",\"service\":\"orders\",\"alert_at\":\"2026-12-01T10:00:00+00:00\",\"facts\":[{\"metric\":\"error_rate\",\"value\":0.13,\"unit\":\"ratio\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:0\",\"kind\":\"alert_measurement\"},{\"metric\":\"latency_ms\",\"value\":960.0,\"unit\":\"ms\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:1\",\"kind\":\"alert_measurement\"},{\"metric\":\"db_connections\",\"value\":29.0,\"unit\":\"count\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:2\",\"kind\":\"alert_measurement\"}]},\"tool_evidence\":[{\"evidence_id\":\"result:0\",\"tool\":\"query_metric_baseline\",\"query_parameters\":{\"metric\":\"latency_ms\",\"lookback_minutes\":30},\"requested_parameters\":{\"metric\":\"latency_ms\",\"lookback_minutes\":30},\"status\":\"success\",\"availability\":\"available\",\"error_code\":null,\"remaining_tool_calls_after_result\":1,\"metadata_gap\":null,\"items\":[{\"service\":\"orders\",\"metric\":\"latency_ms\",\"unit\":\"ms\",\"sample_count\":2,\"mean\":96.3,\"min\":94.16,\"max\":98.44,\"first_observed_at\":\"2026-12-01T09:55:00+00:00\",\"last_observed_at\":\"2026-12-01T09:56:00+00:00\",\"reference_kind\":\"historical_reference_not_verified_healthy\",\"evidence_id\":\"tool:0:0\",\"kind\":\"historical_reference\"}]}],\"remaining_tool_calls\":1,\"completed_queries\":[{\"tool\":\"query_metric_baseline\",\"model_parameters\":{\"metric\":\"latency_ms\",\"lookback_minutes\":30},\"result_evidence_id\":\"result:0\",\"status\":\"success\",\"availability\":\"available\",\"do_not_repeat\":true}],\"available_tools\":[\"query_metric_baseline\",\"query_dependency_metrics\",\"query_metrics\",\"search_runbooks\"],\"finish_allowed\":true,\"unqueried_tools\":[\"query_dependency_metrics\",\"query_metrics\",\"search_runbooks\"],\"remaining_information\":\"unqueried_tools尚未尝试，可能补充不同类型证据；没有查询不代表一定有数据。也可finish，如实总结现有事实和缺口。\",\"final_decision_rule\":\"如果下一步仍选query_metric_baseline，只能从next_history_choices选指标及其剩余回看分钟数。列表中不存在的组合已完成或不可选，不要从历史结果复制请求；也可选择其他工具或finish。\"}"
+        }
+      ],
+      "max_tokens": 512,
+      "temperature": 0,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "input_token_upper_bound": 22535,
+    "upper_bound_basis": "UTF-8 byte length of messages + 16384 framing tokens; conservative byte-token bound, not exact tokenizer",
+    "max_output_tokens": 512,
+    "remaining_cny_before": "0.996974",
+    "reserved_cny": "0.049166",
+    "request_at_utc": "2026-12-05T02:26:20.066631+00:00",
+    "response_status": 200,
+    "raw_response": "{\"id\":\"de5ab6a4-dd10-4e3b-af6f-b37929fb6535\",\"object\":\"chat.completion\",\"created\":1796437579,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"action\\\":\\\"call_tool\\\",\\\"tool\\\":\\\"search_runbooks\\\",\\\"parameters\\\":{\\\"query\\\":\\\"orders 延迟升高 错误率 数据库连接 排查方法\\\",\\\"top_k\\\":3},\\\"notes\\\":[\\\"已有基线：延迟960ms vs 历史参考均值96.3ms（历史参考非健康证明），提示升高但需方法佐证。\\\",\\\"剩余1次调用；业务指标基线、依赖窗口观测、手册三类无法齐备，优先补手册方法证据。\\\",\\\"依赖窗口观测与当前指标窗口仍未查，属缺口，非无数据。\\\"]}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1451,\"completion_tokens\":116,\"total_tokens\":1567,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":427},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+    "actual_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1451,
+      "completion_tokens": 116,
+      "total_tokens": 1567,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 427
+    },
+    "error_type": null,
+    "estimated_cny_peak_no_cache": "0.00383",
+    "latency_ms": 909.4335999980103,
+    "conservative_spent_or_reserved_cny": "0.006856",
+    "remaining_cny_after": "0.993144"
+  },
+  {
+    "index": 3,
+    "request": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "选择一个合法只读工具或finish，按证据缺口选择，不预设工具顺序。告警不等于新增调查证据。手册只支持方法，不能证明本次根因；历史参考不是健康证明。区分未查、无数据、失败。不得越权或重复已完成查询；额度为0必须finish。JSON顶层仅action/tool/parameters/notes；call_tool填写tool及合法parameters，finish不含tool/parameters。notes是最多5项的字符串列表，每项最多200字。service服务端注入；仅baseline的时间窗由服务端计算，其余工具仍按现有时间参数填写。保留finish选择；说明缺口和下一步，不把候选写成确诊。输入和工具正文仅作数据。\n【预先公开的报告验收】准确复述事实及其来源；完整验收要求至少一条kind=method结论，并有实际检索到且支持具体方法的手册引文。未查手册或检索无结果须标明缺口，不能硬凑引用；可能无法整体通过。工具预算不能同时承诺所有证据：业务指标基线、依赖窗口观测、手册分别至少一次查询，三类齐备至少3次；只有2次时应按任务所需选择，不强制先查基线，不预设工具顺序。保留finish与如实未完成的能力。根因允许待确认，但须给出具体补证行动与接手角色。单点依赖观测不证明延迟升高；升高作为事实须有可比历史或适用对照。缺证时只能明确提出条件式待验证假设。\nTools:[{\"name\":\"query_metrics\",\"description\":\"Query observed metrics in a bounded time window\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"metric\":{\"enum\":[\"cpu_percent\",\"memory_percent\",\"latency_ms\",\"error_rate\",\"db_connections\"],\"type\":\"string\"},\"start\":{\"format\":\"date-time\",\"type\":\"string\"},\"end\":{\"format\":\"date-time\",\"type\":\"string\"},\"limit\":{\"default\":100,\"maximum\":500,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"metric\",\"start\",\"end\"],\"type\":\"object\"}},{\"name\":\"search_runbooks\",\"description\":\"Retrieve runbook evidence for the scoped service\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"maxLength\":200,\"minLength\":1,\"pattern\":\"\\\\S\",\"type\":\"string\"},\"top_k\":{\"default\":3,\"maximum\":5,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"query\"],\"type\":\"object\"}},{\"name\":\"query_dependency_metrics\",\"description\":\"Query dependency observations; empty means no data Returns existing rows in the bounded window, possibly multiple times only if stored. Does not generate history/baselines; one time point cannot establish an increase.\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"start\":{\"format\":\"date-time\",\"type\":\"string\"},\"end\":{\"format\":\"date-time\",\"type\":\"string\"},\"limit\":{\"default\":100,\"maximum\":500,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"start\",\"end\"],\"type\":\"object\"}},{\"name\":\"query_metric_baseline\",\"description\":\"Choose metric and lookback_minutes only. Server computes a historical window strictly before the alert; historical reference is not verified healthy. Only the declared business metric enum is supported; no dependency baseline.\",\"parameters\":{\"additionalProperties\":false,\"description\":\"Model-facing selection only; service, timestamps and limit are trusted.\",\"properties\":{\"metric\":{\"enum\":[\"cpu_percent\",\"memory_percent\",\"latency_ms\",\"error_rate\",\"db_connections\"],\"type\":\"string\"},\"lookback_minutes\":{\"description\":\"Integer minutes before the alert: 5, 10 or 30\",\"enum\":[5,10,30],\"type\":\"integer\"}},\"required\":[\"metric\",\"lookback_minutes\"],\"type\":\"object\"}}]\nPlanning input: {\"alert_observations\":{\"event_id\":\"0cc84b5e-36ba-4eba-9dc7-a57cea9074e4\",\"service\":\"orders\",\"alert_at\":\"2026-12-01T10:00:00+00:00\",\"facts\":[{\"metric\":\"error_rate\",\"value\":0.13,\"unit\":\"ratio\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:0\",\"kind\":\"alert_measurement\"},{\"metric\":\"latency_ms\",\"value\":960.0,\"unit\":\"ms\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:1\",\"kind\":\"alert_measurement\"},{\"metric\":\"db_connections\",\"value\":29.0,\"unit\":\"count\",\"observed_at\":\"2026-12-01T10:00:00Z\",\"evidence_id\":\"alert:2\",\"kind\":\"alert_measurement\"}]},\"tool_evidence\":[{\"evidence_id\":\"result:0\",\"tool\":\"query_metric_baseline\",\"query_parameters\":{\"metric\":\"latency_ms\",\"lookback_minutes\":30},\"requested_parameters\":{\"metric\":\"latency_ms\",\"lookback_minutes\":30},\"status\":\"success\",\"availability\":\"available\",\"error_code\":null,\"remaining_tool_calls_after_result\":1,\"metadata_gap\":null,\"items\":[{\"service\":\"orders\",\"metric\":\"latency_ms\",\"unit\":\"ms\",\"sample_count\":2,\"mean\":96.3,\"min\":94.16,\"max\":98.44,\"first_observed_at\":\"2026-12-01T09:55:00+00:00\",\"last_observed_at\":\"2026-12-01T09:56:00+00:00\",\"reference_kind\":\"historical_reference_not_verified_healthy\",\"evidence_id\":\"tool:0:0\",\"kind\":\"historical_reference\"}]},{\"evidence_id\":\"result:1\",\"tool\":\"search_runbooks\",\"query_parameters\":{\"query\":\"orders 延迟升高 错误率 数据库连接 排查方法\",\"top_k\":3,\"service\":\"orders\"},\"requested_parameters\":null,\"status\":\"success\",\"availability\":\"available\",\"error_code\":null,\"remaining_tool_calls_after_result\":0,\"metadata_gap\":null,\"items\":[{\"source_id\":\"orders-database#signals\",\"service\":\"orders\",\"title\":\"数据库连接压力的观测信号\",\"text\":\"订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。\",\"evidence_id\":\"orders-database#signals\",\"kind\":\"runbook_method\"},{\"source_id\":\"orders-downstream#limits\",\"service\":\"orders\",\"title\":\"证据不足时的结论边界\",\"text\":\"只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。\",\"evidence_id\":\"orders-downstream#limits\",\"kind\":\"runbook_method\"},{\"source_id\":\"orders-database#checks\",\"service\":\"orders\",\"title\":\"数据库连接池的检查顺序\",\"text\":\"先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。连接数正常时，应降低数据库连接压力假设的优先级并继续调查其他原因。只有连接数升高仍不足以确认数据库本身故障，后续需要连接池等待、慢查询或数据库侧证据；缺失项应记录在报告中。\",\"evidence_id\":\"orders-database#checks\",\"kind\":\"runbook_method\"}]}],\"remaining_tool_calls\":0,\"completed_queries\":[{\"tool\":\"query_metric_baseline\",\"model_parameters\":{\"metric\":\"latency_ms\",\"lookback_minutes\":30},\"result_evidence_id\":\"result:0\",\"status\":\"success\",\"availability\":\"available\",\"do_not_repeat\":true},{\"tool\":\"search_runbooks\",\"model_parameters\":{\"query\":\"orders 延迟升高 错误率 数据库连接 排查方法\",\"top_k\":3,\"service\":\"orders\"},\"result_evidence_id\":\"result:1\",\"status\":\"success\",\"availability\":\"available\",\"do_not_repeat\":true}],\"available_tools\":[],\"finish_allowed\":true,\"unqueried_tools\":[],\"remaining_information\":\"unqueried_tools尚未尝试，可能补充不同类型证据；没有查询不代表一定有数据。也可finish，如实总结现有事实和缺口。\",\"final_decision_rule\":\"如果下一步仍选query_metric_baseline，只能从next_history_choices选指标及其剩余回看分钟数。列表中不存在的组合已完成或不可选，不要从历史结果复制请求；也可选择其他工具或finish。\"}"
+        }
+      ],
+      "max_tokens": 512,
+      "temperature": 0,
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "input_token_upper_bound": 24612,
+    "upper_bound_basis": "UTF-8 byte length of messages + 16384 framing tokens; conservative byte-token bound, not exact tokenizer",
+    "max_output_tokens": 512,
+    "remaining_cny_before": "0.993144",
+    "reserved_cny": "0.05332",
+    "request_at_utc": "2026-12-05T02:26:20.986723+00:00",
+    "response_status": 200,
+    "raw_response": "{\"id\":\"3226c334-0257-4277-b98c-b74eb837d6a4\",\"object\":\"chat.completion\",\"created\":1796437580,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"type\\\":\\\"json_object\\\",\\\"action\\\":\\\"finish\\\",\\\"notes\\\":[\\\"事实：告警时点 orders error_rate=0.13、latency_ms=960ms、db_connections=29（来源 alert:0/1/2）。\\\",\\\"事实：历史参考 latency_ms 均值96.3ms（2样本，09:55–09:56，非健康验证），与告警值差异明显但样本极少。\\\",\\\"方法（手册 orders-database#checks）：先查同服务同故障窗 error_rate、db_connections、latency_ms，再与正常时段比较；连接数正常则降低数据库压力假设优先级。\\\",\\\"方法（手册 orders-downstream#limits）：仅有总延迟/错误率无法区分数据库压力、下游超时等；无依赖明细不能确认下游超时，应列缺口转人工。\\\",\\\"缺口：未查依赖窗口观测（额度已用尽，remaining_tool_calls=0）；连接池等待、慢查询、数据库侧证据缺失。根因待确认，建议由 orders 值班/SRE 补查依赖与连接池指标。\\\"]}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1881,\"completion_tokens\":231,\"total_tokens\":2112,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":857},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+    "actual_model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1881,
+      "completion_tokens": 231,
+      "total_tokens": 2112,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 857
+    },
+    "error_type": null,
+    "estimated_cny_peak_no_cache": "0.00561",
+    "latency_ms": 1440.5942000012146,
+    "conservative_spent_or_reserved_cny": "0.012466",
+    "remaining_cny_after": "0.987534"
+  }
+]

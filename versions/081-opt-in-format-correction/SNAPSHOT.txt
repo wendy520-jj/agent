@@ -1,0 +1,1 @@
+Version081: explicit opt-in one-shot format correction. Recover the complete runnable repository via Git; this source snapshot relies on historical root reports as test fixtures. Paid calls0; schema correction is not diagnosis success.

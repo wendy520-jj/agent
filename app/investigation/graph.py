@@ -67,7 +67,8 @@ class InvestigationContext:
 class InvestigationGraph:
     def __init__(self, manager: InferenceManager, registry: ToolRegistry,
                  limits: GraphLimits | None = None, allowed_tools: frozenset[str] = READ_TOOLS,
-                 *, history_lookback: bool = False, hybrid: bool = False, report_contract: bool = False):
+                 *, history_lookback: bool = False, hybrid: bool = False, report_contract: bool = False,
+                 format_correction=None):
         if manager.config.retries != 0:
             raise ValueError("This graph step requires retries=0 for auditable request counts")
         if not allowed_tools.issubset(READ_TOOLS):
@@ -79,6 +80,9 @@ class InvestigationGraph:
         self.structured_planning = False
         self.hybrid = hybrid
         self.report_contract = report_contract
+        self.format_correction = format_correction
+        if format_correction is not None and (manager is not format_correction or self.limits.max_model_calls < 2):
+            raise ValueError("Correction requires the shared budget manager and a reserved graph slot")
         builder = StateGraph(InvestigationState, context_schema=InvestigationContext)
         builder.add_node("prepare_model", self._prepare_model)
         builder.add_node("plan", self._plan)
@@ -95,7 +99,16 @@ class InvestigationGraph:
         else:
             builder.add_edge(START, "prepare_model")
         builder.add_conditional_edges("prepare_model", self._route_model, {"plan": "plan", "end": END})
-        builder.add_conditional_edges("plan", self._route_plan, {"tool": "prepare_tool", "end": END})
+        routes = {"tool": "prepare_tool", "end": END}
+        if format_correction is not None:
+            builder.add_node("prepare_correction", self._prepare_correction)
+            builder.add_node("correct_format", self._correct_format)
+            routes["correction"] = "prepare_correction"
+            builder.add_conditional_edges("prepare_correction", self._route_model,
+                                          {"plan": "correct_format", "end": END})
+            builder.add_conditional_edges("correct_format", self._route_plan,
+                                          {"tool": "prepare_tool", "end": END})
+        builder.add_conditional_edges("plan", self._route_plan, routes)
         builder.add_conditional_edges("prepare_tool", self._route_tool, {"execute": "execute_tool", "end": END})
         builder.add_edge("execute_tool", "prepare_model")
         self.compiled = builder.compile()
@@ -105,7 +118,9 @@ class InvestigationGraph:
         return {"status": status, "stop_reason": reason}
 
     def _prepare_model(self, state: InvestigationState) -> dict:
-        if state["model_calls"] >= self.limits.max_model_calls:
+        correction_count = sum(t.get("event") == "correction_started" for t in state["trace"])
+        normal_cap = self.limits.max_model_calls - (1 if self.format_correction is not None else 0)
+        if state["model_calls"] - correction_count >= normal_cap:
             return self._stop("limit_reached", "model_budget_exhausted")
         # Commit the started count in its own node BEFORE an await. A graph
         # deadline then cannot incorrectly report zero initiated requests.
@@ -327,6 +342,16 @@ class InvestigationGraph:
                 result = await self.manager.generate(self._prompt(state), max_tokens=512,
                                                      output_model=InvestigationDecision, task_id=runtime.context.task_id)
         except InferenceError as error:
+            if self.format_correction is not None and error.code == "invalid_model_output" and error.raw_output:
+                from app.investigation.format_correction import correction_prompt, CorrectionStopped
+                try:
+                    correction_prompt(error.raw_output)
+                except CorrectionStopped:
+                    pass
+                else:
+                    return {"stop_reason": "format_correction_pending", "trace": state["trace"] + [{
+                        "node": "plan", "event": "model_failed", "error_code": error.code,
+                        "raw_output": error.raw_output, "model_call": error.record.model_dump() if error.record else None}]}
             return {**self._stop("failed", error.code), "trace": state["trace"] + [{
                 "node": "plan", "event": "model_failed", "error_code": error.code,
                 "model_call": error.record.model_dump() if error.record else None}]}
@@ -336,6 +361,41 @@ class InvestigationGraph:
         decision = result.parsed
         update = {"decision": decision, "notes": decision["notes"], "trace": state["trace"] + [{
             "node": "plan", "event": "model_decision", "decision": decision, "model_call": result.record.model_dump()}]}
+        if decision["action"] == "finish":
+            update.update(self._stop("needs_review", "model_finished"))
+        return update
+
+    def _prepare_correction(self, state):
+        from app.investigation.format_correction import CorrectionStopped
+        if any(t.get("event") == "correction_started" for t in state["trace"]):
+            return self._stop("failed", "correction_already_attempted")
+        try:
+            self.format_correction.check_request(state["trace"][-1]["raw_output"], correction=True)
+        except CorrectionStopped as error:
+            return self._stop("failed", str(error))
+        return {"model_calls": state["model_calls"] + 1, "stop_reason": None,
+                "trace": state["trace"] + [{"node": "prepare_correction", "event": "correction_started"}]}
+
+    async def _correct_format(self, state, runtime: Runtime[InvestigationContext]):
+        from app.investigation.format_correction import correct_once, CorrectionStopped
+        failure = await self._checkpoint(state, runtime.context)
+        if failure:
+            return self._stop("failed", failure)
+        raw = next(t["raw_output"] for t in reversed(state["trace"]) if t.get("event") == "model_failed")
+        try:
+            self.format_correction.correcting = True
+            result = await correct_once(self.manager, raw, self.format_correction.correction_budget(),
+                                        task_id=runtime.context.task_id)
+        except (CorrectionStopped, InferenceError) as error:
+            return {**self._stop("failed", error.code if isinstance(error, InferenceError) else str(error)),
+                    "trace": state["trace"] + [{"event": "correction_failed",
+                        "raw_output": getattr(error, "raw_output", None),
+                        "model_call": error.record.model_dump() if getattr(error, "record", None) else None}]}
+        finally:
+            self.format_correction.correcting = False
+        decision = result["decision"]
+        update = {"decision": decision, "notes": decision["notes"], "trace": state["trace"] + [{
+            "event": "format_corrected", **result}]}
         if decision["action"] == "finish":
             update.update(self._stop("needs_review", "model_finished"))
         return update
@@ -395,6 +455,8 @@ class InvestigationGraph:
 
     @staticmethod
     def _route_plan(state: InvestigationState) -> str:
+        if state["status"] == "running" and state["stop_reason"] == "format_correction_pending":
+            return "correction"
         return "tool" if state["status"] == "running" else "end"
 
     @staticmethod

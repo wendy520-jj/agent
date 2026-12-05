@@ -1,0 +1,10 @@
+一次格式纠正集成审查（2026-12-05）
+基于 c0bc00f，在独立功能分支实现。默认关闭；显式 run_investigation(..., enable_format_correction=True) 才启用。普通 Worker/API/历史付费入口未改动，不使用或扩大旧审批额度。
+修改：graph.py 增加 prepare_correction/correct_format 节点，在await前提交纠正计数并调用原checkpoint；correcting_session.py 提供真实Graph→真实工具→原generate_report的独立入口及共用预算账本；format_correction.py 限定仅删除顶层额外字段，并按原JSON字段集合、值与类型比较，不允许添加合法字段；tests/test_correcting_session.py 为完整离线集成回归。
+规则：原Schema错误只能是顶层extra_forbidden；先检查删掉额外字段后原Schema有效（只判断资格，不作为纠正答案）。缺字段、JSON解析错误、错误类型、finish附带tool等均直接停止。一次纠正只反馈结构错误、原Schema和不可信原输出，不提供诊断评分、正确工具或证据答案。新回答重新走原Schema，合法字段变动/新增字段立即拒绝，保留新旧回答与CallRecord。成功后继续原路由、参数、权限、服务范围、去重与工具预算；finish后才进入原报告校验。后续再出结构错误不得二次纠正。
+共享预算：每次允许的模型调用（含原失败、HTTP失败和纠正失败）在await前增加全局记录并保留全额保守费用。未知usage不退款，不自动重试。对非报告调用始终预留至少1次报告额度与0.147456元；报告自身仍重新检查剩余次数/费用/时间。纠正前无足够次数/费用/时间不请求，保留原失败；不会跳过报告拿结构成功当诊断成功。记录器保存Mock/回放原文，应用不访问Key。生产调用需另获批准，并使用同一已批准累计账本与HTTP原文记录器。
+原时限：attempt40、manager45、graph60、session110，未延长。保守准入需本次完整45s，且图阶段同时预留报告45s：图剩余<45或总剩余<90则不启动下一生成；报告总剩余<45也停止。最多5次受这些截止约束，不保证能用满5次；5次各45s需225s不可行，4次图生成必须共用60s，若前三次已超过15s则不能再准入完整45s纠正。本轮不调整模型、输出上限或时限以迁就成功。单机显式session不经过Worker，不声称验证了租约续期。
+离线方法：前三轮回放历史真实HTTP回答，实际执行临时SQLite历史查询与实际手册检索；额外纠正/报告回答明确为MOCK，不是模型成绩。完整成功路径5次：正常规划3（第3次原格式失败）+纠正1+报告1；查询均available且历史均值96.3来源于真实工具。原第三轮失败原文保留，诊断仍needs_review/diagnosis_passed=false，无人工语义通过记录。其他状态详见offline-results.json，包含再次非法、合法内容改变、添加合法字段、第二次纠正被拒、次数/费用/剩余时间不足、其他结构错误、HTTP失败、报告阶段预算不足和默认关闭。
+测试：全量649 passed in78.15s；随后仅强化失败保留费用/原文断言，最终专项25 passed in1.87s。此前图/Worker等专项72 passed in8.49s。未安装依赖，未变更数据库Schema，仅使用临时库。本轮付费/本机模型生成均0，真实诊断仍待新一轮完整真实验收。
+下一轮：next-run-config.json 明确新上限5次/1元；不是执行许可。旧4次冻结runner和审批保持原样，不得借旧额度启动5次。新运行必须单独审批、冻结清单校验、独立输出目录；保存原始HTTP、Trace、报告、usage、费用账本和人工语义复核。结构纠正通过不等于诊断通过。
+复现离线：.\.venv\Scripts\python.exe -X utf8 -B -m pytest tests/test_correcting_session.py tests/test_finish_format.py -q -p no:cacheprovider
