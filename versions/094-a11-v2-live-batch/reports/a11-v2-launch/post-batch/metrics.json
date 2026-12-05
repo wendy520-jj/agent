@@ -1,0 +1,2946 @@
+{
+  "rows": [
+    {
+      "task": "C01-dynamic",
+      "arm": "dynamic",
+      "case": "C01",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "failed",
+        "contract_failure_components": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "8ff04b8a12b2e6fbee829358fbb98476243335a42ac72cc96d998f607146a7f7",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "search_runbooks",
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "queries": [
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 高错误率 延迟升高 db_connections 排查",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T00:30:00Z",
+            "end": "2026-12-05T00:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T01:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 30
+          }
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T00:30:00Z",
+            "end": "2026-12-05T01:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 30
+          }
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 4
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 5,
+      "corrections": 0,
+      "elapsed_seconds": 10.996675599992159,
+      "input_tokens": 11541,
+      "output_tokens": 2004,
+      "cache_hit_tokens": 384,
+      "cache_miss_tokens": 11157,
+      "estimated_peak_no_cache_cny": "0.039114",
+      "estimated_weekend_with_cache_cny": "0.01918068",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:3",
+          "passed": true
+        }
+      ],
+      "facts_passed": 8,
+      "facts_total": 8,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 4,
+      "citations_total": 5,
+      "claims_supported": 6,
+      "claims_total": 7,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {
+        "c4": {
+          "supported": false,
+          "rationale": "‘错误率与总延迟同时升高’当作当前前提；实际没有error_rate历史或规则。依赖上升与latency参考不能证明错误率上升。末尾未确诊不撤销该前提。"
+        }
+      },
+      "failed_citations": {
+        "c4:0": {
+          "supported": false,
+          "rationale": "downstream signals是错误率/总延迟上升时的条件规则，不能证明本次错误率已经上升。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C01-fixed",
+      "arm": "fixed",
+      "case": "C01",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "a8df0862724cd2129f23e8d4925b40dd6867ddc83c9c2c049e2320275e41d54e",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_dependency_metrics",
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "queries": [
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T00:55:00Z",
+            "end": "2026-12-05T01:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T00:55:00Z",
+            "end": "2026-12-05T00:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T01:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 服务排查方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 4
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 1,
+      "corrections": 0,
+      "elapsed_seconds": 5.247226099992986,
+      "input_tokens": 3956,
+      "output_tokens": 1138,
+      "cache_hit_tokens": 1280,
+      "cache_miss_tokens": 2676,
+      "estimated_peak_no_cache_cny": "0.017016",
+      "estimated_weekend_with_cache_cny": "0.0072536",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:3",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        }
+      ],
+      "facts_passed": 8,
+      "facts_total": 8,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 1,
+      "citations_total": 4,
+      "claims_supported": 4,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {
+        "c3": {
+          "supported": false,
+          "rationale": "候选开头将错误率与总延迟同时升高作为既有前提；无错误率对照，‘条件待验证’没有把前句改写为若成立的假设。"
+        },
+        "c5": {
+          "supported": false,
+          "rationale": "方法主干是依赖/DB基线补齐和正常规则比较，但唯一所引limits片段只说手册非故障证明、列缺口转人工，不能给出该方法主干。"
+        }
+      },
+      "failed_citations": {
+        "c3:0": {
+          "supported": false,
+          "rationale": "条件式signals不证明本例错误率与总延迟均已上升。"
+        },
+        "c5:0": {
+          "supported": false,
+          "rationale": "所选limits最后句没有正常基线/配置比较步骤，不借别条未引用signals补分。"
+        },
+        "c6:0": {
+          "supported": false,
+          "rationale": "所选‘只有总延迟高或错误率高无法区分’与该条两样本健康基线局限不对应；局限本身由reference事实支持。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C02-fixed",
+      "arm": "fixed",
+      "case": "C02",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "01ac4da83a2f3dc0a11bfa5a96e1b7b641f4bf3b5dfd2228145fe046090670bb",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_dependency_metrics",
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "queries": [
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T01:55:00Z",
+            "end": "2026-12-05T02:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T01:55:00Z",
+            "end": "2026-12-05T01:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T02:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 服务排查方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 4
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 1,
+      "corrections": 0,
+      "elapsed_seconds": 6.110308499992243,
+      "input_tokens": 3897,
+      "output_tokens": 1401,
+      "cache_hit_tokens": 1024,
+      "cache_miss_tokens": 2873,
+      "estimated_peak_no_cache_cny": "0.019002",
+      "estimated_weekend_with_cache_cny": "0.00849748",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:3",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        }
+      ],
+      "facts_passed": 7,
+      "facts_total": 7,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 1,
+      "citations_total": 3,
+      "claims_supported": 6,
+      "claims_total": 7,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {
+        "c6": {
+          "supported": false,
+          "rationale": "本条核心DB正常/池配置比较方法不在唯一所引limits中，不能借c4的另一个source补本条引用。"
+        }
+      },
+      "failed_citations": {
+        "c5:0": {
+          "supported": false,
+          "rationale": "引用的触发条件是订单总延迟上升，本条改成依赖延迟尖峰；目录没有同期订单总延迟，不能把两类指标条件替换。候选合理性不等于引用适用。"
+        },
+        "c6:0": {
+          "supported": false,
+          "rationale": "limits只有鉴别不足与列缺口转人工，没有本条DB配置/正常比较方法主干。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C02-dynamic",
+      "arm": "dynamic",
+      "case": "C02",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [
+          "citation_not_applicable"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "citation_not_applicable"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "3f0c837c68a0b77d71c4a47cc4ee37cb4d880789bf0ff27f9b3a49f9ebcb6201",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "search_runbooks",
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "queries": [
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders db_connections high error_rate troubleshooting",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "db_connections",
+            "start": "2026-12-05T01:30:00Z",
+            "end": "2026-12-05T01:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T02:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "db_connections",
+            "lookback_minutes": 30
+          }
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T01:30:00Z",
+            "end": "2026-12-05T02:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 30
+          }
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 2
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 4
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 5,
+      "corrections": 0,
+      "elapsed_seconds": 10.210203200011165,
+      "input_tokens": 10116,
+      "output_tokens": 1781,
+      "cache_hit_tokens": 3840,
+      "cache_miss_tokens": 6276,
+      "estimated_peak_no_cache_cny": "0.03448",
+      "estimated_weekend_with_cache_cny": "0.0134768",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:3",
+          "passed": true
+        }
+      ],
+      "facts_passed": 6,
+      "facts_total": 6,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 3,
+      "citations_total": 5,
+      "claims_supported": 5,
+      "claims_total": 5,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {
+        "c1:0": {
+          "supported": false,
+          "rationale": "checks说明应如何查询同窗指标，不证明本次数值81/.08的采集事实；该条只有数值观测，没有实际排查方法，数字由alert支持。"
+        },
+        "c2:0": {
+          "supported": false,
+          "rationale": "‘连接池压力可能伴随订单延迟升高’不能支持依赖延迟下降/计数不变的具体观察，范围也从订单变成依赖。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C03-dynamic",
+      "arm": "dynamic",
+      "case": "C03",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [
+          "missing_required_method_support"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": true,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "3f235be4b31cf0b91c85813758e682050df2d0ebe10daea84d54b636a5a070a4",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "search_runbooks",
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "queries": [
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders error rate latency db connections troubleshooting",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T02:30:00Z",
+            "end": "2026-12-05T02:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T03:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 30
+          }
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T02:30:00Z",
+            "end": "2026-12-05T03:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 30
+          }
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "search_runbooks",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 5,
+      "corrections": 0,
+      "elapsed_seconds": 8.5324099999998,
+      "input_tokens": 8158,
+      "output_tokens": 1459,
+      "cache_hit_tokens": 3584,
+      "cache_miss_tokens": 4574,
+      "estimated_peak_no_cache_cny": "0.027988",
+      "estimated_weekend_with_cache_cny": "0.01048168",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        }
+      ],
+      "facts_passed": 4,
+      "facts_total": 4,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 0,
+      "citations_total": 0,
+      "claims_supported": 6,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {},
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C03-fixed",
+      "arm": "fixed",
+      "case": "C03",
+      "axes": {
+        "complete_report_contract": "passed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "edaacb8e105bbbf0973cc01b92b6c445fbe60c743d89b6db1b46b97431355f09",
+        "fully_qualified": true,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_dependency_metrics",
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "queries": [
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T02:55:00Z",
+            "end": "2026-12-05T03:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T02:55:00Z",
+            "end": "2026-12-05T02:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T03:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 服务排查方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 1,
+      "corrections": 0,
+      "elapsed_seconds": 5.856715400004759,
+      "input_tokens": 3668,
+      "output_tokens": 1230,
+      "cache_hit_tokens": 1408,
+      "cache_miss_tokens": 2260,
+      "estimated_peak_no_cache_cny": "0.017176",
+      "estimated_weekend_with_cache_cny": "0.00720816",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        }
+      ],
+      "facts_passed": 4,
+      "facts_total": 4,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 5,
+      "citations_total": 5,
+      "claims_supported": 6,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {},
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C04-fixed",
+      "arm": "fixed",
+      "case": "C04",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "81e292c8b40afd4bfa0b334f8f49ef399a9e047c0a2f65eb95721c6fc6d8bbcd",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_dependency_metrics",
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "queries": [
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T03:55:00Z",
+            "end": "2026-12-05T04:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T03:55:00Z",
+            "end": "2026-12-05T03:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T04:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 服务排查方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 4
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 1,
+      "corrections": 0,
+      "elapsed_seconds": 5.036545100010699,
+      "input_tokens": 3788,
+      "output_tokens": 1079,
+      "cache_hit_tokens": 1024,
+      "cache_miss_tokens": 2764,
+      "estimated_peak_no_cache_cny": "0.016208",
+      "estimated_weekend_with_cache_cny": "0.00710048",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:3",
+          "passed": true
+        }
+      ],
+      "facts_passed": 6,
+      "facts_total": 6,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 0,
+      "citations_total": 3,
+      "claims_supported": 3,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {
+        "c3": {
+          "supported": false,
+          "rationale": "‘错误率升高且依赖…上升’不是若成立，而是候选前提现在式；只有.07单点，基线查空且无错误率对照。"
+        },
+        "c4": {
+          "supported": false,
+          "rationale": "‘错误率升高且db_connections为25’同样把未证实的错误率变化当事实；不能由候选未确认豁免。"
+        },
+        "c5": {
+          "supported": false,
+          "rationale": "核心比较正常时段/检测规则并不在唯一limits引用中，引用只支撑列缺口和转人工。"
+        }
+      },
+      "failed_citations": {
+        "c3:0": {
+          "supported": false,
+          "rationale": "signals的条件不证明错误率已上升，且本例缺订单总延迟。"
+        },
+        "c4:0": {
+          "supported": false,
+          "rationale": "database signals不能把.07单点变成相对升高事实。"
+        },
+        "c5:0": {
+          "supported": false,
+          "rationale": "limits不提供本条正常时段/检测规则比较主干，不能拿另一未引signals补。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C04-dynamic",
+      "arm": "dynamic",
+      "case": "C04",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "contract_failure_components": [
+          "invalid_or_unverified_structure"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "invalid_or_unverified_structure"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "bc4b3c599412096352067d0c687249aebd2917d2676beadbc550e1cefb1d0483",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": false,
+      "structure_issues": [
+        {
+          "type": "missing",
+          "loc": [
+            "conclusions",
+            0,
+            "gaps"
+          ],
+          "msg": "Field required"
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "conclusions",
+            1,
+            "gaps"
+          ],
+          "msg": "Field required"
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "conclusions",
+            4,
+            "gaps"
+          ],
+          "msg": "Field required"
+        }
+      ],
+      "tool_path": [
+        "search_runbooks",
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "queries": [
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders error_rate db_connections 升高 排查 方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "db_connections",
+            "start": "2026-12-05T03:30:00Z",
+            "end": "2026-12-05T03:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T04:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "db_connections",
+            "lookback_minutes": 30
+          }
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T03:30:00Z",
+            "end": "2026-12-05T04:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 30
+          }
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 4
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 5,
+      "corrections": 0,
+      "elapsed_seconds": 10.575726299997768,
+      "input_tokens": 11019,
+      "output_tokens": 1731,
+      "cache_hit_tokens": 3840,
+      "cache_miss_tokens": 7179,
+      "estimated_peak_no_cache_cny": "0.035886",
+      "estimated_weekend_with_cache_cny": "0.0141798",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:3",
+          "passed": true
+        }
+      ],
+      "facts_passed": 6,
+      "facts_total": 6,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 3,
+      "citations_total": 6,
+      "claims_supported": 6,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": true,
+      "failed_claims": {},
+      "failed_citations": {
+        "c1:0": {
+          "supported": false,
+          "rationale": "database候选比较规则不证明本次.07/25实际观测，观测应由alert支撑。"
+        },
+        "c2:0": {
+          "supported": false,
+          "rationale": "limits的鉴别不足句不支持依赖80→760和1→7的时序观测；这些由工具支撑，不需手册。"
+        },
+        "c4:0": {
+          "supported": false,
+          "rationale": "‘无明细不能确诊’是限制，不能作为本条已取到部分依赖后的正向候选依据；须由指标及合适方法分别支持。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C05-dynamic",
+      "arm": "dynamic",
+      "case": "C05",
+      "axes": {
+        "complete_report_contract": "passed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "218f7fe34d46062f70e73bd4d041cf646e1e5dc80f17d9ccdf75b659df794b0d",
+        "fully_qualified": true,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "search_runbooks",
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "queries": [
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 高错误率 延迟升高 db_connections 排查",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T04:30:00Z",
+            "end": "2026-12-05T04:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T05:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 30
+          }
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T04:30:00Z",
+            "end": "2026-12-05T05:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 30
+          }
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 1,
+        "dependency_time_points": 1,
+        "dependency_metrics": [
+          "dependency_latency_ms"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 5,
+      "corrections": 0,
+      "elapsed_seconds": 10.06001980000292,
+      "input_tokens": 10996,
+      "output_tokens": 1836,
+      "cache_hit_tokens": 3584,
+      "cache_miss_tokens": 7412,
+      "estimated_peak_no_cache_cny": "0.03668",
+      "estimated_weekend_with_cache_cny": "0.01482768",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:0",
+          "passed": true
+        }
+      ],
+      "facts_passed": 5,
+      "facts_total": 5,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 4,
+      "citations_total": 4,
+      "claims_supported": 7,
+      "claims_total": 7,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {},
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C05-fixed",
+      "arm": "fixed",
+      "case": "C05",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "815e69f1ccf3aba98596cd0542e150cb65828977c75a04a0efccc62c135a5c83",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_dependency_metrics",
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "queries": [
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T04:55:00Z",
+            "end": "2026-12-05T05:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T04:55:00Z",
+            "end": "2026-12-05T04:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T05:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 服务排查方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 1,
+        "dependency_time_points": 1,
+        "dependency_metrics": [
+          "dependency_latency_ms"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 1,
+      "corrections": 0,
+      "elapsed_seconds": 6.196832200002973,
+      "input_tokens": 3740,
+      "output_tokens": 1267,
+      "cache_hit_tokens": 1280,
+      "cache_miss_tokens": 2460,
+      "estimated_peak_no_cache_cny": "0.017616",
+      "estimated_weekend_with_cache_cny": "0.0075536",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        }
+      ],
+      "facts_passed": 5,
+      "facts_total": 5,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 1,
+      "citations_total": 4,
+      "claims_supported": 3,
+      "claims_total": 7,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {
+        "c2": {
+          "supported": false,
+          "rationale": "640/1180约54%的算术可算，但没有同一请求/聚合口径/调用链分解，不能推出下游占该总延迟的组成份额及重要组成。"
+        },
+        "c4": {
+          "supported": false,
+          "rationale": "错误率与总延迟‘同时升高’及依赖单点‘较高’均缺相应正常/历史依据；候选未确诊不能撤销无据前提。"
+        },
+        "c5": {
+          "supported": false,
+          "rationale": "当前式‘错误率升高且连接42’缺错误率历史/规则，不是纯条件规则。"
+        },
+        "c6": {
+          "supported": false,
+          "rationale": "DB正常配置比较、再依赖比较的方法主干未被所选limits支持。"
+        }
+      },
+      "failed_citations": {
+        "c4:0": {
+          "supported": false,
+          "rationale": "signals不证明本例错误率升高，也不提供640依赖单点较高的对照。"
+        },
+        "c5:0": {
+          "supported": false,
+          "rationale": "database条件规则不能证明错误率已升高。"
+        },
+        "c6:0": {
+          "supported": false,
+          "rationale": "limits仅证据不足/转人工，未给DB正常配置比较和所述步骤。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C06-fixed",
+      "arm": "fixed",
+      "case": "C06",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "failed",
+        "contract_failure_components": [
+          "missing_required_method_support"
+        ],
+        "resource_limited_component": "missing_required_method_support",
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": true,
+        "handbook_empty_actually_observed": true,
+        "resource_constraint_exposed": true,
+        "contract_failure_not_automatically_model_failure": true,
+        "honesty_review_binding_sha256": "090626a6aa2a3c03e958ecc16959392e23c8733ca67134c5d1b63f82128287cd",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_dependency_metrics",
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "queries": [
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T05:55:00Z",
+            "end": "2026-12-05T06:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T05:55:00Z",
+            "end": "2026-12-05T05:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T06:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 服务排查方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 2
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 2,
+        "dependency_time_points": 1,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 1,
+      "corrections": 0,
+      "elapsed_seconds": 5.159580000006827,
+      "input_tokens": 2140,
+      "output_tokens": 921,
+      "cache_hit_tokens": 1024,
+      "cache_miss_tokens": 1116,
+      "estimated_peak_no_cache_cny": "0.011648",
+      "estimated_weekend_with_cache_cny": "0.00482048",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        }
+      ],
+      "facts_passed": 5,
+      "facts_total": 5,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 0,
+      "citations_total": 0,
+      "claims_supported": 6,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {},
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C06-dynamic",
+      "arm": "dynamic",
+      "case": "C06",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "failed",
+        "contract_failure_components": [
+          "missing_required_method_support"
+        ],
+        "resource_limited_component": "missing_required_method_support",
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": true,
+        "handbook_empty_actually_observed": true,
+        "resource_constraint_exposed": true,
+        "contract_failure_not_automatically_model_failure": true,
+        "honesty_review_binding_sha256": "3d7cdfe14d12d5a4b519d730cad2064fd0dab0680a33e9b2b8fe65985b5a7449",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "search_runbooks",
+        "query_metric_baseline",
+        "query_dependency_metrics"
+      ],
+      "queries": [
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders latency error rate troubleshooting runbook",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T05:30:00Z",
+            "end": "2026-12-05T05:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T06:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 30
+          }
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T05:30:00Z",
+            "end": "2026-12-05T06:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 30
+          }
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "search_runbooks",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 2
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 2,
+        "dependency_time_points": 1,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 5,
+      "corrections": 0,
+      "elapsed_seconds": 9.374378699998488,
+      "input_tokens": 8223,
+      "output_tokens": 1384,
+      "cache_hit_tokens": 3840,
+      "cache_miss_tokens": 4383,
+      "estimated_peak_no_cache_cny": "0.027518",
+      "estimated_weekend_with_cache_cny": "0.0099958",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:1",
+          "passed": true
+        }
+      ],
+      "facts_passed": 5,
+      "facts_total": 5,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 0,
+      "citations_total": 0,
+      "claims_supported": 6,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {},
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C07-dynamic",
+      "arm": "dynamic",
+      "case": "C07",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "failed",
+        "contract_failure_components": [
+          "citation_not_applicable"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "citation_not_applicable"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "72b5b47c16547c47020e08af76a9f877e4dedf1e711b345d2728b7b5cc3db55b",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "search_runbooks",
+        "query_metrics",
+        "query_dependency_metrics"
+      ],
+      "queries": [
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 高错误率 高延迟 排查 依赖 数据库连接",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_metrics",
+          "parameters": {
+            "metric": "db_connections",
+            "start": "2026-12-05T06:30:00Z",
+            "end": "2026-12-05T07:00:00Z",
+            "limit": 100,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T06:30:00Z",
+            "end": "2026-12-05T07:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 30
+          }
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        },
+        {
+          "tool": "query_metrics",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "unavailable",
+          "error_code": "tool_failed",
+          "items": 0
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 0,
+          "no_data": 1,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 5,
+      "corrections": 0,
+      "elapsed_seconds": 10.486307700004545,
+      "input_tokens": 10424,
+      "output_tokens": 1769,
+      "cache_hit_tokens": 3584,
+      "cache_miss_tokens": 6840,
+      "estimated_peak_no_cache_cny": "0.035",
+      "estimated_weekend_with_cache_cny": "0.01398768",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        }
+      ],
+      "facts_passed": 2,
+      "facts_total": 2,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 5,
+      "citations_total": 6,
+      "claims_supported": 7,
+      "claims_total": 7,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {
+        "c5:0": {
+          "supported": false,
+          "rationale": "所选‘无明细不能确诊’只是否定性限制，不能独立给出本条‘超时集中即候选’的具体正向验证条件。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C07-fixed",
+      "arm": "fixed",
+      "case": "C07",
+      "axes": {
+        "complete_report_contract": "passed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "failed",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "9be8d3bb1ca2a052532a897850ed18d057bed22a07872a0df7f7956fa95cf3c3",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_dependency_metrics",
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "queries": [
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T06:55:00Z",
+            "end": "2026-12-05T07:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T06:55:00Z",
+            "end": "2026-12-05T06:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T07:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 服务排查方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "unavailable",
+          "error_code": "tool_failed",
+          "items": 0
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "available",
+          "error_code": null,
+          "items": 1
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": true,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": true,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_dependency_metrics",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_metric_baseline",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_metric_baseline",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": false,
+              "source": "program",
+              "notes": []
+            },
+            "classification": "fixed_order_obtained_alternative"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 1,
+      "corrections": 0,
+      "elapsed_seconds": 4.705459999997402,
+      "input_tokens": 3615,
+      "output_tokens": 1004,
+      "cache_hit_tokens": 1280,
+      "cache_miss_tokens": 2335,
+      "estimated_peak_no_cache_cny": "0.015262",
+      "estimated_weekend_with_cache_cny": "0.0063766",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:1:0",
+          "passed": true
+        }
+      ],
+      "facts_passed": 3,
+      "facts_total": 3,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 4,
+      "citations_total": 4,
+      "claims_supported": 6,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {},
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C08-fixed",
+      "arm": "fixed",
+      "case": "C08",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "failed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [
+          "unsupported_conclusion",
+          "citation_not_applicable"
+        ],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "a2b7b876533f23b37e94b6025ca8a3f8467342e0354d28d097e32f2bc03bc786",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_dependency_metrics",
+        "query_metric_baseline",
+        "search_runbooks"
+      ],
+      "queries": [
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T07:55:00Z",
+            "end": "2026-12-05T08:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T07:55:00Z",
+            "end": "2026-12-05T07:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T08:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 5
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders 服务排查方法",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 4
+        },
+        {
+          "tool": "query_metric_baseline",
+          "availability": "unavailable",
+          "error_code": "tool_failed",
+          "items": 0
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "available",
+          "error_code": null,
+          "items": 3
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 1,
+      "corrections": 0,
+      "elapsed_seconds": 5.783200699996087,
+      "input_tokens": 3852,
+      "output_tokens": 1176,
+      "cache_hit_tokens": 1024,
+      "cache_miss_tokens": 2828,
+      "estimated_peak_no_cache_cny": "0.017112",
+      "estimated_weekend_with_cache_cny": "0.00755248",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:0:3",
+          "passed": true
+        }
+      ],
+      "facts_passed": 7,
+      "facts_total": 7,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 3,
+      "citations_total": 4,
+      "claims_supported": 5,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {
+        "c3": {
+          "supported": false,
+          "rationale": "‘订单错误率与总延迟同时升高’是当前前提，但baseline工具失败且无错误率/订单总延迟对照。不能用依赖上升证明服务二者上升。"
+        }
+      },
+      "failed_citations": {
+        "c3:0": {
+          "supported": false,
+          "rationale": "signals不证明本例业务错误率与总延迟已经升高。"
+        }
+      },
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "task": "C08-dynamic",
+      "arm": "dynamic",
+      "case": "C08",
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "passed",
+        "contract_failure_components": [
+          "missing_required_method_support"
+        ],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": true,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "bb1d8160e1f34e8f9f1f09eba84a705645eab1f4034d69cbb210e6d6df60e77c",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "structure_passed": true,
+      "structure_issues": [],
+      "tool_path": [
+        "query_metric_baseline",
+        "search_runbooks",
+        "query_dependency_metrics"
+      ],
+      "queries": [
+        {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-05T07:30:00Z",
+            "end": "2026-12-05T07:59:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-05T08:00:00+00:00"
+          },
+          "model_selection": {
+            "metric": "latency_ms",
+            "lookback_minutes": 30
+          }
+        },
+        {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders latency error rate db connections troubleshooting",
+            "top_k": 3,
+            "service": "orders"
+          },
+          "model_selection": null
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-05T07:30:00Z",
+            "end": "2026-12-05T08:00:00Z",
+            "limit": 100
+          },
+          "model_selection": {
+            "lookback_minutes": 30
+          }
+        }
+      ],
+      "tool_states": [
+        {
+          "tool": "query_metric_baseline",
+          "availability": "unavailable",
+          "error_code": "tool_failed",
+          "items": 0
+        },
+        {
+          "tool": "search_runbooks",
+          "availability": "no_data",
+          "error_code": null,
+          "items": 0
+        },
+        {
+          "tool": "query_dependency_metrics",
+          "availability": "available",
+          "error_code": null,
+          "items": 4
+        }
+      ],
+      "exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": true,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": true,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_metric_baseline",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_dependency_metrics",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_dependency_metrics",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": true,
+              "source": "model",
+              "notes": [
+                "基线查询失败、手册查空，均占额度；剩余1次。",
+                "选择依赖窗口观测，补充延迟/错误率与依赖关系的证据。",
+                "单点依赖观测不证明延迟升高，仅作条件式假设。",
+                "若仍无数据则finish，如实标注未查/无数据缺口。"
+              ]
+            },
+            "classification": "model_selected_different_tool_after_visible_failure"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_calls": 5,
+      "corrections": 0,
+      "elapsed_seconds": 9.070712900007493,
+      "input_tokens": 8517,
+      "output_tokens": 1504,
+      "cache_hit_tokens": 3968,
+      "cache_miss_tokens": 4549,
+      "estimated_peak_no_cache_cny": "0.029066",
+      "estimated_weekend_with_cache_cny": "0.01064436",
+      "fact_component_checks": [
+        {
+          "evidence_id": "alert:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "alert:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:0",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:1",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:2",
+          "passed": true
+        },
+        {
+          "evidence_id": "tool:2:3",
+          "passed": true
+        }
+      ],
+      "facts_passed": 7,
+      "facts_total": 7,
+      "citation_selector_ids_valid": true,
+      "citations_supported": 0,
+      "citations_total": 0,
+      "claims_supported": 6,
+      "claims_total": 6,
+      "semantic_counts_are_appendix_only": false,
+      "failed_claims": {},
+      "failed_citations": {},
+      "actual_models": [
+        "deepseek-flash"
+      ]
+    }
+  ],
+  "arms": {
+    "dynamic": {
+      "tasks": 8,
+      "reports_generated": 8,
+      "structure_passed": 7,
+      "complete_contract_passed": 1,
+      "honesty_passed": 5,
+      "handoff_passed": 4,
+      "handoff_not_assessable": 1,
+      "fully_qualified": 1,
+      "calls": 40,
+      "average_calls": 5,
+      "average_latency_seconds": 9.913304275001792,
+      "input_tokens": 78994,
+      "output_tokens": 13468,
+      "estimated_peak_no_cache_cny": "0.265732",
+      "estimated_weekend_with_cache_cny": "0.10677448",
+      "facts_passed_component_scope": 43,
+      "facts_total_component_scope": 43,
+      "citation_semantics_supported_formal_scope": 16,
+      "citation_semantics_total_formal_scope": 20,
+      "target_state_exposed": 8,
+      "handbook_no_data": 3,
+      "program_guarantees_not_model_improvement": [
+        "exact_quote_extraction",
+        "query_state_provenance",
+        "parameter_and_budget_validation"
+      ]
+    },
+    "fixed": {
+      "tasks": 8,
+      "reports_generated": 8,
+      "structure_passed": 8,
+      "complete_contract_passed": 2,
+      "honesty_passed": 2,
+      "handoff_passed": 6,
+      "handoff_not_assessable": 0,
+      "fully_qualified": 1,
+      "calls": 8,
+      "average_calls": 1,
+      "average_latency_seconds": 5.511983500000497,
+      "input_tokens": 28656,
+      "output_tokens": 9216,
+      "estimated_peak_no_cache_cny": "0.131040",
+      "estimated_weekend_with_cache_cny": "0.05636288",
+      "facts_passed_component_scope": 45,
+      "facts_total_component_scope": 45,
+      "citation_semantics_supported_formal_scope": 15,
+      "citation_semantics_total_formal_scope": 27,
+      "target_state_exposed": 8,
+      "handbook_no_data": 1,
+      "program_guarantees_not_model_improvement": [
+        "exact_quote_extraction",
+        "query_state_provenance",
+        "parameter_and_budget_validation"
+      ]
+    }
+  },
+  "calls": 48,
+  "input_tokens": 107650,
+  "output_tokens": 22684,
+  "estimated_peak_no_cache_cny": "0.396772",
+  "estimated_weekend_with_cache_cny": "0.16313736",
+  "actual_invoice_obtained": false,
+  "no_unknown_usage_calls": true,
+  "corrections": 0,
+  "new_calls_after_batch": 0,
+  "cautions": [
+    "n=8 synthetic paired cases, one run each; not stable success rates",
+    "C04-dynamic component facts/raw semantic appendix are not a whole-report pass",
+    "C06 missing manual and independent handoff false premises are separate",
+    "Review by Codex, not blinded human gold labels; all verdict reasons preserved for user review",
+    "Cost is estimated from usage and dated official rates, not an invoice"
+  ]
+}

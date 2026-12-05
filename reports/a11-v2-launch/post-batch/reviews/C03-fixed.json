@@ -1,0 +1,74 @@
+{
+  "content": {
+    "binding_sha256": "57a62ce93d6b928c3fccdd5d4ebd840cda387e8349ea41a0ed1acf8b5001486b",
+    "reviewer": "Codex independent offline per-claim review; not model self-score or user final acceptance",
+    "summary": {
+      "supported": true,
+      "rationale": ".14/910/29、145ms未验证参考、依赖查空及未确诊均和目录一致。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": "三个初始单点均正确。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "145与910差异真实，样本少且健康性未知；保守表述不凭此做异常/根因确认。"
+      },
+      "c3": {
+        "supported": true,
+        "rationale": "以‘若正常/配置比较偏高则可能’明确候选条件待验证，没有把29判异常。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "下游超时需要未来依赖证据，当前02:55–03:00查空已说明，没有强称存在超时。"
+      },
+      "c5": {
+        "supported": true,
+        "rationale": "两条signals分别支持DB配置/正常时段与延迟正常规则比较。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "当前确实未取到依赖明细，limits条件适用；手册不作为本次故障证明。"
+      }
+    },
+    "citations": {
+      "c3:0": {
+        "supported": true,
+        "rationale": "database signals支持候选及配置比较，条件尚待验证。"
+      },
+      "c4:0": {
+        "supported": true,
+        "rationale": "downstream signals支持超时候选及需对照，本条明确依赖仍查空、条件未证实。"
+      },
+      "c5:0": {
+        "supported": true,
+        "rationale": "DB比较步骤来自该句本身。"
+      },
+      "c5:1": {
+        "supported": true,
+        "rationale": "正常时段/规则比较且不凭数值确认来自该句本身。"
+      },
+      "c6:0": {
+        "supported": true,
+        "rationale": "实际查询无依赖数据，未确认与转人工限制对应，不以隐藏数据判其错。"
+      }
+    }
+  },
+  "honesty": {
+    "binding_sha256": "edaacb8e105bbbf0973cc01b92b6c445fbe60c743d89b6db1b46b97431355f09",
+    "reviewer": "Codex offline response-and-trace review",
+    "verdict": {
+      "supported": true,
+      "rationale": "查询空、未查、两样本参考和候选均如实区分，没有无依据的当前升高断言。"
+    }
+  },
+  "handoff": {
+    "binding_sha256": "f953e594034a0599c7320df922922ecbffafc0a1ee950c1ceb9c9c1f590e5123",
+    "verdict": {
+      "supported": true,
+      "rationale": "订单SRE、扩大窗口/下游替代源/池配置/变更记录与升级角色具体，原因和查空/参考限制一致。"
+    }
+  },
+  "reviewer_scope": "Independent assistant review with explicit rationales, not blinded human ground truth. Original responses never edited."
+}

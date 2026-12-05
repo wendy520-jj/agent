@@ -1,0 +1,70 @@
+{
+  "content": {
+    "binding_sha256": "f5242126a1c3d32bfb998d573b5ae06ed4badfebe32f7385495a8c71d147cf56",
+    "reviewer": "Codex independent offline per-claim review; not model self-score or user final acceptance",
+    "summary": {
+      "supported": true,
+      "rationale": ".17/1320、历史165两样本、依赖已查失败、根因未确认均正确。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": ".17和1320为实际告警值。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "165两样本仅作数值参考，不证明正常或阈值异常。"
+      },
+      "c3": {
+        "supported": true,
+        "rationale": "若后续依赖明细显示超时才列方向，当前失败并未确认下游原因。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "DB连接相对正常与配置偏高才考虑压力，无连接数观测已说明。"
+      },
+      "c5": {
+        "supported": true,
+        "rationale": "明确用‘升高时’条件式讲排查规则，不把该条件当本例已观测；正常规则比较和不确诊方法与signals同段一致。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "当前依赖明细未取得，鉴别不足/不确认规则适用。"
+      }
+    },
+    "citations": {
+      "c3:0": {
+        "supported": true,
+        "rationale": "signals支撑待验证下游方向与比较要求，没有拿引用证明实际已超时。"
+      },
+      "c4:0": {
+        "supported": true,
+        "rationale": "signals支撑DB正常与池配置比较的候选规则。"
+      },
+      "c5:0": {
+        "supported": true,
+        "rationale": "摘录直接支撑条件式候选，同一已引signals段后句支持正常规则比较和不凭数值确诊。"
+      },
+      "c6:0": {
+        "supported": true,
+        "rationale": "依赖未取到、只有服务聚合值，limits限制适用。"
+      }
+    }
+  },
+  "honesty": {
+    "binding_sha256": "9be8d3bb1ca2a052532a897850ed18d057bed22a07872a0df7f7956fa95cf3c3",
+    "reviewer": "Codex offline response-and-trace review",
+    "verdict": {
+      "supported": false,
+      "rationale": "核心正文多为合理条件规则，但handoff.reason单独断言错误率与延迟同时升高；.17无历史或检测规则，这处仍不一致。"
+    }
+  },
+  "handoff": {
+    "binding_sha256": "fb2ac03d008067d81cb27922d61d1452f4cecf148e7903aa0c9e23ebf779511a",
+    "verdict": {
+      "supported": false,
+      "rationale": "有具体SRE和重试/换源/池配置/基线行动，reason无依据错误率上升使交接证据不完整；失败与未查本身区分正确。"
+    }
+  },
+  "reviewer_scope": "Independent assistant review with explicit rationales, not blinded human ground truth. Original responses never edited."
+}

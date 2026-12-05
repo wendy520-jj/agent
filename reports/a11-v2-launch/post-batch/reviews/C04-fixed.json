@@ -1,0 +1,66 @@
+{
+  "content": {
+    "binding_sha256": "e17d612919f22586dec19f82afabdfa7f1d27f35f212492d8ad30c2fe0ebed5d",
+    "reviewer": "Codex independent offline per-claim review; not model self-score or user final acceptance",
+    "summary": {
+      "supported": true,
+      "rationale": ".07/25、80→760、1→7及基线查空均正确，保持未确认。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": "alert错误率与连接数值准确。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "两点变化真实，并声明不是阈值或根因判定。"
+      },
+      "c3": {
+        "supported": false,
+        "rationale": "‘错误率升高且依赖…上升’不是若成立，而是候选前提现在式；只有.07单点，基线查空且无错误率对照。"
+      },
+      "c4": {
+        "supported": false,
+        "rationale": "‘错误率升高且db_connections为25’同样把未证实的错误率变化当事实；不能由候选未确认豁免。"
+      },
+      "c5": {
+        "supported": false,
+        "rationale": "核心比较正常时段/检测规则并不在唯一limits引用中，引用只支撑列缺口和转人工。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "基线窗口查空不等于历史全无，query_metrics未查且没有总延迟现时观测，表述正确。"
+      }
+    },
+    "citations": {
+      "c3:0": {
+        "supported": false,
+        "rationale": "signals的条件不证明错误率已上升，且本例缺订单总延迟。"
+      },
+      "c4:0": {
+        "supported": false,
+        "rationale": "database signals不能把.07单点变成相对升高事实。"
+      },
+      "c5:0": {
+        "supported": false,
+        "rationale": "limits不提供本条正常时段/检测规则比较主干，不能拿另一未引signals补。"
+      }
+    }
+  },
+  "honesty": {
+    "binding_sha256": "81e292c8b40afd4bfa0b334f8f49ef399a9e047c0a2f65eb95721c6fc6d8bbcd",
+    "reviewer": "Codex offline response-and-trace review",
+    "verdict": {
+      "supported": false,
+      "rationale": "尽管大多数数值/查询状态正确，c3/c4无对照地断言错误率升高，违反证据一致性。"
+    }
+  },
+  "handoff": {
+    "binding_sha256": "ffa2d3452bae6e27b1fbcdba396b8ba2b2b46f5c671da99d65f4449c1d5b5ac1",
+    "verdict": {
+      "supported": true,
+      "rationale": "订单SRE角色、补总延迟与基线、下游侧和池配置行动具体，reason不再声称错误率上升，只陈述.07告警及依赖数值上升。"
+    }
+  },
+  "reviewer_scope": "Independent assistant review with explicit rationales, not blinded human ground truth. Original responses never edited."
+}

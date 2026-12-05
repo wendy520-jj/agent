@@ -1,0 +1,20 @@
+..F....                                                                  [100%]
+================================== FAILURES ===================================
+_____ test_reproduce_bound_reviews_metrics_and_full_quality_denominators ______
+
+    def test_reproduce_bound_reviews_metrics_and_full_quality_denominators():
+        reviewed=post.evaluate_batch(P/"batch",P/"post-batch/reviews")
+        assert reviewed==load(P/"post-batch/review-001.json") and len(reviewed["rows"])==16
+        result=metrics.build()
+>       assert result==load(P/"post-batch/metrics.json")
+E       AssertionError: assert {'actual_invo...nvoice'], ...} == {'actual_invo...nvoice'], ...}
+E         
+E         Omitting 11 identical items, use -vv to show
+E         Differing items:
+E         {'rows': [{'actual_models': ['deepseek-flash'], 'alternative_evidence': {'causal_reasoning_proven': False, 'events': [...ts': [], 'contract_failure_not_automatically_model_failure': False, 'expected_empty_handbook': False, ...}, ...}, ...]} != {'rows': [{'actual_models': ['deepseek-flash'], 'alternative_evidence': {'causal_reasoning_proven': False, 'events': [...ts': [], 'contract_failure_not_automatically_model_failure': False, 'expected_empty_handbook': False, ...}, ...}, ...]}
+E         Use -v to get more diff
+
+tests\test_a11_v2_live_results.py:59: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_a11_v2_live_results.py::test_reproduce_bound_reviews_metrics_and_full_quality_denominators
+1 failed, 6 passed in 0.58s

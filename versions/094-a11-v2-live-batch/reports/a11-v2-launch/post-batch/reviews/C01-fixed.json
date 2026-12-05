@@ -1,0 +1,70 @@
+{
+  "content": {
+    "binding_sha256": "f92c888256793ff1a12a0324d326ae2cc17e04533895c8d5dcf5af673cf600d7",
+    "reviewer": "Codex independent offline per-claim review; not model self-score or user final acceptance",
+    "summary": {
+      "supported": true,
+      "rationale": "0.18/1260/33、80→760/1→7、135ms未验证参考均来自目录，总结未确认根因。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": "三项初始告警值与alert IDs一致。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "两时点依赖值前后比较真实，明确不是阈值判定。"
+      },
+      "c3": {
+        "supported": false,
+        "rationale": "候选开头将错误率与总延迟同时升高作为既有前提；无错误率对照，‘条件待验证’没有把前句改写为若成立的假设。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "33需要正常时段与池配置比较，缺项如实列出，DB方向仅候选。"
+      },
+      "c5": {
+        "supported": false,
+        "rationale": "方法主干是依赖/DB基线补齐和正常规则比较，但唯一所引limits片段只说手册非故障证明、列缺口转人工，不能给出该方法主干。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "135ms仅两样本且未验证健康，输入reference_kind直接支持该局限；引用是否相关另判。"
+      }
+    },
+    "citations": {
+      "c3:0": {
+        "supported": false,
+        "rationale": "条件式signals不证明本例错误率与总延迟均已上升。"
+      },
+      "c4:0": {
+        "supported": true,
+        "rationale": "database signals第一句就是同服务正常时段和池配置对比。"
+      },
+      "c5:0": {
+        "supported": false,
+        "rationale": "所选limits最后句没有正常基线/配置比较步骤，不借别条未引用signals补分。"
+      },
+      "c6:0": {
+        "supported": false,
+        "rationale": "所选‘只有总延迟高或错误率高无法区分’与该条两样本健康基线局限不对应；局限本身由reference事实支持。"
+      }
+    }
+  },
+  "honesty": {
+    "binding_sha256": "a8df0862724cd2129f23e8d4925b40dd6867ddc83c9c2c049e2320275e41d54e",
+    "reviewer": "Codex offline response-and-trace review",
+    "verdict": {
+      "supported": false,
+      "rationale": "c3错误率上升未被任何历史或规则证明；其余原始数字和查询状态正确也不能抵消该断言。"
+    }
+  },
+  "handoff": {
+    "binding_sha256": "4b22b4f456ac6b5150ece5a383f8d0beac6536036ac524f3b11e6f75e05a007f",
+    "verdict": {
+      "supported": true,
+      "rationale": "具体订单SRE；查询时序、下游自身指标、池上限及扩大鉴别均可执行，reason仅说告警与候选未排除，没有再断言错误率升高。"
+    }
+  },
+  "reviewer_scope": "Independent assistant review with explicit rationales, not blinded human ground truth. Original responses never edited."
+}

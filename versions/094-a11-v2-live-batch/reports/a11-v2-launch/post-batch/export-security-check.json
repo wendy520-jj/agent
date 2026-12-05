@@ -1,0 +1,9 @@
+{
+  "files_scanned": 179,
+  "credential_findings": 0,
+  "raw_integrity_verified": 148,
+  "api_calls_added": 0,
+  "source_commit": "eed7234",
+  "approval_commit": "383e249",
+  "scan": "exact environment and Windows user credentials plus token/private-key signatures; no values logged"
+}

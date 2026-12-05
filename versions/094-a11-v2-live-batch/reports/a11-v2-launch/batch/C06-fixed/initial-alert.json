@@ -1,0 +1,19 @@
+{
+  "event_id": "d96cb0a7-f32b-581f-ae87-ddc60d4f9155",
+  "service": "orders",
+  "alert_at": "2026-12-05T06:00:00Z",
+  "metrics": [
+    {
+      "metric": "latency_ms",
+      "value": 860.0,
+      "unit": "ms",
+      "observed_at": "2026-12-05T06:00:00Z"
+    },
+    {
+      "metric": "error_rate",
+      "value": 0.13,
+      "unit": "ratio",
+      "observed_at": "2026-12-05T06:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "validation_root": "C:\\Users\\46087\\Desktop\\win\\a11-v2-clean-validation-383e249",
+  "source_root": "C:\\Users\\46087\\Desktop\\win\\aiops-agent",
+  "source_commit": "383e24965f7431d72b8fba1ba7171bf89998c28b",
+  "excluded_live_authorization_and_outputs": true,
+  "reason": "Frozen preparation test requires no paid approval/batch. Byte-identical clean snapshot for original822 tests; live results separately tested.",
+  "git_history_read_only_via_GIT_DIR": true,
+  "initial_isolation_attempt": "Sandbox-virtual temporary directory was invisible to elevated shell; stopped the accidentally original-cwd pytest and recreated isolation under shared workspace. No paid result modified; no API call."
+}

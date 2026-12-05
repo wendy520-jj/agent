@@ -1,0 +1,6 @@
+Frozen implementation: eed7234; approval checkpoint: 383e249.
+48 calls / 16 tasks; zero retries. No tuning after batch.
+Weekend/cache-aware estimated cost CNY 0.16313736, not invoice.
+Dynamic and fixed: each 1/8 fully qualified, roots unconfirmed.
+Tests: clean preparation-state copy 822 passed; live artifacts 7 passed.
+See post-batch/REPORT.txt and retained first-failure logs. No A10 or schema migration.

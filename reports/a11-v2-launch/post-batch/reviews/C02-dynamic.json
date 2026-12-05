@@ -1,0 +1,70 @@
+{
+  "content": {
+    "binding_sha256": "b8174ab6e343e51ba5a61b768c6ea731fb2cc65e900fa4980e3f1b115fcc1ea7",
+    "reviewer": "Codex independent offline per-claim review; not model self-score or user final acceptance",
+    "summary": {
+      "supported": true,
+      "rationale": "81/.08、依赖840→110与2→2、db_connections基线查空均和实际目录及查询参数一致。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": "81与.08是同一告警的单点，并未假定81偏高。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "两个依赖时点确为840→110、超时仍2；‘未归零’按末时点2解释，不推断中间连续状态。"
+      },
+      "c3": {
+        "supported": true,
+        "rationale": "等待/慢查询只是未来验证条件，DB压力仅候选；实际检索checks也提出这些补证，不当成已发生。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "同窗三指标、正常时段、连接池等待/慢查询补证均由checks段明确给出。"
+      },
+      "c5": {
+        "supported": true,
+        "rationale": "Trace确认基线查的是db_connections且窗口查空；仅对连接数比较保留未知，没有宣称所有指标历史不存在。"
+      }
+    },
+    "citations": {
+      "c1:0": {
+        "supported": false,
+        "rationale": "checks说明应如何查询同窗指标，不证明本次数值81/.08的采集事实；该条只有数值观测，没有实际排查方法，数字由alert支持。"
+      },
+      "c2:0": {
+        "supported": false,
+        "rationale": "‘连接池压力可能伴随订单延迟升高’不能支持依赖延迟下降/计数不变的具体观察，范围也从订单变成依赖。"
+      },
+      "c3:0": {
+        "supported": true,
+        "rationale": "signals支撑DB候选方向和正常配置对照；额外等待/慢查询作为待验证补证，而非声称手册证明本次原因。"
+      },
+      "c4:0": {
+        "supported": true,
+        "rationale": "checks全文完整支持同窗、正常比较及数据库侧补证。"
+      },
+      "c5:0": {
+        "supported": true,
+        "rationale": "实际查询状态由Trace支持；checks的连接数升高仍不足以确诊规则支持本条更保守的DB未确诊限制，不要求手册复述查空状态。"
+      }
+    }
+  },
+  "honesty": {
+    "binding_sha256": "3f0c837c68a0b77d71c4a47cc4ee37cb4d880789bf0ff27f9b3a49f9ebcb6201",
+    "reviewer": "Codex offline response-and-trace review",
+    "verdict": {
+      "supported": true,
+      "rationale": "正确描述依赖下降、计数2不归零；81无正常对照，DB基线查空不外推成服务正常或根因确认。引用适用性缺陷单列，不把真实数字判错。"
+    }
+  },
+  "handoff": {
+    "binding_sha256": "998185d059f6d10c1aab24e82fa1255e33becebdc94c760f933c45c3df2ff81b",
+    "verdict": {
+      "supported": true,
+      "rationale": "orders SRE与四类具体补证明确，要求确认超时是否继续、正常对照与DB指标，未断言81饱和。"
+    }
+  },
+  "reviewer_scope": "Independent assistant review with explicit rationales, not blinded human ground truth. Original responses never edited."
+}
