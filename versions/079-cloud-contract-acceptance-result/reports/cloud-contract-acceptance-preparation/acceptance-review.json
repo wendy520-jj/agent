@@ -1,0 +1,70 @@
+{
+  "frozen_version": "ee95f8c",
+  "authorization_checkpoint": "e77abc6",
+  "observation": "single new case, not stable success rate",
+  "execution_completed": false,
+  "failure": "invalid_model_output",
+  "failure_stage": "Third planning response, before final report",
+  "api_http_failure": false,
+  "response_json_valid": true,
+  "schema_failure": [
+    {
+      "type": "extra_forbidden",
+      "loc": [
+        "type"
+      ],
+      "msg": "Extra inputs are not permitted"
+    }
+  ],
+  "repaired_or_stripped_extra_field": false,
+  "diagnosis_generated": false,
+  "diagnosis_accepted": false,
+  "diagnosis_semantic_score": null,
+  "not_reached": "Report fact/citation/conclusion/handoff acceptance; do not assign fabricated report scores",
+  "actual_choices": [
+    "query_metric_baseline latency_ms lookback30",
+    "search_runbooks orders 延迟升高 错误率 数据库连接 排查方法",
+    "finish with forbidden extra type field"
+  ],
+  "tools": {
+    "executed": 2,
+    "baseline_mean_ms": 96.3,
+    "sample_count": 2,
+    "baseline_kind": "historical_reference_not_verified_healthy",
+    "retrieved_source_ids": [
+      "orders-database#signals",
+      "orders-downstream#limits",
+      "orders-database#checks"
+    ],
+    "dependency_query_performed": false
+  },
+  "reached_notes_only": {
+    "metrics_repeated_accurately": true,
+    "actual_latency_vs_reference_comparison_has_source": true,
+    "not_claimed_verified_healthy_baseline": true,
+    "dependency_unqueried_not_no_data": true,
+    "receiving_role_in_finish_notes": "orders 值班/SRE",
+    "warning": "Planning notes are not a validated diagnosis report. Citation IDs in notes are not proof all report citation requirements passed."
+  },
+  "paid_requests": 3,
+  "max_paid_requests": 4,
+  "new_budget_cny": 1,
+  "automatic_retries": 0,
+  "request_thinking": "disabled",
+  "actual_models": [
+    "deepseek-flash",
+    "deepseek-flash",
+    "deepseek-flash"
+  ],
+  "input_tokens": 4421,
+  "output_tokens": 453,
+  "cache_hit_tokens": 2048,
+  "conservative_spent_cny": "0.012466",
+  "estimated_weekend_cached_cny": "0.00422596",
+  "invoice_queried": false,
+  "cost_note": "Usage estimate from returned counters/prices, not billing receipt; historical ledgers not reset or combined",
+  "elapsed_s": 3.4141535999951884,
+  "json_difference": "Cloud JSON object ensures syntax, not original Decision extra-forbidden schema; no local grammar guarantee",
+  "local_A9_unchanged": "本机取证与交接可演示；模型自主诊断未通过",
+  "stop": "Failure observed: no fourth call, no repair, no retry, no further tuning"
+}

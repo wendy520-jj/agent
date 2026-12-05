@@ -1,0 +1,13 @@
+{
+  "checked_date": "2026-12-05",
+  "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "official_alias": "deepseek-flash",
+  "official_documented_version": "DeepSeek-V4.1-Flash-1017",
+  "peak_cny_per_million": {
+    "input_miss": 2,
+    "input_hit": 0.04,
+    "output": 8
+  },
+  "frozen_reservation_prices_still_match": true,
+  "invoice_query": false
+}

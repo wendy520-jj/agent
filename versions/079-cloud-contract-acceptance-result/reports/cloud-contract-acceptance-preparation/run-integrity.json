@@ -1,0 +1,13 @@
+{
+  "all_frozen_files_unchanged": true,
+  "frozen_files": 111,
+  "source_ee95f8c_unchanged": true,
+  "original_case_values_unchanged": true,
+  "report_contract": true,
+  "program_first_query": false,
+  "replayed_old_model_responses": false,
+  "original_scoring_not_relaxed": true,
+  "historical_ledgers_preserved": true,
+  "paid_requests": 3,
+  "no_retry": true
+}

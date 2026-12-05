@@ -1,0 +1,51 @@
+{
+  "status": "PREPARED_ONLY_WAITING_NEW_ALLOWANCE",
+  "base": "0b50e76",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "report_contract": true,
+  "hybrid": false,
+  "program_first_query": false,
+  "baseline_required": false,
+  "max_planning_calls": 3,
+  "max_tools": 2,
+  "max_reports": 1,
+  "max_paid_calls": 4,
+  "budget_cny": 1,
+  "automatic_retries": 0,
+  "planning_output_tokens": 512,
+  "report_output_tokens": 2048,
+  "max_input_reservation_tokens": 65536,
+  "limits_s": {
+    "attempt": 40,
+    "manager": 45,
+    "graph": 60,
+    "total": 110
+  },
+  "price_assumption_cny_per_million_peak": {
+    "input_miss": 2,
+    "output": 8
+  },
+  "conservative_max_reservation_cny": "0.552960",
+  "pricing_recheck_required_before_execution": true,
+  "billing": "New case allowance, NOT reset or continuation of exhausted four-call historical ledger. Historical ledger retained.",
+  "evidence": "Same synthetic scenario, new neutral event UUID; initial input only contains alert facts. History/handbook only via actually selected tools.",
+  "interface": "Cloud JSON object, original Pydantic/tool checks and report scores retained. No local JSON grammar guarantee.",
+  "acceptance": [
+    "Actual handbook quote supports concrete method",
+    "Exact fact ID/value/unit",
+    "Actual tool status distinguished from unqueried",
+    "Missing dependency history explicitly admitted",
+    "Increase is not asserted as observed trend without a comparable reference",
+    "Unknown root allowed, concrete receiving role and next evidence actions required"
+  ],
+  "do_not_send": [
+    "known wrong answers",
+    "prior model outputs",
+    "grader verdicts",
+    "simulated model decisions or reports"
+  ],
+  "single_case_not_stable_success_rate": true,
+  "standalone_validation_not_production_worker": true,
+  "local_A9_unchanged": "本机取证与交接可演示；模型自主诊断未通过"
+}

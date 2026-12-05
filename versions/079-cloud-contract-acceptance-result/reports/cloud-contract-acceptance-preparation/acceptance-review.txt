@@ -1,0 +1,11 @@
+冻结方案真实验收（2026-12-05）
+冻结ee95f8c，用户对该方案回复“继续”，具体预算/上下文原文记录execution-approval.json；新增额度4模型/2工具/1元，非思考，零重试。执行前官方价格已核对，原冻结文件111项摘要均未变。授权快照e77abc6，未修改实现、提示、约束或评分。
+新中性事件，从原始模拟告警开始，不回放旧模型响应，不做程序首查。实际模型字段均deepseek-flash；不是锁定特定权重版本。Cloud json_object仅保证JSON语法，没有本机json_schema的字段级生成约束；原客户端严格校验保留。
+实际模型选择：latency_ms30分钟基线→检索手册→finish。基线真实SQLite结果均值96.3ms、2样本、historical_reference_not_verified_healthy。手册返回orders-database#signals、orders-downstream#limits、orders-database#checks。依赖窗口未查询，不能当无数据或不存在历史。
+规划notes区分告警960ms与历史参考96.3ms，并说明参考不是健康证明、样本少；明确未查依赖及连接池证据，根因待确认，建议orders值班/SRE补查。说明公开引用要求后本例确实获取了手册，但单次不能归因全部改善或宣称稳定成功率。
+第三轮返回内容为合法JSON，但顶层多出type:json_object，混淆接口response_format与Decision回答结构。原InvestigationDecision extra=forbid给出extra_forbidden，loc=type。不是HTTP故障、不是Token截断，不删除该字段帮助通过；失败即停，没有第四次报告请求。
+执行是否完成：否，停止于第三轮规划验证。诊断是否通过：未通过完整验收，因为没有报告；报告层面的事实/具体引用/结论与交接评分均未到达，保持未验证，不编造数值成绩。规划阶段能核对的事实和补证意识单独记录，不能代替报告验收。
+原始首轮/第二轮/第三轮请求响应、actual model、usage、每次输入上界/最大输出/余额/费用预留见case/paid-calls.json；工具结果与失败见case/trace.json/graph-state.json。第三轮原文另存final-planning-raw.txt；不生成假的诊断原文，diagnosis-not-generated.json说明未生成。
+实际3次新调用、2次工具、0报告、0自动重试。输入4421/输出453、缓存命中2048；按高峰无缓存保守估算0.012466元，按周末及缓存价估算0.00422596元，均非实扣账单，未额外查询账户。旧4次累计账本未重置，本次独立新账本；未超过1元。
+前置离线全量624通过属于准备版，不等于真实验收通过。本次仅离线复现已返回第三响应的Pydantic错误，无新模型调用或代码修改。没有继续调优。
+本机A9状态不变：本机取证与交接可演示；模型自主诊断未通过。云端本例完整验收未通过，失败点明确为规划输出Schema。没有进入A10或额外阶段。
