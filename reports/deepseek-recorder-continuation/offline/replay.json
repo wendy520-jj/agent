@@ -1,0 +1,8 @@
+{
+  "original_ledger_sha256": "7ce70ea89960351c5a917aac4b294d4bba9cf8a91aa0cd24903df802ba90f874",
+  "request_exact_match": true,
+  "response_source": "saved_real_first_response",
+  "new_paid_request": false,
+  "charged_again": false,
+  "original_reservation_retained_cny": "0.044172"
+}

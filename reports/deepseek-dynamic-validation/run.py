@@ -68,6 +68,7 @@ class PaidTransport(httpx.AsyncHTTPTransport):
         try:
             response=await (self.inner.handle_async_request(request) if self.inner else super().handle_async_request(request))
             await response.aread();row['response_status']=response.status_code;row['raw_response']=response.text
+            response.request=request  # Bind the transport response before status inspection.
             response.raise_for_status();payload=response.json();usage=payload['usage']
             row['actual_model']=payload['model'];row['usage']=usage
             if any(type(usage.get(k)) is not int or usage[k]<0 for k in ['prompt_tokens','completion_tokens']):

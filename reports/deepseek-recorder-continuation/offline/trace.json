@@ -1,0 +1,233 @@
+[
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_decision",
+    "decision": {
+      "action": "call_tool",
+      "tool": "query_metric_baseline",
+      "parameters": {
+        "metric": "error_rate",
+        "lookback_minutes": 30
+      },
+      "notes": [
+        "告警显示 error_rate 0.13、latency 960ms、db_connections 29，需与历史基线对比判断是否异常。",
+        "尚无工具证据；先取 error_rate 基线，历史参考不等于健康证明。",
+        "剩余2次调用，后续可查依赖指标或运行手册。"
+      ]
+    },
+    "model_call": {
+      "request_id": "5d027299-83e9-413e-adfd-27cd558b4f2b",
+      "model": "deepseek-flash",
+      "provider_model": "deepseek-flash",
+      "task_id": null,
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 1.9640999962575734,
+      "queue_ms": 0.02970000059576705,
+      "input_tokens": 876,
+      "output_tokens": 100,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 876,
+      "usage_complete": true,
+      "estimated_cost_usd": null
+    }
+  },
+  {
+    "node": "prepare_tool",
+    "event": "tool_started",
+    "tool": "query_metric_baseline",
+    "parameters": {
+      "service": "orders",
+      "metric": "error_rate",
+      "start": "2026-12-01T09:30:00Z",
+      "end": "2026-12-01T09:59:59.999999Z",
+      "limit": 100,
+      "alert_at": "2026-12-01T10:00:00+00:00"
+    },
+    "requested_parameters": {
+      "metric": "error_rate",
+      "lookback_minutes": 30
+    },
+    "window_source": "server_alert_time"
+  },
+  {
+    "node": "execute_tool",
+    "event": "tool_completed",
+    "request": {
+      "tool": "query_metric_baseline",
+      "parameters": {
+        "service": "orders",
+        "metric": "error_rate",
+        "start": "2026-12-01T09:30:00Z",
+        "end": "2026-12-01T09:59:59.999999Z",
+        "limit": 100,
+        "alert_at": "2026-12-01T10:00:00+00:00"
+      }
+    },
+    "result": {
+      "request_id": "be9761b4-a59c-4bc0-926f-af3eb355f519",
+      "tool": "query_metric_baseline",
+      "status": "success",
+      "items": [
+        {
+          "service": "orders",
+          "metric": "error_rate",
+          "unit": "ratio",
+          "sample_count": 2,
+          "mean": 0.0107,
+          "min": 0.00963,
+          "max": 0.01177,
+          "first_observed_at": "2026-12-01T09:55:00+00:00",
+          "last_observed_at": "2026-12-01T09:56:00+00:00",
+          "reference_kind": "historical_reference_not_verified_healthy"
+        }
+      ],
+      "error_code": null,
+      "latency_ms": 2.3080999962985516
+    }
+  },
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_decision",
+    "decision": {
+      "action": "call_tool",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 服务排查方法",
+        "top_k": 3
+      },
+      "notes": [
+        "SIMULATED: retrieve method evidence"
+      ]
+    },
+    "model_call": {
+      "request_id": "b318527e-2522-4a96-8abe-247bf6fd8005",
+      "model": "deepseek-flash",
+      "provider_model": "SIMULATED_not_cloud_result",
+      "task_id": null,
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 2.60129999514902,
+      "queue_ms": 0.03440000000409782,
+      "input_tokens": 10,
+      "output_tokens": 10,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": null
+    }
+  },
+  {
+    "node": "prepare_tool",
+    "event": "tool_started",
+    "tool": "search_runbooks",
+    "parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    }
+  },
+  {
+    "node": "execute_tool",
+    "event": "tool_completed",
+    "request": {
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 服务排查方法",
+        "top_k": 3,
+        "service": "orders"
+      }
+    },
+    "result": {
+      "request_id": "a3672b8b-444c-49aa-b6b0-a42e2967cee9",
+      "tool": "search_runbooks",
+      "status": "success",
+      "items": [
+        {
+          "source_id": "orders-downstream#limits",
+          "service": "orders",
+          "revision": "2",
+          "title": "证据不足时的结论边界",
+          "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+          "source_file": "runbooks/orders-downstream.md",
+          "start_line": 13,
+          "end_line": 13,
+          "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+          "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+          "score": 4.555342231122319
+        },
+        {
+          "source_id": "orders-database#signals",
+          "service": "orders",
+          "revision": "2",
+          "title": "数据库连接压力的观测信号",
+          "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+          "source_file": "runbooks/orders-database.md",
+          "start_line": 7,
+          "end_line": 7,
+          "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+          "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+          "score": 1.5939574078090224
+        },
+        {
+          "source_id": "orders-downstream#signals",
+          "service": "orders",
+          "revision": "2",
+          "title": "下游超时的候选信号",
+          "text": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。",
+          "source_file": "runbooks/orders-downstream.md",
+          "start_line": 7,
+          "end_line": 7,
+          "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55",
+          "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+          "score": 0.3953290499727649
+        }
+      ],
+      "error_code": null,
+      "latency_ms": 0.47849999828031287
+    }
+  },
+  {
+    "node": "prepare_model",
+    "event": "model_started"
+  },
+  {
+    "node": "plan",
+    "event": "model_decision",
+    "decision": {
+      "action": "finish",
+      "tool": null,
+      "parameters": {},
+      "notes": [
+        "SIMULATED: root cause pending; observations still need investigation"
+      ]
+    },
+    "model_call": {
+      "request_id": "fd00473c-3c7a-4466-859c-81f7953aee64",
+      "model": "deepseek-flash",
+      "provider_model": "SIMULATED_not_cloud_result",
+      "task_id": null,
+      "status": "succeeded",
+      "error_code": null,
+      "attempts": 1,
+      "latency_ms": 2.2833999973954633,
+      "queue_ms": 0.017599995771888644,
+      "input_tokens": 10,
+      "output_tokens": 10,
+      "cache_hit_tokens": null,
+      "cache_miss_tokens": null,
+      "usage_complete": true,
+      "estimated_cost_usd": null
+    }
+  }
+]
