@@ -1,0 +1,7 @@
+{
+  "base_commit": "00f1885",
+  "prior_file": "app/investigation/correcting_session.py",
+  "prior_source_sha256": "82a0aabf78457f1c9c6641d5fc4db258a1c0588503809a6f78f561eb61d43457",
+  "finding": "45-second admission was a new conservative full-Manager-window policy in BudgetedManager.check_request; not an API/schema minimum. Original Manager total45 is an upper bound.",
+  "new_scope": "The explicit bounded session applies dynamic graph allowance to planning and correction uniformly; default graph/Worker/Provider configs and strict output checks are unchanged."
+}

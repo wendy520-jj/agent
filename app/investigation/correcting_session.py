@@ -53,12 +53,22 @@ class BudgetedManager:
             raise CorrectionStopped('shared_call_budget_insufficient')
         if self.budget.reserved_cny + reserve + future * REPORT_RESERVE > self.budget.cny_cap:
             raise CorrectionStopped('shared_money_budget_insufficient')
-        now = self.clock()
-        # Admit only a full manager timeout, plus report time outside the graph.
-        if (self.deadline - now < self.config.total_timeout * (1 + future)
-                or not self.reporting and self.graph_deadline - now < self.config.total_timeout):
-            raise CorrectionStopped('shared_time_budget_insufficient')
+        self.request_timeout()
         return reserve, upper
+
+    def request_timeout(self):
+        now = self.clock()
+        task_remaining = self.deadline - now
+        if self.reporting:
+            # Keep the report's full reserved Manager window.
+            if task_remaining < self.config.total_timeout:
+                raise CorrectionStopped('shared_time_budget_insufficient')
+            return self.config.total_timeout
+        timeout = min(self.config.total_timeout, self.graph_deadline - now,
+                      task_remaining - self.config.total_timeout)
+        if timeout <= 0:
+            raise CorrectionStopped('shared_time_budget_insufficient')
+        return timeout
 
     def correction_budget(self):
         return CorrectionBudget(self.budget.call_cap, len(self.budget.records),
@@ -67,24 +77,40 @@ class BudgetedManager:
     async def generate(self, prompt, max_tokens=256, output_model=None, task_id=None):
         try:
             reserve, upper = self.check_request(prompt, max_tokens=max_tokens)
+            timeout = self.request_timeout()  # Recompute after prompt checks; no fresh deadline.
+            request_deadline = min(self.clock() + timeout, self.deadline,
+                                   self.deadline if self.reporting else self.graph_deadline,
+                                   self.deadline if self.reporting else self.deadline - self.config.total_timeout)
         except CorrectionStopped as error:
             raise InferenceError(str(error)) from error
         row = {'index': len(self.budget.records) + 1,
                'phase': 'report' if self.reporting else 'correction' if self.correcting else 'planning',
                'prompt': prompt, 'max_tokens': max_tokens, 'input_upper': upper,
-               'reserved_cny': str(reserve), 'status': 'started', 'raw_output': None}
+               'reserved_cny': str(reserve), 'status': 'started', 'raw_output': None,
+               'effective_timeout_seconds': timeout, 'usage_complete': False}
         # No await between admission and debit. Failed/unknown usage keeps reserve.
         self.budget.records.append(row)
         self.budget.reserved_cny += reserve
         try:
-            result = await self.manager.generate(prompt, max_tokens=max_tokens,
-                                                output_model=output_model, task_id=task_id)
+            # Covers semaphore queue + request, without changing shared config.
+            # Existing attempt/Manager/graph/session deadlines remain upper bounds.
+            async with asyncio.timeout(max(0, request_deadline - self.clock())):
+                result = await self.manager.generate(prompt, max_tokens=max_tokens,
+                                                    output_model=output_model, task_id=task_id)
+        except TimeoutError as error:
+            row.update(status='cancelled', error_code='shared_call_timeout', cancel_requested=True)
+            # Provider may already have billed; keep count and full reservation.
+            raise InferenceError('shared_call_timeout') from error
+        except asyncio.CancelledError:
+            row.update(status='cancelled', error_code='cancelled', cancel_requested=True)
+            raise
         except BaseException as error:
             row.update(status='failed', error_code=getattr(error, 'code', type(error).__name__),
                        raw_output=getattr(error, 'raw_output', None),
                        model_call=error.record.model_dump() if getattr(error, 'record', None) else None)
             raise
-        row.update(status='succeeded', raw_output=result.text, model_call=result.record.model_dump())
+        row.update(status='succeeded', raw_output=result.text, model_call=result.record.model_dump(),
+                   usage_complete=result.record.usage_complete)
         return result
 
 

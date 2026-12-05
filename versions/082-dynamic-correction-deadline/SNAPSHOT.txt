@@ -1,0 +1,1 @@
+Version082: dynamic remaining-time correction. Zero model calls. Restore the complete runnable repository with Git; this source snapshot relies on historical root report fixtures. One explicit correction, zero network retries.

@@ -34,7 +34,7 @@ async def replay(tmp_path, mode='success', *, enabled=True):
     retriever = RunbookRetriever.from_directory()
     now = [0.0]
     ledger = SharedBudget(call_cap=4 if mode == 'calls' else 5)
-    sent, snapshots = [], []
+    sent, snapshots, cancelled = [], [], []
 
     async def checkpoint(state):
         snapshots.append(json.loads(json.dumps(state)))
@@ -57,7 +57,11 @@ async def replay(tmp_path, mode='success', *, enabled=True):
                 if mode == 'money':
                     ledger.cny_cap = ledger.reserved_cny + Decimal('.15')
                 if mode == 'time':
-                    now[0] = 16.0  # 44s left in graph; cannot reserve a full 45s correction.
+                    now[0] = 60.0  # Investigation deadline exhausted before correction.
+                if mode == 'short_time':
+                    now[0] = 40.0  # 20s left: shorter than45 but enough for a quick MOCK correction.
+                if mode == 'short_timeout':
+                    now[0] = 59.9  # Only100ms left for this integration cancellation test.
                 if mode == 'missing':
                     payload['choices'][0]['message']['content'] = '{"notes":[],"type":"json_object"}'
                 if mode == 'nested':
@@ -103,10 +107,19 @@ async def replay(tmp_path, mode='success', *, enabled=True):
 
     config = ModelConfig(model='deepseek-flash', retries=0, json_output=True, thinking_mode='disabled',
                          attempt_timeout=40, total_timeout=45, max_output_tokens_limit=2048)
-    async with httpx.AsyncClient(transport=httpx.MockTransport(respond), trust_env=False) as client:
+    async def async_respond(request):
+        response = respond(request)
+        if mode == 'short_timeout' and len(sent) == 4:
+            try:
+                await asyncio.Event().wait()
+            finally:
+                cancelled.append(True)
+        return response
+    async with httpx.AsyncClient(transport=httpx.MockTransport(async_respond), trust_env=False) as client:
         result = await run_investigation(InferenceManager(CompatibleProvider(config, client)),
             create_registry(db, retriever=retriever), alert, retriever, enable_format_correction=enabled,
             budget=ledger, checkpoint=checkpoint, clock=lambda: now[0])
+    result['mock_transport_cancelled'] = bool(cancelled)
     return result, sent, snapshots
 
 
@@ -126,6 +139,31 @@ def test_full_graph_correction_then_original_report_gate(tmp_path):
     assert ledger.reserved_cny <= 1
     assert 'Structure errors:' in sent[3]['messages'][0]['content']
     assert sent[4]['max_tokens'] == 2048
+
+
+def test_full_flow_can_correct_with_less_than_45_seconds_remaining(tmp_path):
+    result, sent, _ = asyncio.run(replay(tmp_path, 'short_time'))
+    assert len(sent) == 5 and result['state']['stop_reason'] == 'model_finished'
+    correction = result['budget'].records[3]
+    assert correction['phase'] == 'correction' and correction['effective_timeout_seconds'] == 20
+    assert correction['status'] == 'succeeded'
+    assert result['budget'].records[4]['phase'] == 'report'
+    assert result['budget'].records[4]['effective_timeout_seconds'] == 45
+    assert result['report']['checks']['structure_passed'] and not result['diagnosis_passed']
+
+
+def test_full_flow_correction_deadline_cancels_without_report_or_refund(tmp_path):
+    result, sent, _ = asyncio.run(replay(tmp_path, 'short_timeout'))
+    assert len(sent) == len(result['budget'].records) == 4
+    assert result['state']['model_calls'] == 4 and result['state']['tool_calls'] == 2
+    assert result['state']['stop_reason'] == 'shared_call_timeout'
+    assert result['mock_transport_cancelled']
+    assert result['state']['trace'][-1]['event'] == 'correction_failed'
+    record = result['budget'].records[-1]
+    assert record['status'] == 'cancelled' and not record['usage_complete']
+    assert record['effective_timeout_seconds'] == pytest.approx(.1)
+    assert result['budget'].reserved_cny == sum(Decimal(r['reserved_cny']) for r in result['budget'].records)
+    assert result['report'] is None and not result['diagnosis_passed']
 
 
 @pytest.mark.parametrize('mode,expected_calls,reason', [

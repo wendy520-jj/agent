@@ -1,0 +1,10 @@
+动态纠正截止时间审查（2026-12-05）
+基于00f1885。修改前工作区干净，独立分支fix/dynamic-correction-deadline。原45秒门槛来源于上一版BudgetedManager.check_request新增的全额Manager时间准入策略；prior-policy-source.txt保存git原文，policy-source.json保存来源哈希。API并不要求纠正必须剩45秒，Manager45秒原本为上限，并非最短完成时间。
+新策略：显式session中的规划和纠正统一按 min(Manager45秒, 调查截止-now, 任务截止-now-报告预留45秒) 限制。只有结果>0才可调用，调用前再次检查，并将请求的绝对截止夹紧到原调查/任务期限，不重置时钟。报告仍预留1次调用、0.147456元保守上界和45秒时间；报告启动前继续检查。普通Graph/Worker、Provider模型配置、Schema、权限/参数/去重与诊断评分均不改变。原attempt40/Manager45仍为上界，调查60与总任务110不延长。
+超时与记账：外层asyncio.timeout覆盖队列与请求等待，并取消底层Manager/HTTP await。局部超时以shared_call_timeout停止；外部取消继续向上传播。调用在await前计入共享账本并预留费用，失败/取消不退回次数或费用，usage未知则usage_complete=false，不编造实际账单。应用取消不能证明云端已停算/不收费，因此保留全额预留。记录有效调用时限、取消请求、原文及可取得的CallRecord；底层Manager取消记录也保存在离线工件中。
+重试边界：零网络自动重试（Manager retries=0，未来HTTP transport也必须retries=0），最多一次显式格式纠正。这不是网络重试。仍仅允许删除顶层多余字段，所有原合法字段值/类型/集合一致；任何其他结构问题、再次非法或改动合法字段均停止。不自动删字段冒充模型成功，不把格式纠正算作诊断通过。
+离线证据：short_time在图已耗40秒、剩20秒时成功完成Mock纠正并进入报告，共5次，证明不再要求剩45秒；short_timeout给纠正约100ms，真实asyncio取消到达Mock transport，计数保留4次、工具2次，未生成报告；time在图截止耗尽时只保留原3次，不发送纠正。另有真实定时器/外部取消单测，检查底层Manager记录cancelled/attempts=1、无第二次尝试、费用不退款；任务剩余时间全部用于报告时也在发送前拒绝。
+所有模型交互均为回放/HTTP Mock，真实工具查询使用临时SQLite和实际手册检索；不是模型成绩。offline-results.json保存20类离线结果、请求、原文、Trace、checkpoint和底层调用日志。所有diagnosis_passed均为false，历史真实失败及评分未覆盖。
+测试：专项31 passed in2.27s；最终全量655 passed in77.40s。未安装依赖、未改变数据库Schema、未调用任何本机/远程模型，费用0。
+冻结后运行配置见final-run-config.json与freeze.json：deepseek-flash、关闭思考、JSONObject接口约束、3次正常规划+最多1次显式纠正+1次报告、2次工具、总5次/1元，输出512/2048，零自动重试；新额度尚待批准，不复用旧4次授权。保守估算按原冻结2/8元每百万最高0.688128元，不是实际账单；真实执行前复核价格仍须留在1元硬上限内。5次是上限，不保证都能在时限内完成；达截止即停，不延长时限。真实诊断仍待完整单次真实验收。
+离线复现：.\.venv\Scripts\python.exe -X utf8 -B -m pytest tests/test_correcting_session.py tests/test_dynamic_correction_timeout.py tests/test_finish_format.py -q -p no:cacheprovider
