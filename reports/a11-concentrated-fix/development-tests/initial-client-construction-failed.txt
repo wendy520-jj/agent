@@ -1,0 +1,55 @@
+F......F.................F.                                              [100%]
+================================== FAILURES ===================================
+________ test_suspended_history_rule_removed_from_actual_second_prompt ________
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-187/test_suspended_history_rule_re0')
+
+    def test_suspended_history_rule_removed_from_actual_second_prompt(tmp_path):
+>       graph = graph_for(tmp_path, load(ROOT / "fixtures/C01.json"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_a11_concentrated_v2.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-187/test_suspended_history_rule_re0')
+fixture = {'alert': {'alert_at': '2026-12-05T01:00:00+00:00', 'event_id': '1f2da201-a0a2-550b-98cd-4b2ebc5fa2ab', 'metrics': [{'...', 'observed_at': '2026-12-05T01:00:00+00:00', 'service': 'orders', ...}], 'fail_tools': [], 'fault_reads': False, ...}
+
+    def graph_for(tmp_path, fixture):
+>       manager = InferenceManager(CompatibleProvider(ModelConfig(retries=0)))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CompatibleProvider.__init__() missing 1 required positional argument: 'client'
+
+tests\test_a11_concentrated_v2.py:41: TypeError
+___________ test_server_window_permission_budget_and_original_dedup ___________
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-187/test_server_window_permission_0')
+
+    def test_server_window_permission_budget_and_original_dedup(tmp_path):
+>       f = load(ROOT / "fixtures/C01.json");graph = graph_for(tmp_path, f)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_a11_concentrated_v2.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-187/test_server_window_permission_0')
+fixture = {'alert': {'alert_at': '2026-12-05T01:00:00+00:00', 'event_id': '1f2da201-a0a2-550b-98cd-4b2ebc5fa2ab', 'metrics': [{'...', 'observed_at': '2026-12-05T01:00:00+00:00', 'service': 'orders', ...}], 'fail_tools': [], 'fault_reads': False, ...}
+
+    def graph_for(tmp_path, fixture):
+>       manager = InferenceManager(CompatibleProvider(ModelConfig(retries=0)))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CompatibleProvider.__init__() missing 1 required positional argument: 'client'
+
+tests\test_a11_concentrated_v2.py:41: TypeError
+______ test_shared_deadline_money_and_report_reservation_still_enforced _______
+
+    def test_shared_deadline_money_and_report_reservation_still_enforced():
+>       manager = InferenceManager(CompatibleProvider(ModelConfig(retries=0, attempt_timeout=40, total_timeout=45)))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: CompatibleProvider.__init__() missing 1 required positional argument: 'client'
+
+tests\test_a11_concentrated_v2.py:175: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_a11_concentrated_v2.py::test_suspended_history_rule_removed_from_actual_second_prompt
+FAILED tests/test_a11_concentrated_v2.py::test_server_window_permission_budget_and_original_dedup
+FAILED tests/test_a11_concentrated_v2.py::test_shared_deadline_money_and_report_reservation_still_enforced
+3 failed, 24 passed in 2.01s

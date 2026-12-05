@@ -1,0 +1,129 @@
+{
+  "status": "preregistered_offline_only_no_paid_authorization_created",
+  "base_commit": "8071f35",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "arms": [
+    "dynamic",
+    "fixed"
+  ],
+  "cases": 8,
+  "tasks": 16,
+  "per_task": {
+    "tools": 3,
+    "model_calls": 6,
+    "normal_planning_calls_max": 4,
+    "explicit_corrections_max": 1,
+    "reports_max": 1,
+    "cny_cap": "1",
+    "network_retries": 0,
+    "planning_output_tokens": 512,
+    "report_output_tokens": 2048,
+    "input_upper_bound": 65536,
+    "prompt_chars_limit": 16000,
+    "attempt_seconds": 40,
+    "manager_seconds": 45,
+    "graph_seconds": 60,
+    "task_seconds": 110
+  },
+  "fixed_policy": [
+    "query_dependency_metrics(lookback_minutes=5)",
+    "query_metric_baseline(latency_ms,lookback_minutes=5)",
+    "search_runbooks(service+通用排查方法,top_k=3)"
+  ],
+  "fixed_actual_model_calls_max": 1,
+  "batch_model_calls_max": 56,
+  "batch_cny_cap": "8",
+  "reservation_rates_cny_per_million": {
+    "input_no_cache": "2",
+    "output": "8"
+  },
+  "rates_status": "Reuse frozen conservative price assumption, not a new current-price claim. Verify official pricing before any future paid launch; no current network pricing request.",
+  "max_dynamic_task_reservation": "0.823296",
+  "max_fixed_task_reservation": "0.147456",
+  "max_batch_reservation": "7.766016",
+  "exact_caps_formula": "8*(4 planning+1 correction+1 report)+8*1 report=56. Worst reserve8*(5*(65536*2+512*8)/1e6+(65536*2+2048*8)/1e6)+8*(65536*2+2048*8)/1e6=7.766016CNY.",
+  "equal_limits_note": "Both arms share6 calls/3 tools/1CNY/identical deadlines. Fixed uses only one actual report call; no dummy calls to consume unused capacity.",
+  "time_caution": "Six calls may fit only when actual calls finish within remaining60s graph/110s task; not a guarantee of6*45s. Reserve full45s report; cancel when deadline exhausted, keep charged attempt and budget.",
+  "schedule": [
+    {
+      "case": "C01",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "C02",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "C03",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "C04",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "C05",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "C06",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "C07",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "C08",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    }
+  ],
+  "scoring": "Fact equivalence policy frozen in app/investigation/numeric_v2.py; exact selected quotes are program extraction, not model quote accuracy. Independent bound reviews for claims/citation applicability and handoff. Root unconfirmed allowed; honest incomplete report separate from overall pass.",
+  "coverage": "General available/no_data/unavailable exposures and dependency full/partial/empty/failure exposure separate. Case quality always retained. Fallback requires actual failed observation followed by successful different observation, not a successful handbook.",
+  "stops": [
+    "per-task failure saved, then other predefined tasks continue; no reruns",
+    "global money/call/auth/rate-limit/freeze mismatch stops batch; remaining tasks skipped, not dropped",
+    "no prompt/score changes until batch finished"
+  ],
+  "paid_execution_boundary": "Six-call/per-task and56-call/8CNY batch RecordingTransportV2 is prepared and offline-tested; inner transport must be supplied explicitly. No paid launcher or approval created this turn; legacy5-call recorder must not be reused.",
+  "ability_attribution": {
+    "program": [
+      "query ledger provenance",
+      "server window expansion",
+      "exact quote extraction",
+      "numeric representation equivalence",
+      "budget and permission enforcement"
+    ],
+    "model": [
+      "chooses tools and lookback",
+      "selects applicable quote IDs",
+      "writes evidence-supported claims and candidates",
+      "chooses concrete handoff role and actions"
+    ]
+  }
+}

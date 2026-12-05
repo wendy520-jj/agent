@@ -1,0 +1,48 @@
+{
+  "supersedes_interpretation_only": "8071f35 mixed target_triggered2/4; original files and quality scores retained",
+  "correction": "Do not mix dependency-specific N01/N03 with generic N02/N04. General availability exposure counts are not four-class investigation quality or coverage of dependency detail.",
+  "arms": {
+    "dynamic": {
+      "general_observation_query_counts": {
+        "available": 2,
+        "no_data": 1,
+        "unavailable": 1
+      },
+      "dependency_query_counts": {
+        "available": 0,
+        "no_data": 0,
+        "unavailable": 0
+      },
+      "dependency_unqueried_tasks": 4,
+      "dependency_target_detail_exposures": {
+        "two_time_metric_series": 0,
+        "queried_empty": 0,
+        "partial_single_latency": 0,
+        "tool_failed": 0
+      }
+    },
+    "fixed": {
+      "general_observation_query_counts": {
+        "available": 2,
+        "no_data": 1,
+        "unavailable": 1
+      },
+      "dependency_query_counts": {
+        "available": 2,
+        "no_data": 1,
+        "unavailable": 1
+      },
+      "dependency_unqueried_tasks": 0,
+      "dependency_target_detail_exposures": {
+        "two_time_metric_series": 1,
+        "queried_empty": 1,
+        "partial_single_latency": 1,
+        "tool_failed": 1
+      }
+    }
+  },
+  "original_quality_tasks": {
+    "dynamic": "1/4",
+    "fixed": "0/4"
+  }
+}

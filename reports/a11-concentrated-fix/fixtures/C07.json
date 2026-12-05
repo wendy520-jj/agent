@@ -1,0 +1,77 @@
+{
+  "alert": {
+    "event_id": "2507159b-31de-589b-b710-9b93660965bf",
+    "service": "orders",
+    "alert_at": "2026-12-05T07:00:00+00:00",
+    "metrics": [
+      {
+        "metric": "error_rate",
+        "value": 0.17,
+        "unit": "ratio",
+        "observed_at": "2026-12-05T07:00:00+00:00"
+      },
+      {
+        "metric": "latency_ms",
+        "value": 1320,
+        "unit": "ms",
+        "observed_at": "2026-12-05T07:00:00+00:00"
+      }
+    ]
+  },
+  "metric_rows": [
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 155,
+      "observed_at": "2026-12-05T06:56:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 175,
+      "observed_at": "2026-12-05T06:58:00+00:00"
+    }
+  ],
+  "dependency_rows": [
+    {
+      "observation_id": "befb43f3-fe0d-5dfe-a1b2-9e0c2719e714",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 80.0,
+      "unit": "ms",
+      "observed_at": "2026-12-05T06:56:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "d3d06ed7-98c5-5f77-a3be-858eed8142ed",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 1.0,
+      "unit": "count",
+      "observed_at": "2026-12-05T06:56:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "6c1ecce7-ebbb-5736-9f00-c9a1464d1c10",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 760.0,
+      "unit": "ms",
+      "observed_at": "2026-12-05T07:00:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "4ae91903-ee83-5f40-8399-81fff4a0e38e",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 7.0,
+      "unit": "count",
+      "observed_at": "2026-12-05T07:00:00+00:00",
+      "source_kind": "simulated_observation"
+    }
+  ],
+  "fault_reads": false,
+  "fail_tools": [
+    "query_dependency_metrics"
+  ]
+}

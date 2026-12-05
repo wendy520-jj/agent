@@ -1,0 +1,75 @@
+{
+  "alert": {
+    "event_id": "b2b030d1-7933-5c4f-9a6c-645413925378",
+    "service": "orders",
+    "alert_at": "2026-12-05T02:00:00+00:00",
+    "metrics": [
+      {
+        "metric": "db_connections",
+        "value": 81,
+        "unit": "count",
+        "observed_at": "2026-12-05T02:00:00+00:00"
+      },
+      {
+        "metric": "error_rate",
+        "value": 0.08,
+        "unit": "ratio",
+        "observed_at": "2026-12-05T02:00:00+00:00"
+      }
+    ]
+  },
+  "metric_rows": [
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 130,
+      "observed_at": "2026-12-05T01:56:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 150,
+      "observed_at": "2026-12-05T01:58:00+00:00"
+    }
+  ],
+  "dependency_rows": [
+    {
+      "observation_id": "9690533b-f778-5b16-9a6c-616c630ace87",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 840.0,
+      "unit": "ms",
+      "observed_at": "2026-12-05T01:56:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "360f2fad-282b-57f9-9d1e-a28255956315",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 2.0,
+      "unit": "count",
+      "observed_at": "2026-12-05T01:56:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "63fe4bed-0b0c-53ab-b88c-723de245da62",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 110.0,
+      "unit": "ms",
+      "observed_at": "2026-12-05T02:00:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "28bdc596-a362-5030-8d2b-31f29f0bad18",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 2.0,
+      "unit": "count",
+      "observed_at": "2026-12-05T02:00:00+00:00",
+      "source_kind": "simulated_observation"
+    }
+  ],
+  "fault_reads": false,
+  "fail_tools": []
+}

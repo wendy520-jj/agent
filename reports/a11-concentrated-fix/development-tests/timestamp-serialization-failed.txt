@@ -1,0 +1,24 @@
+.......F...................                                              [100%]
+================================== FAILURES ===================================
+___________ test_server_window_permission_budget_and_original_dedup ___________
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-188/test_server_window_permission_0')
+
+    def test_server_window_permission_budget_and_original_dedup(tmp_path):
+        f = load(ROOT / "fixtures/C01.json");graph = graph_for(tmp_path, f)
+        s = {**state(), "initial_alert": f["alert"], "trace": [], "evidence": [], "tool_calls": 0, "seen_requests": [],
+            "decision": {"action": "call_tool", "tool": "query_dependency_metrics", "parameters": {"lookback_minutes": 5}}}
+        result = graph._prepare_tool(s);req = result["pending_request"]
+        alert = InitialAlert.model_validate(f["alert"])
+>       assert req["parameters"]["start"] == (alert.alert_at-timedelta(minutes=5)).isoformat()
+E       AssertionError: assert '2026-12-05T00:55:00Z' == '2026-12-05T00:55:00+00:00'
+E         
+E         - 2026-12-05T00:55:00+00:00
+E         ?                    ^^^^^^
+E         + 2026-12-05T00:55:00Z
+E         ?                    ^
+
+tests\test_a11_concentrated_v2.py:75: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_a11_concentrated_v2.py::test_server_window_permission_budget_and_original_dedup
+1 failed, 26 passed in 2.26s

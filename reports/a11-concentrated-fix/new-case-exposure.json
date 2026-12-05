@@ -1,0 +1,150 @@
+{
+  "mock_only": true,
+  "model_quality_results": null,
+  "cases": [
+    {
+      "case": "C01",
+      "arm": "dynamic",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C01",
+      "arm": "fixed",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C02",
+      "arm": "dynamic",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C02",
+      "arm": "fixed",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C03",
+      "arm": "dynamic",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C03",
+      "arm": "fixed",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C04",
+      "arm": "dynamic",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C04",
+      "arm": "fixed",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C05",
+      "arm": "dynamic",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C05",
+      "arm": "fixed",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C06",
+      "arm": "dynamic",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": true
+    },
+    {
+      "case": "C06",
+      "arm": "fixed",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": true
+    },
+    {
+      "case": "C07",
+      "arm": "dynamic",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": true,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C07",
+      "arm": "fixed",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": true,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C08",
+      "arm": "dynamic",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": true,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    },
+    {
+      "case": "C08",
+      "arm": "fixed",
+      "target_state_triggered": true,
+      "target_state_coverage": "verified",
+      "fallback_observed": false,
+      "quality_denominator_retained": true,
+      "empty_handbook_observed": false
+    }
+  ]
+}
