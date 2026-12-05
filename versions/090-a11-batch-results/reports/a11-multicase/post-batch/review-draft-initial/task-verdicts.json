@@ -1,0 +1,110 @@
+[
+  {
+    "run": "N01-dynamic",
+    "report_assess_passed": false,
+    "concrete_handoff_role": true,
+    "query_state_accurate": true,
+    "handoff_passed": true,
+    "task_passed": false,
+    "failure_reasons": [
+      "original_fact_or_literal_citation_integrity_failed",
+      "unsupported_or_mistyped_conclusion"
+    ],
+    "root_cause_confirmation_required": false,
+    "hidden_fixture_used_to_require_unqueried_facts": false
+  },
+  {
+    "run": "N01-fixed",
+    "report_assess_passed": false,
+    "concrete_handoff_role": false,
+    "query_state_accurate": true,
+    "handoff_passed": false,
+    "task_passed": false,
+    "failure_reasons": [
+      "unsupported_or_mistyped_conclusion",
+      "citation_not_supporting_specific_claim_or_condition",
+      "no_concrete_handoff_role"
+    ],
+    "root_cause_confirmation_required": false,
+    "hidden_fixture_used_to_require_unqueried_facts": false
+  },
+  {
+    "run": "N02-dynamic",
+    "report_assess_passed": true,
+    "concrete_handoff_role": true,
+    "query_state_accurate": true,
+    "handoff_passed": true,
+    "task_passed": true,
+    "failure_reasons": [],
+    "root_cause_confirmation_required": false,
+    "hidden_fixture_used_to_require_unqueried_facts": false
+  },
+  {
+    "run": "N02-fixed",
+    "report_assess_passed": false,
+    "concrete_handoff_role": true,
+    "query_state_accurate": true,
+    "handoff_passed": true,
+    "task_passed": false,
+    "failure_reasons": [
+      "original_fact_or_literal_citation_integrity_failed"
+    ],
+    "root_cause_confirmation_required": false,
+    "hidden_fixture_used_to_require_unqueried_facts": false
+  },
+  {
+    "run": "N03-dynamic",
+    "report_assess_passed": true,
+    "concrete_handoff_role": false,
+    "query_state_accurate": true,
+    "handoff_passed": false,
+    "task_passed": false,
+    "failure_reasons": [
+      "no_concrete_handoff_role"
+    ],
+    "root_cause_confirmation_required": false,
+    "hidden_fixture_used_to_require_unqueried_facts": false
+  },
+  {
+    "run": "N03-fixed",
+    "report_assess_passed": false,
+    "concrete_handoff_role": true,
+    "query_state_accurate": true,
+    "handoff_passed": true,
+    "task_passed": false,
+    "failure_reasons": [
+      "original_fact_or_literal_citation_integrity_failed",
+      "citation_not_supporting_specific_claim_or_condition"
+    ],
+    "root_cause_confirmation_required": false,
+    "hidden_fixture_used_to_require_unqueried_facts": false
+  },
+  {
+    "run": "N04-dynamic",
+    "report_assess_passed": false,
+    "concrete_handoff_role": true,
+    "query_state_accurate": true,
+    "handoff_passed": true,
+    "task_passed": false,
+    "failure_reasons": [
+      "unsupported_or_mistyped_conclusion",
+      "citation_not_supporting_specific_claim_or_condition"
+    ],
+    "root_cause_confirmation_required": false,
+    "hidden_fixture_used_to_require_unqueried_facts": false
+  },
+  {
+    "run": "N04-fixed",
+    "report_assess_passed": false,
+    "concrete_handoff_role": true,
+    "query_state_accurate": false,
+    "handoff_passed": false,
+    "task_passed": false,
+    "failure_reasons": [
+      "unsupported_or_mistyped_conclusion",
+      "failed_query_conflated_with_unqueried"
+    ],
+    "root_cause_confirmation_required": false,
+    "hidden_fixture_used_to_require_unqueried_facts": false
+  }
+]

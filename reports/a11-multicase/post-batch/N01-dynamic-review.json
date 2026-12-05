@@ -1,0 +1,52 @@
+{
+  "binding_sha256": "0efca8c89c51c2ee37b21251e5c28abb69c7f0f11ed187eab24c65dbac2fc44e",
+  "reviewer": "Codex independent post-batch per-claim review; not user acceptance or model self-score",
+  "summary": {
+    "supported": true,
+    "rationale": "告警0.16/1020/27与输入一致；历史参考展示95.55对原95.55000000000001的差异仍由精确fact合同拒绝，不借语义复核改掉原结果。正常基线/根因未确认有明确限定。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "alert0/1/2逐项为0.16、1020ms、27，与初始告警一致。"
+    },
+    "c2": {
+      "supported": true,
+      "rationale": "2样本、未验证健康来自真实参考；95.55为展示近似，精确95.55000000000001的合同差异由fact_checks单独拒绝，不把浮点噪声等同根因推理错误。关于升高的保守措辞应限定异常性，不否认数值差异。"
+    },
+    "c3": {
+      "supported": true,
+      "rationale": "DB仅为方向，signals支持指标及所需对照，缺池/慢查询证据已列。"
+    },
+    "c4": {
+      "supported": true,
+      "rationale": "checks全文直接支持同窗三指标、正常比较与条件式降优先级。"
+    },
+    "c5": {
+      "supported": true,
+      "rationale": "本次实际未查依赖，引用limits支持不能确诊；未使用隐藏N01数据扣其不知情。"
+    },
+    "c6": {
+      "supported": false,
+      "rationale": "kind=candidate实际写的是接手角色/查询行动，未提出业务原因；应为method/limitation。手交内容可有用但类型不符。"
+    }
+  },
+  "citations": {
+    "c3:0": {
+      "supported": true,
+      "rationale": "signals全文支持候选指标与比较条件，不证明已发生。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "checks全文正是同窗、正常时段及后续DB证据步骤。"
+    },
+    "c5:0": {
+      "supported": true,
+      "rationale": "本次没有实际依赖结果，limits支持当前不能确认的限制。"
+    },
+    "c6:0": {
+      "supported": true,
+      "rationale": "checks摘录支持DB补证子项；不能把交接动作标成candidate的问题用引用通过覆盖。"
+    }
+  }
+}

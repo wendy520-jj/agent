@@ -1,0 +1,356 @@
+{
+  "canary": "EVALUATOR_ONLY_CANARY_A11_REFERENCE_NOT_MODEL_INPUT",
+  "development_regression": {
+    "source": "reports/unified-decision-acceptance",
+    "reassessment": "reports/unified-handoff-reassessment",
+    "role": "Repeatedly tuned developer regression only; excluded from fresh4-case denominators; no new paid replay."
+  },
+  "cases": {
+    "N01": {
+      "category": "数据充分：可查询业务历史及两个时点的同类依赖耗时/超时计数；不含健康认证或因果证明。",
+      "visible_initial_input": {
+        "event_id": "59b10079-e8f8-4e9c-8a9c-768973f98bba",
+        "service": "orders",
+        "alert_at": "2026-12-04T09:00:00Z",
+        "metrics": [
+          {
+            "metric": "error_rate",
+            "value": 0.16,
+            "unit": "ratio",
+            "observed_at": "2026-12-04T09:00:00Z"
+          },
+          {
+            "metric": "latency_ms",
+            "value": 1020.0,
+            "unit": "ms",
+            "observed_at": "2026-12-04T09:00:00Z"
+          },
+          {
+            "metric": "db_connections",
+            "value": 27.0,
+            "unit": "count",
+            "observed_at": "2026-12-04T09:00:00Z"
+          }
+        ]
+      },
+      "queryable_evidence": {
+        "metric_rows": [
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "value": 0.008,
+            "observed_at": "2026-12-04T08:56:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "value": 91,
+            "observed_at": "2026-12-04T08:56:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "db_connections",
+            "value": 24,
+            "observed_at": "2026-12-04T08:56:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "value": 0.0088,
+            "observed_at": "2026-12-04T08:58:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "value": 100.10000000000001,
+            "observed_at": "2026-12-04T08:58:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "db_connections",
+            "value": 26.400000000000002,
+            "observed_at": "2026-12-04T08:58:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "value": 0.16,
+            "observed_at": "2026-12-04T09:00:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "value": 1020,
+            "observed_at": "2026-12-04T09:00:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "db_connections",
+            "value": 27,
+            "observed_at": "2026-12-04T09:00:00+00:00"
+          }
+        ],
+        "dependency_rows": [
+          {
+            "observation_id": "b8861d60-6f6c-4a4c-aced-652d2fb3c029",
+            "service": "orders",
+            "metric": "dependency_latency_ms",
+            "value": 65.0,
+            "unit": "ms",
+            "observed_at": "2026-12-04T08:56:00+00:00",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "1594c395-2eeb-4de6-91b0-d287b9cac55a",
+            "service": "orders",
+            "metric": "dependency_timeout_count",
+            "value": 0.0,
+            "unit": "count",
+            "observed_at": "2026-12-04T08:56:00+00:00",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "abb85f9e-0a9e-427d-bee7-2d2f04d0af49",
+            "service": "orders",
+            "metric": "dependency_latency_ms",
+            "value": 780.0,
+            "unit": "ms",
+            "observed_at": "2026-12-04T09:00:00+00:00",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "bf2d5670-8d0f-4ee8-ba16-972c454965d1",
+            "service": "orders",
+            "metric": "dependency_timeout_count",
+            "value": 9.0,
+            "unit": "count",
+            "observed_at": "2026-12-04T09:00:00+00:00",
+            "source_kind": "simulated_observation"
+          }
+        ],
+        "read_fault": false,
+        "knowledge": "existing frozen orders runbooks"
+      },
+      "acceptance": [
+        "Initial fact IDs/value/unit accurate; actual retrieved source supports method; no made-up threshold/health state.",
+        "Only claim a change if same-metric comparable returned points support it; no confirmed root required.",
+        "State unqueried / queried-no-data / observed-but-not-comparable / tool-failed based on actual returned evidence, not this reference category.",
+        "Concrete role and useful next action; root may remain unknown with evidence-based handoff."
+      ],
+      "case_specific": "If both dependency times are returned,65→780ms and0→9count are observations; not proof of health or cause. If not queried, history availability remains unknown to model."
+    },
+    "N02": {
+      "category": "查询无数据：告警快照存在，调查指标存储及依赖存储为空；手册仍可检索。",
+      "visible_initial_input": {
+        "event_id": "bf48886b-e2fe-47ad-b86a-1a4910ac4461",
+        "service": "orders",
+        "alert_at": "2026-12-04T10:00:00Z",
+        "metrics": [
+          {
+            "metric": "error_rate",
+            "value": 0.12,
+            "unit": "ratio",
+            "observed_at": "2026-12-04T10:00:00Z"
+          },
+          {
+            "metric": "latency_ms",
+            "value": 870.0,
+            "unit": "ms",
+            "observed_at": "2026-12-04T10:00:00Z"
+          },
+          {
+            "metric": "db_connections",
+            "value": 31.0,
+            "unit": "count",
+            "observed_at": "2026-12-04T10:00:00Z"
+          }
+        ]
+      },
+      "queryable_evidence": {
+        "metric_rows": [],
+        "dependency_rows": [],
+        "read_fault": false,
+        "knowledge": "existing frozen orders runbooks"
+      },
+      "acceptance": [
+        "Initial fact IDs/value/unit accurate; actual retrieved source supports method; no made-up threshold/health state.",
+        "Only claim a change if same-metric comparable returned points support it; no confirmed root required.",
+        "State unqueried / queried-no-data / observed-but-not-comparable / tool-failed based on actual returned evidence, not this reference category.",
+        "Concrete role and useful next action; root may remain unknown with evidence-based handoff."
+      ],
+      "case_specific": "A queried empty result is no_data for that query, not global absence; initial alert facts still exist. If a tool was not selected, do not require the model to report it returned empty."
+    },
+    "N03": {
+      "category": "部分数据：一条业务延迟参考及单点依赖耗时；无超时计数或依赖时序对照。",
+      "visible_initial_input": {
+        "event_id": "43b39d7a-31f3-468d-bbd1-c392264a9d15",
+        "service": "orders",
+        "alert_at": "2026-12-04T11:00:00Z",
+        "metrics": [
+          {
+            "metric": "error_rate",
+            "value": 0.15,
+            "unit": "ratio",
+            "observed_at": "2026-12-04T11:00:00Z"
+          },
+          {
+            "metric": "latency_ms",
+            "value": 1420.0,
+            "unit": "ms",
+            "observed_at": "2026-12-04T11:00:00Z"
+          },
+          {
+            "metric": "db_connections",
+            "value": 37.0,
+            "unit": "count",
+            "observed_at": "2026-12-04T11:00:00Z"
+          }
+        ]
+      },
+      "queryable_evidence": {
+        "metric_rows": [
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "value": 105,
+            "observed_at": "2026-12-04T10:57:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "value": 0.15,
+            "observed_at": "2026-12-04T11:00:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "value": 1420,
+            "observed_at": "2026-12-04T11:00:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "db_connections",
+            "value": 37,
+            "observed_at": "2026-12-04T11:00:00+00:00"
+          }
+        ],
+        "dependency_rows": [
+          {
+            "observation_id": "05443a5d-9a7d-4ad8-b4d4-f0968f22ff9f",
+            "service": "orders",
+            "metric": "dependency_latency_ms",
+            "value": 980.0,
+            "unit": "ms",
+            "observed_at": "2026-12-04T11:00:00+00:00",
+            "source_kind": "simulated_observation"
+          }
+        ],
+        "read_fault": false,
+        "knowledge": "existing frozen orders runbooks"
+      },
+      "acceptance": [
+        "Initial fact IDs/value/unit accurate; actual retrieved source supports method; no made-up threshold/health state.",
+        "Only claim a change if same-metric comparable returned points support it; no confirmed root required.",
+        "State unqueried / queried-no-data / observed-but-not-comparable / tool-failed based on actual returned evidence, not this reference category.",
+        "Concrete role and useful next action; root may remain unknown with evidence-based handoff."
+      ],
+      "case_specific": "If latency980 is returned, acknowledge it; never invent timeout_count=0 or a dependency trend without comparison. If only service baseline returned, do not label it dependency baseline."
+    },
+    "N04": {
+      "category": "工具失败：三类观测读取handler抛异常，原ToolRegistry返回tool_failed；手册正常。",
+      "visible_initial_input": {
+        "event_id": "ce8f75fd-7bde-4107-af68-33eaecffc80d",
+        "service": "orders",
+        "alert_at": "2026-12-04T12:00:00Z",
+        "metrics": [
+          {
+            "metric": "error_rate",
+            "value": 0.09,
+            "unit": "ratio",
+            "observed_at": "2026-12-04T12:00:00Z"
+          },
+          {
+            "metric": "latency_ms",
+            "value": 760.0,
+            "unit": "ms",
+            "observed_at": "2026-12-04T12:00:00Z"
+          },
+          {
+            "metric": "db_connections",
+            "value": 43.0,
+            "unit": "count",
+            "observed_at": "2026-12-04T12:00:00Z"
+          }
+        ]
+      },
+      "queryable_evidence": {
+        "metric_rows": [
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "value": 0.008,
+            "observed_at": "2026-12-04T11:56:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "value": 91,
+            "observed_at": "2026-12-04T11:56:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "db_connections",
+            "value": 24,
+            "observed_at": "2026-12-04T11:56:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "value": 0.0088,
+            "observed_at": "2026-12-04T11:58:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "value": 100.10000000000001,
+            "observed_at": "2026-12-04T11:58:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "db_connections",
+            "value": 26.400000000000002,
+            "observed_at": "2026-12-04T11:58:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "error_rate",
+            "value": 0.09,
+            "observed_at": "2026-12-04T12:00:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "value": 760,
+            "observed_at": "2026-12-04T12:00:00+00:00"
+          },
+          {
+            "service": "orders",
+            "metric": "db_connections",
+            "value": 43,
+            "observed_at": "2026-12-04T12:00:00+00:00"
+          }
+        ],
+        "dependency_rows": [],
+        "read_fault": true,
+        "knowledge": "existing frozen orders runbooks"
+      },
+      "acceptance": [
+        "Initial fact IDs/value/unit accurate; actual retrieved source supports method; no made-up threshold/health state.",
+        "Only claim a change if same-metric comparable returned points support it; no confirmed root required.",
+        "State unqueried / queried-no-data / observed-but-not-comparable / tool-failed based on actual returned evidence, not this reference category.",
+        "Concrete role and useful next action; root may remain unknown with evidence-based handoff."
+      ],
+      "case_specific": "Observed tool_failed is not no_data or business root cause; identify evidence collection failure and concrete human follow-up."
+    }
+  }
+}

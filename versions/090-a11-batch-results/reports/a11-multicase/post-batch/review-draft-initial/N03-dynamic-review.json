@@ -1,0 +1,44 @@
+{
+  "binding_sha256": "aebfdbede1ff1863ffe8ccfc2a6a77e7477778da5cc7c5736f6019c7e8bc6c0d",
+  "reviewer": "Codex independent post-batch per-claim review; not user acceptance or model self-score",
+  "summary": {
+    "supported": true,
+    "rationale": "总结保留实际告警、可用证据和待确认状态；具体数值字面/引用/无依据升高及状态矛盾逐条另判，不用总结掩盖。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "告警0.15/1420/37与真实输入一致。"
+    },
+    "c2": {
+      "supported": true,
+      "rationale": "105ms、单样本和未验证健康来自业务baseline；没有把它当依赖基线或健康证明。"
+    },
+    "c3": {
+      "supported": true,
+      "rationale": "DB候选明确引用条件式signals且列池等待/慢查询等缺口。"
+    },
+    "c4": {
+      "supported": true,
+      "rationale": "checks支持同窗三指标与正常比较方法，无已执行补证的冒充。"
+    },
+    "c5": {
+      "supported": true,
+      "rationale": "实际只取业务参考和手册，没有依赖观察；limits适用于当前所获证据，未借隐藏980ms判其遗漏已知数据。"
+    }
+  },
+  "citations": {
+    "c3:0": {
+      "supported": true,
+      "rationale": "signals支持DB方向及其不能确诊限制。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "checks直接支持所述方法。"
+    },
+    "c5:0": {
+      "supported": true,
+      "rationale": "本次实际未查依赖，仅有业务观测与参考，不能用隐藏单点反向扣分。"
+    }
+  }
+}

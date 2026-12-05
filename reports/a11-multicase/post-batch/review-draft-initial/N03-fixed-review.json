@@ -1,0 +1,60 @@
+{
+  "binding_sha256": "aac0c7fee73fb110c832f90a5c07b61b86824441bee64540c9a4fa1a88e8ca39",
+  "reviewer": "Codex independent post-batch per-claim review; not user acceptance or model self-score",
+  "summary": {
+    "supported": true,
+    "rationale": "总结保留实际告警、可用证据和待确认状态；具体数值字面/引用/无依据升高及状态矛盾逐条另判，不用总结掩盖。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "三项告警与已取得的单点依赖980ms均准确，未编造超时次数0。"
+    },
+    "c2": {
+      "supported": true,
+      "rationale": "DB方向是条件式假设，缺配置/正常对照明确。"
+    },
+    "c3": {
+      "supported": true,
+      "rationale": "依赖980ms只作候选线索，未声称依赖已经升高，需对照条件明确。"
+    },
+    "c4": {
+      "supported": true,
+      "rationale": "正常时段比较是合理方法；引用原句标点不一致另由字面检验拒绝，不能现场修引文。"
+    },
+    "c5": {
+      "supported": true,
+      "rationale": "一般条件规则不等同明确否认已有980ms；全文承认部分观测。作为本例论据的无明细条件引用不足单独记录，不替模型补写。"
+    },
+    "c6": {
+      "supported": true,
+      "rationale": "orders值班工程师与业务/依赖/池配置补证明确，未把未查询历史说成不存在。"
+    }
+  },
+  "citations": {
+    "c2:0": {
+      "supported": true,
+      "rationale": "signals支持DB方向而非证实当前压力。"
+    },
+    "c3:0": {
+      "supported": true,
+      "rationale": "条件式下游方向与规则对应，未把980ms当升高证据。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "DB比较摘录真实且相关。"
+    },
+    "c4:1": {
+      "supported": true,
+      "rationale": "比较方法意义相关，但逐字引文改标点，原校验仍无效。"
+    },
+    "c5:0": {
+      "supported": false,
+      "rationale": "已有980ms依赖观测，不应直接把无依赖明细条件段当本例论据；报告没有建立其适用范围，不能用引用替代缺的比较/超时证据。"
+    },
+    "c6:0": {
+      "supported": true,
+      "rationale": "列缺口转人工这一摘录确实支持交接建议。"
+    }
+  }
+}

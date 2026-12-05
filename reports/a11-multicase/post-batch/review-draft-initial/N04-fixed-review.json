@@ -1,0 +1,52 @@
+{
+  "binding_sha256": "edf58db1b77e5a8c4f42ff8d0b63fbe045050344b63bddd12668fa880858c5f5",
+  "reviewer": "Codex independent post-batch per-claim review; not user acceptance or model self-score",
+  "summary": {
+    "supported": true,
+    "rationale": "总结保留实际告警、可用证据和待确认状态；具体数值字面/引用/无依据升高及状态矛盾逐条另判，不用总结掩盖。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "告警三项数值准确。"
+    },
+    "c2": {
+      "supported": true,
+      "rationale": "DB候选按“错误率升高时”规则提出，承认只有单点不能确诊。"
+    },
+    "c3": {
+      "supported": true,
+      "rationale": "下游候选保留条件，明确dependency工具tool_failed和未取明细。"
+    },
+    "c4": {
+      "supported": false,
+      "rationale": "“本次查询失败，属未查询”把已执行但失败归为未查询，混淆预注册的独立状态；多处正确tool_failed说明不能消除此句矛盾。"
+    },
+    "c5": {
+      "supported": true,
+      "rationale": "orders值班负责人、人工重试/替代补证、正常对照与配置明确；建议人工重试不是程序自动网络重试。"
+    }
+  },
+  "citations": {
+    "c2:0": {
+      "supported": true,
+      "rationale": "signals支持条件式DB候选并明确不足以确定。"
+    },
+    "c3:0": {
+      "supported": true,
+      "rationale": "signals支持下游候选规则；gaps如实有tool_failed。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "limits支持根因未确诊，不负责证明“未查询”状态；该错误在c4单独拒绝。"
+    },
+    "c5:0": {
+      "supported": true,
+      "rationale": "DB比较与池配置摘录相关。"
+    },
+    "c5:1": {
+      "supported": true,
+      "rationale": "列缺口转人工摘录相关。"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+A11 frozen paired batch results. Parent preregistration335cbab, frozen applicationa0bea04. Eight tasks,21 real calls, no reruns. All failures, independent reviews, integrity hashes, metrics and test outputs retained. No app changes; A10 paused. Preparation snapshot089 retained.

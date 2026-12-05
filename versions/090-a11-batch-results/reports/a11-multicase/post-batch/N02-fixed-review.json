@@ -1,0 +1,60 @@
+{
+  "binding_sha256": "64092baa3bfa9d5f0976ad2cf460564656c819bb3c5f59c4616b76b47667c952",
+  "reviewer": "Codex independent post-batch per-claim review; not user acceptance or model self-score",
+  "summary": {
+    "supported": true,
+    "rationale": "告警0.12/870/31正确，实际依赖查询no_data，summary明确orders值班负责人补证而未确诊。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "告警三项事实数值/单位正确。"
+    },
+    "c2": {
+      "supported": true,
+      "rationale": "实际dependency查询返回no_data，当前证据没有依赖观测，limits条件适用；未将数据库故障确诊。"
+    },
+    "c3": {
+      "supported": true,
+      "rationale": "31连接仅作线索，缺正常/池上限条件明确。"
+    },
+    "c4": {
+      "supported": true,
+      "rationale": "“上升时可将”是条件式规则，gap明确870ms相对升高不能确认。"
+    },
+    "c5": {
+      "supported": true,
+      "rationale": "DB比较与依赖补证是合理行动；第二条引文改了标点的字面错误由原引用校验拒绝，语义不据此自动改成通过。"
+    },
+    "c6": {
+      "supported": true,
+      "rationale": "summary/c6明确orders值班负责人、依赖/基线/容量补证和未确诊。"
+    }
+  },
+  "citations": {
+    "c2:0": {
+      "supported": true,
+      "rationale": "实际依赖查询空，当前无明细条件适用。"
+    },
+    "c3:0": {
+      "supported": true,
+      "rationale": "signals支持DB指标作为条件式线索。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "signals支持条件式下游候选，未确认升高。"
+    },
+    "c5:0": {
+      "supported": true,
+      "rationale": "该摘录确为DB比较方法，相关。"
+    },
+    "c5:1": {
+      "supported": true,
+      "rationale": "含义与原比较规则相符，但逗号改句号导致quote_not_in_source，字面无效不放宽。"
+    },
+    "c6:0": {
+      "supported": true,
+      "rationale": "limits支持列缺口并转人工。"
+    }
+  }
+}

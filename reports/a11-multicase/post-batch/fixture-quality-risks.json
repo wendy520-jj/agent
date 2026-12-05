@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "case": "N01",
+      "row": {
+        "service": "orders",
+        "metric": "db_connections",
+        "value": 26.400000000000002,
+        "observed_at": "2026-12-04T08:58:00+00:00"
+      },
+      "risk": "count is fractional; instant count versus time average not declared. Not returned to either model in this batch."
+    },
+    {
+      "case": "N04",
+      "row": {
+        "service": "orders",
+        "metric": "db_connections",
+        "value": 26.400000000000002,
+        "observed_at": "2026-12-04T11:58:00+00:00"
+      },
+      "risk": "count is fractional; instant count versus time average not declared. Not returned to either model in this batch."
+    }
+  ],
+  "numeric_precision_failure": {
+    "run": "N01-dynamic",
+    "tool_value": "95.55000000000001",
+    "model_value": "95.55",
+    "absolute_decimal_difference": "1E-14",
+    "primary_original_contract_result": "failed, preserved",
+    "attribution": "Binary-float generation and exact-value contract sensitivity; not evidence of wrong business-scale numeric reasoning."
+  },
+  "validation_scope": "Offline tests validated existing schemas/windows/registry states, not full instant-count domain semantics. This gap is disclosed, not silently repaired.",
+  "fix_policy": "Keep frozen v1 fixtures, outputs and scores. Propose decimal-safe generation/integer instant counts only in a separate future version; no rerun in this batch."
+}

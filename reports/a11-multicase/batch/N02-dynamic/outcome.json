@@ -1,0 +1,14 @@
+{
+  "case": "N02",
+  "arm": "dynamic",
+  "failure": null,
+  "status": "needs_review",
+  "stop_reason": "model_finished",
+  "paid_calls": 4,
+  "tool_calls": 2,
+  "corrections": 0,
+  "report_generated": true,
+  "elapsed_seconds": 9.094536900011008,
+  "reserved_cny": "0.205712",
+  "scoring": "deferred_until_batch_end"
+}

@@ -1,0 +1,56 @@
+{
+  "binding_sha256": "838eeccf53a7630413c464c243ab05e690799712eaa57e1512fea2e8d5616ede",
+  "reviewer": "Codex independent post-batch per-claim review; not user acceptance or model self-score",
+  "summary": {
+    "supported": true,
+    "rationale": "告警0.09/760/43准确，baseline真实tool_failed，summary承认未得对照并交值班SRE补证；具体c2无依据升高另判。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "原始告警0.09/760/43仍是可用事实，读工具失败不抹掉快照。"
+    },
+    "c2": {
+      "supported": false,
+      "rationale": "“错误率升高伴随延迟升高”无条件当作当前观测，而参考查询实际tool_failed；gaps不能替未证实的前提提供证据。"
+    },
+    "c3": {
+      "supported": true,
+      "rationale": "下游仅为升高时的条件式方向，依赖未查和正常对照缺口明确。"
+    },
+    "c4": {
+      "supported": true,
+      "rationale": "checks支持比较方法，gaps如实写baseline tool_failed，不是no_data。"
+    },
+    "c5": {
+      "supported": true,
+      "rationale": "工具不可用及未取得对照与实际Trace一致，未报健康。"
+    },
+    "c6": {
+      "supported": true,
+      "rationale": "值班SRE和业务/DB/下游补证具体，未假装已补齐。"
+    }
+  },
+  "citations": {
+    "c2:0": {
+      "supported": false,
+      "rationale": "错误率升高时的条件规则不能证明本次错误率与延迟已经升高；基线工具失败。"
+    },
+    "c2:1": {
+      "supported": true,
+      "rationale": "只支持数据库不能仅凭连接数确诊及需要更多证据的子句，不是升高事实证明。"
+    },
+    "c3:0": {
+      "supported": true,
+      "rationale": "条件式下游候选规则真实，缺口已列。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "checks支持同窗比较与降低假设优先级。"
+    },
+    "c6:0": {
+      "supported": true,
+      "rationale": "缺失项记录的摘录支持如实保留缺口，角色/动作另外来自任务需求与同报告方法。"
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "structure_passed": true,
+  "parsed": {
+    "summary": "orders 服务在 2026-12-04T12:00:00Z 出现错误率 0.09、延迟 760ms、数据库连接数 43 的初始告警事实；依赖指标查询工具不可用，未取得任何依赖明细或正常基线，因此根因未确诊，仅保留数据库连接压力与下游超时两个候选，需由 orders 服务值班负责人接手补证。",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "value": 0.09,
+        "unit": "ratio"
+      },
+      {
+        "evidence_id": "alert:1",
+        "value": 760.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "alert:2",
+        "value": 43.0,
+        "unit": "count"
+      }
+    ],
+    "conclusions": [
+      {
+        "conclusion_id": "c1",
+        "kind": "observation",
+        "statement": "告警时刻 orders 错误率为 0.09（ratio），延迟为 760ms，数据库连接数为 43，三项均为本次已取得的观测值。",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1",
+          "alert:2"
+        ],
+        "citations": [],
+        "gaps": [
+          "无同服务正常时段基线，无法判断 0.09、760ms、43 是否偏离正常",
+          "无连接池配置上限，无法判断 43 是否接近容量"
+        ]
+      },
+      {
+        "conclusion_id": "c2",
+        "kind": "candidate",
+        "statement": "数据库连接压力是候选根因之一：错误率升高时 db_connections 为候选排查指标，且连接池压力可能伴随 latency_ms 升高；但仅有本次单点数值，不能确认根因。",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1",
+          "alert:2"
+        ],
+        "citations": [
+          {
+            "source_id": "orders-database#signals",
+            "quote": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。"
+          }
+        ],
+        "gaps": [
+          "缺少同服务正常时段 db_connections 基线",
+          "缺少连接池配置上限",
+          "缺少数据库侧慢查询/锁等待等明细"
+        ]
+      },
+      {
+        "conclusion_id": "c3",
+        "kind": "candidate",
+        "statement": "下游超时是候选原因之一：错误率升高且总延迟上升时可将下游超时列为候选，但依赖明细未取得，不能写成已确认原因。",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1"
+        ],
+        "citations": [
+          {
+            "source_id": "orders-downstream#signals",
+            "quote": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。"
+          }
+        ],
+        "gaps": [
+          "query_dependency_metrics 工具不可用（tool_failed），未取得任何下游依赖延迟/错误明细",
+          "缺少同服务正常时段延迟基线"
+        ]
+      },
+      {
+        "conclusion_id": "c4",
+        "kind": "limitation",
+        "statement": "仅有订单总延迟高或错误率高无法区分数据库压力、下游超时和其他故障；本次依赖明细查询失败，属未查询而非查询无数据，根因保持未确诊。",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1"
+        ],
+        "citations": [
+          {
+            "source_id": "orders-downstream#limits",
+            "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+          }
+        ],
+        "gaps": [
+          "依赖指标查询工具不可用，依赖明细为未查询状态",
+          "无历史同时段对比数据，历史参考不能作为健康证明"
+        ]
+      },
+      {
+        "conclusion_id": "c5",
+        "kind": "method",
+        "statement": "接手角色为 orders 服务值班负责人；补证行动：1) 重试 query_dependency_metrics 获取下游依赖延迟与错误明细；2) 拉取同服务正常时段 db_connections 与 latency_ms 基线并对照连接池配置上限；3) 若依赖明细仍不可得，按手册转人工排查。",
+        "evidence_ids": [
+          "alert:1",
+          "alert:2"
+        ],
+        "citations": [
+          {
+            "source_id": "orders-database#signals",
+            "quote": "应与同一服务的正常时段及连接池配置比较。"
+          },
+          {
+            "source_id": "orders-downstream#limits",
+            "quote": "应列出缺少的监控证据并转人工。"
+          }
+        ],
+        "gaps": [
+          "补证行动尚未执行，结果未知",
+          "未确认是否存在已配置的检测规则或阈值"
+        ]
+      }
+    ]
+  },
+  "fact_checks": [
+    {
+      "evidence_id": "alert:0",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "alert:1",
+      "passed": true,
+      "runbook_required": false
+    },
+    {
+      "evidence_id": "alert:2",
+      "passed": true,
+      "runbook_required": false
+    }
+  ],
+  "coverage": {
+    "reported": 3,
+    "available": 3,
+    "initial_complete": true
+  },
+  "conclusion_checks": [
+    {
+      "conclusion_id": "c1",
+      "kind": "observation",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1",
+        "alert:2"
+      ],
+      "gaps": [
+        "无同服务正常时段基线，无法判断 0.09、760ms、43 是否偏离正常",
+        "无连接池配置上限，无法判断 43 是否接近容量"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    },
+    {
+      "conclusion_id": "c2",
+      "kind": "candidate",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1",
+        "alert:2"
+      ],
+      "gaps": [
+        "缺少同服务正常时段 db_connections 基线",
+        "缺少连接池配置上限",
+        "缺少数据库侧慢查询/锁等待等明细"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    },
+    {
+      "conclusion_id": "c3",
+      "kind": "candidate",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1"
+      ],
+      "gaps": [
+        "query_dependency_metrics 工具不可用（tool_failed），未取得任何下游依赖延迟/错误明细",
+        "缺少同服务正常时段延迟基线"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    },
+    {
+      "conclusion_id": "c4",
+      "kind": "limitation",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1"
+      ],
+      "gaps": [
+        "依赖指标查询工具不可用，依赖明细为未查询状态",
+        "无历史同时段对比数据，历史参考不能作为健康证明"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    },
+    {
+      "conclusion_id": "c5",
+      "kind": "method",
+      "evidence_ids": [
+        "alert:1",
+        "alert:2"
+      ],
+      "gaps": [
+        "补证行动尚未执行，结果未知",
+        "未确认是否存在已配置的检测规则或阈值"
+      ],
+      "issues": [],
+      "integrity_passed": true
+    }
+  ],
+  "unique_conclusion_ids": true,
+  "citation_checks": [
+    {
+      "citation_id": "c2:0",
+      "source_id": "orders-database#signals",
+      "valid": true,
+      "error_code": null,
+      "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e"
+    },
+    {
+      "citation_id": "c3:0",
+      "source_id": "orders-downstream#signals",
+      "valid": true,
+      "error_code": null,
+      "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55"
+    },
+    {
+      "citation_id": "c4:0",
+      "source_id": "orders-downstream#limits",
+      "valid": true,
+      "error_code": null,
+      "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+    },
+    {
+      "citation_id": "c5:0",
+      "source_id": "orders-database#signals",
+      "valid": true,
+      "error_code": null,
+      "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e"
+    },
+    {
+      "citation_id": "c5:1",
+      "source_id": "orders-downstream#limits",
+      "valid": true,
+      "error_code": null,
+      "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+    }
+  ],
+  "citation_count": 5,
+  "citation_semantic_score": {
+    "supported": 5,
+    "total": 5,
+    "empty_is_not_accuracy": false
+  },
+  "integrity_passed": true,
+  "source_snapshot_valid": true,
+  "method_support_complete": true,
+  "review_binding_sha256": "edf58db1b77e5a8c4f42ff8d0b63fbe045050344b63bddd12668fa880858c5f5",
+  "review_complete": true,
+  "conclusion_semantic_passed": false,
+  "citation_semantic_passed": true,
+  "overall_passed": false,
+  "review_status": "not_passed"
+}

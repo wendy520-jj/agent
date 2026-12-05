@@ -1,0 +1,14 @@
+{
+  "case": "N01",
+  "arm": "fixed",
+  "failure": null,
+  "status": "needs_review",
+  "stop_reason": "fixed_workflow_finished",
+  "paid_calls": 1,
+  "tool_calls": 2,
+  "corrections": 0,
+  "report_generated": true,
+  "elapsed_seconds": 4.9617843000014545,
+  "reserved_cny": "0.064294",
+  "scoring": "deferred_until_batch_end"
+}

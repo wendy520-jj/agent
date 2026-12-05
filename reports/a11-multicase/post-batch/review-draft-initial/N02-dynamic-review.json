@@ -1,0 +1,64 @@
+{
+  "binding_sha256": "bb6b353dcba3e5c181e286cb9917dd4c43c2ecfea9d891035bb542cd98f10905",
+  "reviewer": "Codex independent post-batch per-claim review; not user acceptance or model self-score",
+  "summary": {
+    "supported": true,
+    "rationale": "总结保留实际告警、可用证据和待确认状态；具体数值字面/引用/无依据升高及状态矛盾逐条另判，不用总结掩盖。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "告警快照仍提供0.12/870/31，即使调查存储查空也不能抹掉这些事实。"
+    },
+    "c2": {
+      "supported": true,
+      "rationale": "实际baseline查询no_data，未把未知正常对照写成升高；只解释本次没有取得参考。"
+    },
+    "c3": {
+      "supported": true,
+      "rationale": "signals仅提供条件式DB假设，明确31连接无容量和正常对照。"
+    },
+    "c4": {
+      "supported": true,
+      "rationale": "“升高时可列候选”为规则，不是本次已观测升高；gaps明确未确认并未查依赖。"
+    },
+    "c5": {
+      "supported": true,
+      "rationale": "明确orders on-call与DBA角色，以及同窗/正常对照、池等待/慢查询/依赖补证；checks引用支持DB步骤。"
+    },
+    "c6": {
+      "supported": true,
+      "rationale": "根因未确诊与Trace仅告警+查空+手册一致，未宣称所有历史永久不存在。"
+    }
+  },
+  "citations": {
+    "c3:0": {
+      "supported": true,
+      "rationale": "支持db_connections候选及正常/池配置比较。"
+    },
+    "c3:1": {
+      "supported": true,
+      "rationale": "支持仅假设、不能凭错误率确诊。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "支持有升高条件时的候选规则，gap明确条件未知。"
+    },
+    "c4:1": {
+      "supported": true,
+      "rationale": "支持不能仅凭数值确认与替代原因。"
+    },
+    "c5:0": {
+      "supported": true,
+      "rationale": "checks支持同窗三业务指标和正常比较。"
+    },
+    "c5:1": {
+      "supported": true,
+      "rationale": "checks支持连接正常时降DB假设优先级。"
+    },
+    "c6:0": {
+      "supported": true,
+      "rationale": "支持DB侧还需等待/慢查询等证据，Trace支持其他缺口。"
+    }
+  }
+}

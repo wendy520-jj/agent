@@ -1,0 +1,15 @@
+{
+  "initial_draft_preserved": "review-draft-initial/",
+  "changes": [
+    {
+      "run": "N01-fixed",
+      "citation": "c3:0",
+      "before": true,
+      "after": false,
+      "reason": "Apply the same pre-registered condition-vs-observation rule as N04-dynamic; no criterion or pass/fail task result changed."
+    }
+  ],
+  "summary_rationales": "Made case-specific instead of shared boilerplate; supported booleans unchanged.",
+  "raw_results_changed": false,
+  "new_model_calls": 0
+}

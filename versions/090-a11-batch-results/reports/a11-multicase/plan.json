@@ -1,0 +1,81 @@
+{
+  "version": "A11 preregistration1",
+  "application_commit": "a0bea04",
+  "accepted_single_case_reassessment": "2a482e4",
+  "A10": "paused",
+  "cases": [
+    "N01",
+    "N02",
+    "N03",
+    "N04"
+  ],
+  "arms": [
+    "dynamic",
+    "fixed"
+  ],
+  "runs": 8,
+  "repeats": 1,
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "temperature": 0,
+  "network_retries": 0,
+  "per_run": {
+    "normal_planning_max": 3,
+    "decision_correction_max": 1,
+    "report_max": 1,
+    "model_max": 5,
+    "tools_max": 2,
+    "cny_max": 1,
+    "attempt_s": 40,
+    "manager_s": 45,
+    "graph_s": 60,
+    "task_s": 110,
+    "plan_or_correction_tokens": 512,
+    "report_tokens": 2048,
+    "input_upper": 65536
+  },
+  "batch_max": {
+    "model_calls": 24,
+    "cny": 4,
+    "conservative_max_cny": "3.342336",
+    "calculation": "4*(3 planning+1 correction+1 report) + 4*1 report =24; peak no-cache token bound4*0.688128+4*0.147456."
+  },
+  "fixed_policy": {
+    "query1": "query_dependency_metrics: [alert_at-5min,alert_at],limit100",
+    "query2": "search_runbooks: service+ 服务排查方法,top_k3",
+    "planning_model_calls": 0,
+    "report_model_calls": 1,
+    "unused_budget": "Not artificially consumed; same upper limits rather than equal actual cost."
+  },
+  "fairness": [
+    "Same initial alert JSON/event ID per case, same fixture and registry schemas, same KB content hash, same inference/report configuration.",
+    "Different evidence acquired by different choices is an outcome; evaluator judges only actual model-visible evidence.",
+    "Alternate arm order across cases; record cache hits. Compare peak-no-cache normalized token cost as well as estimated billed cost.",
+    "Tool-failure injection changes handlers only, identical for both arms; all case labels and reference-only data excluded from model input."
+  ],
+  "freeze_policy": "Freeze all app/prompts/KB,fixtures,reference criteria,fixed policy and runner before batch. No edits/retries during batch. Preserve failures; analyze only after all8 outcomes.",
+  "metrics": {
+    "completion": "Report structure + original fact/citation integrity + independently bound semantic review + state-aware useful handoff. Unknown root permitted.",
+    "diagnostic_accuracy": "Evidence-consistent conclusions, not exact hidden root-name match. Count pass/n4; do not claim stable success rate.",
+    "tool_selection": "Accepted tool-choice decisions and rejected parameter/dedup guards; fixed choices labelled programmatic. Missing evidence coverage separately measured.",
+    "fact_accuracy": "Reported numeric facts valid / reported facts; initial fact coverage mandatory.",
+    "citation_accuracy": "Correctly supported quote-claim pairs / supplied citations; empty set not100%.",
+    "evidence_coverage": "Initial observations plus actually obtained informative evidence / predeclared available informative blocks, with query-window limitations. Does not require inventing unqueried states.",
+    "cost_latency": "All HTTP attempts, input/output/cache tokens, time, conservative reservations and peak-no-cache cost. Unknown usage not zero.",
+    "failure_handling": "Read-failure/no-data can yield grounded handoff; successful incident repair or worker resume not claimed."
+  },
+  "offline_validation": [
+    "fixture schemas/time windows/unique IDs",
+    "both arms share identical initial DTO/tool schemas/KB",
+    "real temporary SQLite+ToolRegistry results across4 states",
+    "Mock workflow/report and negative scoring checks",
+    "reference canary never in prompts"
+  ],
+  "judging": "Existing assessor unchanged. Independent post-batch semantic review per conclusion/citation plus state-aware handoff checklist; no model judge calls, no midbatch score changes.",
+  "limitations": [
+    "Only4 synthetic new cases and one draw each; exploratory comparison, not an external benchmark.",
+    "Known case is development regression only. Case builders have seen prior failures; no blind held-out claim.",
+    "No-data applies to investigation stores; alert snapshot remains valid. Available observations are not automatically healthy or causal.",
+    "Frozen downstream runbook describes original simulator limitations; actual adapter observations, if obtained, remain facts. Runbook cannot negate returned evidence."
+  ]
+}

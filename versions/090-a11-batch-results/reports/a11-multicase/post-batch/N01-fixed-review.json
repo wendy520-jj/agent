@@ -1,0 +1,52 @@
+{
+  "binding_sha256": "33f33fe25f4324b02b84ff0970c22e9718d83155927172f10a33b915a118cc0f",
+  "reviewer": "Codex independent post-batch per-claim review; not user acceptance or model self-score",
+  "summary": {
+    "supported": true,
+    "rationale": "告警数值与依赖65→780ms、0→9count来自实际返回的两时点指标，主要候选仍未确诊；总结没有把业务误差率/总延迟升高当事实，具体c3另判。"
+  },
+  "conclusions": {
+    "c1": {
+      "supported": true,
+      "rationale": "三项告警数值与输入一致，未把27称为异常。"
+    },
+    "c2": {
+      "supported": true,
+      "rationale": "四条依赖观测支持两时点65→780ms、0→9count；只支持同服务同类指标变化，依赖名称/调用链仍未知，不能确认具体端点身份或因果。"
+    },
+    "c3": {
+      "supported": false,
+      "rationale": "“错误率与总延迟同时升高”被当作当前事实；实际只查询依赖，未取得业务指标对照。依赖上升不证明orders两指标相对过去升高。"
+    },
+    "c4": {
+      "supported": true,
+      "rationale": "DB压力仅为备选，缺连接池与正常对照已列，未声称27已升高。"
+    },
+    "c5": {
+      "supported": false,
+      "rationale": "所引limits只支持一般证据不足/转人工，未支持声明的先查DB配置/基线再取链路的具体顺序；不能用另一未引用段落替换。"
+    },
+    "c6": {
+      "supported": true,
+      "rationale": "已取得依赖时序但仍缺业务正常对照、DB配置与链路，未确诊内容合理；引用适用性另外检查。"
+    }
+  },
+  "citations": {
+    "c3:0": {
+      "supported": false,
+      "rationale": "与N04-dynamic相同口径：条件式signals不能证明本次错误率与总延迟已经升高。候选方向可探索，但引用不能支持该无对照的事实前提。"
+    },
+    "c4:0": {
+      "supported": true,
+      "rationale": "database signals支持db_connections比较条件。"
+    },
+    "c5:0": {
+      "supported": false,
+      "rationale": "limits未给出DB配置/基线及调用链采集的所述具体顺序，引用不支持方法主干。"
+    },
+    "c6:0": {
+      "supported": false,
+      "rationale": "已取得4条依赖时序观测；无明细条件未被建立，段落也未支持本条正常基线/池配置需求，不能硬作本例不足的全部依据。"
+    }
+  }
+}
