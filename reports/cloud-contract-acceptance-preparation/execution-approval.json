@@ -1,0 +1,14 @@
+{
+  "explicit_user_approval": true,
+  "user_reply_verbatim": "继续",
+  "context": "Direct response to frozen ee95f8c and stated pending allowance max4 calls/2 tools/1CNY, treated as instruction to execute that bounded plan",
+  "frozen_version": "ee95f8c",
+  "frozen_manifest_sha256": "9e820c089482e68897a3a07ff74a312e933421d6a9ced8d60f28cbdd449c4e7c",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "max_paid_calls": 4,
+  "max_tools": 2,
+  "budget_cny": 1,
+  "automatic_retries": 0,
+  "recorded_at_utc": "2026-12-05T02:26:15.028678+00:00"
+}
