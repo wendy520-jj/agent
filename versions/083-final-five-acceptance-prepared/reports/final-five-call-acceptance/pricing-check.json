@@ -1,0 +1,18 @@
+{
+  "checked_date": "2026-12-05",
+  "official_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "model_alias": "deepseek-flash",
+  "document_version": "DeepSeek-V4.1-Flash-1017",
+  "peak_cny_per_million": {
+    "cache_hit": "0.04",
+    "cache_miss": "2",
+    "output": "8"
+  },
+  "off_peak_cny_per_million": {
+    "cache_hit": "0.02",
+    "cache_miss": "1",
+    "output": "4"
+  },
+  "budget_reservation": "Peak, no cache savings; unchanged 2/8 conservative rates",
+  "invoice_available": false
+}
