@@ -1,0 +1,85 @@
+{
+  "alert": {
+    "event_id": "ce8f75fd-7bde-4107-af68-33eaecffc80d",
+    "service": "orders",
+    "alert_at": "2026-12-04T12:00:00Z",
+    "metrics": [
+      {
+        "metric": "error_rate",
+        "value": 0.09,
+        "unit": "ratio",
+        "observed_at": "2026-12-04T12:00:00Z"
+      },
+      {
+        "metric": "latency_ms",
+        "value": 760.0,
+        "unit": "ms",
+        "observed_at": "2026-12-04T12:00:00Z"
+      },
+      {
+        "metric": "db_connections",
+        "value": 43.0,
+        "unit": "count",
+        "observed_at": "2026-12-04T12:00:00Z"
+      }
+    ]
+  },
+  "metric_rows": [
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.008,
+      "observed_at": "2026-12-04T11:56:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 91,
+      "observed_at": "2026-12-04T11:56:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 24,
+      "observed_at": "2026-12-04T11:56:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.0088,
+      "observed_at": "2026-12-04T11:58:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 100.10000000000001,
+      "observed_at": "2026-12-04T11:58:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 26.400000000000002,
+      "observed_at": "2026-12-04T11:58:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.09,
+      "observed_at": "2026-12-04T12:00:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 760,
+      "observed_at": "2026-12-04T12:00:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 43,
+      "observed_at": "2026-12-04T12:00:00+00:00"
+    }
+  ],
+  "dependency_rows": [],
+  "fault_reads": true
+}

@@ -1,0 +1,15 @@
+{
+  "explicit_user_authorization": true,
+  "user_instruction": "先准备A11多案例评测；新增付费调用无需授权，你自己跑。",
+  "bound_selected_by_assistant_before_execution": true,
+  "max_calls": 24,
+  "max_cny": 4,
+  "runs": 8,
+  "per_run_max_calls": 5,
+  "per_run_max_cny": 1,
+  "max_tools": 2,
+  "network_retries": 0,
+  "midbatch_tuning": false,
+  "automatic_reruns": false,
+  "freeze_sha256": "7c73ce4ef0e0e1533327bbb8d4a40be1c8dbae4e1f9c64878fed04836fe1a756"
+}

@@ -1,0 +1,15 @@
+{
+  "checked_date": "2026-12-05",
+  "official_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "peak_cny_per_million": {
+    "cache_hit": ".04",
+    "cache_miss": "2",
+    "output": "8"
+  },
+  "off_peak": {
+    "cache_hit": ".02",
+    "cache_miss": "1",
+    "output": "4"
+  },
+  "budgeting": "Peak-no-cache rates for every reserve; no actual invoice access."
+}
