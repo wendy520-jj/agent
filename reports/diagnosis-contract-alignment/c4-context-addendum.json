@@ -1,0 +1,24 @@
+{
+  "source": "Post-output context addendum, not retroactive overwrite of model output or score",
+  "original_kind": "candidate",
+  "complete_original_statement": "依赖延迟升高与依赖超时可能贡献了 orders 的延迟与错误率上升，但尚无根因证据，未确诊。",
+  "original_references": [
+    "alert:0",
+    "alert:1",
+    "tool:1:0",
+    "tool:1:1"
+  ],
+  "complete_original_gaps": [
+    "缺少依赖调用链与错误分布证据",
+    "缺少依赖侧健康基线",
+    "未排除数据库连接等其他因素"
+  ],
+  "surrounding_summary": "orders 服务在 2026-12-01T10:00:00Z 出现错误率 0.13、延迟 960ms 的告警，同时观测到依赖延迟 820ms 与依赖超时 7 次；历史错误率 0.0107 仅为未验证健康的历史参考，不能作为正常基线，且无适用阈值与手册，根因尚未确诊。",
+  "classification": "Tentative causal candidate, explicitly possibly contributing and not confirmed; NOT an asserted established root cause",
+  "premise_issue": "The word 升高 has no dependency comparison/history support. Treat that premise as unverified/ambiguous, not as an observed trend; do not discard the conditional framing of the whole claim.",
+  "fact_hypothesis_boundary": "820ms and7count at one time are observed. Increase and causal contribution are unverified hypotheses.",
+  "suggested_clarification_analysis_only": "观测到依赖820ms和7次超时；依赖侧问题可作为待验证候选，是否相对正常水平升高及是否造成当前异常尚需对照和调用链证据。",
+  "not_inserted_into_planning_prompt": true,
+  "historical_review_and_score_preserved": true,
+  "overall_obstacle_independent_of_c4": "method_support_complete=false because no handbook query/citation; original full report still not accepted"
+}

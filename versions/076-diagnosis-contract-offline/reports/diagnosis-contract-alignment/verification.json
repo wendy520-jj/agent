@@ -1,0 +1,16 @@
+{
+  "model_calls": 0,
+  "paid_calls": 0,
+  "source": "Scripted selection with real ToolRegistry/SQLite/retrieval",
+  "default_prompt_byte_identical_to_original": true,
+  "citation_requirement_now_explicit_opt_in": true,
+  "source_case_unchanged": true,
+  "current_fixture_dependency_times": 1,
+  "dependency_rows": 2,
+  "dependency_baseline_enum_rejects_both_metrics": true,
+  "three_categories_need_at_least_three_queries": true,
+  "two_queries_can_cover_dependency_and_method_if_baseline_optional": true,
+  "original_cloud_report_sha256": "c0c0a412ecbf801a946da504dfcbe42b32403482f14f4bbffa93888123c4e3fd",
+  "original_cloud_report_unchanged": true,
+  "model_performance_not_measured": true
+}

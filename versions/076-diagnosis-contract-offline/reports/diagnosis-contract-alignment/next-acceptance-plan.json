@@ -1,0 +1,42 @@
+{
+  "not_authorized_to_execute": true,
+  "no_paid_calls_this_round": true,
+  "old_four_paid_calls_exhausted": true,
+  "recommended_minimum": {
+    "task": "Evidence-supported report with concrete handoff, root unknown allowed; business baseline optional",
+    "tool_cap": 2,
+    "planning_cap": 3,
+    "report_cap": 1,
+    "paid_call_cap": 4,
+    "fee_cap_cny": 1,
+    "requires_new_user_approval": true,
+    "example_feasible_offline_path": "dependency + handbook; model remains free to choose tools/finish, not forced to this path"
+  },
+  "if_all_three_categories_mandatory": {
+    "minimum_tool_queries": 3,
+    "planning_cap_with_explicit_finish": 4,
+    "report_cap": 1,
+    "paid_call_cap": 5,
+    "fee_cap_cny": 1,
+    "requires_separate_cap_config_and_new_approval": true,
+    "current_recorder_cap_is_four": "Do not silently reuse the current hard four-call recorder for five calls"
+  },
+  "pricing_assumption_cny_per_million": {
+    "input_miss_peak": 2,
+    "output_peak": 8
+  },
+  "preflight_max_input_upper_tokens_per_call": 65536,
+  "maximum_output_planning": 512,
+  "maximum_output_report": 2048,
+  "reserved_worst_case_cny_4calls": "0.552960",
+  "reserved_worst_case_cny_5calls": "0.688128",
+  "cost_note": "Conservative reservation, not measured consumption; recheck official price and actual UTF8 envelope before request. Refuse if input upper exceeds65536, no evidence truncation. No retries.",
+  "time_limits_s": {
+    "attempt": 40,
+    "manager": 45,
+    "graph": 60,
+    "handler": 110
+  },
+  "dependency_trend_boundary": "Three queries still cannot create absent dependency history. Keep unknown; real trend verification requires a real source of comparable history, not fabricated fixture values.",
+  "evaluation": "Original fact/reference/citation/semantic checks unchanged. Same fixed case, neutral initial alert, independent output review; no correct answer or mock decisions in paid prompt."
+}

@@ -1,0 +1,38 @@
+诊断任务契约与证据能力离线核对（2026-12-05）
+基准63434f8；本轮付费/真实模型调用0，旧4次调用已耗尽，不执行新云端测试。本机A9结论不变。
+
+1. 规划时知道什么
+app/investigation/graph.py::_prompt在structured_planning路径调用compact.project；app/investigation/compact.py旧31行起只说“手册只支持方法”，没有“必须至少一条method+实际手册引用”。原先非精简objective虽提到可引用手册，却被精简视图替换，没有进入本次云端模型输入。原首轮notes明确提到可查依赖或手册，所以不能说模型完全不知道手册能力；应说规划阶段没有获得强制引用验收要求。
+原报告阶段才通过report_prompt/DiagnosisDraft看到报告结构；app/investigation/report.py:145要求methods且citations且每个method有citation，160行将其作为overall硬条件。该阶段已用完两次工具，无补取手册机会。默认提示与原首轮真实请求逐字符相等已离线断言，说明核对的是实际云端路径。
+
+2. 工具能力（不能混淆接口与实际数据）
+app/tools/investigation.py:19 MetricQuery及51 BaselineLookbackQuery枚举仅cpu/memory/latency/error_rate/db_connections，不含dependency_latency_ms或dependency_timeout_count；两种依赖metric传给baseline会校验失败。
+DependencyQuery:72支持start/end/limit；query_dependency_metrics:172从dependency_query读取并校验记录，未生成过去数据或健康基线。app/inference/local_investigation.py::dependency_records按服务/时间过滤现有依赖记录。
+当前available夹具依赖只有同一10:00的820ms和7count。真实窗口查询返回2行、1个时刻；严格告警前窗口实际返回empty，见dependency-history-only.json。因此接口能读取已有多时点，不代表现数据有依赖历史。主指标历史数据不等于依赖历史，窗口扩大也不产生数据。
+
+3. 最少查询与原预算冲突
+业务错误率基线、依赖窗口、手册分别是三个独立工具；三类齐备最少3次执行。不能在2次内承诺全部；也不能只改提示就取得不存在的依赖历史。
+真实工具离线脚本显式选baseline→dependency→manual：前两次available，第三次原_prepare_tool以tool_budget_exhausted拒绝；没有伪造成功。依赖→manual两次可行，baseline→dependency→manual在仅用于能力验证的3额度实例中三次可行。所有选择均SCRIPTED_OFFLINE，不是模型自主决策，不计模型成绩。SQLite/检索/依赖工具都是真执行，未Mock工具返回值。
+
+4. c4完整语境及历史评价补正
+原文kind=candidate：“依赖延迟升高与依赖超时可能贡献了 orders 的延迟与错误率上升，但尚无根因证据，未确诊。”其gaps明确缺调用链、依赖健康基线、未排除数据库因素；summary也称根因尚未确诊。
+所以它是待验证因果候选，不是已确诊根因，不应截掉“可能/未确诊”后当成整段事实断言或全面造假。820ms/7count是观测，是否“升高”没有可比对照；该修饰前提应标未验证/含混，不能纳入已观测事实。候选可合法存在，改为明确条件式/待验证前提更清楚。具体改写仅作审查建议，未注入规划输入作答案。
+新c4-context-addendum.json保留全文、类型、引用和gaps。旧cloud-review/cloud-scored/原文均不覆盖。即使对c4采取较宽的假设解释，未查手册导致method_support_complete=false仍是整体不通过的独立确定原因；不能靠改此项语义评分放行。
+
+5. 实际最小改动
+Graph新增report_contract=False参数；默认关闭，当前本机/历史云端配置不自动启用。显式report_contract=True的精简规划路径提前公开事实/引用/方法要求，说明缺手册要诚实保留缺口且可能整体不通过、两次无法同时取三类，baseline不是必查，不强制先手册/先依赖，不改变原去重/预算/权限/评分。
+该作用域工具说明明确baseline不支持依赖metric、依赖窗口仅返回已有行、不自动产生历史或健康证明。增加事实“升高”需要对照、无对照须明确条件假设的通用边界；不含当前案例正确根因、测量中心值或已知错误答案。
+不加聚合工具、不合并多次工具为一次假装预算足够、不补造依赖历史、不删除方法引用验收、不把未查当不可查。保留finish/失败/未知能力。proposed-planning-input.txt为实际新profile输入，来自同一中性告警。
+只修改app/investigation/compact.py与graph.py、新增离线脚本和测试。原assess_report/DiagnosisDraft/ReportReview/ReportFact/ReportConclusion源码段与63434f8一致。
+
+6. 离线验证与可执行边界
+offline.py直接驱动现有_prepare_tool/_execute_tool和实际registry，不发LLM请求。验证默认prompt等于原首轮请求、新可选profile提前说明引用和预算、两个依赖metric被业务baseline拒绝、2/2/3查询路径和真实结果、原报告SHA不变。无模拟模型成绩。
+全量621 passed in74.68s，输出full-tests.txt；额外真实工具验证告警前依赖窗口empty。旧报告/评分原件未改。
+复现：.venv\Scripts\python.exe -X utf8 -B -m reports.diagnosis-contract-alignment.offline
+该脚本只写本轮离线审查目录、临时库，不调用模型。
+
+7. 下一次完整真实验收（仅提案，必须新授权）
+推荐最小版本：保持2工具，业务baseline可选，接受有证据的未知根因报告；3规划+1报告=最多4次新调用、1元新费用上限、零重试。依赖+手册已离线证明可行，但不强迫模型复现该顺序。新规划契约要显式启用并冻结，绝不能复用离线正确答案。
+若业务要求基线+依赖+手册都实际取得：需3工具+4规划（含显式finish）+1报告=最多5次调用，仍建议1元上限。现记录器硬上限4，必须另行批准新profile与新调用控制，不能暗中扩容。更多工具也不能修复缺失的依赖历史。
+按当前留档高峰输入2元/百万、输出8元/百万，每次输入上界限定不超过65536tokens，规划512/报告2048：4次预留上限0.552960元；5次0.688128元。是预算估算而非实际费用；执行前核对官方价格、实际字节上界与余额，超输入上界就停，不截断证据。调用/图/总时限仍40/45/60/110秒，不能承诺更多步骤一定在原时限内完成。
+原4次授权已耗尽，原账本不重置来伪装续跑；两种方案都等待明确新授权。本轮到此停止，不进行付费验证。

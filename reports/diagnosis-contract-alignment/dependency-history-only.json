@@ -1,0 +1,19 @@
+{
+  "source": "OFFLINE_REAL_TOOL_CAPABILITY_CHECK_NOT_MODEL_RESULT",
+  "parameters": {
+    "service": "orders",
+    "start": "2026-12-01T09:30:00+00:00",
+    "end": "2026-12-01T09:59:59.999999+00:00",
+    "limit": 100
+  },
+  "result": {
+    "request_id": "b0c15d69-6ba2-4358-ae66-c9fe7f759186",
+    "tool": "query_dependency_metrics",
+    "status": "empty",
+    "items": [],
+    "error_code": null,
+    "latency_ms": 0.22110000281827524
+  },
+  "meaning": "Window query is supported, but this fixture has no earlier dependency records; no history generated",
+  "model_calls": 0
+}
