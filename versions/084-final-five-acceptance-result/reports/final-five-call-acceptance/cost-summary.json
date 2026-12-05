@@ -1,0 +1,22 @@
+{
+  "calls": 3,
+  "usage": {
+    "prompt_tokens": 3931,
+    "completion_tokens": 622,
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 2139
+  },
+  "estimated_cny_peak_no_cache": "0.012838",
+  "estimated_cny_weekend_with_reported_cache": "0.00466284",
+  "weekend_basis": "2026-12-05 Saturday; official pricing at pricing-check.json, request timestamps in paid-calls.json",
+  "actual_invoice_available": false,
+  "conservative_reserved_cny": "0.143984",
+  "reserved_is_not_actual_spend": true,
+  "scope_limit": {
+    "calls": 5,
+    "cny": 1
+  },
+  "network_auto_retries": 0,
+  "explicit_corrections": 0,
+  "report_calls": 0
+}

@@ -1,0 +1,19 @@
+{
+  "error": null,
+  "graph_completed": false,
+  "stop_reason": "invalid_model_output",
+  "diagnosis_generated": false,
+  "diagnosis_passed_before_independent_review": false,
+  "paid_requests": 3,
+  "ledger_attempts": 3,
+  "conservative_reserved_cny": "0.143984",
+  "elapsed_seconds": 4.312239500002761,
+  "max_paid_calls": 5,
+  "budget_cny": 1,
+  "automatic_network_retries": 0,
+  "max_explicit_format_corrections": 1,
+  "implementation_commit": "392446c",
+  "run_commit": "273bb1902049dd691570a7d4e347f9cded4b2e5a",
+  "worker_used": false,
+  "remote_json_constraint": "JSON object syntax only; original client schema and scoring retained."
+}

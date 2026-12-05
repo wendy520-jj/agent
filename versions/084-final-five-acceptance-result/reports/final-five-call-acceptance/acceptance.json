@@ -1,0 +1,25 @@
+{
+  "execution_completed": false,
+  "overall_passed": false,
+  "failure_stage": "Third planning / InvestigationDecision validation",
+  "reason": "notes[2] length281 exceeds200; not eligible for deletion-only top-level-extra correction",
+  "transport_http_completed": 3,
+  "model_selected_tools": [
+    "query_metric_baseline",
+    "search_runbooks"
+  ],
+  "tool_execution_successes": 2,
+  "formal_report": {
+    "status": "not_reached",
+    "structure": null,
+    "facts": null,
+    "citation_support": null,
+    "manual_semantics": null
+  },
+  "live_correction_path": "not_exercised",
+  "live_dynamic_short_timeout_path": "not_exercised",
+  "diagnostic_success_claimed": false,
+  "single_case_not_success_rate": true,
+  "local_A9": "本机取证与交接可演示；模型自主诊断未通过",
+  "original_outcome_note": "outcome.error=null means no outer transport/session/report exception; graph_completed=false and stop_reason=invalid_model_output still denote failure."
+}

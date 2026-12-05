@@ -1,0 +1,11 @@
+{
+  "explicit_user_approval": true,
+  "user_message": "继续",
+  "context": "Direct reply to pending explicit approval for one complete fresh5-call/1CNY acceptance in392446c; no approval for tuning/reruns.",
+  "date": "2026-12-05",
+  "max_paid_calls": 5,
+  "budget_cny": 1,
+  "network_retries": 0,
+  "max_explicit_format_corrections": 1,
+  "run_freeze_sha256": "a51a00bd0c363d26fe9aba384d764a1d504c3a0ff95795f7781c9ae0b98f61b6"
+}

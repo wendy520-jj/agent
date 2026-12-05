@@ -1,0 +1,31 @@
+{
+  "scope": "POST_OUTPUT_READ_ONLY_NOT_A_FORMAL_REPORT_SCORE",
+  "formal_diagnosis_passed": false,
+  "items": [
+    {
+      "note_index": 0,
+      "evidence": "initial-alert.json metrics alert:0/1/2",
+      "finding": "0.13、960ms、29与初始告警一致。"
+    },
+    {
+      "note_index": 1,
+      "evidence": "graph-state.json evidence[0].items[0]",
+      "finding": "96.3ms、2样本、94.16–98.44、09:55–09:56与工具一致，并保留非健康证明限制。使用result:0不是正式ReportFact引用，未替换成正式报告评分。"
+    },
+    {
+      "note_index": 2,
+      "evidence": "graph-state.json evidence[1].items source_id signals/checks/limits",
+      "finding": "手册方法概述与已检索三段相符；本轮未查询依赖，因此不能确认下游原因的条件适用。该项281字符使整个finish无效；不作为通过的正式引文。"
+    },
+    {
+      "note_index": 3,
+      "evidence": "trace.json tool_completed仅baseline/search_runbooks",
+      "finding": "未查依赖及同窗明细的表述与Trace一致，未冒充查询无数据。"
+    },
+    {
+      "note_index": 4,
+      "evidence": "第三轮原文notes[4]",
+      "finding": "提出orders值班/数据库SRE及具体补证动作；这是无效规划中的交接文字，不算已生成合格诊断报告。"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "original_schema_passed": false,
+  "errors": [
+    {
+      "type": "value_error",
+      "loc": [],
+      "msg": "Value error, Notes are too long",
+      "ctx": {
+        "error": "Notes are too long"
+      }
+    }
+  ],
+  "notes_lengths": [
+    94,
+    164,
+    281,
+    133,
+    117
+  ],
+  "overlong_notes": [
+    {
+      "index": 2,
+      "characters": 281,
+      "limit": 200
+    }
+  ],
+  "top_level_fields": [
+    "action",
+    "notes"
+  ],
+  "has_extra_type": false,
+  "prompt_discloses_max_200": true,
+  "correction_eligible": false,
+  "correction_refusal": "Only top-level extra-field errors are eligible",
+  "paid_correction_calls": 0,
+  "changed_original_answer": false
+}

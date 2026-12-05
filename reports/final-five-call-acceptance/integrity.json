@@ -1,0 +1,17 @@
+{
+  "frozen_implementation_commit": "392446c",
+  "runner_commit": "273bb19",
+  "frozen_files_unchanged": true,
+  "app_changes": false,
+  "actual_artifact_hashes": {
+    "reports/final-five-call-acceptance/case/budget.json": "8682196a817b4ed9aa989178cdacc606c0ed45e1ce6651a713963289f14c1456",
+    "reports/final-five-call-acceptance/case/config.json": "593942ccc78c64df712daa2ae246e7acb43db8db7ceea0383b0da6a38606b704",
+    "reports/final-five-call-acceptance/case/graph-state.json": "5220eaaad4fca7a51fdbe8fc3be5d680375d305848f2d7006e6d1a561a72c64c",
+    "reports/final-five-call-acceptance/case/initial-alert.json": "60ff5b04608b1080e5473838579c9ea0c242ea90ffc23b4626f18e18c989761f",
+    "reports/final-five-call-acceptance/case/outcome.json": "29b7c6124389bf84bb42e5ff2c0373d74d20decfd64a5c8de23429c4361a6bde",
+    "reports/final-five-call-acceptance/case/paid-calls.json": "01dfc5216cad11183e2b5c3054b53dd39ebf145ad726a109aacbe37eda2bd142",
+    "reports/final-five-call-acceptance/case/trace.json": "b92625d5014b6ddbdf85ea7acc2e0273e14cb12f1a5480c1b664135ba7ce80d7"
+  },
+  "history_overwritten": false,
+  "real_requests_after_stop": 0
+}
