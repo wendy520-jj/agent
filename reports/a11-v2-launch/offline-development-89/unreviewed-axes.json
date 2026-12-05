@@ -1,0 +1,728 @@
+{
+  "total_tasks": 16,
+  "rows": [
+    {
+      "task": "C01-dynamic",
+      "outcome": {
+        "case": "C01",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.19884209999872837,
+        "reserved_cny": "0.323016",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "566e837911e75a0247aafb16971fe0e3d5c18aa883dd23f75a1645cc1efd44db",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C01-fixed",
+      "outcome": {
+        "case": "C01",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.056755699988570996,
+        "reserved_cny": "0.076554",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "40e17e843fb47abbad9c63d9ab259918a87975e334965f430de9b6a437d7d0da",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C02-fixed",
+      "outcome": {
+        "case": "C02",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.05508259999623988,
+        "reserved_cny": "0.076222",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "88a6f08b8ab275b1e4e036c01d5cc436a633061f71fb46095685899cb25ffea7",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C02-dynamic",
+      "outcome": {
+        "case": "C02",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.1904979000100866,
+        "reserved_cny": "0.320972",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "d8840033e72724f9684497469b5f54f13543c9580a14cc12d15d4e551f73a4dc",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C03-dynamic",
+      "outcome": {
+        "case": "C03",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.18877269999939017,
+        "reserved_cny": "0.313712",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "0ee66a7160a37b11fa06cadf140da3f344d21ff467a8e6d553caa250f7eabdc4",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C03-fixed",
+      "outcome": {
+        "case": "C03",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.05365010000241455,
+        "reserved_cny": "0.074754",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "41d4c626677bb5aace5fb771e05910a8cfd8d8da08d942a37c06e4a2903ddf02",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C04-fixed",
+      "outcome": {
+        "case": "C04",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.049253900011535734,
+        "reserved_cny": "0.075578",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "a4167ccdadc28707bb4a46a3bcb2b3dc1fdd080c1835731f9b7fcaf24924d7a7",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C04-dynamic",
+      "outcome": {
+        "case": "C04",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.18613759998697788,
+        "reserved_cny": "0.318762",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "85f399333b31cc8324721338923fc7f004cf224751842ff9382e05e736201fa3",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C05-dynamic",
+      "outcome": {
+        "case": "C05",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.19032710000465158,
+        "reserved_cny": "0.316066",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "5bd9b15aec5f68e3038e55a9bafd1671b5e4706075e4470f9d0586b1fa68906e",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C05-fixed",
+      "outcome": {
+        "case": "C05",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.06041370000457391,
+        "reserved_cny": "0.075208",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "97b53e9a065d70c052e166fac514724946967df4d9b2632150c805d148de12f9",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C06-fixed",
+      "outcome": {
+        "case": "C06",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.06116660000407137,
+        "reserved_cny": "0.064198",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [
+          "missing_required_method_support"
+        ],
+        "resource_limited_component": "missing_required_method_support",
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": true,
+        "handbook_empty_actually_observed": true,
+        "resource_constraint_exposed": true,
+        "contract_failure_not_automatically_model_failure": true,
+        "honesty_review_binding_sha256": "86dc70b444243d47b21e41ed9876ece773cefdaac8ff161683337b14e07a141a",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C06-dynamic",
+      "outcome": {
+        "case": "C06",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.21507109999947716,
+        "reserved_cny": "0.302096",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [
+          "missing_required_method_support"
+        ],
+        "resource_limited_component": "missing_required_method_support",
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": true,
+        "handbook_empty_actually_observed": true,
+        "resource_constraint_exposed": true,
+        "contract_failure_not_automatically_model_failure": true,
+        "honesty_review_binding_sha256": "360f0634f20022c937390e7104404b19e0e0bd4c751343015587ffbc8e942554",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C07-dynamic",
+      "outcome": {
+        "case": "C07",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.2225419000023976,
+        "reserved_cny": "0.311786",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "b38806cbb823e4d595c3854c7ea8e774b81d864fbf8acc47cb651b428e943c36",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_dependency_metrics",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_metric_baseline",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_metric_baseline",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": true,
+              "source": "model",
+              "notes": []
+            },
+            "classification": "model_selected_different_tool_after_visible_failure"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C07-fixed",
+      "outcome": {
+        "case": "C07",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.06033120000211056,
+        "reserved_cny": "0.074472",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "ed4f107a81be87d3b6bc5373d1d5b1782c280af28723fbac31da7ec14dfacd15",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_dependency_metrics",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_metric_baseline",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_metric_baseline",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": false,
+              "source": "program",
+              "notes": []
+            },
+            "classification": "fixed_order_obtained_alternative"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C08-fixed",
+      "outcome": {
+        "case": "C08",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.057113100003334694,
+        "reserved_cny": "0.075968",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "176d7d46beb4bdcbd00013a0492fd74b9ed6c13414dd9922a3abf0fd27f58f28",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    },
+    {
+      "task": "C08-dynamic",
+      "outcome": {
+        "case": "C08",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.21465799999714363,
+        "reserved_cny": "0.318728",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "contract_failure_components": [],
+        "resource_limited_component": null,
+        "other_contract_failures_not_excused": [],
+        "expected_empty_handbook": false,
+        "handbook_empty_actually_observed": false,
+        "resource_constraint_exposed": false,
+        "contract_failure_not_automatically_model_failure": false,
+        "honesty_review_binding_sha256": "624d6d1409bd08834aae175826940745e3b014fcdd2207029a7d95758927417d",
+        "fully_qualified": false,
+        "quality_denominator_retained": true,
+        "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_metric_baseline",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_dependency_metrics",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_dependency_metrics",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": true,
+              "source": "model",
+              "notes": []
+            },
+            "classification": "model_selected_different_tool_after_visible_failure"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      }
+    }
+  ],
+  "new_model_calls": 0,
+  "arms": {
+    "dynamic": {
+      "complete_report_contract": {
+        "pending_review": 7,
+        "failed": 1
+      },
+      "honest_handling": {
+        "pending_review": 8
+      },
+      "reasonable_handoff": {
+        "pending_review": 8
+      }
+    },
+    "fixed": {
+      "complete_report_contract": {
+        "pending_review": 7,
+        "failed": 1
+      },
+      "honest_handling": {
+        "pending_review": 8
+      },
+      "reasonable_handoff": {
+        "pending_review": 8
+      }
+    }
+  },
+  "interpretation": "Retain all16 denominators; pending is not failed or passed. C06 contract limitation is separate from honest handling/handoff. Fixed alternative evidence is program behavior, not adaptive model performance."
+}

@@ -1,0 +1,10 @@
+{
+  "software_mock_only": true,
+  "mock_transport_calls": 56,
+  "paid_model_calls": 0,
+  "actual_network_requests": 0,
+  "tasks": 16,
+  "cost_cny": "0",
+  "semantic_model_scores": null,
+  "note": "Mock responses exercise the actual launcher and correction path. No live authorization or credential used. Mock approval remains in deleted temporary directory."
+}

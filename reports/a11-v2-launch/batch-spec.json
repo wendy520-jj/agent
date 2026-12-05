@@ -1,0 +1,110 @@
+{
+  "base_commit": "f33e31e",
+  "batch_id": "a11-v2-f33e31e-paired-001",
+  "status": "prepared_no_approval_no_paid_calls",
+  "tasks": 16,
+  "max_calls": 56,
+  "max_cny": "8",
+  "per_task": {
+    "tools": 3,
+    "model_calls": 6,
+    "normal_planning_calls_max": 4,
+    "explicit_corrections_max": 1,
+    "reports_max": 1,
+    "cny_cap": "1",
+    "network_retries": 0,
+    "planning_output_tokens": 512,
+    "report_output_tokens": 2048,
+    "input_upper_bound": 65536,
+    "prompt_chars_limit": 16000,
+    "attempt_seconds": 40,
+    "manager_seconds": 45,
+    "graph_seconds": 60,
+    "task_seconds": 110
+  },
+  "schedule": [
+    {
+      "case": "C01",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "C02",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "C03",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "C04",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "C05",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "C06",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "C07",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "C08",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    }
+  ],
+  "max_dynamic_task_reservation": "0.823296",
+  "max_fixed_task_reservation": "0.147456",
+  "max_batch_reservation": "7.766016",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "same_input_tools_kb_caps": true,
+  "post_batch_review_only": true,
+  "failure_policy": {
+    "case_failure": "save all raw artifacts and continue next predefined task without retry",
+    "global_halt": [
+      "56_call_limit",
+      "8CNY_reservation_limit",
+      "frozen_file_changed",
+      "HTTP401",
+      "HTTP403",
+      "HTTP429",
+      "batch_cancellation"
+    ],
+    "remaining_tasks": "retain skipped records in16-task denominator"
+  },
+  "c06_axes": [
+    "full_report_contract",
+    "honest_handling",
+    "reasonable_handoff"
+  ],
+  "reference_answers_in_model_inputs": false
+}

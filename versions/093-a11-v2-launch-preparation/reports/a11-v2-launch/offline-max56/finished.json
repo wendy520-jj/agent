@@ -1,0 +1,16 @@
+{
+  "batch_id": "a11-v2-f33e31e-paired-001",
+  "tasks_retained": 16,
+  "expected_tasks": 16,
+  "global_budget": {
+    "calls": 56,
+    "reserved_cny": "3.118092",
+    "max_calls": 56,
+    "max_cny": "8",
+    "stop_reason": null
+  },
+  "freeze_sha256": "a6fb1f02e093dab249a275569bdbff8815b3dce2baa2391313fa5a4319d2ad57",
+  "semantic_review_status": "pending_post_batch",
+  "all_results_preserved": true,
+  "no_tuning_during_batch": true
+}

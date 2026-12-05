@@ -1,0 +1,13 @@
+{
+  "checked_date": "2026-12-05",
+  "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "configured_alias": "deepseek-flash",
+  "documented_model_version": "DeepSeek-V4.1-Flash-1017",
+  "cny_per_million_tokens": {
+    "peak_no_cache_input": "2",
+    "peak_output": "8",
+    "off_peak_no_cache_input": "1",
+    "off_peak_output": "4"
+  },
+  "budget_policy": "Reserve peak no-cache2/8 regardless of discounts; invoice not available; stop if verified price exceeds reserved rates before launch."
+}

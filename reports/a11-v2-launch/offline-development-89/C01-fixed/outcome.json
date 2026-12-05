@@ -1,0 +1,16 @@
+{
+  "case": "C01",
+  "arm": "fixed",
+  "status": "completed",
+  "failure": null,
+  "execution_status": "needs_review",
+  "stop_reason": "fixed_workflow_finished",
+  "model_started_calls": 1,
+  "network_requests": 1,
+  "tool_calls": 3,
+  "report_generated": true,
+  "elapsed_seconds": 0.056755699988570996,
+  "reserved_cny": "0.076554",
+  "scoring": "deferred_until_batch_end",
+  "no_rerun": true
+}

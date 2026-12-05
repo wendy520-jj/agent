@@ -1,0 +1,9 @@
+{
+  "status": "prepared_waiting_for_new_approval",
+  "batch_id": "a11-v2-f33e31e-paired-001",
+  "freeze_sha256": "a6fb1f02e093dab249a275569bdbff8815b3dce2baa2391313fa5a4319d2ad57",
+  "tasks": 16,
+  "max_calls": 56,
+  "max_cny": "8",
+  "paid_calls": 0
+}
