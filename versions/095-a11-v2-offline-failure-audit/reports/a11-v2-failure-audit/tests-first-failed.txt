@@ -1,0 +1,28 @@
+.F...................................................................... [ 57%]
+.....................................................                    [100%]
+================================== FAILURES ===================================
+_________ test_all_sixteen_and_each_claim_are_retained_with_originals _________
+
+result = {'all_originals_unchanged': True, 'base_commit': '5c795a6', 'granularity_boundary': '沿用原审查同一已选source段落可支持方法主干的口径，不追溯新增...ified': 1, 'recheck_fully_qualified': 0}, 'fixed': {'original_fully_qualified': 1, 'recheck_fully_qualified': 1}}, ...}
+
+    def test_all_sixteen_and_each_claim_are_retained_with_originals(result):
+        assert len(result["rows"]) == 16
+        for row in result["rows"]:
+            old = audit.load(audit.OLD / "batch" / row["task"] / "report.json")
+            raw = json.loads(old["raw_output"])
+            assert [r["raw"] for r in row["claims"]] == raw["conclusions"]
+            assert row["summary_review"]["raw"] == raw["summary"]
+            assert row["handoff"]["raw"] == raw["handoff"]
+            assert row["actual_request_catalogue_verified"]
+            assert row["visible_evidence"] == old["catalogue"]
+            for claim in row["claims"]:
+                for citation in claim["citations"]:
+                    assert citation["exact_quote"] in citation["full_visible_source"]["text"]
+            for failure in row["failures"]:
+>               assert failure["raw"] and failure["basis"] and failure["stage"] and failure["source_pointer"]
+E               assert ([])
+
+tests\test_a11_failure_audit.py:46: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_a11_failure_audit.py::test_all_sixteen_and_each_claim_are_retained_with_originals
+1 failed, 124 passed in 10.90s

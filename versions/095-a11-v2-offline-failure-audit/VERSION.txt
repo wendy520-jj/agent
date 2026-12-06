@@ -1,0 +1,4 @@
+Based on5c795a6; offline audit only; original582files unchanged.
+100conclusions/16reports;125related tests passed.
+Original dynamic1/8 fixed1/8 retained; new uniform citation review dynamic0/8 fixed1/8.
+No business/rubric changes, no model calls or correction expansion. See REPORT.txt and RUN.txt.

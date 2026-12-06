@@ -1,0 +1,12 @@
+{
+  "base": "5c795a6",
+  "original_files_verified_unchanged": 582,
+  "new_api_calls": 0,
+  "secret_findings": 0,
+  "files_scanned": 9,
+  "app_code_modified": false,
+  "existing_scoring_modified": false,
+  "database_migrations": 0,
+  "temporary_fixture_database_only": true,
+  "tests": "125 passed in 9.03s; targeted and regression, not full-suite claim"
+}

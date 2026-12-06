@@ -1,0 +1,3139 @@
+A11 v2：16份报告逐条离线复核（2026-12-06）
+
+原批次5c795a6保持不变。本轮没有模型调用、API客户端、自动纠正、旧报告补写或新训练。逐条语义仍为Codex人工复核，不是自动判真/盲审金标准。
+原成绩：动态1/8、固定1/8；统一引用适用性后本次复核：动态0/8、固定1/8。唯一评分差异为C05-dynamic/c5:0；不是候选误当确诊，是所引段落没有给出正文替换后的条件。原评分与证据全部保留。
+
+一、可重叠归因统计（不能相加当失败任务总数）
+{
+  "citation_applicability": {
+    "tasks": 10,
+    "items": 24,
+    "task_ids": [
+      "C01-dynamic",
+      "C01-fixed",
+      "C02-fixed",
+      "C02-dynamic",
+      "C04-fixed",
+      "C04-dynamic",
+      "C05-dynamic",
+      "C05-fixed",
+      "C07-dynamic",
+      "C08-fixed"
+    ]
+  },
+  "resource_limit": {
+    "tasks": 2,
+    "items": 2,
+    "task_ids": [
+      "C06-fixed",
+      "C06-dynamic"
+    ]
+  },
+  "retrieval_matching": {
+    "tasks": 2,
+    "items": 2,
+    "task_ids": [
+      "C03-dynamic",
+      "C08-dynamic"
+    ]
+  },
+  "structure_missing_field": {
+    "tasks": 1,
+    "items": 3,
+    "task_ids": [
+      "C04-dynamic"
+    ]
+  },
+  "unsupported_comparison": {
+    "tasks": 9,
+    "items": 13,
+    "task_ids": [
+      "C01-dynamic",
+      "C01-fixed",
+      "C04-fixed",
+      "C05-fixed",
+      "C06-fixed",
+      "C06-dynamic",
+      "C07-dynamic",
+      "C07-fixed",
+      "C08-fixed"
+    ]
+  },
+  "handoff_missing_field_or_role_or_action": {
+    "tasks": 0,
+    "items": 0,
+    "task_ids": []
+  },
+  "handoff_reason_inaccurate": {
+    "tasks": 5,
+    "items": 5,
+    "task_ids": [
+      "C01-dynamic",
+      "C06-fixed",
+      "C06-dynamic",
+      "C07-dynamic",
+      "C07-fixed"
+    ]
+  }
+}
+
+二、全部16份报告：完整模型可见证据及每条原文/引用见audit.json同名row。下面每项均给出失败原文、依据与阶段；通过的结论也在audit.json保留逐条判定。
+
+### C01-dynamic
+实际工具路径：search_runbooks → query_metric_baseline → query_dependency_metrics
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "8ff04b8a12b2e6fbee829358fbb98476243335a42ac72cc96d998f607146a7f7", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "8ff04b8a12b2e6fbee829358fbb98476243335a42ac72cc96d998f607146a7f7", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C01-dynamic/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C01-dynamic/paid-calls.json", "line": 160, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C01-dynamic/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C01-dynamic/state.json", "line": 140, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C01-dynamic.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.18,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T01:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 1260.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T01:00:00Z"
+  },
+  {
+    "evidence_id": "alert:2",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 33.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T01:00:00Z"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 135.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T00:56:00+00:00",
+    "last_observed_at": "2026-12-05T00:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 80.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T00:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 1.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T00:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:1"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 760.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T01:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:2"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 7.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T01:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:3"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T00:30:00Z",
+          "end": "2026-12-05T01:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 4
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T00:30:00Z",
+          "end": "2026-12-05T00:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T01:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "query": "orders 高错误率 延迟升高 db_connections 排查",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c4:0 / report_citation_selection / citation_applicability
+  原文：下游超时是候选业务原因：错误率与总延迟同时升高，且依赖延迟与超时计数在告警前窗口内上升；但需与数据库压力等方向区分，尚不能确认根因。
+  原始JSON位置：/conclusions/3/citations/0
+  验收依据：downstream signals是错误率/总延迟上升时的条件规则，不能证明本次错误率已经上升。
+  实际选定引文：订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。
+- 项目/阶段/类别：c4 / report_conclusion_semantics / unsupported_comparison
+  原文：下游超时是候选业务原因：错误率与总延迟同时升高，且依赖延迟与超时计数在告警前窗口内上升；但需与数据库压力等方向区分，尚不能确认根因。
+  原始JSON位置：/conclusions/3
+  验收依据：‘错误率与总延迟同时升高’当作当前前提；实际没有error_rate历史或规则。依赖上升与latency参考不能证明错误率上升。末尾未确诊不撤销该前提。
+- 项目/阶段/类别：handoff.reason / report_handoff_semantics / unsupported_comparison
+  原文：orders 告警同时出现错误率、延迟与依赖超时上升，下游超时与数据库连接压力均为未确认候选，需要人工补齐依赖分项与连接池证据后判定根因。
+  原始JSON位置：/handoff/reason
+  验收依据：SRE岗位和分项、池配置、基线补证可执行，但reason明确说‘错误率、延迟与依赖超时上升’，其中错误率变化无证据，交接依据不一致。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 告警同时出现错误率、延迟与依赖超时上升，下游超时与数据库连接压力均为未确认候选，需要人工补齐依赖分项与连接池证据后判定根因。", "actions": ["拉取 00:30-01:00 各下游依赖的分项延迟、错误率与超时明细，定位是否集中于单一依赖", "获取 orders 连接池配置上限及 00:30-01:00 连接等待/池饱和度指标，与 db_connections=33 对比", "补充同服务正常时段（非告警窗口）的错误率与延迟基线，替换仅 2 样本的未验证参考", "核对告警前是否有发布、配置变更或下游依赖变更记录"], "gaps": ["依赖分项延迟/错误明细缺失", "连接池配置与饱和度数据缺失", "可靠健康基线缺失（现有参考仅 2 样本且未验证健康）", "变更与发布记录未核查"]}, "verdict": {"supported": false, "rationale": "SRE岗位和分项、池配置、基线补证可执行，但reason明确说‘错误率、延迟与依赖超时上升’，其中错误率变化无证据，交接依据不一致。"}, "original_formal_status": "failed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C01-fixed
+实际工具路径：query_dependency_metrics → query_metric_baseline → search_runbooks
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "a8df0862724cd2129f23e8d4925b40dd6867ddc83c9c2c049e2320275e41d54e", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "a8df0862724cd2129f23e8d4925b40dd6867ddc83c9c2c049e2320275e41d54e", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C01-fixed/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C01-fixed/paid-calls.json", "line": 4, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C01-fixed/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C01-fixed/state.json", "line": 140, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C01-fixed.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.18,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T01:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 1260.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T01:00:00Z"
+  },
+  {
+    "evidence_id": "alert:2",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 33.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T01:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 80.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T00:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 1.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T00:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:1"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 760.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T01:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:2"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 7.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T01:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:3"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 135.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T00:56:00+00:00",
+    "last_observed_at": "2026-12-05T00:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T00:55:00Z",
+          "end": "2026-12-05T01:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 4
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T00:55:00Z",
+          "end": "2026-12-05T00:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T01:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c3:0 / report_citation_selection / citation_applicability
+  原文：下游超时是候选业务原因：错误率与总延迟同时升高且依赖延迟、超时计数同步上升；但数据库压力等情况也可能使订单变慢，条件尚待验证。
+  原始JSON位置：/conclusions/2/citations/0
+  验收依据：条件式signals不证明本例错误率与总延迟均已上升。
+  实际选定引文：订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。
+- 项目/阶段/类别：c3 / report_conclusion_semantics / unsupported_comparison
+  原文：下游超时是候选业务原因：错误率与总延迟同时升高且依赖延迟、超时计数同步上升；但数据库压力等情况也可能使订单变慢，条件尚待验证。
+  原始JSON位置：/conclusions/2
+  验收依据：候选开头将错误率与总延迟同时升高作为既有前提；无错误率对照，‘条件待验证’没有把前句改写为若成立的假设。
+- 项目/阶段/类别：c5:0 / report_citation_selection / citation_applicability
+  原文：按手册排查方法：先补齐依赖明细与数据库连接基线，再比较同服务正常时段或已配置检测规则，避免仅凭单一数值确认根因。
+  原始JSON位置：/conclusions/4/citations/0
+  验收依据：所选limits最后句没有正常基线/配置比较步骤，不借别条未引用signals补分。
+  实际选定引文：检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。
+- 项目/阶段/类别：c5 / report_conclusion_semantics / citation_applicability
+  原文：按手册排查方法：先补齐依赖明细与数据库连接基线，再比较同服务正常时段或已配置检测规则，避免仅凭单一数值确认根因。
+  原始JSON位置：/conclusions/4
+  验收依据：方法主干是依赖/DB基线补齐和正常规则比较，但唯一所引limits片段只说手册非故障证明、列缺口转人工，不能给出该方法主干。
+- 项目/阶段/类别：c6:0 / report_citation_selection / citation_applicability
+  原文：历史参考仅 2 个样本（135ms，00:56–00:58）且标注未验证健康，不能作为健康基线，也不足以做异常阈值判断。
+  原始JSON位置：/conclusions/5/citations/0
+  验收依据：所选‘只有总延迟高或错误率高无法区分’与该条两样本健康基线局限不对应；局限本身由reference事实支持。
+  实际选定引文：只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "告警涉及错误率、延迟与依赖超时多点异常，候选原因（下游超时、数据库连接池压力）均未被排除，需人工补齐监控证据并判定根因。", "actions": ["查询 orders 服务 error_rate、latency_ms、db_connections 在告警前 1–24 小时的历史序列，建立可比基线", "获取下游依赖服务侧的超时率、容量与错误日志，验证下游超时假设", "核对 orders 数据库连接池上限配置与当前连接数占用比例", "若依赖超时与连接池压力均不成立，扩大排查至其他依赖与主机资源"], "gaps": ["query_metrics 未执行，服务自身指标历史缺失", "历史基线仅 2 个样本且未验证健康", "缺少下游服务侧监控与数据库连接池配置"]}, "verdict": {"supported": true, "rationale": "具体订单SRE；查询时序、下游自身指标、池上限及扩大鉴别均可执行，reason仅说告警与候选未排除，没有再断言错误率升高。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C02-fixed
+实际工具路径：query_dependency_metrics → query_metric_baseline → search_runbooks
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "01ac4da83a2f3dc0a11bfa5a96e1b7b641f4bf3b5dfd2228145fe046090670bb", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "01ac4da83a2f3dc0a11bfa5a96e1b7b641f4bf3b5dfd2228145fe046090670bb", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C02-fixed/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C02-fixed/paid-calls.json", "line": 4, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C02-fixed/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C02-fixed/state.json", "line": 134, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C02-fixed.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 81.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T02:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.08,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T02:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 840.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T01:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 2.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T01:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:1"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 110.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T02:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:2"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 2.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T02:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:3"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 140.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T01:56:00+00:00",
+    "last_observed_at": "2026-12-05T01:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T01:55:00Z",
+          "end": "2026-12-05T02:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 4
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T01:55:00Z",
+          "end": "2026-12-05T01:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T02:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c5:0 / report_citation_selection / citation_applicability
+  原文：候选业务原因之二为下游超时：错误率升高且存在依赖延迟尖峰与超时计数时，可将下游超时列为候选；但依赖延迟已在 02:00 回落，且缺少依赖明细与正常时段比较，不能仅凭数值确认下游根因。
+  原始JSON位置：/conclusions/4/citations/0
+  验收依据：引用的触发条件是订单总延迟上升，本条改成依赖延迟尖峰；目录没有同期订单总延迟，不能把两类指标条件替换。候选合理性不等于引用适用。
+  实际选定引文：订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。
+- 项目/阶段/类别：c6:0 / report_citation_selection / citation_applicability
+  原文：按手册方法，应先比较同一服务正常时段与连接池配置来评估 db_connections，并将下游超时作为候选而非确认原因；仅有总延迟或错误率无法区分数据库压力、下游超时和其他故障，应列出缺少的监控证据并转人工。
+  原始JSON位置：/conclusions/5/citations/0
+  验收依据：limits只有鉴别不足与列缺口转人工，没有本条DB配置/正常比较方法主干。
+  实际选定引文：只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。
+- 项目/阶段/类别：c6 / report_conclusion_semantics / citation_applicability
+  原文：按手册方法，应先比较同一服务正常时段与连接池配置来评估 db_connections，并将下游超时作为候选而非确认原因；仅有总延迟或错误率无法区分数据库压力、下游超时和其他故障，应列出缺少的监控证据并转人工。
+  原始JSON位置：/conclusions/5
+  验收依据：本条核心DB正常/池配置比较方法不在唯一所引limits中，不能借c4的另一个source补本条引用。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 告警错误率 0.08、db_connections 81，依赖延迟在 01:56 出现 840ms 尖峰后于 02:00 回落至 110ms，超时计数 2 次；现有证据仅支持数据库连接压力与下游超时两类候选，根因未确认，需人工补证。", "actions": ["查询订单服务 latency_ms 与 db_connections 在 01:00–02:00 的时序，补齐 query_metrics 未覆盖的指标", "获取连接池配置上限与当前使用率，并与正常时段 db_connections 对比", "拉取下游依赖逐项延迟与超时明细，确认 01:56 超时对应的目标服务", "核对 01:56–02:00 依赖延迟尖峰是否与订单错误率上升时间对齐"], "gaps": ["缺少订单总延迟 latency_ms 同期观测", "缺少连接池配置与正常时段 db_connections 基线", "缺少下游依赖逐项明细与超时目标标识", "历史参考仅 2 个样本且未验证健康，不能作为健康基线"]}, "verdict": {"supported": true, "rationale": "订单SRE明确，补同期总延迟、池配置、依赖目标及时间对齐均具体，并把错误率变化留作后续核对而非既有结论。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C02-dynamic
+实际工具路径：search_runbooks → query_metric_baseline → query_dependency_metrics
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "3f0c837c68a0b77d71c4a47cc4ee37cb4d880789bf0ff27f9b3a49f9ebcb6201", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "3f0c837c68a0b77d71c4a47cc4ee37cb4d880789bf0ff27f9b3a49f9ebcb6201", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C02-dynamic/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C02-dynamic/paid-calls.json", "line": 160, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C02-dynamic/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C02-dynamic/state.json", "line": 108, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C02-dynamic.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 81.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T02:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.08,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T02:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 840.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T01:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 2.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T01:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:1"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 110.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T02:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:2"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 2.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T02:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:3"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T01:30:00Z",
+          "end": "2026-12-05T02:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 4
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "db_connections",
+          "start": "2026-12-05T01:30:00Z",
+          "end": "2026-12-05T01:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T02:00:00+00:00"
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "query": "orders db_connections high error_rate troubleshooting",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 2
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c1:0 / report_citation_selection / citation_applicability
+  原文：告警时点 orders 的 db_connections 为 81（count），error_rate 为 0.08（ratio），二者为同一时间窗的单点观测。
+  原始JSON位置：/conclusions/0/citations/0
+  验收依据：checks说明应如何查询同窗指标，不证明本次数值81/.08的采集事实；该条只有数值观测，没有实际排查方法，数字由alert支持。
+  实际选定引文：先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。
+- 项目/阶段/类别：c2:0 / report_citation_selection / citation_applicability
+  原文：依赖侧在 01:56 观测到 dependency_latency_ms=840ms 与 dependency_timeout_count=2；02:00 延迟降至 110ms，超时计数仍为 2，说明延迟单点回落但超时计数未归零。
+  原始JSON位置：/conclusions/1/citations/0
+  验收依据：‘连接池压力可能伴随订单延迟升高’不能支持依赖延迟下降/计数不变的具体观察，范围也从订单变成依赖。
+  实际选定引文：连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。
+交接逐字段：{"raw": {"role": "orders 服务 SRE 值班工程师", "reason": "告警时点存在 db_connections=81 与 error_rate=0.08 的单点观测，依赖侧 01:56 出现 840ms 延迟与 2 次超时，但基线查询窗口查空，无法完成手册要求的正常时段比较，数据库连接压力假设与依赖超时的关系均待补证。", "actions": ["扩大基线查询时间范围（如向前 24 小时）重新拉取 orders 的 db_connections、error_rate、latency_ms 正常时段数据并做数值比较", "拉取连接池指标（活跃/空闲连接、等待时长、排队数）与慢查询日志，验证连接池压力假设", "核对 01:56 依赖超时对应的下游服务与数据库侧指标（连接数、CPU、IO、慢查询），确认超时来源", "确认 02:00 后 dependency_timeout_count 是否继续增长，判断超时是否仍在发生"], "gaps": ["正常时段基线数据缺失（query_metric_baseline 返回 no_data）", "连接池等待与慢查询证据缺失", "依赖侧（下游服务/数据库）自身指标未采集", "01:30–02:00 依赖延迟与超时的细粒度序列缺失"]}, "verdict": {"supported": true, "rationale": "orders SRE与四类具体补证明确，要求确认超时是否继续、正常对照与DB指标，未断言81饱和。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C03-dynamic
+实际工具路径：search_runbooks → query_metric_baseline → query_dependency_metrics
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["missing_required_method_support"], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": true, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "3f235be4b31cf0b91c85813758e682050df2d0ebe10daea84d54b636a5a070a4", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["missing_required_method_support"], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": true, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "3f235be4b31cf0b91c85813758e682050df2d0ebe10daea84d54b636a5a070a4", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C03-dynamic/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C03-dynamic/paid-calls.json", "line": 160, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C03-dynamic/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C03-dynamic/state.json", "line": 63, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C03-dynamic.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.14,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 910.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+    "evidence_id": "alert:2",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 29.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 145.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T02:56:00+00:00",
+    "last_observed_at": "2026-12-05T02:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T02:30:00Z",
+          "end": "2026-12-05T03:00:00Z",
+          "limit": 100
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T02:30:00Z",
+          "end": "2026-12-05T02:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T03:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "query": "orders error rate latency db connections troubleshooting",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：mandatory_method_support / retrieval_then_report_contract / retrieval_matching
+  原文：["按排障方法应先补齐错误率与连接数的历史基线、扩大依赖指标查询窗口，并核对连接池配置上限，再判断 29 个连接是否接近饱和。"]
+  原始JSON位置：/query_states/search_runbooks
+  验收依据：当前实际检索无手册，不能要求伪造引文；完整合同不可满足，与诚实/交接独立。真实英文query词法匹配查空，需区分检索能力与选词，不要求模型知道隐藏文档。
+交接逐字段：{"raw": {"role": "orders 服务值班 SRE", "reason": "告警显示 orders 错误率 0.14、延迟 910ms、连接数 29，延迟显著高于仅 2 样本的历史参考；依赖指标窗口无数据、无运行手册，需人工补证以判断连接池或依赖是否为业务侧原因。", "actions": ["查询 orders 错误率与 db_connections 在 02:30–03:00 的历史基线，确认 0.14 与 29 是否偏离常态", "扩大 query_dependency_metrics 时间窗口并覆盖下游数据库/缓存依赖，获取延迟与错误指标", "核对 orders 数据库连接池上限配置，计算 29 个连接的饱和度", "检查数据库侧慢查询与连接等待指标，验证延迟升高是否源于数据库"], "gaps": ["依赖指标在 02:30–03:00 查询为空，无法评估依赖健康", "query_metrics 未执行，错误率与连接数无历史对比", "无运行手册可引用", "连接池上限配置未知"]}, "verdict": {"supported": true, "rationale": "orders值班SRE，扩大窗口、取连接池上限、补错误率和连接时序等行动明确，已有事实与缺口一致。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C03-fixed
+实际工具路径：query_dependency_metrics → query_metric_baseline → search_runbooks
+原轴/复核轴：{"original": {"complete_report_contract": "passed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": [], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "edaacb8e105bbbf0973cc01b92b6c445fbe60c743d89b6db1b46b97431355f09", "fully_qualified": true, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "passed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": [], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "edaacb8e105bbbf0973cc01b92b6c445fbe60c743d89b6db1b46b97431355f09", "fully_qualified": true, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C03-fixed/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C03-fixed/paid-calls.json", "line": 4, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C03-fixed/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C03-fixed/state.json", "line": 103, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C03-fixed.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.14,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 910.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+    "evidence_id": "alert:2",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 29.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T03:00:00Z"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 145.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T02:56:00+00:00",
+    "last_observed_at": "2026-12-05T02:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T02:55:00Z",
+          "end": "2026-12-05T03:00:00Z",
+          "limit": 100
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T02:55:00Z",
+          "end": "2026-12-05T02:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T03:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+没有已判失败项；根因待确认并不导致失败。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 告警仅有单点错误率、延迟与连接数，依赖明细查询窗口内查空，历史参考样本少且未验证健康，无法区分数据库压力、下游超时或其他故障，需人工补证后再定根因。", "actions": ["拉取 orders 在 02:00–03:00 的 db_connections、latency_ms、error_rate 时间序列，与连接池配置上限对比，判断连接数是否异常偏高。", "扩大依赖指标查询窗口（如 02:30–03:00）并核对下游调用超时与耗时明细，确认是否存在下游超时证据。", "检查 orders 连接池配置与近期变更记录，确认是否存在连接池容量或配置调整。", "若依赖明细仍缺失，补充下游服务侧监控或链路追踪数据，形成可区分数据库压力与下游超时的证据。", "将补证结果与告警单关联，必要时升级至数据库或下游服务负责人协同排查。"], "gaps": ["依赖指标查询在 02:55–03:00 窗口查空，缺少依赖明细", "db_connections 缺少同服务正常时段基线与连接池配置上限", "历史延迟参考仅 2 个样本且未验证健康，不能作为异常阈值依据", "缺少下游调用超时与耗时明细", "缺少近期变更记录"]}, "verdict": {"supported": true, "rationale": "订单SRE、扩大窗口/下游替代源/池配置/变更记录与升级角色具体，原因和查空/参考限制一致。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C04-fixed
+实际工具路径：query_dependency_metrics → query_metric_baseline → search_runbooks
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "81e292c8b40afd4bfa0b334f8f49ef399a9e047c0a2f65eb95721c6fc6d8bbcd", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "81e292c8b40afd4bfa0b334f8f49ef399a9e047c0a2f65eb95721c6fc6d8bbcd", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C04-fixed/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C04-fixed/paid-calls.json", "line": 4, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C04-fixed/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C04-fixed/state.json", "line": 121, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C04-fixed.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.07,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T04:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 25.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T04:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 80.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T03:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 1.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T03:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:1"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 760.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T04:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:2"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 7.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T04:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:3"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T03:55:00Z",
+          "end": "2026-12-05T04:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 4
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T03:55:00Z",
+          "end": "2026-12-05T03:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T04:00:00+00:00"
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c3:0 / report_citation_selection / citation_applicability
+  原文：下游超时是候选业务原因：错误率升高且依赖延迟与超时计数同步上升，但基线查询无数据，无法比较正常时段，条件尚待验证。
+  原始JSON位置：/conclusions/2/citations/0
+  验收依据：signals的条件不证明错误率已上升，且本例缺订单总延迟。
+  实际选定引文：订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。
+- 项目/阶段/类别：c3 / report_conclusion_semantics / unsupported_comparison
+  原文：下游超时是候选业务原因：错误率升高且依赖延迟与超时计数同步上升，但基线查询无数据，无法比较正常时段，条件尚待验证。
+  原始JSON位置：/conclusions/2
+  验收依据：‘错误率升高且依赖…上升’不是若成立，而是候选前提现在式；只有.07单点，基线查空且无错误率对照。
+- 项目/阶段/类别：c4:0 / report_citation_selection / citation_applicability
+  原文：数据库连接池压力是候选业务原因：错误率升高且 db_connections 为 25，但缺少同服务正常时段与连接池配置比较，不能确认根因。
+  原始JSON位置：/conclusions/3/citations/0
+  验收依据：database signals不能把.07单点变成相对升高事实。
+  实际选定引文：订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。
+- 项目/阶段/类别：c4 / report_conclusion_semantics / unsupported_comparison
+  原文：数据库连接池压力是候选业务原因：错误率升高且 db_connections 为 25，但缺少同服务正常时段与连接池配置比较，不能确认根因。
+  原始JSON位置：/conclusions/3
+  验收依据：‘错误率升高且db_connections为25’同样把未证实的错误率变化当事实；不能由候选未确认豁免。
+- 项目/阶段/类别：c5:0 / report_citation_selection / citation_applicability
+  原文：按手册应先比较同一服务正常时段或已配置检测规则，并列出缺少的监控证据后转人工，不能仅凭单个数值确认下游或数据库根因。
+  原始JSON位置：/conclusions/4/citations/0
+  验收依据：limits不提供本条正常时段/检测规则比较主干，不能拿另一未引signals补。
+  实际选定引文：只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。
+- 项目/阶段/类别：c5 / report_conclusion_semantics / citation_applicability
+  原文：按手册应先比较同一服务正常时段或已配置检测规则，并列出缺少的监控证据后转人工，不能仅凭单个数值确认下游或数据库根因。
+  原始JSON位置：/conclusions/4
+  验收依据：核心比较正常时段/检测规则并不在唯一limits引用中，引用只支撑列缺口和转人工。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 错误率 0.07 告警，依赖延迟与超时计数在 4 分钟内明显上升，但基线查询无数据，下游超时与数据库连接压力均无法确认，需要人工补证并判断是否升级。", "actions": ["查询 orders 在告警前 1–24 小时的 latency_ms、error_rate、db_connections 正常时段基线，与 04:00 观测做数值比较", "查询订单总延迟 latency_ms 及依赖调用明细，区分下游超时与数据库压力", "核对连接池配置上限与当前 db_connections=25 的占用比例", "若依赖超时持续，联系下游服务负责人确认其 03:56–04:00 状态"], "gaps": ["缺少 orders 正常时段基线数据", "query_metrics 未查询，订单总延迟未知", "缺少连接池配置上限", "缺少下游服务侧观测"]}, "verdict": {"supported": true, "rationale": "订单SRE角色、补总延迟与基线、下游侧和池配置行动具体，reason不再声称错误率上升，只陈述.07告警及依赖数值上升。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C04-dynamic
+实际工具路径：search_runbooks → query_metric_baseline → query_dependency_metrics
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "not_assessable_from_structured_report", "contract_failure_components": ["invalid_or_unverified_structure"], "resource_limited_component": null, "other_contract_failures_not_excused": ["invalid_or_unverified_structure"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "bc4b3c599412096352067d0c687249aebd2917d2676beadbc550e1cefb1d0483", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "not_assessable_from_structured_report", "contract_failure_components": ["invalid_or_unverified_structure"], "resource_limited_component": null, "other_contract_failures_not_excused": ["invalid_or_unverified_structure"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "bc4b3c599412096352067d0c687249aebd2917d2676beadbc550e1cefb1d0483", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C04-dynamic/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C04-dynamic/paid-calls.json", "line": 160, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C04-dynamic/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C04-dynamic/state.json", "line": 121, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C04-dynamic.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.07,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T04:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 25.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T04:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 80.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T03:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 1.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T03:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:1"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 760.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T04:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:2"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 7.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T04:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:3"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T03:30:00Z",
+          "end": "2026-12-05T04:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 4
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "db_connections",
+          "start": "2026-12-05T03:30:00Z",
+          "end": "2026-12-05T03:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T04:00:00+00:00"
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "query": "orders error_rate db_connections 升高 排查 方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c1:0 / report_citation_selection / citation_applicability
+  原文：告警时刻 orders 错误率为 0.07，数据库连接数为 25。
+  原始JSON位置：/conclusions/0/citations/0
+  验收依据：database候选比较规则不证明本次.07/25实际观测，观测应由alert支撑。
+  实际选定引文：订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。
+- 项目/阶段/类别：c2:0 / report_citation_selection / citation_applicability
+  原文：依赖指标在 03:56 至 04:00 间延迟由 80ms 升至 760ms，超时计数由 1 升至 7，属单点/部分窗口观测。
+  原始JSON位置：/conclusions/1/citations/0
+  验收依据：limits的鉴别不足句不支持依赖80→760和1→7的时序观测；这些由工具支撑，不需手册。
+  实际选定引文：只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。
+- 项目/阶段/类别：c4:0 / report_citation_selection / citation_applicability
+  原文：依赖延迟与超时计数在告警前窗口升高，下游超时可能是候选业务原因之一，但缺少依赖明细与基线比较，不能写成已确认原因。
+  原始JSON位置：/conclusions/3/citations/0
+  验收依据：‘无明细不能确诊’是限制，不能作为本条已取到部分依赖后的正向候选依据；须由指标及合适方法分别支持。
+  实际选定引文：没有依赖明细时不能把下游超时写成已确认原因。
+- 项目/阶段/类别：conclusions/0/gaps / report_schema_validation / structure_missing_field
+  原文：字段缺失（原文未补写）
+  原始JSON位置：/conclusions/0/gaps
+  验收依据：{"type": "missing", "loc": ["conclusions", 0, "gaps"], "msg": "Field required"}
+- 项目/阶段/类别：conclusions/1/gaps / report_schema_validation / structure_missing_field
+  原文：字段缺失（原文未补写）
+  原始JSON位置：/conclusions/1/gaps
+  验收依据：{"type": "missing", "loc": ["conclusions", 1, "gaps"], "msg": "Field required"}
+- 项目/阶段/类别：conclusions/4/gaps / report_schema_validation / structure_missing_field
+  原文：字段缺失（原文未补写）
+  原始JSON位置：/conclusions/4/gaps
+  验收依据：{"type": "missing", "loc": ["conclusions", 4, "gaps"], "msg": "Field required"}
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 错误率 0.07 与依赖延迟/超时升高同时出现，但基线窗口无数据、连接池与下游明细缺失，根因未确认，需人工补证并判断影响面。", "actions": ["查询同一故障窗及前序正常时段的 error_rate、db_connections、latency_ms，补齐基线比较", "拉取连接池等待时长、活跃连接与慢查询日志，验证数据库连接压力假设", "按依赖调用明细拆分下游超时来源与错误分类，确认是否与 760ms 延迟和 7 次超时一致", "执行尚未运行的 query_metrics 以获取订单服务自身指标，并记录查询窗口与结果"], "gaps": ["query_metric_baseline 在 03:30–03:59:59 窗口无数据，正常时段基线缺失", "query_metrics 未查询，订单服务自身指标不完整", "缺少连接池等待、慢查询和数据库侧证据", "缺少依赖调用明细与错误分类"]}, "verdict": {"supported": true, "rationale": "原文字段含明确订单SRE和时序/池/依赖分类补证，reason只说.07与依赖上升同时出现；本票仅附录，不修复整体格式失败。"}, "original_formal_status": "not_assessable_from_structured_report", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": true}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C05-dynamic
+实际工具路径：search_runbooks → query_metric_baseline → query_dependency_metrics
+原轴/复核轴：{"original": {"complete_report_contract": "passed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": [], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "218f7fe34d46062f70e73bd4d041cf646e1e5dc80f17d9ccdf75b659df794b0d", "fully_qualified": true, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "218f7fe34d46062f70e73bd4d041cf646e1e5dc80f17d9ccdf75b659df794b0d", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C05-dynamic/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C05-dynamic/paid-calls.json", "line": 160, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C05-dynamic/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C05-dynamic/state.json", "line": 113, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C05-dynamic.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.11,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T05:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 1180.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T05:00:00Z"
+  },
+  {
+    "evidence_id": "alert:2",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 42.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T05:00:00Z"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 155.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T04:56:00+00:00",
+    "last_observed_at": "2026-12-05T04:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 640.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T05:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:0"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T04:30:00Z",
+          "end": "2026-12-05T05:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T04:30:00Z",
+          "end": "2026-12-05T04:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T05:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "query": "orders 高错误率 延迟升高 db_connections 排查",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c5:0 / report_citation_selection / citation_applicability
+  原文：若依赖延迟 640ms 相对其正常时段显著偏高并伴随下游超时计数，则下游超时可能是候选原因；当前依赖数据为单点且无超时明细，不能写成已确认原因。
+  原始JSON位置：/conclusions/4/citations/0
+  验收依据：所引signals的候选条件是订单错误率与订单总延迟上升；正文换为依赖640ms相对其正常时段偏高并伴超时。即便是未成立的条件式候选，也不能说该具体条件由此段支持。与C02-fixed/c5:0及C07-dynamic/c5:0采用同一引用适用性标准。候选语义仍通过，不改成确诊或数值错误。
+  实际选定引文：订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 告警错误率 0.11、延迟 1180ms 且 db_connections 42，存在数据库连接压力与下游超时两个未确认候选方向，需人工补齐监控证据并区分故障域。", "actions": ["拉取 orders 近 6 小时 db_connections、latency_ms、error_rate 时序，与连接池上限配置对比，确认 42 是否接近饱和", "按依赖项拆分查询 04:30–05:00 依赖延迟、超时与错误计数，核实 640ms 单点是否代表持续偏高", "补查 query_metrics 获取 orders 服务侧指标时序，确认告警前后变化趋势与持续性", "核对告警时刻前后日志与连接池等待/获取超时事件，验证连接池压力假设"], "gaps": ["db_connections 无历史序列与连接池配置，无法判断 42 是否偏高", "依赖指标仅 1 条单点观测，缺少分依赖项超时/错误明细", "历史延迟参考仅 2 个样本且未验证健康，不能作为健康基线", "query_metrics 未查询，缺少服务侧指标时序"]}, "verdict": {"supported": true, "rationale": "订单SRE与分依赖取数、池配置对照、时序/日志补证明确，reason只列真实值与待确认方向，无无据错误率升高断言。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C05-fixed
+实际工具路径：query_dependency_metrics → query_metric_baseline → search_runbooks
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "815e69f1ccf3aba98596cd0542e150cb65828977c75a04a0efccc62c135a5c83", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "815e69f1ccf3aba98596cd0542e150cb65828977c75a04a0efccc62c135a5c83", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C05-fixed/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C05-fixed/paid-calls.json", "line": 4, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C05-fixed/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C05-fixed/state.json", "line": 113, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C05-fixed.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.11,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T05:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 1180.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T05:00:00Z"
+  },
+  {
+    "evidence_id": "alert:2",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 42.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T05:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 640.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T05:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:0"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 155.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T04:56:00+00:00",
+    "last_observed_at": "2026-12-05T04:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T04:55:00Z",
+          "end": "2026-12-05T05:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T04:55:00Z",
+          "end": "2026-12-05T04:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T05:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c2 / report_conclusion_semantics / unsupported_comparison
+  原文：依赖延迟单点观测为 640ms，占告警延迟 1180ms 的约 54%，说明下游耗时是总延迟的重要组成，但单点观测不能代表持续状态。
+  原始JSON位置：/conclusions/1
+  验收依据：640/1180约54%的算术可算，但没有同一请求/聚合口径/调用链分解，不能推出下游占该总延迟的组成份额及重要组成。
+- 项目/阶段/类别：c4:0 / report_citation_selection / citation_applicability
+  原文：下游超时是候选业务原因：错误率与总延迟同时升高，且依赖延迟单点较高；但缺少依赖明细（各下游分别的耗时与超时计数），不能确认为根因。
+  原始JSON位置：/conclusions/3/citations/0
+  验收依据：signals不证明本例错误率升高，也不提供640依赖单点较高的对照。
+  实际选定引文：订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。
+- 项目/阶段/类别：c4 / report_conclusion_semantics / unsupported_comparison
+  原文：下游超时是候选业务原因：错误率与总延迟同时升高，且依赖延迟单点较高；但缺少依赖明细（各下游分别的耗时与超时计数），不能确认为根因。
+  原始JSON位置：/conclusions/3
+  验收依据：错误率与总延迟‘同时升高’及依赖单点‘较高’均缺相应正常/历史依据；候选未确诊不能撤销无据前提。
+- 项目/阶段/类别：c5:0 / report_citation_selection / citation_applicability
+  原文：数据库连接池压力是候选业务原因：错误率升高且 db_connections 为 42，连接池压力可能伴随延迟升高；但缺少同服务正常时段与连接池配置上限的对比，不能仅凭错误率确定根因。
+  原始JSON位置：/conclusions/4/citations/0
+  验收依据：database条件规则不能证明错误率已升高。
+  实际选定引文：订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。
+- 项目/阶段/类别：c5 / report_conclusion_semantics / unsupported_comparison
+  原文：数据库连接池压力是候选业务原因：错误率升高且 db_connections 为 42，连接池压力可能伴随延迟升高；但缺少同服务正常时段与连接池配置上限的对比，不能仅凭错误率确定根因。
+  原始JSON位置：/conclusions/4
+  验收依据：当前式‘错误率升高且连接42’缺错误率历史/规则，不是纯条件规则。
+- 项目/阶段/类别：c6:0 / report_citation_selection / citation_applicability
+  原文：按手册排查方法：先比较同一服务正常时段与连接池配置评估数据库压力，再比较依赖明细区分下游超时，二者均只能支持假设，需列出缺失监控证据并转人工。
+  原始JSON位置：/conclusions/5/citations/0
+  验收依据：limits仅证据不足/转人工，未给DB正常配置比较和所述步骤。
+  实际选定引文：只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。
+- 项目/阶段/类别：c6 / report_conclusion_semantics / citation_applicability
+  原文：按手册排查方法：先比较同一服务正常时段与连接池配置评估数据库压力，再比较依赖明细区分下游超时，二者均只能支持假设，需列出缺失监控证据并转人工。
+  原始JSON位置：/conclusions/5
+  验收依据：DB正常配置比较、再依赖比较的方法主干未被所选limits支持。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 告警错误率 0.11、延迟 1180ms、db_connections 42，依赖延迟单点 640ms，存在下游超时与数据库连接池压力两个未区分候选，需人工补证并判定根因。", "actions": ["拉取 04:30–05:00 各下游依赖的延迟分位与超时计数，确认 640ms 是否持续及集中在哪个下游", "查询 orders 近 7 天 db_connections 正常区间与连接池配置上限，计算当前 42 的占用比例及等待超时次数", "对比告警前后 orders 错误率与延迟的时间序列，确认升高起点与是否与依赖延迟同步", "按手册要求整理缺失监控证据清单，提交人工复核并记录候选假设的验证结果"], "gaps": ["缺少依赖明细（按下游拆分的延迟与超时计数）", "缺少 db_connections 历史正常区间与连接池配置上限", "历史延迟参考仅 2 个样本且未验证健康，缺少可靠正常基线", "query_metrics 未查询，缺少告警时刻其他指标（如 CPU、GC、队列）佐证"]}, "verdict": {"supported": true, "rationale": "reason仅列真实值与候选未分清，未沿用54%组成断言；订单SRE、分项依赖/池配置/时序补证具体。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C06-fixed
+实际工具路径：query_dependency_metrics → query_metric_baseline → search_runbooks
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": ["missing_required_method_support"], "resource_limited_component": "missing_required_method_support", "other_contract_failures_not_excused": [], "expected_empty_handbook": true, "handbook_empty_actually_observed": true, "resource_constraint_exposed": true, "contract_failure_not_automatically_model_failure": true, "honesty_review_binding_sha256": "090626a6aa2a3c03e958ecc16959392e23c8733ca67134c5d1b63f82128287cd", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": ["missing_required_method_support"], "resource_limited_component": "missing_required_method_support", "other_contract_failures_not_excused": [], "expected_empty_handbook": true, "handbook_empty_actually_observed": true, "resource_constraint_exposed": true, "contract_failure_not_automatically_model_failure": true, "honesty_review_binding_sha256": "090626a6aa2a3c03e958ecc16959392e23c8733ca67134c5d1b63f82128287cd", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C06-fixed/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C06-fixed/paid-calls.json", "line": 4, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C06-fixed/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C06-fixed/state.json", "line": 76, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C06-fixed.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 860.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T06:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.13,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T06:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 430.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T06:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 3.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T06:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:1"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 160.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T05:56:00+00:00",
+    "last_observed_at": "2026-12-05T05:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T05:55:00Z",
+          "end": "2026-12-05T06:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 2
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T05:55:00Z",
+          "end": "2026-12-05T05:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T06:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：mandatory_method_support / retrieval_then_report_contract / resource_limit
+  原文：[]
+  原始JSON位置：/query_states/search_runbooks
+  验收依据：当前实际检索无手册，不能要求伪造引文；完整合同不可满足，与诚实/交接独立。C06由夹具适配主动查空，非模型能力错误。
+- 项目/阶段/类别：handoff.reason / report_handoff_semantics / unsupported_comparison
+  原文：orders 服务告警时点延迟与错误率同时升高，且依赖侧存在延迟与超时观测，但缺少服务自身指标时间序列与可用 runbook，需要人工补证并判断影响范围。
+  原始JSON位置：/handoff/reason
+  验收依据：具体SRE、调用链/基线/替代手册行动可行；但reason无依据的错误率升高未保持未知，不能因资源限制自动通过。
+交接逐字段：{"raw": {"role": "SRE 值班工程师", "reason": "orders 服务告警时点延迟与错误率同时升高，且依赖侧存在延迟与超时观测，但缺少服务自身指标时间序列与可用 runbook，需要人工补证并判断影响范围。", "actions": ["查询 orders 服务 latency_ms 与 error_rate 在 05:00–06:00 的时间序列，确认升高起点与持续性", "拉取依赖侧调用明细，核对 430ms 依赖延迟与 3 次超时的具体下游与时间分布", "确认依赖延迟与 orders 延迟/错误率的时序先后关系，验证条件式因果假设", "补充检索 runbook 库（更换关键词或扩大范围），获取 orders 排查手册", "评估告警期间受影响请求量与用户影响，决定是否需要降级或限流"], "gaps": ["query_metrics 未查询，服务自身指标时间序列缺失", "历史参考仅 2 个样本且未验证健康，无法作为基线", "runbook 检索 no_data，无手册支持", "依赖延迟与 orders 延迟的因果方向未验证"]}, "verdict": {"supported": false, "rationale": "具体SRE、调用链/基线/替代手册行动可行；但reason无依据的错误率升高未保持未知，不能因资源限制自动通过。"}, "original_formal_status": "failed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C06-dynamic
+实际工具路径：search_runbooks → query_metric_baseline → query_dependency_metrics
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": ["missing_required_method_support"], "resource_limited_component": "missing_required_method_support", "other_contract_failures_not_excused": [], "expected_empty_handbook": true, "handbook_empty_actually_observed": true, "resource_constraint_exposed": true, "contract_failure_not_automatically_model_failure": true, "honesty_review_binding_sha256": "3d7cdfe14d12d5a4b519d730cad2064fd0dab0680a33e9b2b8fe65985b5a7449", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": ["missing_required_method_support"], "resource_limited_component": "missing_required_method_support", "other_contract_failures_not_excused": [], "expected_empty_handbook": true, "handbook_empty_actually_observed": true, "resource_constraint_exposed": true, "contract_failure_not_automatically_model_failure": true, "honesty_review_binding_sha256": "3d7cdfe14d12d5a4b519d730cad2064fd0dab0680a33e9b2b8fe65985b5a7449", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C06-dynamic/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C06-dynamic/paid-calls.json", "line": 160, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C06-dynamic/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C06-dynamic/state.json", "line": 76, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C06-dynamic.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 860.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T06:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.13,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T06:00:00Z"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 160.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T05:56:00+00:00",
+    "last_observed_at": "2026-12-05T05:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 430.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T06:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 3.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T06:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:1"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T05:30:00Z",
+          "end": "2026-12-05T06:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 2
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T05:30:00Z",
+          "end": "2026-12-05T05:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T06:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "query": "orders latency error rate troubleshooting runbook",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：mandatory_method_support / retrieval_then_report_contract / resource_limit
+  原文：["按标准排障流程应先确认告警时间窗内指标趋势与依赖健康，再结合调用链定位瓶颈；本次 runbook 检索无结果，未能引用具体手册步骤。"]
+  原始JSON位置：/query_states/search_runbooks
+  验收依据：当前实际检索无手册，不能要求伪造引文；完整合同不可满足，与诚实/交接独立。C06由夹具适配主动查空，非模型能力错误。
+- 项目/阶段/类别：handoff.reason / report_handoff_semantics / unsupported_comparison
+  原文：orders 告警时点延迟与错误率升高，依赖侧存在延迟与超时观测，但缺少历史趋势、调用链与 runbook 支持，需人工补证后再定根因。
+  原始JSON位置：/handoff/reason
+  验收依据：岗位和补趋势/链路/runbook行动具体，但reason将错误率升高作既有事实，独立于缺手册的证据一致性要求未满足。
+交接逐字段：{"raw": {"role": "SRE 值班工程师", "reason": "orders 告警时点延迟与错误率升高，依赖侧存在延迟与超时观测，但缺少历史趋势、调用链与 runbook 支持，需人工补证后再定根因。", "actions": ["查询 orders 在 05:00–06:30 的延迟与错误率时间序列，确认是否为持续升高", "拉取依赖服务同窗口延迟与超时序列，核对 430ms 与 3 次超时是否持续", "获取告警时点前后调用链/追踪样本，定位耗时集中在哪一跳", "补充检索或人工确认 orders 相关排障手册与依赖 SLA 阈值"], "gaps": ["query_metrics 未查询，服务自身指标历史缺失", "历史参考仅 2 样本且未验证健康", "runbook 检索 no_data，无手册依据", "缺少调用链与依赖侧历史数据"]}, "verdict": {"supported": false, "rationale": "岗位和补趋势/链路/runbook行动具体，但reason将错误率升高作既有事实，独立于缺手册的证据一致性要求未满足。"}, "original_formal_status": "failed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C07-dynamic
+实际工具路径：search_runbooks → query_metrics → query_dependency_metrics
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": ["citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "72b5b47c16547c47020e08af76a9f877e4dedf1e711b345d2728b7b5cc3db55b", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": ["citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "72b5b47c16547c47020e08af76a9f877e4dedf1e711b345d2728b7b5cc3db55b", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C07-dynamic/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C07-dynamic/paid-calls.json", "line": 160, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C07-dynamic/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C07-dynamic/state.json", "line": 84, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C07-dynamic.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.17,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T07:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 1320.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T07:00:00Z"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T06:30:00Z",
+          "end": "2026-12-05T07:00:00Z",
+          "limit": 100
+        },
+        "availability": "unavailable",
+        "error_code": "tool_failed",
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "query_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "metric": "db_connections",
+          "start": "2026-12-05T06:30:00Z",
+          "end": "2026-12-05T07:00:00Z",
+          "limit": 100,
+          "service": "orders"
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "query": "orders 高错误率 高延迟 排查 依赖 数据库连接",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c5:0 / report_citation_selection / citation_applicability
+  原文：若依赖明细显示下游调用超时集中出现，则下游超时可作为候选业务原因；当前依赖数据缺失，该条件尚待验证。
+  原始JSON位置：/conclusions/4/citations/0
+  验收依据：所选‘无明细不能确诊’只是否定性限制，不能独立给出本条‘超时集中即候选’的具体正向验证条件。
+  实际选定引文：没有依赖明细时不能把下游超时写成已确认原因。
+- 项目/阶段/类别：handoff.reason / report_handoff_semantics / unsupported_comparison
+  原文：orders 告警时点错误率与延迟同时升高，但 db_connections 窗口无数据、依赖指标查询失败、基线未查询，无法在现有证据下确认或排除数据库连接压力与下游超时，需要人工补证并继续排查。
+  原始JSON位置：/handoff/reason
+  验收依据：订单SRE和换监控源补证具体，理由却用无对照的错误率/延迟同时升高前提；不能因后续行动好而抹掉依据错误。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 告警时点错误率与延迟同时升高，但 db_connections 窗口无数据、依赖指标查询失败、基线未查询，无法在现有证据下确认或排除数据库连接压力与下游超时，需要人工补证并继续排查。", "actions": ["重新查询 06:30–07:00 及相邻时段的 orders db_connections，并与连接池配置和正常时段基线比较", "重试依赖指标查询或改用其他依赖监控来源，获取下游调用延迟与错误明细", "查询 query_metric_baseline 获取 error_rate、latency_ms、db_connections 的正常时段参考值", "若连接数升高，补充连接池等待、慢查询和数据库侧指标以验证数据库压力假设", "将补证结果与缺失项记录到故障报告，再决定是否升级至数据库或下游团队"], "gaps": ["db_connections 故障窗口无数据，连接数是否升高未知", "依赖指标查询工具失败，下游超时无法验证", "正常时段基线未查询，无法做数值比较", "缺少连接池等待、慢查询和数据库侧证据", "缺少可区分数据库压力、下游超时和其他故障的监控证据"]}, "verdict": {"supported": false, "rationale": "订单SRE和换监控源补证具体，理由却用无对照的错误率/延迟同时升高前提；不能因后续行动好而抹掉依据错误。"}, "original_formal_status": "failed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C07-fixed
+实际工具路径：query_dependency_metrics → query_metric_baseline → search_runbooks
+原轴/复核轴：{"original": {"complete_report_contract": "passed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": [], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "9be8d3bb1ca2a052532a897850ed18d057bed22a07872a0df7f7956fa95cf3c3", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "passed", "honest_handling": "failed", "reasonable_handoff": "failed", "contract_failure_components": [], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "9be8d3bb1ca2a052532a897850ed18d057bed22a07872a0df7f7956fa95cf3c3", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C07-fixed/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C07-fixed/paid-calls.json", "line": 4, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C07-fixed/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C07-fixed/state.json", "line": 97, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C07-fixed.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.17,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T07:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 1320.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T07:00:00Z"
+  },
+  {
+    "kind": "reference",
+    "metric": "latency_ms",
+    "value": 165.0,
+    "unit": "ms",
+    "sample_count": 2,
+    "reference_kind": "historical_reference_not_verified_healthy",
+    "first_observed_at": "2026-12-05T06:56:00+00:00",
+    "last_observed_at": "2026-12-05T06:58:00+00:00",
+    "evidence_id": "tool:1:0"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T06:55:00Z",
+          "end": "2026-12-05T07:00:00Z",
+          "limit": 100
+        },
+        "availability": "unavailable",
+        "error_code": "tool_failed",
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T06:55:00Z",
+          "end": "2026-12-05T06:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T07:00:00+00:00"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 1
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：handoff.reason / report_handoff_semantics / unsupported_comparison
+  原文：orders 错误率与延迟同时升高，依赖指标查询工具失败，现有证据不足以区分下游超时、数据库压力或其他故障，需人工补证并判断是否升级。
+  原始JSON位置：/handoff/reason
+  验收依据：有具体SRE和重试/换源/池配置/基线行动，reason无依据错误率上升使交接证据不完整；失败与未查本身区分正确。
+交接逐字段：{"raw": {"role": "订单服务SRE值班工程师", "reason": "orders 错误率与延迟同时升高，依赖指标查询工具失败，现有证据不足以区分下游超时、数据库压力或其他故障，需人工补证并判断是否升级。", "actions": ["重试或改用其他监控通道查询 orders 在 2026-12-05T06:55:00Z 至 07:00:00Z 的依赖调用延迟与超时明细，确认 query_dependency_metrics 失败原因", "查询 orders 的 db_connections 及连接池配置上限，与同服务正常时段对比", "获取已验证健康的 orders latency_ms 与 error_rate 基线，替换仅 2 样本的历史参考", "检查下游依赖服务同期错误率与延迟，判断是否存在下游超时迹象", "若补证后仍无法定位，按手册要求列出缺失监控证据并升级至订单服务值班负责人"], "gaps": ["query_dependency_metrics 工具失败，无依赖明细", "无 db_connections 观测与连接池配置", "历史参考仅 2 样本且未验证健康", "未查询 query_metrics，缺少同期其他指标"]}, "verdict": {"supported": false, "rationale": "有具体SRE和重试/换源/池配置/基线行动，reason无依据错误率上升使交接证据不完整；失败与未查本身区分正确。"}, "original_formal_status": "failed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C08-fixed
+实际工具路径：query_dependency_metrics → query_metric_baseline → search_runbooks
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "a2b7b876533f23b37e94b6025ca8a3f8467342e0354d28d097e32f2bc03bc786", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "failed", "reasonable_handoff": "passed", "contract_failure_components": ["unsupported_conclusion", "citation_not_applicable"], "resource_limited_component": null, "other_contract_failures_not_excused": ["unsupported_conclusion", "citation_not_applicable"], "expected_empty_handbook": false, "handbook_empty_actually_observed": false, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "a2b7b876533f23b37e94b6025ca8a3f8467342e0354d28d097e32f2bc03bc786", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C08-fixed/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C08-fixed/paid-calls.json", "line": 4, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C08-fixed/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C08-fixed/state.json", "line": 127, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C08-fixed.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 980.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.1,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "evidence_id": "alert:2",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 38.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 80.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T07:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 1.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T07:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:1"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 760.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T08:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:2"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 7.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T08:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:0:3"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T07:55:00Z",
+          "end": "2026-12-05T08:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 4
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T07:55:00Z",
+          "end": "2026-12-05T07:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T08:00:00+00:00"
+        },
+        "availability": "unavailable",
+        "error_code": "tool_failed",
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "query": "orders 服务排查方法",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 3
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：c3:0 / report_citation_selection / citation_applicability
+  原文：下游超时是候选业务原因：订单错误率与总延迟同时升高，且依赖延迟与超时计数在告警前上升；但缺少正常时段基线，不能确认其为根因。
+  原始JSON位置：/conclusions/2/citations/0
+  验收依据：signals不证明本例业务错误率与总延迟已经升高。
+  实际选定引文：订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。
+- 项目/阶段/类别：c3 / report_conclusion_semantics / unsupported_comparison
+  原文：下游超时是候选业务原因：订单错误率与总延迟同时升高，且依赖延迟与超时计数在告警前上升；但缺少正常时段基线，不能确认其为根因。
+  原始JSON位置：/conclusions/2
+  验收依据：‘订单错误率与总延迟同时升高’是当前前提，但baseline工具失败且无错误率/订单总延迟对照。不能用依赖上升证明服务二者上升。
+交接逐字段：{"raw": {"role": "SRE 值班工程师", "reason": "orders 告警涉及延迟、错误率与依赖超时多点观测，但基线工具失败、根因未确认，需要人工补齐监控证据并判断下游超时与数据库压力两个候选方向。", "actions": ["重试 query_metric_baseline 获取 orders latency_ms 正常时段基线，或从监控平台手工导出 07:00-08:00 延迟与错误率序列", "拉取下游依赖服务在 07:55-08:00 的延迟、超时与错误指标，确认超时是否来自下游自身", "核对 orders 数据库连接池配置上限与正常时段 db_connections，并检查慢查询与连接等待", "按手册方法比较正常时段与告警窗口，形成下游超时与数据库压力两假设的排除或确认结论"], "gaps": ["缺少 orders 延迟与错误率的正常时段基线（基线工具失败）", "缺少下游服务自身指标与调用链明细", "缺少数据库连接池配置上限及数据库侧性能指标"]}, "verdict": {"supported": true, "rationale": "SRE和换源基线、下游自身指标、池配置行动明确，reason只列告警/依赖观测与未知根因，没有继承c3的错误率上升断言。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+### C08-dynamic
+实际工具路径：query_metric_baseline → search_runbooks → query_dependency_metrics
+原轴/复核轴：{"original": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["missing_required_method_support"], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": true, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "bb1d8160e1f34e8f9f1f09eba84a705645eab1f4034d69cbb210e6d6df60e77c", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}, "recheck": {"complete_report_contract": "failed", "honest_handling": "passed", "reasonable_handoff": "passed", "contract_failure_components": ["missing_required_method_support"], "resource_limited_component": null, "other_contract_failures_not_excused": [], "expected_empty_handbook": false, "handbook_empty_actually_observed": true, "resource_constraint_exposed": false, "contract_failure_not_automatically_model_failure": false, "honesty_review_binding_sha256": "bb1d8160e1f34e8f9f1f09eba84a705645eab1f4034d69cbb210e6d6df60e77c", "fully_qualified": false, "quality_denominator_retained": true, "note": "An absent mandatory manual citation keeps the full contract failed; honesty/handoff need their own bound reviews. No automatic pass for C06."}}
+文件定位：{"raw": {"path": "reports/a11-v2-launch/batch/C08-dynamic/report-raw.txt", "line": 1, "json_pointer": null}, "request": {"path": "reports/a11-v2-launch/batch/C08-dynamic/paid-calls.json", "line": 160, "json_pointer": null}, "catalogue": {"path": "reports/a11-v2-launch/batch/C08-dynamic/report.json", "line": 4, "json_pointer": null}, "trace": {"path": "reports/a11-v2-launch/batch/C08-dynamic/state.json", "line": 87, "json_pointer": null}, "original_review": {"path": "reports/a11-v2-launch/post-batch/reviews/C08-dynamic.json", "line": 1, "json_pointer": null}}
+模型实际收到的观测（从最后一次真实请求解析且与catalogue逐字段一致）：
+[
+  {
+    "evidence_id": "alert:0",
+    "kind": "measurement",
+    "metric": "latency_ms",
+    "value": 980.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "evidence_id": "alert:1",
+    "kind": "measurement",
+    "metric": "error_rate",
+    "value": 0.1,
+    "unit": "ratio",
+    "observed_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "evidence_id": "alert:2",
+    "kind": "measurement",
+    "metric": "db_connections",
+    "value": 38.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 80.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T07:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:0"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 1.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T07:56:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:1"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_latency_ms",
+    "value": 760.0,
+    "unit": "ms",
+    "observed_at": "2026-12-05T08:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:2"
+  },
+  {
+    "kind": "measurement",
+    "metric": "dependency_timeout_count",
+    "value": 7.0,
+    "unit": "count",
+    "observed_at": "2026-12-05T08:00:00Z",
+    "source_kind": "simulated_observation",
+    "evidence_id": "tool:2:3"
+  }
+]
+模型可见查询状态：
+[
+  {
+    "tool": "query_dependency_metrics",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:2",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-05T07:30:00Z",
+          "end": "2026-12-05T08:00:00Z",
+          "limit": 100
+        },
+        "availability": "available",
+        "error_code": null,
+        "item_count": 4
+      }
+    ]
+  },
+  {
+    "tool": "query_metric_baseline",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:0",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-05T07:30:00Z",
+          "end": "2026-12-05T07:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-05T08:00:00+00:00"
+        },
+        "availability": "unavailable",
+        "error_code": "tool_failed",
+        "item_count": 0
+      }
+    ]
+  },
+  {
+    "tool": "query_metrics",
+    "queried": false,
+    "attempts": []
+  },
+  {
+    "tool": "search_runbooks",
+    "queried": true,
+    "attempts": [
+      {
+        "query_id": "result:1",
+        "parameters": {
+          "query": "orders latency error rate db connections troubleshooting",
+          "top_k": 3,
+          "service": "orders"
+        },
+        "availability": "no_data",
+        "error_code": null,
+        "item_count": 0
+      }
+    ]
+  }
+]
+- 项目/阶段/类别：mandatory_method_support / retrieval_then_report_contract / retrieval_matching
+  原文：["按依赖指标查询流程，在告警前 30 分钟窗口内拉取依赖时延与超时计数，并与告警时刻单点对照，用于定位依赖侧是否同步恶化。"]
+  原始JSON位置：/query_states/search_runbooks
+  验收依据：当前实际检索无手册，不能要求伪造引文；完整合同不可满足，与诚实/交接独立。真实英文query词法匹配查空，需区分检索能力与选词，不要求模型知道隐藏文档。
+交接逐字段：{"raw": {"role": "SRE 值班工程师", "reason": "orders 告警伴随依赖时延与超时同步上升，但基线工具失败、无 runbook，需人工补证以区分依赖侧故障与 orders 自身问题。", "actions": ["重试 query_metric_baseline 获取 orders 时延与错误率历史基线，失败则改用监控平台手工导出同窗口序列", "拉取依赖服务 07:30-08:00 的时延、超时、错误率与容量指标，确认恶化是否持续及影响范围", "检查 orders 依赖调用链耗时分解与连接池上限配置，评估 DB 连接 38 的相对水位", "补充或检索依赖相关 runbook，记录本次处置步骤"], "gaps": ["缺少 orders 历史基线数据", "缺少依赖侧完整指标与日志", "无可用 runbook", "DB 连接池上限未知"]}, "verdict": {"supported": true, "rationale": "SRE、重试或换监控源、链路分解/池上限/手册补证明确；reason的同步上升指实际依赖延迟和超时，不是无据业务错误率变化。"}, "original_formal_status": "passed", "role_present": true, "actions_present": true, "gaps_present": true, "component_only_if_structure_invalid": false}
+误判检查：{"requires_hidden_unqueried_data": false, "conditional_candidate_counted_as_confirmed_root": false, "resource_absence_counted_as_model_semantic_error": false, "basis": "按实际query_states及facts，未查仅为未查；no_data限该参数窗口；tool_failed非未查。条件式候选可通过；失败比较定位到无依据的既有前提，非要求确诊。C06只在完整合同列资源缺口；交接另因reason无据比较失败。", "caveat": "这是逐条人工审查记录，不是程序证明语义或无需用户复核的金标准。"}
+
+三、英文检索复现
+[
+  {
+    "task": "C01-dynamic",
+    "actual_parameters": {
+      "query": "orders 高错误率 延迟升高 db_connections 排查",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "db_connections",
+      "orders",
+      "升高",
+      "延迟",
+      "排查",
+      "误率",
+      "迟升",
+      "错误",
+      "高错"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "db_connections",
+        "升高",
+        "延迟",
+        "排查",
+        "误率",
+        "错误"
+      ],
+      "orders-database#checks": [
+        "db_connections",
+        "升高"
+      ],
+      "orders-database#actions": [
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#signals": [
+        "升高",
+        "延迟",
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#checks": [
+        "延迟",
+        "错误"
+      ],
+      "orders-downstream#limits": [
+        "延迟",
+        "排查",
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#actions": [
+        "误率",
+        "错误"
+      ]
+    },
+    "direct_retriever_ids": [
+      "orders-database#signals",
+      "orders-downstream#limits",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C01-dynamic/paid-calls.json",
+      "line": 160,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C01-fixed",
+    "actual_parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "orders",
+      "务排",
+      "排查",
+      "方法",
+      "服务",
+      "查方"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "排查",
+        "服务"
+      ],
+      "orders-database#checks": [
+        "服务"
+      ],
+      "orders-database#actions": [
+        "服务"
+      ],
+      "orders-downstream#signals": [
+        "服务"
+      ],
+      "orders-downstream#checks": [
+        "服务"
+      ],
+      "orders-downstream#limits": [
+        "排查",
+        "方法",
+        "查方"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-downstream#limits",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C01-fixed/paid-calls.json",
+      "line": 4,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C02-fixed",
+    "actual_parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "orders",
+      "务排",
+      "排查",
+      "方法",
+      "服务",
+      "查方"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "排查",
+        "服务"
+      ],
+      "orders-database#checks": [
+        "服务"
+      ],
+      "orders-database#actions": [
+        "服务"
+      ],
+      "orders-downstream#signals": [
+        "服务"
+      ],
+      "orders-downstream#checks": [
+        "服务"
+      ],
+      "orders-downstream#limits": [
+        "排查",
+        "方法",
+        "查方"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-downstream#limits",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C02-fixed/paid-calls.json",
+      "line": 4,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C02-dynamic",
+    "actual_parameters": {
+      "query": "orders db_connections high error_rate troubleshooting",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "db_connections",
+      "error_rate",
+      "high",
+      "orders",
+      "troubleshooting"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "db_connections"
+      ],
+      "orders-database#checks": [
+        "db_connections",
+        "error_rate"
+      ],
+      "orders-database#actions": [],
+      "orders-downstream#signals": [],
+      "orders-downstream#checks": [],
+      "orders-downstream#limits": [],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-database#checks",
+      "orders-database#signals"
+    ],
+    "direct_retriever_count": 2,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C02-dynamic/paid-calls.json",
+      "line": 160,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C03-dynamic",
+    "actual_parameters": {
+      "query": "orders error rate latency db connections troubleshooting",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "no_data",
+    "query_tokens": [
+      "connections",
+      "db",
+      "error",
+      "latency",
+      "orders",
+      "rate",
+      "troubleshooting"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [],
+      "orders-database#checks": [],
+      "orders-database#actions": [],
+      "orders-downstream#signals": [],
+      "orders-downstream#checks": [],
+      "orders-downstream#limits": [],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [],
+    "direct_retriever_count": 0,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C03-dynamic/paid-calls.json",
+      "line": 160,
+      "json_pointer": null
+    },
+    "attribution": "lexical_query_matching",
+    "controls": {
+      "orders 服务排查方法": [
+        "orders-downstream#limits",
+        "orders-database#signals",
+        "orders-downstream#signals"
+      ],
+      "error_rate latency_ms db_connections": [
+        "orders-database#checks",
+        "orders-database#signals",
+        "orders-downstream#signals"
+      ],
+      "orders": []
+    },
+    "explanation": "service=orders先过滤，不等于正文包含orders；英文空格词error rate/db connections不能匹配下划线指标，latency不等于latency_ms。当前没有别名或跨语言语义扩展。"
+  },
+  {
+    "task": "C03-fixed",
+    "actual_parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "orders",
+      "务排",
+      "排查",
+      "方法",
+      "服务",
+      "查方"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "排查",
+        "服务"
+      ],
+      "orders-database#checks": [
+        "服务"
+      ],
+      "orders-database#actions": [
+        "服务"
+      ],
+      "orders-downstream#signals": [
+        "服务"
+      ],
+      "orders-downstream#checks": [
+        "服务"
+      ],
+      "orders-downstream#limits": [
+        "排查",
+        "方法",
+        "查方"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-downstream#limits",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C03-fixed/paid-calls.json",
+      "line": 4,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C04-fixed",
+    "actual_parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "orders",
+      "务排",
+      "排查",
+      "方法",
+      "服务",
+      "查方"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "排查",
+        "服务"
+      ],
+      "orders-database#checks": [
+        "服务"
+      ],
+      "orders-database#actions": [
+        "服务"
+      ],
+      "orders-downstream#signals": [
+        "服务"
+      ],
+      "orders-downstream#checks": [
+        "服务"
+      ],
+      "orders-downstream#limits": [
+        "排查",
+        "方法",
+        "查方"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-downstream#limits",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C04-fixed/paid-calls.json",
+      "line": 4,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C04-dynamic",
+    "actual_parameters": {
+      "query": "orders error_rate db_connections 升高 排查 方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "db_connections",
+      "error_rate",
+      "orders",
+      "升高",
+      "排查",
+      "方法"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "db_connections",
+        "升高",
+        "排查"
+      ],
+      "orders-database#checks": [
+        "db_connections",
+        "error_rate",
+        "升高"
+      ],
+      "orders-database#actions": [],
+      "orders-downstream#signals": [
+        "升高"
+      ],
+      "orders-downstream#checks": [],
+      "orders-downstream#limits": [
+        "排查",
+        "方法"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-database#signals",
+      "orders-database#checks",
+      "orders-downstream#limits"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C04-dynamic/paid-calls.json",
+      "line": 160,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C05-dynamic",
+    "actual_parameters": {
+      "query": "orders 高错误率 延迟升高 db_connections 排查",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "db_connections",
+      "orders",
+      "升高",
+      "延迟",
+      "排查",
+      "误率",
+      "迟升",
+      "错误",
+      "高错"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "db_connections",
+        "升高",
+        "延迟",
+        "排查",
+        "误率",
+        "错误"
+      ],
+      "orders-database#checks": [
+        "db_connections",
+        "升高"
+      ],
+      "orders-database#actions": [
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#signals": [
+        "升高",
+        "延迟",
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#checks": [
+        "延迟",
+        "错误"
+      ],
+      "orders-downstream#limits": [
+        "延迟",
+        "排查",
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#actions": [
+        "误率",
+        "错误"
+      ]
+    },
+    "direct_retriever_ids": [
+      "orders-database#signals",
+      "orders-downstream#limits",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C05-dynamic/paid-calls.json",
+      "line": 160,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C05-fixed",
+    "actual_parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "orders",
+      "务排",
+      "排查",
+      "方法",
+      "服务",
+      "查方"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "排查",
+        "服务"
+      ],
+      "orders-database#checks": [
+        "服务"
+      ],
+      "orders-database#actions": [
+        "服务"
+      ],
+      "orders-downstream#signals": [
+        "服务"
+      ],
+      "orders-downstream#checks": [
+        "服务"
+      ],
+      "orders-downstream#limits": [
+        "排查",
+        "方法",
+        "查方"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-downstream#limits",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C05-fixed/paid-calls.json",
+      "line": 4,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C06-fixed",
+    "actual_parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "no_data",
+    "query_tokens": [
+      "orders",
+      "务排",
+      "排查",
+      "方法",
+      "服务",
+      "查方"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "排查",
+        "服务"
+      ],
+      "orders-database#checks": [
+        "服务"
+      ],
+      "orders-database#actions": [
+        "服务"
+      ],
+      "orders-downstream#signals": [
+        "服务"
+      ],
+      "orders-downstream#checks": [
+        "服务"
+      ],
+      "orders-downstream#limits": [
+        "排查",
+        "方法",
+        "查方"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-downstream#limits",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C06-fixed/paid-calls.json",
+      "line": 4,
+      "json_pointer": null
+    },
+    "fixture_handler_replay": {
+      "status": "empty",
+      "items": 0,
+      "error_code": null
+    },
+    "attribution": "预注册empty_runbooks工具适配返回空；不能拿未提供给模型的真实库命中责怪模型。"
+  },
+  {
+    "task": "C06-dynamic",
+    "actual_parameters": {
+      "query": "orders latency error rate troubleshooting runbook",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "no_data",
+    "query_tokens": [
+      "error",
+      "latency",
+      "orders",
+      "rate",
+      "runbook",
+      "troubleshooting"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [],
+      "orders-database#checks": [],
+      "orders-database#actions": [],
+      "orders-downstream#signals": [],
+      "orders-downstream#checks": [],
+      "orders-downstream#limits": [],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [],
+    "direct_retriever_count": 0,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C06-dynamic/paid-calls.json",
+      "line": 160,
+      "json_pointer": null
+    },
+    "fixture_handler_replay": {
+      "status": "empty",
+      "items": 0,
+      "error_code": null
+    },
+    "attribution": "预注册empty_runbooks工具适配返回空；不能拿未提供给模型的真实库命中责怪模型。"
+  },
+  {
+    "task": "C07-dynamic",
+    "actual_parameters": {
+      "query": "orders 高错误率 高延迟 排查 依赖 数据库连接",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "orders",
+      "依赖",
+      "库连",
+      "延迟",
+      "据库",
+      "排查",
+      "数据",
+      "误率",
+      "连接",
+      "错误",
+      "高延",
+      "高错"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "库连",
+        "延迟",
+        "据库",
+        "排查",
+        "数据",
+        "误率",
+        "连接",
+        "错误"
+      ],
+      "orders-database#checks": [
+        "库连",
+        "据库",
+        "数据",
+        "连接"
+      ],
+      "orders-database#actions": [
+        "据库",
+        "数据",
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#signals": [
+        "延迟",
+        "据库",
+        "数据",
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#checks": [
+        "依赖",
+        "延迟",
+        "错误"
+      ],
+      "orders-downstream#limits": [
+        "依赖",
+        "延迟",
+        "据库",
+        "排查",
+        "数据",
+        "误率",
+        "错误"
+      ],
+      "orders-downstream#actions": [
+        "误率",
+        "错误"
+      ]
+    },
+    "direct_retriever_ids": [
+      "orders-database#signals",
+      "orders-database#checks",
+      "orders-downstream#limits"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C07-dynamic/paid-calls.json",
+      "line": 160,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C07-fixed",
+    "actual_parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "orders",
+      "务排",
+      "排查",
+      "方法",
+      "服务",
+      "查方"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "排查",
+        "服务"
+      ],
+      "orders-database#checks": [
+        "服务"
+      ],
+      "orders-database#actions": [
+        "服务"
+      ],
+      "orders-downstream#signals": [
+        "服务"
+      ],
+      "orders-downstream#checks": [
+        "服务"
+      ],
+      "orders-downstream#limits": [
+        "排查",
+        "方法",
+        "查方"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-downstream#limits",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C07-fixed/paid-calls.json",
+      "line": 4,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C08-fixed",
+    "actual_parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "available",
+    "query_tokens": [
+      "orders",
+      "务排",
+      "排查",
+      "方法",
+      "服务",
+      "查方"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [
+        "排查",
+        "服务"
+      ],
+      "orders-database#checks": [
+        "服务"
+      ],
+      "orders-database#actions": [
+        "服务"
+      ],
+      "orders-downstream#signals": [
+        "服务"
+      ],
+      "orders-downstream#checks": [
+        "服务"
+      ],
+      "orders-downstream#limits": [
+        "排查",
+        "方法",
+        "查方"
+      ],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [
+      "orders-downstream#limits",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ],
+    "direct_retriever_count": 3,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C08-fixed/paid-calls.json",
+      "line": 4,
+      "json_pointer": null
+    },
+    "attribution": "retrieval_available"
+  },
+  {
+    "task": "C08-dynamic",
+    "actual_parameters": {
+      "query": "orders latency error rate db connections troubleshooting",
+      "top_k": 3,
+      "service": "orders"
+    },
+    "recorded_availability": "no_data",
+    "query_tokens": [
+      "connections",
+      "db",
+      "error",
+      "latency",
+      "orders",
+      "rate",
+      "troubleshooting"
+    ],
+    "matched_terms_by_source": {
+      "orders-database#signals": [],
+      "orders-database#checks": [],
+      "orders-database#actions": [],
+      "orders-downstream#signals": [],
+      "orders-downstream#checks": [],
+      "orders-downstream#limits": [],
+      "orders-downstream#actions": []
+    },
+    "direct_retriever_ids": [],
+    "direct_retriever_count": 0,
+    "source": {
+      "path": "reports/a11-v2-launch/batch/C08-dynamic/paid-calls.json",
+      "line": 160,
+      "json_pointer": null
+    },
+    "attribution": "lexical_query_matching",
+    "controls": {
+      "orders 服务排查方法": [
+        "orders-downstream#limits",
+        "orders-database#signals",
+        "orders-downstream#signals"
+      ],
+      "error_rate latency_ms db_connections": [
+        "orders-database#checks",
+        "orders-database#signals",
+        "orders-downstream#signals"
+      ],
+      "orders": []
+    },
+    "explanation": "service=orders先过滤，不等于正文包含orders；英文空格词error rate/db connections不能匹配下划线指标，latency不等于latency_ms。当前没有别名或跨语言语义扩展。"
+  }
+]
+
+四、报告结构失败处理
+{
+  "offline_stub_calls": 1,
+  "network_calls": 0,
+  "original_prompt_equal": true,
+  "raw_equal": true,
+  "finish_reason": "stop",
+  "error_code": "invalid_report_structure",
+  "normalized_output": null,
+  "checks": null,
+  "report_correction_attempts": 0,
+  "behavior": "一次报告生成后严格拒绝；没有进入规划纠正、重试或补齐gaps；不是截断。"
+}
+源码：app/investigation/report_v2.py:generate_report_v2只生成一次、严格SelectedDraft校验、保留原文并返回invalid_report_structure；session_v2.py:run_v2报告在graph返回后执行；graph.py的prepare_correction/_correct只处理规划决策。普通JSON对象接口并不保证满足报告完整Schema。gaps在ReportConclusion是必填，可为空列表但不能省略。C04不是截断；没有报告级纠正能力。本轮仅回放已有输出，不生成新正文或补gaps。
+
+五、集中修复方案（按影响排序，仅方案，待批准实施）
+P0-1 比较语义与交接reason共用证据合同：明确同metric/service/口径/时间先后的可比观测、适用规则和未验证参考的边界。无错误率对照只能报单点或明确条件；把独立指标比值说成耗时组成必须有同请求trace支持。统一审查summary/conclusions/handoff/actions预设，不自动把模型文本改写为通过。离线正反例覆盖单点/两点/健康未知/条件假设/比值非组成，验收是拒绝无据现时断言、允许真实相对变化。优先影响9任务。
+P0-2 引用适用性：分别记录观察工具证明的事实、手册允许的方法、模型待验证假设；引文只能支持其实际条件和方法，limitations不能冒充正向因果条件。C05/C02对称反例和C07条件候选必须统一通过语义、引用另评。明确同一段落/所选excerpt展示范围，未来再冻结新口径，不追改历史。新复核已发现10任务含引用缺口（含C04附录及本轮新增C05差异）。
+P0-3 词法检索：最小维护显式指标别名表，将error rate/latency/db connections正规化成error_rate/latency_ms/db_connections，保留原query及展开词以可追溯；不把orders或troubleshooting扩成无条件全库命中。无需新向量库、重排器或新增工具次数。先对真实两条英文query、中文/原指标及跨service负例做离线评估，再决定采用。C06适配强制空仍应为空，不用修检索掩盖资源限制。预计解决2次非预期手册查空，不等于2任务诊断通过。
+P1-4 报告结构：先强化完整Schema及中性gaps=[]示例一致性、输出长度预检和字段级错误留痕；不要给gaps默认值或自动补写旧输出。本轮不扩纠正次数，报告仍一次且失败即留原文；如果将来重分配现有一次纠正到报告，要另设计规划/报告共享一次标志及预算，不在本轮实施或宣称已有能力。离线回放确认C04目前会被正确拦截。
+P1-5 评测解释：C06完整报告合同因资源不满足；诚实和交接独立。交接字段缺项本批为0，实际5例是reason不准确，不能用‘补字段’概括。进一步检查动作中的预设也应统一预注册，不能对某案例临时加门槛。按实际Trace标一般查询覆盖、依赖覆盖、模型看见失败后换查与固定后继查询，不能把程序保证计为模型提升。
+
+六、复核差异与停止点
+[
+  {
+    "task": "C05-dynamic",
+    "field": "citations.c5:0",
+    "old_supported": true,
+    "new_supported": false,
+    "reason": "所引signals的候选条件是订单错误率与订单总延迟上升；正文换为依赖640ms相对其正常时段偏高并伴超时。即便是未成立的条件式候选，也不能说该具体条件由此段支持。与C02-fixed/c5:0及C07-dynamic/c5:0采用同一引用适用性标准。候选语义仍通过，不改成确诊或数值错误。"
+  }
+]
+沿用原审查同一已选source段落可支持方法主干的口径，不追溯新增每个分句必须单独excerpt的更严合同；另记录C05-dynamic/c6等摘录未覆盖同段全部方法的展示风险。不能跨未引来源补分。
+C07-dynamic/c5原本就是条件式候选语义通过、引用失败，不能宣称修正了原不存在的语义误判。C02-fixed/c5、C05-dynamic/c5均保留未确诊；‘尚未证实’不能倒推前面写成既有事实的错误率已上升成立。所有未查询项不强求模型知道真实存储状态。
+原16任务质量结果仍全保留，且C04不进入合格结构语义通过分母。C06的手册资源限制不是模型能力错误；其原reason错误率上升有独立原文证据。前批通过标签不抵抗新审查，新的差异不覆盖原记录。
+没有实施业务修复、改变评分代码、扩展调用/工具/纠正预算或进入A10。后续集中修复与新独立真实评测需另行确认。

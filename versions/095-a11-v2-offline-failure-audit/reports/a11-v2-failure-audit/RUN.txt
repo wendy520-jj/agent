@@ -1,0 +1,22 @@
+A11 v2 offline audit, based on 5c795a6; no new inference.
+
+Main artifacts:
+REPORT.txt: all16 reports, each failed item, original wording, actual model-visible facts/query states, evidence/basis/stage, and concentrated fix proposal.
+audit.json: all100 conclusions, every quote selector with exact text/full selected source, old/recheck verdicts, source paths/lines/JSON pointers, original hashes and replay results.
+tests.txt: final125 related offline tests passed (9.03s).
+
+Historical derived audit artifacts (not model runs):
+tests-first-failed.txt: initial124 passed/1 failed because the audit renderer assumed every missing-method-support report had a method entry. One original report omitted method entries entirely; the derived audit now records its actual limitation text and method_conclusion_count=0.
+audit-first.json / REPORT-first.txt: preserve the first derived audit before that bookkeeping fix and the additional actual-Schema/Token checks. They do not represent a different live batch or changed historical model score.
+
+Scores:
+Original: dynamic1/8, fixed1/8 (unchanged in reports/a11-v2-launch/post-batch).
+Independent recheck: dynamic0/8, fixed1/8 due solely to C05-dynamic c5:0 citation applicability. Candidate remains conditional and semantically acceptable; it was not converted into a confirmed root cause or numeric failure.
+The original paragraph-level support scope remains; no retrospective requirement that every subclause be separately quoted. C05-dynamic c6 is documented as a presentation-granularity risk, not additionally rescored under a new rule.
+
+Reproduce from repository root, without model configuration:
+.venv\Scripts\python.exe -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_a11_failure_audit.py tests/test_a11_v2_live_results.py tests/test_a11_concentrated_v2.py tests/test_retrieval.py tests/test_retrieval_outputs.py tests/test_diagnosis_report.py
+The audit test forbids HTTP. Existing related regression tests use local HTTP MockTransport only.
+The audit's C06 fixture replay uses disposable temporary SQLite; no application or historical database is passed to the factory. The report replay uses a saved-response stub, not a model.
+
+No diagnostic implementation/prompt/rubric change, no retry/correction increase, no old-response repair, no paid calls, no A10. The complete test suite was not rerun this turn;125 are the targeted and relevant regression checks.
