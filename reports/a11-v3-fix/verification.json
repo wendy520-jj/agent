@@ -1,0 +1,16 @@
+{
+  "freeze": {
+    "manifest_sha256": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+    "files": 90,
+    "live_calls_authorized": 0
+  },
+  "old_files_verified_unchanged": 582,
+  "credential_findings": 0,
+  "new_paid_calls": 0,
+  "files_scanned": 46,
+  "database_migrations": 0,
+  "tests_current": "49 passed in 3.04s",
+  "legacy_isolated": "822 passed,1 encoding warning,99.75s",
+  "encoding_target": "1 passed in1.12s with process-local UTF8; warning treated as error",
+  "not_a_single_environment_full_871_claim": true
+}

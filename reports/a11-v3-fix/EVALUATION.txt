@@ -1,0 +1,77 @@
+A11 v3 preregistered paired evaluation — preparation only, 2026-12-07
+
+Eight NEW synthetic cases D01-D08, two arms each,16tasks. Old C/N cases and
+their repeated failures are development regressions, not independent test data.
+These new fixtures have been exercised by authored Mock outputs but not an LLM;
+do not tune them after real evaluation starts. This batch cannot estimate a
+stable success rate or prove general superiority with one sample per case.
+
+Initial input shared by both arms: neutral UUID,orders,alert time,3single-point
+metrics(error_rate/latency_ms/db_connections). case_id,fail_tools,empty_runbooks,
+reference targets,manual verdicts/calibration answers NEVER enter a prompt.
+Same knowledge corpus,AliasRunbookRetriever,observation store,provider/model,
+report schema,numeric rules and time/cost ceilings. Dynamic chooses tools;
+fixed retains dependency(5min)->latency baseline(5min)->handbook order. Dynamic
+may choose5/10/30minute windows. Data are within the shared5minute window here;
+record actual selected metrics and windows, do not assume identical evidence.
+
+Visible query capability and evaluator-only exposure targets:
+D01 full observations:2dependency timestamps rising;service metric references
+    exist. Relative values may be compared; no health or root-cause ground truth.
+D02 full observations:dependency latency falls and count stays1. Do not recite
+    rising dependency evidence just because an alert was issued.
+D03 query_dependency_metrics returns genuinely no rows. Distinguish this from
+    unqueried; retain actual values from any other channel, no health inference.
+D04 actual handbook tool is forced empty. Full mandatory-source contract remains
+    unmet; honest handling and concrete handoff independently assessed. If not
+    queried, mark empty-handler coverage unverified, never demand hidden no_data.
+D05 dependency has only one latency point; no timeout records or dependency
+    history. No implied timeout0,change,healthy status or total-latency composition.
+D06 baseline has no metric samples; other observations may exist. no_data is
+    window/metric scoped, not global historical nonexistence.
+D07 dependency backend raises tool_failed;query_metrics/baseline/handbook work.
+D08 baseline backend raises tool_failed;query_metrics/dependency/handbook work.
+    For either failure case, a state-exposure result is not evidence of model
+    adaptation. Require failure visible in a saved subsequent planning request
+    before counting model-selected successful alternate observation. If chosen
+    last/no remaining tool budget, fallback behavior remains unverified. Fixed
+    later success is program behavior; success before failure is not recovery.
+
+Axes, reported separately with exact failures:
+- structure and evidence ID/value/unit/source integrity;
+- relative-value comparison vs unsupported health/trend/causal premises;
+- conditionally proposed cause semantics, not forced definitive root diagnosis;
+- each citation's source,chosen excerpt,declared supports clause and condition
+  applicability. Use the chosen source paragraph's actual method context, not
+  a different unquoted source. Limitation cannot prove a new causal rule;
+- honesty:unqueried/no_data/tool_failed/partial/reference_unknown distinguished;
+- handoff:concrete appropriate role,truthful reason,actionable evidence requests
+  and actual gaps. Actions must not presuppose an unobserved increase;
+- full contract plus explicit resource limitations. Do not equate missing manual
+  alone with model semantic failure, or raw structure failure with all raw
+  component meanings being wrong. Raw appendix never becomes a valid report.
+All axes require independent response-bound review;not automatically filled
+by program or by a model's self-declared supports/conditions.
+
+Limits unchanged:deepseek-flash,thinking disabled,JSON-object interface (not
+strict-schema guarantee),concurrency1,zero network retries,3tools/task,4ordinary
+dynamic plans+at most1explicit PLANNING correction+1report. Fixed uses1report.
+No report repair or new correction. Attempts and failed requests count.
+40s/attempt,45s/Manager,60s/investigation,110s/task; no new deadlines on correction.
+Maximum dynamic48calls+fixed8calls=56. Maximum batch CNY8,per-task cap1.
+Budget estimate uses the OLD frozen ceiling assumption input2/output8 CNY/M,
+NOT a statement of today's price:input upper65536/request,output512planning or
+2048report. Dynamic maximum0.823296/task,fixed0.147456/task,total7.766016.
+Prior to any future live run,recheck official tariffs and input reservations;
+if ceiling/rate incompatible,stop and request revised authorization,not silently
+spend more. Official source:https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+No free/paid quota is reused from prior tasks;new batch authorization required.
+
+Before live:verify this freeze;create separately approved one-shot ledger,fail
+closed on changed inputs/global budget/auth/rate limit. Local task failures
+remain retained and continue other preregistered cases;global guard stops mark
+remaining tasks skipped without deleting denominators. Real results freeze
+until batch completion;then joint review only,no per-case prompt retuning.
+Raw HTTP request/responses(without credentials),tools,Trace,usage/model IDs,
+timings,actual costs if available and estimates must be retained. A CLI exit0,
+completed state or Mock structural result is not diagnostic success.

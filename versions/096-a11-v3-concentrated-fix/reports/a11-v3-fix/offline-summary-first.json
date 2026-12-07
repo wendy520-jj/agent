@@ -1,0 +1,17 @@
+{
+  "freeze": {
+    "manifest_sha256": "8397692d50575de6b2740b2c985b51645cd2c13d6142e710834c849c03a1fe2e",
+    "files": 88,
+    "live_calls_authorized": 0
+  },
+  "mock_tasks": 16,
+  "mock_requests": 56,
+  "paid_calls": 0,
+  "generated_reports": 16,
+  "corrections": 8,
+  "max_prompt_characters": 12586,
+  "max_input_upper": 34304,
+  "all_model_grades_pending": true,
+  "no_old_output_rewritten": true,
+  "mock_output_sha256": "bc74fcadbf318c683dd13b405b6ad4a7cd952d51daba9c2f49776f9ca5e1a69e"
+}

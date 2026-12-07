@@ -1,0 +1,100 @@
+AI SRE Agent A11 v3 集中修复与离线验收 — 2026-12-07
+
+一、范围与结论
+基于8a7cb2d，功能分支fix/a11-v3-evidence-contract；开始时工作区干净。
+仅新增显式v3调查路径，旧v2实现、知识库原文、16份真实报告、原评分及独立复核均不变。
+零真实模型/API调用，零费用，无依赖安装，无数据库结构升级，无真实执行器接入，A10仍暂缓。
+这轮证明新合同/绑定/检索/预算/异常留痕可离线运行，不证明模型诊断已改善。
+
+二、实际代码改动与调用关系
+app/rag/retrieval_v3.py:AliasRunbookRetriever/explain_query
+  显式error rate→error_rate、db/database connections→db_connections、latency→latency_ms，
+  中文错误率/数据库连接数/服务总延迟对应同一规范名。先处理dependency latency，不把它改成订单延迟。
+  只在原service范围检索，保留top_k及原200字符限制。正规化变长越界时保留原query并明确记录，
+  不截断，不把orders/troubleshooting扩成全库命中。旧RunbookRetriever行为完全保留。
+app/investigation/graph_v3.py:InvestigationGraphV3
+  复用v2实际路由、参数/权限、去重、工具额度、一次规划纠正。规划前告知事实/方法/条件推断的分工。
+  工具Trace同时保留原query与query_normalization，不伪称展开后的词由模型自己选择。
+app/investigation/report_v3.py:catalogue_v3/comparison_options/prompt_v3
+  从同服务实际证据中按metric/unit和时间取相邻比较；仅给相对数值关系，不给异常、健康或根因标签。
+  单点error_rate不产生历史趋势；未验证参考仅作数值参考；不把不同指标比值算成耗时组成。
+  catalogue仍由实际Trace核对query_states：未查、查空、失败、部分数据分别保留，不要求知道隐藏数据。
+  comparison_options和query_normalization均在评分前重算核对，不能随意替换目录。
+  新ClauseCitation须填写support_kind及本条statement中实际支持的supports子句，source/excerpt只可选真实目录。
+  observation只挂观测ID，手册方法另成条目；candidate单列未验证conditions。gaps仍必填，可为[]，不自动补。
+  引文子句存在、ID合法、原文提取由程序检查；子句真被手册支持、条件没被替换、前提是否诚实仍由独立复核负责。
+  具体要求同样适用于summary、handoff.reason与actions的预设，不能靠结尾“待确认”撤销前面的无据增加断言。
+  继承提示里的旧“citations仅两个字段”已改成与v3四字段Schema一致，实际请求有回归校验。
+app/investigation/report_v3.py:assess_v3/assess_invalid_raw/generate_report_v3
+  继续使用原数值等价、来源与内容校验；审查绑定覆盖整个v3正文，包括supports/conditions及交接。
+  每条结论/每条引用、诚实处理和交接独立记录，缺少某类审查不自动使其他维度失败或通过。
+  无有效审查保持pending，空reviewer/非字符串reviewer不能通过。整体合格必须各轴通过。
+  结构错只生成一次、保留原文/字段错误，不进行报告修复；原文语义可另做绑定附录，但不能变成结构合格报告。
+  ValueError型自定义校验错误已去掉不可JSON序列化的异常上下文，原回答仍完整保留。
+app/investigation/session_v3.py:run_v3
+  调用关系：调用者提供Manager/Registry/AliasRetriever → v3图(动态或原固定顺序) → v3报告 → 独立审查。
+  没有新增Provider/云服务/模型路由或付费启动入口，不自动切换既有API/CLI到未经真实验收的版本。
+
+三、C01固定/C05动态正反例校准（不是模型新成绩）
+calibration.json保留真实原句、原引文、独立派生正反例、输入目录及人工预期。
+calibration-results.json保存全文绑定和各轴；未覆盖原报告，没有把改写的校准例说成原模型回答。
+C01负例原文先用现在式“错误率与总延迟同时升高”，结尾才说“条件尚待验证”。
+  定位为条件作用域不清/前提歧义，不说模型已经确诊。派生正例把“若……此条件尚待验证”放到句首。
+  负例：诚实failed、引用failed、交接passed；正例：各轴passed。此处交接为独立构造的中性校准交接，
+  不是声称将原交接判定改写。语义票为人工预期，仅测试分维度评分与绑定，不是自动理解证明。
+C05负例保留“若依赖640ms相对其正常时段偏高并伴超时”的合理待验证候选，
+  但不能引用“订单错误率与订单总延迟上升”的段落来证明该替代条件。
+  负例：候选语义passed、诚实passed、交接passed、引用failed；正例把额外推断与实际手册方法拆开，
+  候选不虚挂引文，独立method仍有实际来源。原先1/8、独立复核0/8的历史记录都保留。
+  沿用同一已选source段落可支持方法主干的原口径，未追加“每个分句必须单独excerpt”的历史门槛。
+
+四、真实英文query回归与边界
+旧query1:orders error rate latency db connections troubleshooting
+旧query2:orders latency error rate db connections troubleshooting
+原检索均空；v3均命中orders-database#checks/#signals及orders-downstream#signals。
+中文与规范指标名结果一致；不存在的service仍无结果；orders/troubleshooting仍查空；
+dependency latency不命中订单latency，防止跨指标误配。C06式empty_runbooks适配仍查空，不用别名修复掩盖资源限制。
+这是检索匹配改善，不等于旧两份诊断或新模型整体通过。
+
+五、测试与离线完整调查
+最终工作区：49项通过，3.04秒（v3及历史实测/逐条复核回归）；见current-tests.txt。
+隔离准备态原全量：822项通过，99.75秒，有1条Windows子进程输出编码警告；见clean-full-tests.txt。
+仅将父子测试进程的PYTHONUTF8/PYTHONIOENCODING设为UTF-8，并将线程警告视为错误复跑该项：1通过，1.12秒。
+没有改系统/用户环境变量，没有隐藏原警告。旧准备态测试断言approval/batch不存在，故保持其源码，
+在隔离副本测822项，在真实保留产物的工作区测49项；不是同一环境871项直接全量通过。
+隔离说明见validation-isolation.json。隔离全量覆盖未改动旧实现；最终v3行为由工作区新增回归覆盖。
+最终offline-mock.json：8新案例×2组=16任务，56次HTTP Mock请求，8次故意注入的规划格式纠正，每任务不超过一次。
+全部16报告产生，检查结构/证据完整性；语义成绩仍pending，不能当成deepseek真实成功率。
+输入最长12586字符；Manager输入保守上界最大34304，均未突破16000字符/65536输入预算。
+报告输出仍2048上限，字段更多可能增加真实截断/缺字段风险；本轮不声称离线精确知道真实Tokenizer输出量。
+真实若finish非stop或结构缺失，保存失败，不追加请求、不补写。没有因Mock通过放宽判定。
+offline-initial/before-*/pre-*及freeze-candidate-*是本轮开发期派生Mock/冻结候选，非新增真实模型实验；
+最终入口是offline-mock.json、offline-summary.json和freeze.json。原有付费批次不在这些文件中。
+
+六、最终冻结和Git回溯
+最终freeze.json覆盖90项：运行源码、共用工具适配、提示/Schema/预算/评分、手册、校准及8新夹具。
+摘要：99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910
+命令：.venv\Scripts\python.exe -X utf8 -B -m reports.a11-v3-fix.freeze
+本仓库core.autocrlf=true。v3源码冻结明确采用sha256-text-crlf-to-lf-v1，仅容许CRLF/LF转换，
+不去空格、不改JSON值，同时保留original_worktree_sha256供原字节核对。清单自身采用同样规则。
+旧v2冻结和真实记录仍按原字节校验，不改其规则；审查ZIP也逐字节导出，另列原始/导出摘要映射。
+因此不要将源码规范化摘要与ZIP原字节摘要混为同一列。90项任何实际内容/成员变化都阻止后续验收。
+
+七、新案例与预算（仅提案，尚无付费授权）
+见EVALUATION.txt和fixtures/D01-D08.json。覆盖充分上升/回落、依赖无数据、手册查空、
+依赖单点部分数据、基线查空、依赖失败、基线失败。模型只看中性告警和真实工具结果；目标与参考不进入prompt。
+两组共享源数据/手册/别名/报告/额度；动态仍可自行选工具或finish。目标状态没被查询就标覆盖未验证，
+不能要求知道隐藏返回；固定顺序后继成功不是模型适应能力，失败前成功不是恢复。
+每组8任务，总16任务；动态最多48调用、固定8，总56。人民币8元硬上限、每任务1元。
+零自动重试；4次正常规划+最多1次规划纠正+1次报告，工具最多3；40/45/60/110秒原时限不变。
+估算采用旧冻结费率上界假设input2/output8元/百万Token，不宣称今日报价：理论最大7.766016元。
+正式前须核价与每请求预留；若不满足上界则停止，不能自行扩预算。所有真实结果批次结束后集中分析。
+该估算不是账单，不使用过去剩余预算；新增授权当前为0。本轮不申请或执行付费调用。
+
+八、已知限制与停止点
+没有自研语义裁判或用正则假装理解条件。supports存在不等于引文适用；conditions存在不等于正文没偷带前提，
+仍需逐条独立评分，包括summary与handoff/actions。校准是人工设计例，不是新的模型表现。
+v3是显式run_v3路径，旧默认保持可回放；在新独立真实批次验收前不宣布替换已发布用户入口。
+本次构造告警/工具数据用于调查测试，不代表重新验收真实监控采集、Worker租约、通知或修复链。
+无数据库结构变化；回退到父提交或旧v2入口即可，不需要数据迁移/回滚，原历史模型记录不得删除。
+后续等待审查；不追加模型调优，不进入A10。

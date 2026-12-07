@@ -1,0 +1,6 @@
+Parent8a7cb2d; explicit A11v3 path. Oldv2/raw/model grades retained.
+90frozen files; canonical CRLF/LF source hashes and original worktree byte hashes distinguished.
+49current regression tests pass;822legacy isolated pass with1encoding warning, targeted1pass underUTF8.
+16complete HTTPMock tasks/56mock requests;0paid calls. New real results pending.
+Future proposal16tasks/56calls/CNY8;current new paid authorization0.
+See reports/a11-v3-fix/REPORT.txt and EVALUATION.txt.

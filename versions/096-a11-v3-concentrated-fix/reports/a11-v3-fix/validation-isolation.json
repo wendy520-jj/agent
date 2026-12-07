@@ -1,0 +1,12 @@
+{
+  "test_copy": "C:\\Users\\46087\\Desktop\\win\\a11-v3-clean-validation-20261207",
+  "files_copied": 1992,
+  "excluded_tests": [
+    "tests/test_a11_failure_audit.py",
+    "tests/test_a11_v2_live_results.py",
+    "tests/test_a11_v3.py"
+  ],
+  "explanation": "Frozen v2 preparation test requires approval/batch absent; retain it unchanged in clean preparation-state copy. Run live/audit/v3 tests separately against actual retained artifacts. New runtime app sources copied too.",
+  "git_dir_read_only": "C:\\Users\\46087\\Desktop\\win\\aiops-agent\\.git",
+  "source": "8a7cb2d plus current v3 app files"
+}
