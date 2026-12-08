@@ -1,0 +1,19 @@
+{
+  "source_commit": "2f979b5",
+  "launch_commit": "7669afd",
+  "launch_freeze_sha256": "35a9dfce276ddb4f95b4ce2403720a1a30888d801f140ca3742d525af00b6396",
+  "core_freeze_sha256": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+  "checked_at_utc": "2026-12-08T02:15:58.576811+00:00",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "thinking": "disabled",
+  "key_present": true,
+  "network_retries": 0,
+  "max_calls": 56,
+  "max_cny": "8",
+  "tariff_rechecked_official": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "peak_cache_miss_input_cny_per_million": "2",
+  "peak_output_cny_per_million": "8",
+  "theoretical_max_reserved_cny": "7.766016",
+  "no_tuning_or_reruns": true
+}
