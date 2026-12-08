@@ -4,6 +4,7 @@ from copy import deepcopy
 from dataclasses import asdict
 from decimal import Decimal
 import importlib
+import inspect
 import json
 from pathlib import Path
 import shutil
@@ -93,6 +94,83 @@ def test_frozen_real_evidence_only_and_new_alert_independent():
     assert set(alert) == {"event_id", "service", "alert_at", "metrics"}
     assert alert["event_id"] != cat["event_id"]
     assert "dependency" not in json.dumps(alert)
+
+
+def test_actual_entry_is_v4_and_only_report_binding_changes():
+    old = importlib.import_module("reports.a11-v4-minimal.session")
+    assert m.session.run_v4.__name__ == "run_v4"
+    assert inspect.getsource(m.session.run_v4) == inspect.getsource(old.run_v4)
+    assert m.session.generate_report_v4 is m.v4.generate_report_v4
+    assert m.v4.assess_v4 is m.v4.base.assess_v4
+    prompt = (m.ROOT / "stage-a-prompt.txt").read_text(encoding="utf-8")
+    assert m.v4.QUERY_STATE_INSTRUCTIONS in prompt
+    assert "不虚构数值证据ID或value=0" in prompt
+
+
+@pytest.mark.parametrize("availability", ["no_data", "tool_failed", "unqueried"])
+def test_query_state_limitations_need_no_fabricated_numeric_ids(tmp_path, availability):
+    fixture = deepcopy(m.load(m.ROOT / "stage-b-fixture.json"))
+    if availability == "no_data":
+        fixture["dependency_rows"] = []
+    elif availability == "tool_failed":
+        fixture["fail_tools"] = ["query_dependency_metrics"]
+    retriever = AliasRunbookRetriever.from_directory()
+    registry = m.harness.make_registry(fixture, tmp_path / "state.db", retriever)
+    decisions = [] if availability == "unqueried" else [
+        {"action": "call_tool", "tool": "query_dependency_metrics", "parameters": {"lookback_minutes": 5}}]
+    decisions += [
+        {"action": "call_tool", "tool": "search_runbooks", "parameters": {"query": "orders error rate latency db connections troubleshooting", "top_k": 3}},
+        {"action": "finish"}]
+    requests = []
+    index = 0
+    def reply(req):
+        nonlocal index
+        body = json.loads(req.content)
+        requests.append(body)
+        if body["max_tokens"] == 2048:
+            prompt = body["messages"][0]["content"]
+            assert m.v4.QUERY_STATE_INSTRUCTIONS in prompt
+            cat = json.loads(prompt.split("\nDiagnosis evidence: ", 1)[1])
+            row = next(x for x in cat["query_states"] if x["tool"] == "query_dependency_metrics")
+            if availability == "unqueried":
+                assert not row["queried"] and not row["attempts"]
+                statement = "query_dependency_metrics未查询，不能判断其可查询的数据是否存在。"
+            else:
+                attempt = row["attempts"][0]
+                if availability == "tool_failed":
+                    assert attempt["availability"] == "unavailable" and attempt["error_code"] == "tool_failed"
+                else:
+                    assert attempt["availability"] == availability
+                statement = f"query_dependency_metrics {attempt['query_id']}在对应窗口availability={attempt['availability']}、error_code={attempt['error_code']}；不能据此断言依赖指标为零或全局不存在。"
+            result = authored(cat)
+            result["conclusions"].append({"conclusion_id": "query-state", "kind": "limitation",
+                "statement": statement, "evidence_ids": [], "citations": [], "conditions": [],
+                "gaps": ["尚缺可用于比较的依赖观测"]})
+            return response(result)
+        result = decisions[index]
+        index += 1
+        return response(result)
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(reply), trust_env=False) as client:
+            return await m.session.run_v4(InferenceManager(CompatibleProvider(config(), client)), registry,
+                InitialAlert.model_validate(fixture["alert"]), retriever,
+                budget=SharedBudget(call_cap=6), task_id="OFFLINE_QUERY_STATE_CONTRACT_ONLY")
+    result = asyncio.run(run())
+    report = result["report"]
+    assert report["checks"]["integrity_passed"]
+    assert report["axes"]["fully_qualified"] is False  # no semantic auto-pass
+    assert report["request_prompt"] == requests[-1]["messages"][0]["content"]
+    assert result["budget"].records[-1]["prompt"] == report["request_prompt"]
+    status_claim = next(c for c in report["selected"]["conclusions"] if c["conclusion_id"] == "query-state")
+    assert status_claim["evidence_ids"] == []
+    invalid = deepcopy(report["selected"])
+    invalid["conclusions"][-1]["kind"] = "observation"
+    checked = m.v4.assess_v4(json.dumps(invalid, ensure_ascii=False), report["catalogue"], retriever)
+    assert not checked["checks"]["integrity_passed"]
+    assert "missing_observation_support" in checked["checks"]["conclusion_checks"][-1]["issues"]
+    invalid = deepcopy(report["selected"])
+    invalid["facts"].append({"evidence_id": "invented-query-value", "value": 0, "unit": "count"})
+    assert not m.v4.assess_v4(json.dumps(invalid, ensure_ascii=False), report["catalogue"], retriever)["checks"]["integrity_passed"]
 
 
 def test_price_budget_and_preparation_freeze():

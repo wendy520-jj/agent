@@ -1,0 +1,25 @@
+A11 v4 query-state contract preauthorization review / 2026-12-08
+Base2c17ad0, feature branch fix/a11-v4-query-state-contract; started clean.
+Final freeze SHA256 a18b5031f2ff56de43bbc0137c852f1f9c08b375e400e3ad540a428954d2cdd1
+Runtime: reports.a11-v4-two-stage.run.execute -> reports.a11-v4-two-stage.session.run_v4.
+run_v4 body is identical to original reports.a11-v4-minimal.session.run_v4; only report generator import changes.
+Report adapter adds general query-state instructions BEFORE NotesBudgetedManager admission, counting actual request length.
+A and B requests, report.request_prompt and shared-budget prompt all agree; regressions check actual Mock HTTP bodies.
+No change to v4 schema or assess_v4/scorers, tools, graph choice, retries, budgets or deadlines. app and original v4 files untouched.
+Prompt distinction: numeric facts/observations require actual numeric IDs; pure query status uses limitation with empty numeric IDs/citations.
+Status is read from query_states with real tool/window/query_id; unqueried never fabricates query ID.
+Actual failure encoding is availability=unavailable and error_code=tool_failed; not availability=tool_failed.
+Each semantic status claim still needs independent review against the visible query ledger. Structure alone does not prove it true.
+A uses identical saved genuine tool evidence, only new prompt. B uses identical new frozen neutral alert; no answers introduced.
+All original paid records, raw model text, manual grades and compatibility artifacts remain unchanged.
+D03 historical misclassification remains in historical results. No silent legacy normalization or new success score.
+Final related offline suite:113 passed in6.60s, exit0; includes prior v4/v3 regression. Not a whole-project suite run.
+Initial query-state test run:1failed112passed; helper incorrectly used tool_failed as availability; original test output retained.
+Final fixture preflight passed, original English lookup no_data retained; alternative handbook accessibility is inspection only.
+Use tests-query-state.txt and offline-query-state-results.json for current results. Earlier tests/offline artifacts refer to earlier freezes.
+Current A prompt12851chars, conservative input token upper35271 (not measured usage); request reservation0.086926CNY.
+Upper allowance remains7calls/1CNY; A1call and B<=6calls (4normal plans,1correction,1report),3tools, zero automatic retries.
+Peak no-cache worst-case .147456+.823296=.970752CNY; actual peak rates rechecked2026-12-08 at official pricing URL.
+https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ : Flash peak2input/8outputCNY per million; disabled thinking.
+Timeouts unchanged: attempt40/Manager45/graph60/task110; A total45. Failure stops; pending gate is not approval.
+No approval.json, one-shot.claim or live output created; current model/API calls0, fees0. Await new explicit7call/1CNY authorization.

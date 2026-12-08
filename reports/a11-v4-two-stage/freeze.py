@@ -6,7 +6,7 @@ run = importlib.import_module("reports.a11-v4-two-stage.run")
 
 
 def create():
-    names = ["run.py", "freeze.py", "preflight.py", "stage-a-state.json", "stage-a-catalogue.json",
+    names = ["run.py", "freeze.py", "preflight.py", "query_contract.py", "session.py", "stage-a-state.json", "stage-a-catalogue.json",
         "stage-a-prompt.txt", "stage-b-fixture.json", "stage-b-alert.json", "provenance.json",
         "PLAN.json", "ACCEPTANCE.json", "price-check.json", "RUNBOOK.txt"]
     files = [run.ROOT / name for name in names]

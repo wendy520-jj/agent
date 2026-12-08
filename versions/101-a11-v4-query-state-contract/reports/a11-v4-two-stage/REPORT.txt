@@ -1,0 +1,25 @@
+A11 v4 two-stage preparation / 2026-12-08
+Base e86aa72; branch eval/a11-v4-two-stage-preparation; initial worktree clean.
+Frozen manifest SHA256: 71eae23b5e408e02e57f62b52a5bc6f95897191dd190ffb4b20a5525ad05060f
+Model deepseek-flash, thinking disabled, JSON output, no network retries.
+A: one fresh v4 report from retained actual tool results; no old outputs/reviews/answers in prompt.
+B: independent frozen neutral alert, only after A passes all six review dimensions; at most6 calls/3tools.
+Cumulative <=7calls/1CNY, peak no-cache worst-case .970752CNY, durable debit-before-send ledger.
+Shared authorization cannot be reused under new output/approval paths; no auto resume or rerun.
+A raw report must equal recorded HTTP response before B gate; mock and real execution kinds cannot mix.
+Retain raw requests/responses, tool Trace, actual model, usage, latency, reservations and independent per-item reviews.
+Timeouts: A attempt40/manager45/whole45; B attempt40/manager45/graph60/task110; correction uses original remaining deadline.
+Normal planning4 + at most1 format correction + report1 is a maximum, not promised to fit deadline.
+Current A prompt12330chars; input upper34204 is a reservation not measured tokens; request reserve .084792CNY.
+Official price checked2026-12-08: peak input cache-miss2/output8CNY per million; budget uses peak, no invoice assumed.
+Official URL https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+Final regression:109 passed in5.88s, exit0; original v4/v3 regressions included, not whole project suite.
+Final fixture inspection: dependency4rows and baseline1row available; English dependency-timeout search returns no_data.
+Independent alternative query can retrieve handbook; no retriever fix, correct query hint or tool order injected to model.
+Original offline-results.json belongs to earlier preparation freeze6a14ec0; preserved, superseded by offline-final-results.json.
+Preparation faults retained in this report: restricted Windows async preflight interrupted; first helper had no manager config, fixed;
+next helper incorrectly asserted all retrievals must succeed,1failed107passed, fixed to preserve true no_data, not hide it.
+Final checks use normal Windows execution and temporary SQLite only. No existing DB migration or new dependencies.
+Current model/API calls0, cost0. No approval.json, one-shot.claim or live output created.
+Old paid records and scores unchanged; compatibility conversions and Mock results are never model achievements.
+Approval pending; A10 remains paused; no16-task batch. See RUNBOOK/PLAN/ACCEPTANCE for exact frozen requirements.

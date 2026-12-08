@@ -34,5 +34,8 @@
   "zero_network_retries": true,
   "semantic_gate": "All structure, evidence integrity, method citation semantic support, candidate boundaries, honesty and handoff must pass; pending is not pass",
   "stop_policy": "Any failure stops; B never runs before trusted A review; no repeat, no extra batch, unknown costs retain reservation",
-  "new_authorization_required": true
+  "new_authorization_required": true,
+  "preparation_revision": "query-state-contract-002",
+  "runtime_entry": "reports.a11-v4-two-stage.session.run_v4",
+  "report_prompt_policy": "v4-query-states-as-limitations-v1"
 }

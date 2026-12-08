@@ -14,5 +14,7 @@
   "documented_model_version": "DeepSeek-V4.1-Flash-1017",
   "reservation_uses": "peak cache-miss; no discounts assumed",
   "actual_invoice_available": false,
-  "execution_rule": "If official rates exceed reserved 2/8 before execution, stop and request revised approval"
+  "execution_rule": "If official rates exceed reserved 2/8 before execution, stop and request revised approval",
+  "rechecked_date": "2026-12-08",
+  "recheck_result": "Official Flash peak2/8 unchanged; budget remains 7calls/CNY1"
 }

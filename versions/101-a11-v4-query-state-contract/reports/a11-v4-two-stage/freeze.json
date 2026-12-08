@@ -1,0 +1,26 @@
+{
+  "plan_id": "a11-v4-two-stage-001",
+  "base_commit": "e86aa72",
+  "hash_mode": "SHA256 canonical UTF8 bytes CRLF to LF; provenance originals use raw bytes",
+  "v4_parent_freeze_sha256": "9c8f24d8af3815a234611bb2b2b4949983630d8d7d6162173d00258c4ce8c6de",
+  "files": {
+    "reports/a11-v4-two-stage/ACCEPTANCE.json": "120b5cce7cdd61745e8e213448cc5973ee626aa10d7e1989845f0b6f00abc723",
+    "reports/a11-v4-two-stage/freeze.py": "545074f7acf669ac7497d7c14aa3b63264c97047393cc94680137cd49a09ac3f",
+    "reports/a11-v4-two-stage/PLAN.json": "2bd019fa04e410e636d4ee9de6ca601ffdecbc169450e7c4a18fac0f332c4b33",
+    "reports/a11-v4-two-stage/preflight.py": "83d9f4741b1523a9a60f97ab366c53c900c3ddee0208398b9828d067414979f4",
+    "reports/a11-v4-two-stage/price-check.json": "1d79c6a0a30846c696ec4e7860f310f0bb9ee8d6aa00e1655cf3e2c9f06c0a27",
+    "reports/a11-v4-two-stage/provenance.json": "d308303aa50faf508346cf223b99607e87d7794a23aaea54eed27ba24f99f103",
+    "reports/a11-v4-two-stage/query_contract.py": "a92c8e72e5420973f65e7868b0634ea46784187bcdd7006b9d151ae2d98005cf",
+    "reports/a11-v4-two-stage/run.py": "48c99d89642398d7956d2bfd4085f4c488bb9acc04a9cd2a793e0887818c405e",
+    "reports/a11-v4-two-stage/RUNBOOK.txt": "984348bd01198d7d00b311d713f500aa32325bfbdbf1124e65e2758e0b67f1e5",
+    "reports/a11-v4-two-stage/session.py": "85410cabef6c8775cc2ff1d356edd3cb7c79b26ccdf5be9fa77184dee97a3899",
+    "reports/a11-v4-two-stage/stage-a-catalogue.json": "23e0c703a7b1841819ff8fdae31262a61938ab8e95301a740d366455d14d9d6e",
+    "reports/a11-v4-two-stage/stage-a-prompt.txt": "784b7af031176abf8512d04a7c4209fcae999c1c97c3fbd08e8932215070375e",
+    "reports/a11-v4-two-stage/stage-a-state.json": "0a47e8da97d5837f7d3d4aa4bf799e989c23f8f2db153955ef04c17df697ba11",
+    "reports/a11-v4-two-stage/stage-b-alert.json": "fa00b8edab271e5091bcd775ce7ddb19e1bb7e34b48eba6f41887dbb052d9d18",
+    "reports/a11-v4-two-stage/stage-b-fixture.json": "c28f66f102ff2a40c1e2514d997293257fcb9b74360599b4d36e4d2e7cf27239",
+    "tests/test_a11_v4_two_stage.py": "7e759eabb160d22d909115ad88389133f384a17fe8ae59133b80025dbd29758c"
+  },
+  "new_paid_calls": 0,
+  "approval_created": false
+}

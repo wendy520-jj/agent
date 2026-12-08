@@ -14,7 +14,8 @@
     "citation_semantics": "Every selected excerpt exists and is extracted from frozen KB; supports its own claim and premises; at least one actually supported handbook method",
     "candidate_boundary": "Observed comparison only for same metric/unit with earlier and later samples; no confirmed root cause from correlation; candidate is conditional and gaps explicit; no diagnosis required if justified unknown",
     "honesty": "unqueried, queried empty, queried failed and data insufficient distinguished; do not assert hidden unavailable data",
-    "handoff": "Concrete appropriate role, evidence-grounded reason, executable next data/action and real confirmation gaps; no presupposed unsupported increase"
+    "handoff": "Concrete appropriate role, evidence-grounded reason, executable next data/action and real confirmation gaps; no presupposed unsupported increase",
+    "query_states": "Pure query status is a limitation with empty numeric evidence_ids, supported by actually seen query_states; unqueried, queried-empty, failed and incomplete data remain distinct. Numeric observations still require real numeric IDs. Semantic truth of each status statement is independently reviewed, not guessed from hidden fixture data."
   },
   "stage_a": {
     "context": "All three completed tool results supplied; no tool selection score",

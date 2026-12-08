@@ -68,3 +68,14 @@ deepseek-flash，关闭思考；官方当前标示DeepSeek-V4.1-Flash-1017，实
 完成真实独立复核并保存review后，只有全部通过才执行B：
 .venv\Scripts\python.exe -X utf8 -B -m reports.a11-v4-two-stage.run --stage B --approval reports/a11-v4-two-stage/approval.json --review reports/a11-v4-two-stage/live/stage-a-review-input.json
 任一步失败即结束本轮授权，不删claim、不重建账本；结束后给两阶段各维度结论，不扩成成功率。
+
+本轮查询状态合同澄清（基线2c17ad0）
+实际入口：reports.a11-v4-two-stage.session.run_v4。函数体与原v4完全一致，只把报告生成绑定到本轮提示适配器。
+适配器在NotesBudgetedManager准入之前加入统一提示，两阶段实际请求、预算记录和report.request_prompt一致。
+原v4/app冻结文件与评分函数不变；不能将本轮澄清迁移到旧成绩。
+数值observation引用真实数值evidence_ids；查空/失败/未查属于查询状态，使用limitation和空数值ID，根据query_states写工具和窗口/query_id。
+状态真假仍需逐条语义复核，不能仅凭limitation通过结构就算正确。
+本轮A提示12801字符，输入预留上界35217，请求预留费用0.086818元；此处取代前版34204/0.084792描述。总硬上限不变。
+
+实际字段补充：失败为availability=unavailable、error_code=tool_failed，不能把tool_failed当availability枚举。
+最终A提示12851字符，输入上界35271，预留0.086926元。前一行准备中间数值已被此处取代。
