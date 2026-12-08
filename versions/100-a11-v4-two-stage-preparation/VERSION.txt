@@ -1,0 +1,4 @@
+Version100 / basee86aa72 / preparation only
+Frozen 71eae23b5e408e02e57f62b52a5bc6f95897191dd190ffb4b20a5525ad05060f
+109offline regressions passed. API calls0/cost0.
+New two-stage authorization pending: at most7calls/CNY1, no16task batch.

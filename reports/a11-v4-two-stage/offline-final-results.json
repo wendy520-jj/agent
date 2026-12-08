@@ -1,0 +1,516 @@
+{
+  "status": "offline_preflight_passed",
+  "freeze_sha256": "71eae23b5e408e02e57f62b52a5bc6f95897191dd190ffb4b20a5525ad05060f",
+  "stage_a_prompt_chars": 12330,
+  "stage_a_input_token_reservation": 34204,
+  "reservation_is_not_actual_token_measurement": true,
+  "stage_a_current_request_reserve_cny": "0.084792",
+  "stage_b_program_fixture_inspection_state": {
+    "initial_alert": {
+      "event_id": "ab9f8d47-0582-5b8c-8473-2fe1d343d51c",
+      "service": "orders",
+      "alert_at": "2026-12-09T03:20:00+00:00",
+      "metrics": [
+        {
+          "metric": "error_rate",
+          "value": 0.036,
+          "unit": "ratio",
+          "observed_at": "2026-12-09T03:20:00+00:00"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 643,
+          "unit": "ms",
+          "observed_at": "2026-12-09T03:20:00+00:00"
+        },
+        {
+          "metric": "db_connections",
+          "value": 23,
+          "unit": "count",
+          "observed_at": "2026-12-09T03:20:00+00:00"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "tool": "query_dependency_metrics",
+        "status": "success",
+        "availability": "available",
+        "items": [
+          {
+            "observation_id": "33502fde-268d-59df-a81c-3726451dbf08",
+            "service": "orders",
+            "metric": "dependency_latency_ms",
+            "value": 128.0,
+            "unit": "ms",
+            "observed_at": "2026-12-09T03:16:00Z",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "229d7ca2-4095-5817-b797-25aef78fe6c7",
+            "service": "orders",
+            "metric": "dependency_timeout_count",
+            "value": 1.0,
+            "unit": "count",
+            "observed_at": "2026-12-09T03:16:00Z",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "43b3de19-5385-533f-bf17-ce4f742319f2",
+            "service": "orders",
+            "metric": "dependency_latency_ms",
+            "value": 472.0,
+            "unit": "ms",
+            "observed_at": "2026-12-09T03:20:00Z",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "f7106bb3-b86f-5095-8f91-270fd337ece7",
+            "service": "orders",
+            "metric": "dependency_timeout_count",
+            "value": 5.0,
+            "unit": "count",
+            "observed_at": "2026-12-09T03:20:00Z",
+            "source_kind": "simulated_observation"
+          }
+        ],
+        "error_code": null
+      },
+      {
+        "tool": "query_metric_baseline",
+        "status": "success",
+        "availability": "available",
+        "items": [
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "unit": "ms",
+            "sample_count": 2,
+            "mean": 160.0,
+            "min": 158.0,
+            "max": 162.0,
+            "first_observed_at": "2026-12-09T03:16:00+00:00",
+            "last_observed_at": "2026-12-09T03:18:00+00:00",
+            "reference_kind": "historical_reference_not_verified_healthy"
+          }
+        ],
+        "error_code": null
+      },
+      {
+        "tool": "search_runbooks",
+        "status": "empty",
+        "availability": "no_data",
+        "items": [],
+        "error_code": null
+      }
+    ],
+    "trace": [
+      {
+        "node": "prepare_tool",
+        "event": "tool_started",
+        "tool": "query_dependency_metrics",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-09T03:15:00Z",
+          "end": "2026-12-09T03:20:00Z",
+          "limit": 100
+        },
+        "requested_parameters": {
+          "lookback_minutes": 5
+        },
+        "window_source": "server_alert_time"
+      },
+      {
+        "node": "execute_tool",
+        "event": "tool_completed",
+        "request": {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-09T03:15:00Z",
+            "end": "2026-12-09T03:20:00Z",
+            "limit": 100
+          }
+        },
+        "result": {
+          "request_id": "fc751f6c-ebf0-42e5-b826-7eedacb64d32",
+          "tool": "query_dependency_metrics",
+          "status": "success",
+          "items": [
+            {
+              "observation_id": "33502fde-268d-59df-a81c-3726451dbf08",
+              "service": "orders",
+              "metric": "dependency_latency_ms",
+              "value": 128.0,
+              "unit": "ms",
+              "observed_at": "2026-12-09T03:16:00Z",
+              "source_kind": "simulated_observation"
+            },
+            {
+              "observation_id": "229d7ca2-4095-5817-b797-25aef78fe6c7",
+              "service": "orders",
+              "metric": "dependency_timeout_count",
+              "value": 1.0,
+              "unit": "count",
+              "observed_at": "2026-12-09T03:16:00Z",
+              "source_kind": "simulated_observation"
+            },
+            {
+              "observation_id": "43b3de19-5385-533f-bf17-ce4f742319f2",
+              "service": "orders",
+              "metric": "dependency_latency_ms",
+              "value": 472.0,
+              "unit": "ms",
+              "observed_at": "2026-12-09T03:20:00Z",
+              "source_kind": "simulated_observation"
+            },
+            {
+              "observation_id": "f7106bb3-b86f-5095-8f91-270fd337ece7",
+              "service": "orders",
+              "metric": "dependency_timeout_count",
+              "value": 5.0,
+              "unit": "count",
+              "observed_at": "2026-12-09T03:20:00Z",
+              "source_kind": "simulated_observation"
+            }
+          ],
+          "error_code": null,
+          "latency_ms": 0.2878999803215265
+        }
+      },
+      {
+        "node": "prepare_tool",
+        "event": "tool_started",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-09T03:15:00Z",
+          "end": "2026-12-09T03:19:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-09T03:20:00+00:00"
+        },
+        "requested_parameters": {
+          "metric": "latency_ms",
+          "lookback_minutes": 5
+        },
+        "window_source": "server_alert_time"
+      },
+      {
+        "node": "execute_tool",
+        "event": "tool_completed",
+        "request": {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-09T03:15:00Z",
+            "end": "2026-12-09T03:19:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-09T03:20:00+00:00"
+          }
+        },
+        "result": {
+          "request_id": "2f05100f-610b-4acd-8d00-c70db422e039",
+          "tool": "query_metric_baseline",
+          "status": "success",
+          "items": [
+            {
+              "service": "orders",
+              "metric": "latency_ms",
+              "unit": "ms",
+              "sample_count": 2,
+              "mean": 160.0,
+              "min": 158.0,
+              "max": 162.0,
+              "first_observed_at": "2026-12-09T03:16:00+00:00",
+              "last_observed_at": "2026-12-09T03:18:00+00:00",
+              "reference_kind": "historical_reference_not_verified_healthy"
+            }
+          ],
+          "error_code": null,
+          "latency_ms": 4.741600016131997
+        }
+      },
+      {
+        "node": "prepare_tool",
+        "event": "tool_started",
+        "tool": "search_runbooks",
+        "parameters": {
+          "query": "orders dependency timeout troubleshooting",
+          "top_k": 3,
+          "service": "orders"
+        }
+      },
+      {
+        "node": "execute_tool",
+        "event": "tool_completed",
+        "request": {
+          "tool": "search_runbooks",
+          "parameters": {
+            "query": "orders dependency timeout troubleshooting",
+            "top_k": 3,
+            "service": "orders"
+          }
+        },
+        "result": {
+          "request_id": "c5ebc36c-f00d-40be-9da8-819f993506cd",
+          "tool": "search_runbooks",
+          "status": "empty",
+          "items": [],
+          "error_code": null,
+          "latency_ms": 0.9398999973200262
+        },
+        "query_normalization": {
+          "version": "metric-aliases-v1",
+          "original_query": "orders dependency timeout troubleshooting",
+          "effective_query": "orders dependency_timeout_count troubleshooting",
+          "canonical_aliases": [
+            "dependency_timeout_count"
+          ],
+          "expansion_skipped_due_length": false
+        }
+      }
+    ],
+    "model_calls": 0,
+    "tool_calls": 3,
+    "seen_requests": [
+      "{\"parameters\": {\"end\": \"2026-12-09T03:20:00Z\", \"limit\": 100, \"service\": \"orders\", \"start\": \"2026-12-09T03:15:00Z\"}, \"tool\": \"query_dependency_metrics\"}",
+      "{\"parameters\": {\"alert_at\": \"2026-12-09T03:20:00+00:00\", \"end\": \"2026-12-09T03:19:59.999999Z\", \"limit\": 100, \"metric\": \"latency_ms\", \"service\": \"orders\", \"start\": \"2026-12-09T03:15:00Z\"}, \"tool\": \"query_metric_baseline\"}",
+      "{\"parameters\": {\"query\": \"orders dependency timeout troubleshooting\", \"service\": \"orders\", \"top_k\": 3}, \"tool\": \"search_runbooks\"}"
+    ],
+    "decision": {
+      "action": "call_tool",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders dependency timeout troubleshooting",
+        "top_k": 3
+      }
+    },
+    "pending_request": null,
+    "status": "running",
+    "stop_reason": null,
+    "notes": []
+  },
+  "stage_b_inspection_catalogue": {
+    "event_id": "ab9f8d47-0582-5b8c-8473-2fe1d343d51c",
+    "service": "orders",
+    "alert_at": "2026-12-09T03:20:00+00:00",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "kind": "measurement",
+        "metric": "error_rate",
+        "value": 0.036,
+        "unit": "ratio",
+        "observed_at": "2026-12-09T03:20:00Z"
+      },
+      {
+        "evidence_id": "alert:1",
+        "kind": "measurement",
+        "metric": "latency_ms",
+        "value": 643.0,
+        "unit": "ms",
+        "observed_at": "2026-12-09T03:20:00Z"
+      },
+      {
+        "evidence_id": "alert:2",
+        "kind": "measurement",
+        "metric": "db_connections",
+        "value": 23.0,
+        "unit": "count",
+        "observed_at": "2026-12-09T03:20:00Z"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_latency_ms",
+        "value": 128.0,
+        "unit": "ms",
+        "observed_at": "2026-12-09T03:16:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:0"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_timeout_count",
+        "value": 1.0,
+        "unit": "count",
+        "observed_at": "2026-12-09T03:16:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:1"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_latency_ms",
+        "value": 472.0,
+        "unit": "ms",
+        "observed_at": "2026-12-09T03:20:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:2"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_timeout_count",
+        "value": 5.0,
+        "unit": "count",
+        "observed_at": "2026-12-09T03:20:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:3"
+      },
+      {
+        "kind": "reference",
+        "metric": "latency_ms",
+        "value": 160.0,
+        "unit": "ms",
+        "sample_count": 2,
+        "reference_kind": "historical_reference_not_verified_healthy",
+        "first_observed_at": "2026-12-09T03:16:00+00:00",
+        "last_observed_at": "2026-12-09T03:18:00+00:00",
+        "evidence_id": "tool:1:0"
+      }
+    ],
+    "runbooks": [],
+    "tool_outcomes": [
+      {
+        "tool_index": 0,
+        "tool": "query_dependency_metrics",
+        "availability": "available",
+        "error_code": null
+      },
+      {
+        "tool_index": 1,
+        "tool": "query_metric_baseline",
+        "availability": "available",
+        "error_code": null
+      },
+      {
+        "tool_index": 2,
+        "tool": "search_runbooks",
+        "availability": "no_data",
+        "error_code": null
+      }
+    ],
+    "query_states": [
+      {
+        "tool": "query_dependency_metrics",
+        "queried": true,
+        "attempts": [
+          {
+            "query_id": "result:0",
+            "parameters": {
+              "service": "orders",
+              "start": "2026-12-09T03:15:00Z",
+              "end": "2026-12-09T03:20:00Z",
+              "limit": 100
+            },
+            "availability": "available",
+            "error_code": null,
+            "item_count": 4
+          }
+        ]
+      },
+      {
+        "tool": "query_metric_baseline",
+        "queried": true,
+        "attempts": [
+          {
+            "query_id": "result:1",
+            "parameters": {
+              "service": "orders",
+              "metric": "latency_ms",
+              "start": "2026-12-09T03:15:00Z",
+              "end": "2026-12-09T03:19:59.999999Z",
+              "limit": 100,
+              "alert_at": "2026-12-09T03:20:00+00:00"
+            },
+            "availability": "available",
+            "error_code": null,
+            "item_count": 1
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "queried": false,
+        "attempts": []
+      },
+      {
+        "tool": "search_runbooks",
+        "queried": true,
+        "attempts": [
+          {
+            "query_id": "result:2",
+            "parameters": {
+              "query": "orders dependency timeout troubleshooting",
+              "top_k": 3,
+              "service": "orders"
+            },
+            "availability": "no_data",
+            "error_code": null,
+            "item_count": 0,
+            "query_normalization": {
+              "version": "metric-aliases-v1",
+              "original_query": "orders dependency timeout troubleshooting",
+              "effective_query": "orders dependency_timeout_count troubleshooting",
+              "canonical_aliases": [
+                "dependency_timeout_count"
+              ],
+              "expansion_skipped_due_length": false
+            }
+          }
+        ]
+      }
+    ],
+    "quote_options": [],
+    "comparison_options": [
+      {
+        "metric": "dependency_latency_ms",
+        "unit": "ms",
+        "before_id": "tool:0:0",
+        "after_id": "tool:0:2",
+        "relation": "higher",
+        "scope": "relative_numeric_only",
+        "contains_unverified_reference": false,
+        "proves_health_or_root_cause": false,
+        "proves_sustained_trend": false
+      },
+      {
+        "metric": "dependency_timeout_count",
+        "unit": "count",
+        "before_id": "tool:0:1",
+        "after_id": "tool:0:3",
+        "relation": "higher",
+        "scope": "relative_numeric_only",
+        "contains_unverified_reference": false,
+        "proves_health_or_root_cause": false,
+        "proves_sustained_trend": false
+      },
+      {
+        "metric": "latency_ms",
+        "unit": "ms",
+        "before_id": "tool:1:0",
+        "after_id": "alert:1",
+        "relation": "higher",
+        "scope": "relative_numeric_only",
+        "contains_unverified_reference": true,
+        "proves_health_or_root_cause": false,
+        "proves_sustained_trend": false
+      }
+    ]
+  },
+  "retrieval_inspection_not_for_model": {
+    "empty_query": "orders dependency timeout troubleshooting",
+    "availability": "no_data",
+    "alternative_query": "orders error rate latency db connections troubleshooting",
+    "alternative_source_ids": [
+      "orders-database#checks",
+      "orders-database#signals",
+      "orders-downstream#signals"
+    ]
+  },
+  "scope": "Program checks all3 tools only to verify fixture capabilities; future model path remains free and must be scored from its own actual Trace.",
+  "real_model_calls": 0,
+  "cost_cny": "0",
+  "model_quality_score": null,
+  "authorization_created": false
+}

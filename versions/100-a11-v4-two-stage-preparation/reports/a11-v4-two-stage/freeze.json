@@ -1,0 +1,24 @@
+{
+  "plan_id": "a11-v4-two-stage-001",
+  "base_commit": "e86aa72",
+  "hash_mode": "SHA256 canonical UTF8 bytes CRLF to LF; provenance originals use raw bytes",
+  "v4_parent_freeze_sha256": "9c8f24d8af3815a234611bb2b2b4949983630d8d7d6162173d00258c4ce8c6de",
+  "files": {
+    "reports/a11-v4-two-stage/ACCEPTANCE.json": "f1b72cf1ea46bf5a81b9255699c9277b1505e2d4bbc4ca501de5b97900515b60",
+    "reports/a11-v4-two-stage/freeze.py": "1ccdcc211dd118751aa9a71e1ed2c68b67931cb57085e64c9ab844ca93069e59",
+    "reports/a11-v4-two-stage/PLAN.json": "74974719184a3a0b3b45fa3876c9d0a7d191015cbd4c651aebe667eedc03fd45",
+    "reports/a11-v4-two-stage/preflight.py": "83d9f4741b1523a9a60f97ab366c53c900c3ddee0208398b9828d067414979f4",
+    "reports/a11-v4-two-stage/price-check.json": "964984385079cb1ae246dd19dd4deed122111a2175eb58b41a70a71ad0a6af05",
+    "reports/a11-v4-two-stage/provenance.json": "d308303aa50faf508346cf223b99607e87d7794a23aaea54eed27ba24f99f103",
+    "reports/a11-v4-two-stage/run.py": "ac8153358c2ae09df8ad5838126166c8b1452a58d6144b2eb1645142c6625278",
+    "reports/a11-v4-two-stage/RUNBOOK.txt": "ab86a0979117b69195637e157b02bd144bbbb694aa240187398fa1f3a0ce731d",
+    "reports/a11-v4-two-stage/stage-a-catalogue.json": "23e0c703a7b1841819ff8fdae31262a61938ab8e95301a740d366455d14d9d6e",
+    "reports/a11-v4-two-stage/stage-a-prompt.txt": "f16c8f9c505068254618822a168b3f6c556ec4f1813eac0c1bc1e47a51dc8665",
+    "reports/a11-v4-two-stage/stage-a-state.json": "0a47e8da97d5837f7d3d4aa4bf799e989c23f8f2db153955ef04c17df697ba11",
+    "reports/a11-v4-two-stage/stage-b-alert.json": "fa00b8edab271e5091bcd775ce7ddb19e1bb7e34b48eba6f41887dbb052d9d18",
+    "reports/a11-v4-two-stage/stage-b-fixture.json": "c28f66f102ff2a40c1e2514d997293257fcb9b74360599b4d36e4d2e7cf27239",
+    "tests/test_a11_v4_two_stage.py": "f6df6266e60a6a03b9ee79ad92dc61cfd1396bcfc573f00599857de0e7bf4379"
+  },
+  "new_paid_calls": 0,
+  "approval_created": false
+}

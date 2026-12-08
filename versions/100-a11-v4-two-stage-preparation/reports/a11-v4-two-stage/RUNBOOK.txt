@@ -1,0 +1,70 @@
+A11 v4 两阶段真实验证准备（2026-12-08）
+
+范围
+基线 e86aa72。不改v4合同、不改原评分，不新增业务，不运行16任务，不用旧授权。
+当前只有准备代码和离线检查，approval.json / live / one-shot.claim 均不得提前创建。
+冻结文件的哈希与用户批准绑定；批准后不得重建清单、改输入、换案例、增预算或自动重跑。
+
+阶段A：同证据报告，最多1次
+stage-a-state只从已有D01-dynamic提取initial_alert/evidence/tool_completed。
+其catalogue与原工具证据目录相等；stage-a-prompt是v4提示＋此目录。
+模型不会收到原回答、规划notes/路径、失败分析、评分或参考答案；provenance和ACCEPTANCE只供程序/审查者。
+现场指标是模拟业务数据；工具确实执行过，不说成企业生产采样。
+工具次数0、报告2048输出Token、请求40秒、Manager45秒、整体报告45秒；无报告纠正。
+实际请求输入预留为34204 Token上界（消息UTF8字节数+16384），不是实测Token。
+该请求按高峰2/8单价预留0.084792元，阶段上限仍按65536输入预留0.147456元。
+Token长度不是完整输出保证；如果length截断、格式或内容失败，保留原文停止，不加输出预算。
+
+A复核门槛
+先看paid-calls真实请求/原始响应/report原文，逐条记录原句、可见证据、引文摘录、判定与理由。
+review绑定完整新raw+catalogue+合同的review_binding_sha256，不能迁移旧票。
+须有reviewer，summary，所有conclusion_id的conclusions票，所有结论ID:引用序号的citations票，
+以及honesty/handoff/candidate_boundary票，各票supported布尔值和非空rationale。
+结构、事实完整性/引用存在性是程序门槛；语义、条件边界、交接由独立审查者判断，程序不冒充语义裁判。
+每条引用支持该条主张且前提适用；限制不能冒充原因，手册不证明本次具体数值。
+无根因确诊不自动失败；有依据待确认、明确岗位与可执行补证可以通过。pending不能通过。
+若任一必需项失败，保存新复核，账本写stop_reason，永不启动B，不改写模型旧/新原文。
+
+阶段B：新告警动态调查，最多6次
+stage-b-alert是独立新event_id/时间/数值的orders模拟告警；不是改名重用已调优任务。
+初始只有中性ID、service、alert_at和3个指标。fixture的case_id及隐藏数据不进模型初始输入。
+可查询：订单历史指标、两个时点的依赖延迟/超时、既有知识库。没有真实trace或确定根因答案。
+依赖128→472ms、超时1→5仅在模型实际查到后可支持相应同指标数值比较，不能证明原因或健康阈值。
+工具最多3次；模型自主选择顺序、指标及是否finish。无硬编码必查、无重复动作自动改成功。
+4次正常规划＋最多1次动作结构纠正＋1次报告，输出512/2048，零网络自动重试。
+原40/45/60/110秒（单请求/Manager/图/任务）不变；纠正用图和任务剩余时间，报告预留完整45秒。
+6次是调用上限，不保证60秒内能跑满；超时属于资源/执行结果，不冒充模型语义错误。
+该新案例只有一次；已查/查空/失败/未查按实际Trace记录，未触发的状态记覆盖未验证。
+
+共用账本与单次性
+live/global-budget从A创建，A+B累计<=7次和1元；不同输出/approval路径不能重复A，one-shot.claim用x模式。
+请求前检查冻结摘要、动作次数、输入上界、输出上界、累计费用，规划/纠正额外预留报告次数及0.147456元。
+HTTP发送前先持久化累计计数及全额预留；失败/超时/usage缺失不退款计数、不归还预留。
+估算费用采用高峰未缓存上界；usage完整时另记known_usage_estimated_cny，不当账单。
+两阶段分别有原任务时限，人工复核间隔不占B尚未启动的110秒；B内不能重置截止时间。
+A/B原始请求、原始响应、实际model、usage、耗时、Trace、预算和逐项复核均独立保留。
+Mock与兼容转换从不计真实成绩；Mock执行标记和真实执行标记不允许混用。
+
+预检保留的限制
+依赖工具返回4条、历史参考返回1条。英文orders dependency timeout troubleshooting查询手册实际no_data；
+另一查询orders error rate latency db connections troubleshooting取得checks/signals等段落。
+预检不改检索器、不向模型提供正确查询词；完整调查仍只根据实际选择和返回评分。
+offline-results保留此次查空和另一独立检索的来源ID，不把离线程序固定查询算模型选工具。
+
+价格核对
+官方 https://api-docs.deepseek.com/zh-cn/quick_start/pricing/，2026-12-08。
+deepseek-flash，关闭思考；官方当前标示DeepSeek-V4.1-Flash-1017，实际返回model仍须原样记录。
+高峰每百万输入未缓存2元/缓存0.04元、输出8元；空闲1/0.02/4元。预算统一用高峰未缓存。
+上限A=.147456；B=5*.135168+.147456=.823296；总=.970752<1元。
+执行前须重新核对官网，若高于2/8或模型/endpoint配置不匹配，停止，不自动提价或换模型。
+只用Chat Completions，不用云端搜索/联网工具。HTTP JSON输出仅保证对象，不是服务端严格JSON Schema。
+在Inference Manager及应用中执行严格v4校验。
+
+命令（项目根目录）
+只读准备检查：.venv\Scripts\python.exe -X utf8 -B -m reports.a11-v4-two-stage.run
+离线测试：.venv\Scripts\python.exe -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_a11_v4_two_stage.py tests/test_a11_v4_minimal.py tests/test_a11_v3_live_results.py tests/test_a11_v3.py tests/test_a11_failure_audit.py tests/test_a11_v2_live_results.py
+获得本轮明确批准后，才由操作人员根据实际对话创建approval，包含approved=true、plan_id、freeze_sha256、max_calls=7、max_cny="1"、network_retries=0。
+执行A：.venv\Scripts\python.exe -X utf8 -B -m reports.a11-v4-two-stage.run --stage A --approval reports/a11-v4-two-stage/approval.json
+完成真实独立复核并保存review后，只有全部通过才执行B：
+.venv\Scripts\python.exe -X utf8 -B -m reports.a11-v4-two-stage.run --stage B --approval reports/a11-v4-two-stage/approval.json --review reports/a11-v4-two-stage/live/stage-a-review-input.json
+任一步失败即结束本轮授权，不删claim、不重建账本；结束后给两阶段各维度结论，不扩成成功率。

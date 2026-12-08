@@ -1,0 +1,38 @@
+{
+  "plan_id": "a11-v4-two-stage-001",
+  "base_commit": "e86aa72",
+  "max_calls": 7,
+  "max_cny": "1",
+  "worst_case_cny": "0.970752",
+  "stage_a": {
+    "max_calls": 1,
+    "tools": 0,
+    "max_output_tokens": 2048,
+    "corrections": 0,
+    "upper_cny": "0.147456",
+    "input": "Frozen stage-a-prompt.txt only",
+    "deadline_seconds": 45
+  },
+  "stage_b": {
+    "max_calls": 6,
+    "normal_plans": 4,
+    "corrections": 1,
+    "reports": 1,
+    "tools": 3,
+    "upper_cny": "0.823296",
+    "input": "stage-b-alert.json initially; other observations only after actual tool query"
+  },
+  "input_upper_tokens": 65536,
+  "planning_output_tokens": 512,
+  "report_output_tokens": 2048,
+  "timeouts_seconds": {
+    "attempt": 40,
+    "manager": 45,
+    "graph": 60,
+    "task": 110
+  },
+  "zero_network_retries": true,
+  "semantic_gate": "All structure, evidence integrity, method citation semantic support, candidate boundaries, honesty and handoff must pass; pending is not pass",
+  "stop_policy": "Any failure stops; B never runs before trusted A review; no repeat, no extra batch, unknown costs retain reservation",
+  "new_authorization_required": true
+}

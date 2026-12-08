@@ -1,0 +1,9 @@
+{
+  "stage_a": "Existing real tool evidence from D01-dynamic; simulated business observations, not real enterprise data",
+  "sources": {
+    "reports/a11-v3-launch/batch/D01-dynamic/state.json": "f1e6363917912fcafccf266241ca69ec01e009af1a0efe567aa001881b6bd35e",
+    "reports/a11-v3-launch/batch/D01-dynamic/report.json": "f7d1c6aeb272bd4544ffb432e46f8bb42614c47b79926084f01274b5d04905b4"
+  },
+  "extraction": "Only initial_alert, evidence and tool_completed trace retained; no model decisions, notes, old report, old reviews or answers loaded as model input",
+  "stage_b": "New independent values/timestamps/IDs, same existing orders service/tools/KB; authored simulated data, not a new business system"
+}
