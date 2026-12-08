@@ -1,0 +1,4 @@
+Version104 / baseac0e939 / native rule report experimental path
+Freeze 46e6c59c0904821013ce280480ab5756720ae1836cc9f509516a13005abd177d
+88related offline tests passed. No rule->method scoring, full raw+all-fields review binding.
+No new model calls; pending authorization only1call/CNY.15. No dynamic stage.

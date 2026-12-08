@@ -1,0 +1,10 @@
+{
+  "checked_date": "2026-12-08",
+  "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "model": "deepseek-flash",
+  "currency": "CNY",
+  "peak_input_cache_miss_per_million": "2",
+  "peak_output_per_million": "8",
+  "reservation": "(65536*2+2048*8)/1000000=.147456<.15",
+  "execution_rule": "Recheck official tariff before paid execution; if higher stop, do not change GPU/model/caps or retry."
+}

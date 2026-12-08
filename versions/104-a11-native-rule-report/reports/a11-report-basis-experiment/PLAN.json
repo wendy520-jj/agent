@@ -1,0 +1,27 @@
+{
+  "plan_id": "native-rule-basis-one-report-001",
+  "base_commit": "ac0e939",
+  "runtime_entry": "reports.a11-report-basis-experiment.run.execute -> report.generate -> report.assess",
+  "calls": 1,
+  "max_cny": "0.15",
+  "worst_reservation_cny": "0.147456",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "network_retries": 0,
+  "format_corrections": 0,
+  "max_output_tokens": 2048,
+  "max_conclusions": 8,
+  "input_upper_tokens": 65536,
+  "deadlines_seconds": {
+    "attempt": 40,
+    "manager": 45,
+    "whole_report": 45
+  },
+  "evidence": "Same retained actual tool evidence as prior A, simulated business observations. No old model outputs, reviews or authored examples in prompt.",
+  "success_gate": "Native structure/numbers/sources; a real cited method; independent candidate plausibility, cited rule support, rule application edges, all claims, summary, honesty and handoff. No structural-only pass.",
+  "stop": "Complete or fail once; no dynamic second stage, no new batch, no reuse of stopped7-call allowance.",
+  "new_authorization_required": true,
+  "frozen_prompt_input_upper": 32576,
+  "frozen_prompt_reserve_cny": "0.081536",
+  "review_binding": "contract+raw response+all parsed fields+full catalogue+numeric policy; includes unreferenced rules/conditions/basis_ids"
+}

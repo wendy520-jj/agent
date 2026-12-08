@@ -1,0 +1,6 @@
+........................................................................ [ 87%]
+..........                                                               [100%]
+82 passed in 2.50s
+
+exit_code=0
+All model responses are retained or explicitly Mock, no real calls.

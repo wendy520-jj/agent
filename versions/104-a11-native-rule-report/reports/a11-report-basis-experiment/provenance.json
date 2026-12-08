@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "reports/a11-v4-two-stage/stage-a-state.json": "2d3dcd27b022fb8617f16b12ea930aac7d5b8c296db13245a2d540cb0f2432f6",
+    "reports/a11-v4-two-stage/stage-a-catalogue.json": "3ed765b1699c60cd45cf458685f91b50dbdfbac823594f4deafd01d96a8e97c5"
+  },
+  "model_input_allowlist": [
+    "state.json -> controlled catalogue",
+    "prompt.txt only"
+  ],
+  "never_model_input": [
+    "compact-layout-authored.json",
+    "offline examples",
+    "manual reviews",
+    "previous responses",
+    "reference answers"
+  ]
+}

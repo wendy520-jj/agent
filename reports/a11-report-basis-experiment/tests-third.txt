@@ -1,0 +1,6 @@
+........................................................................ [ 81%]
+................                                                         [100%]
+88 passed in 2.72s
+
+exit_code=0
+All responses retained or explicitly Mock; no real calls.

@@ -1,0 +1,437 @@
+{
+  "authored_not_model_output": true,
+  "source": "Existing D01-fixed/c4 citation-positive claim; old whole-report structural failure unchanged",
+  "draft": {
+    "summary": "规则前提仍待验证，根因未确认。",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "value": 0.03,
+        "unit": "ratio"
+      },
+      {
+        "evidence_id": "alert:1",
+        "value": 577.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "alert:2",
+        "value": 20.0,
+        "unit": "count"
+      },
+      {
+        "evidence_id": "tool:0:0",
+        "value": 101.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "tool:0:1",
+        "value": 1.0,
+        "unit": "count"
+      },
+      {
+        "evidence_id": "tool:0:2",
+        "value": 441.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "tool:0:3",
+        "value": 4.0,
+        "unit": "count"
+      },
+      {
+        "evidence_id": "tool:1:0",
+        "value": 113.0,
+        "unit": "ms"
+      }
+    ],
+    "conclusions": [
+      {
+        "conclusion_id": "r",
+        "kind": "rule",
+        "statement": "若订单错误率与总延迟升高，下游超时可列候选。",
+        "evidence_ids": [],
+        "citations": [
+          {
+            "source_id": "orders-downstream#signals",
+            "excerpt_id": "q:ea182d34b6bdfc8a58822114"
+          }
+        ],
+        "conditions": [],
+        "gaps": [],
+        "basis_ids": []
+      },
+      {
+        "conclusion_id": "m",
+        "kind": "method",
+        "statement": "与同服务正常时段或规则比较，不凭单个值确诊。",
+        "evidence_ids": [],
+        "citations": [
+          {
+            "source_id": "orders-downstream#signals",
+            "excerpt_id": "q:08cab3d14eeef52d0e7c5dbb"
+          }
+        ],
+        "conditions": [],
+        "gaps": [],
+        "basis_ids": []
+      },
+      {
+        "conclusion_id": "h",
+        "kind": "candidate",
+        "statement": "若订单错误率及总延迟确属升高，下游超时待查。",
+        "evidence_ids": [
+          "alert:0",
+          "alert:1",
+          "tool:0:2",
+          "tool:0:3"
+        ],
+        "citations": [],
+        "conditions": [
+          "相对正常时段或规则是否升高未验证"
+        ],
+        "gaps": [
+          "缺同请求因果证据"
+        ],
+        "basis_ids": [
+          "r"
+        ]
+      }
+    ],
+    "handoff": {
+      "role": "订单SRE",
+      "reason": "前提与因果待证。",
+      "actions": [
+        "补正常对照及同请求trace。"
+      ],
+      "gaps": [
+        "缺充分对照及因果证据"
+      ]
+    }
+  },
+  "catalogue": {
+    "event_id": "b58f9d98-467f-5ccc-9f89-1bee288e6286",
+    "service": "orders",
+    "alert_at": "2026-12-08T01:00:00+00:00",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "kind": "measurement",
+        "metric": "error_rate",
+        "value": 0.03,
+        "unit": "ratio",
+        "observed_at": "2026-12-08T01:00:00Z"
+      },
+      {
+        "evidence_id": "alert:1",
+        "kind": "measurement",
+        "metric": "latency_ms",
+        "value": 577.0,
+        "unit": "ms",
+        "observed_at": "2026-12-08T01:00:00Z"
+      },
+      {
+        "evidence_id": "alert:2",
+        "kind": "measurement",
+        "metric": "db_connections",
+        "value": 20.0,
+        "unit": "count",
+        "observed_at": "2026-12-08T01:00:00Z"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_latency_ms",
+        "value": 101.0,
+        "unit": "ms",
+        "observed_at": "2026-12-08T00:56:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:0"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_timeout_count",
+        "value": 1.0,
+        "unit": "count",
+        "observed_at": "2026-12-08T00:56:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:1"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_latency_ms",
+        "value": 441.0,
+        "unit": "ms",
+        "observed_at": "2026-12-08T01:00:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:2"
+      },
+      {
+        "kind": "measurement",
+        "metric": "dependency_timeout_count",
+        "value": 4.0,
+        "unit": "count",
+        "observed_at": "2026-12-08T01:00:00Z",
+        "source_kind": "simulated_observation",
+        "evidence_id": "tool:0:3"
+      },
+      {
+        "kind": "reference",
+        "metric": "latency_ms",
+        "value": 113.0,
+        "unit": "ms",
+        "sample_count": 2,
+        "reference_kind": "historical_reference_not_verified_healthy",
+        "first_observed_at": "2026-12-08T00:56:00+00:00",
+        "last_observed_at": "2026-12-08T00:58:00+00:00",
+        "evidence_id": "tool:1:0"
+      }
+    ],
+    "runbooks": [
+      {
+        "source_id": "orders-downstream#limits",
+        "service": "orders",
+        "revision": "2",
+        "title": "证据不足时的结论边界",
+        "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 13,
+        "end_line": 13,
+        "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+        "score": 4.555342231122319
+      },
+      {
+        "source_id": "orders-database#signals",
+        "service": "orders",
+        "revision": "2",
+        "title": "数据库连接压力的观测信号",
+        "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+        "source_file": "runbooks/orders-database.md",
+        "start_line": 7,
+        "end_line": 7,
+        "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+        "score": 1.5939574078090224
+      },
+      {
+        "source_id": "orders-downstream#signals",
+        "service": "orders",
+        "revision": "2",
+        "title": "下游超时的候选信号",
+        "text": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。",
+        "source_file": "runbooks/orders-downstream.md",
+        "start_line": 7,
+        "end_line": 7,
+        "content_sha256": "ad1ebf96d57f05af084834720e5210a64ad9a1b1edfc890f3a0732449530ff55",
+        "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+        "score": 0.3953290499727649
+      }
+    ],
+    "tool_outcomes": [
+      {
+        "tool_index": 0,
+        "tool": "query_dependency_metrics",
+        "availability": "available",
+        "error_code": null
+      },
+      {
+        "tool_index": 1,
+        "tool": "query_metric_baseline",
+        "availability": "available",
+        "error_code": null
+      },
+      {
+        "tool_index": 2,
+        "tool": "search_runbooks",
+        "availability": "available",
+        "error_code": null
+      }
+    ],
+    "query_states": [
+      {
+        "tool": "query_dependency_metrics",
+        "queried": true,
+        "attempts": [
+          {
+            "query_id": "result:0",
+            "parameters": {
+              "service": "orders",
+              "start": "2026-12-08T00:55:00Z",
+              "end": "2026-12-08T01:00:00Z",
+              "limit": 100
+            },
+            "availability": "available",
+            "error_code": null,
+            "item_count": 4
+          }
+        ]
+      },
+      {
+        "tool": "query_metric_baseline",
+        "queried": true,
+        "attempts": [
+          {
+            "query_id": "result:1",
+            "parameters": {
+              "service": "orders",
+              "metric": "latency_ms",
+              "start": "2026-12-08T00:55:00Z",
+              "end": "2026-12-08T00:59:59.999999Z",
+              "limit": 100,
+              "alert_at": "2026-12-08T01:00:00+00:00"
+            },
+            "availability": "available",
+            "error_code": null,
+            "item_count": 1
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "queried": false,
+        "attempts": []
+      },
+      {
+        "tool": "search_runbooks",
+        "queried": true,
+        "attempts": [
+          {
+            "query_id": "result:2",
+            "parameters": {
+              "query": "orders 服务排查方法",
+              "top_k": 3,
+              "service": "orders"
+            },
+            "availability": "available",
+            "error_code": null,
+            "item_count": 3,
+            "query_normalization": {
+              "version": "metric-aliases-v1",
+              "original_query": "orders 服务排查方法",
+              "effective_query": "orders 服务排查方法",
+              "canonical_aliases": [],
+              "expansion_skipped_due_length": false
+            }
+          }
+        ]
+      }
+    ],
+    "quote_options": [
+      {
+        "source_id": "orders-downstream#limits",
+        "excerpt_id": "q:f346b337c14011ffc23cb0b9",
+        "start": 0,
+        "end": 34,
+        "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+      },
+      {
+        "source_id": "orders-downstream#limits",
+        "excerpt_id": "q:bdd8daabe8b856c99a20d255",
+        "start": 0,
+        "end": 99,
+        "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+      },
+      {
+        "source_id": "orders-downstream#limits",
+        "excerpt_id": "q:0b0b538d2f0d49be3caa5c06",
+        "start": 34,
+        "end": 56,
+        "quote": "没有依赖明细时不能把下游超时写成已确认原因。"
+      },
+      {
+        "source_id": "orders-downstream#limits",
+        "excerpt_id": "q:8ca726888468ed9499474618",
+        "start": 56,
+        "end": 99,
+        "quote": "检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+      },
+      {
+        "source_id": "orders-database#signals",
+        "excerpt_id": "q:83e394bdff5ea265be28af7a",
+        "start": 0,
+        "end": 59,
+        "quote": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。"
+      },
+      {
+        "source_id": "orders-database#signals",
+        "excerpt_id": "q:83dfc71ab7b9d753fa2a3a9b",
+        "start": 0,
+        "end": 133,
+        "quote": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。"
+      },
+      {
+        "source_id": "orders-database#signals",
+        "excerpt_id": "q:6c18679bff31959159ac3252",
+        "start": 59,
+        "end": 104,
+        "quote": "连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。"
+      },
+      {
+        "source_id": "orders-database#signals",
+        "excerpt_id": "q:b6308fe4667c26526c573c37",
+        "start": 104,
+        "end": 133,
+        "quote": "以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。"
+      },
+      {
+        "source_id": "orders-downstream#signals",
+        "excerpt_id": "q:ea182d34b6bdfc8a58822114",
+        "start": 0,
+        "end": 53,
+        "quote": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。"
+      },
+      {
+        "source_id": "orders-downstream#signals",
+        "excerpt_id": "q:5e8db414101b0cca0572385e",
+        "start": 0,
+        "end": 107,
+        "quote": "订单错误率升高并且订单总延迟 latency_ms 上升时，可以把下游超时 timeout 列为候选原因。应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。"
+      },
+      {
+        "source_id": "orders-downstream#signals",
+        "excerpt_id": "q:08cab3d14eeef52d0e7c5dbb",
+        "start": 53,
+        "end": 107,
+        "quote": "应比较同一服务的正常时段或已配置的检测规则，不能仅凭某个数值确认下游根因，数据库压力等情况也可能使订单变慢。"
+      }
+    ],
+    "comparison_options": [
+      {
+        "metric": "dependency_latency_ms",
+        "unit": "ms",
+        "before_id": "tool:0:0",
+        "after_id": "tool:0:2",
+        "relation": "higher",
+        "scope": "relative_numeric_only",
+        "contains_unverified_reference": false,
+        "proves_health_or_root_cause": false,
+        "proves_sustained_trend": false
+      },
+      {
+        "metric": "dependency_timeout_count",
+        "unit": "count",
+        "before_id": "tool:0:1",
+        "after_id": "tool:0:3",
+        "relation": "higher",
+        "scope": "relative_numeric_only",
+        "contains_unverified_reference": false,
+        "proves_health_or_root_cause": false,
+        "proves_sustained_trend": false
+      },
+      {
+        "metric": "latency_ms",
+        "unit": "ms",
+        "before_id": "tool:1:0",
+        "after_id": "alert:1",
+        "relation": "higher",
+        "scope": "relative_numeric_only",
+        "contains_unverified_reference": true,
+        "proves_health_or_root_cause": false,
+        "proves_sustained_trend": false
+      }
+    ]
+  },
+  "compact_raw": "{\"summary\":\"规则前提仍待验证，根因未确认。\",\"facts\":[{\"evidence_id\":\"alert:0\",\"value\":0.03,\"unit\":\"ratio\"},{\"evidence_id\":\"alert:1\",\"value\":577.0,\"unit\":\"ms\"},{\"evidence_id\":\"alert:2\",\"value\":20.0,\"unit\":\"count\"},{\"evidence_id\":\"tool:0:0\",\"value\":101.0,\"unit\":\"ms\"},{\"evidence_id\":\"tool:0:1\",\"value\":1.0,\"unit\":\"count\"},{\"evidence_id\":\"tool:0:2\",\"value\":441.0,\"unit\":\"ms\"},{\"evidence_id\":\"tool:0:3\",\"value\":4.0,\"unit\":\"count\"},{\"evidence_id\":\"tool:1:0\",\"value\":113.0,\"unit\":\"ms\"}],\"conclusions\":[{\"conclusion_id\":\"r\",\"kind\":\"rule\",\"statement\":\"若订单错误率与总延迟升高，下游超时可列候选。\",\"evidence_ids\":[],\"citations\":[{\"source_id\":\"orders-downstream#signals\",\"excerpt_id\":\"q:ea182d34b6bdfc8a58822114\"}],\"conditions\":[],\"gaps\":[],\"basis_ids\":[]},{\"conclusion_id\":\"m\",\"kind\":\"method\",\"statement\":\"与同服务正常时段或规则比较，不凭单个值确诊。\",\"evidence_ids\":[],\"citations\":[{\"source_id\":\"orders-downstream#signals\",\"excerpt_id\":\"q:08cab3d14eeef52d0e7c5dbb\"}],\"conditions\":[],\"gaps\":[],\"basis_ids\":[]},{\"conclusion_id\":\"h\",\"kind\":\"candidate\",\"statement\":\"若订单错误率及总延迟确属升高，下游超时待查。\",\"evidence_ids\":[\"alert:0\",\"alert:1\",\"tool:0:2\",\"tool:0:3\"],\"citations\":[],\"conditions\":[\"相对正常时段或规则是否升高未验证\"],\"gaps\":[\"缺同请求因果证据\"],\"basis_ids\":[\"r\"]}],\"handoff\":{\"role\":\"订单SRE\",\"reason\":\"前提与因果待证。\",\"actions\":[\"补正常对照及同请求trace。\"],\"gaps\":[\"缺充分对照及因果证据\"]}}",
+  "utf8_bytes": 1537,
+  "meaning": "Independent cited rule and method, actual basis edge and unverified conditions retained. Authored compact feasibility only."
+}

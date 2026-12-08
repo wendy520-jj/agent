@@ -1,0 +1,6 @@
+........................................................................ [ 81%]
+................                                                         [100%]
+88 passed in 2.63s
+
+exit_code=0
+Final freeze includes both authored layout fixtures. Real model calls0, all HTTP Mock.
