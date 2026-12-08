@@ -1,0 +1,16 @@
+{
+  "case": "D06",
+  "arm": "dynamic",
+  "status": "failed",
+  "failure": "correction_already_attempted",
+  "execution_status": "failed",
+  "stop_reason": "correction_already_attempted",
+  "model_started_calls": 5,
+  "network_requests": 5,
+  "tool_calls": 3,
+  "report_generated": false,
+  "elapsed_seconds": 6.7570100000011735,
+  "reserved_cny": "0.252206",
+  "scoring": "deferred_until_batch_end",
+  "no_rerun": true
+}

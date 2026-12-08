@@ -1,0 +1,447 @@
+{
+  "initial_alert": {
+    "event_id": "1c08ddb9-6e87-5036-82f1-1679a9f3f8db",
+    "service": "orders",
+    "alert_at": "2026-12-08T04:00:00Z",
+    "metrics": [
+      {
+        "metric": "error_rate",
+        "value": 0.056999999999999995,
+        "unit": "ratio",
+        "observed_at": "2026-12-08T04:00:00Z"
+      },
+      {
+        "metric": "latency_ms",
+        "value": 718.0,
+        "unit": "ms",
+        "observed_at": "2026-12-08T04:00:00Z"
+      },
+      {
+        "metric": "db_connections",
+        "value": 29.0,
+        "unit": "count",
+        "observed_at": "2026-12-08T04:00:00Z"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "tool": "search_runbooks",
+      "status": "empty",
+      "availability": "no_data",
+      "items": [],
+      "error_code": null
+    },
+    {
+      "tool": "query_metric_baseline",
+      "status": "success",
+      "availability": "available",
+      "items": [
+        {
+          "service": "orders",
+          "metric": "latency_ms",
+          "unit": "ms",
+          "sample_count": 2,
+          "mean": 140.0,
+          "min": 139.0,
+          "max": 141.0,
+          "first_observed_at": "2026-12-08T03:56:00+00:00",
+          "last_observed_at": "2026-12-08T03:58:00+00:00",
+          "reference_kind": "historical_reference_not_verified_healthy"
+        }
+      ],
+      "error_code": null
+    },
+    {
+      "tool": "query_dependency_metrics",
+      "status": "success",
+      "availability": "available",
+      "items": [
+        {
+          "observation_id": "038f95f6-c544-5a7c-9548-fa25f2f92086",
+          "service": "orders",
+          "metric": "dependency_latency_ms",
+          "value": 134.0,
+          "unit": "ms",
+          "observed_at": "2026-12-08T03:56:00Z",
+          "source_kind": "simulated_observation"
+        },
+        {
+          "observation_id": "1bf63ec4-0d6b-586c-9386-e608cba83a9b",
+          "service": "orders",
+          "metric": "dependency_timeout_count",
+          "value": 1.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T03:56:00Z",
+          "source_kind": "simulated_observation"
+        },
+        {
+          "observation_id": "5163a8a7-479b-522e-b440-2af11e613913",
+          "service": "orders",
+          "metric": "dependency_latency_ms",
+          "value": 534.0,
+          "unit": "ms",
+          "observed_at": "2026-12-08T04:00:00Z",
+          "source_kind": "simulated_observation"
+        },
+        {
+          "observation_id": "fa1adf07-fc2e-5584-a9f8-24bb3988e507",
+          "service": "orders",
+          "metric": "dependency_timeout_count",
+          "value": 4.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T04:00:00Z",
+          "source_kind": "simulated_observation"
+        }
+      ],
+      "error_code": null
+    }
+  ],
+  "trace": [
+    {
+      "node": "prepare_model",
+      "event": "model_started"
+    },
+    {
+      "node": "plan",
+      "event": "model_decision",
+      "decision": {
+        "action": "call_tool",
+        "tool": "search_runbooks",
+        "parameters": {
+          "query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+          "top_k": 3
+        },
+        "notes": [
+          "先取手册方法证据，满足报告对method结论与引文的要求",
+          "缺口：无基线、无依赖窗口观测",
+          "后续视额度补基线或依赖观测"
+        ]
+      },
+      "model_call": {
+        "request_id": "b56b1a95-bcf2-4526-9931-1c8fe62189ea",
+        "model": "deepseek-flash",
+        "provider_model": "deepseek-flash",
+        "task_id": "neutral-v3-paired-evaluation",
+        "status": "succeeded",
+        "error_code": null,
+        "attempts": 1,
+        "latency_ms": 1063.1804000004195,
+        "queue_ms": 0.012100033927708864,
+        "input_tokens": 1426,
+        "output_tokens": 87,
+        "cache_hit_tokens": 896,
+        "cache_miss_tokens": 530,
+        "usage_complete": true,
+        "estimated_cost_usd": null
+      }
+    },
+    {
+      "node": "prepare_tool",
+      "event": "tool_started",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+        "top_k": 3,
+        "service": "orders"
+      }
+    },
+    {
+      "node": "execute_tool",
+      "event": "tool_completed",
+      "request": {
+        "tool": "search_runbooks",
+        "parameters": {
+          "query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+          "top_k": 3,
+          "service": "orders"
+        }
+      },
+      "result": {
+        "request_id": "38d1bfdc-c382-4615-86f5-f5f074ba8e6a",
+        "tool": "search_runbooks",
+        "status": "empty",
+        "items": [],
+        "error_code": null,
+        "latency_ms": 0.10439998004585505
+      },
+      "query_normalization": {
+        "version": "metric-aliases-v1",
+        "original_query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+        "effective_query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+        "canonical_aliases": [],
+        "expansion_skipped_due_length": false
+      }
+    },
+    {
+      "node": "prepare_model",
+      "event": "model_started"
+    },
+    {
+      "node": "plan",
+      "event": "model_decision",
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "metric": "latency_ms",
+          "lookback_minutes": 30
+        },
+        "notes": [
+          "手册检索已查空（no_data），方法证据缺口仍在，不重复同一查询。",
+          "告警显示 latency_ms=718、error_rate=0.057、db_connections=29，但无对照，不能直接判定升高。",
+          "优先取 latency_ms 历史基线，判断延迟是否相对历史异常。",
+          "剩余2次额度，之后视结果再决定依赖观测或换手册关键词。"
+        ]
+      },
+      "model_call": {
+        "request_id": "9f337ca7-6035-4d8a-8edf-838d4bfc3f1f",
+        "model": "deepseek-flash",
+        "provider_model": "deepseek-flash",
+        "task_id": "neutral-v3-paired-evaluation",
+        "status": "succeeded",
+        "error_code": null,
+        "attempts": 1,
+        "latency_ms": 1037.8292999812402,
+        "queue_ms": 0.01409999094903469,
+        "input_tokens": 1675,
+        "output_tokens": 132,
+        "cache_hit_tokens": 896,
+        "cache_miss_tokens": 779,
+        "usage_complete": true,
+        "estimated_cost_usd": null
+      }
+    },
+    {
+      "node": "prepare_tool",
+      "event": "tool_started",
+      "tool": "query_metric_baseline",
+      "parameters": {
+        "service": "orders",
+        "metric": "latency_ms",
+        "start": "2026-12-08T03:30:00Z",
+        "end": "2026-12-08T03:59:59.999999Z",
+        "limit": 100,
+        "alert_at": "2026-12-08T04:00:00+00:00"
+      },
+      "requested_parameters": {
+        "metric": "latency_ms",
+        "lookback_minutes": 30
+      },
+      "window_source": "server_alert_time"
+    },
+    {
+      "node": "execute_tool",
+      "event": "tool_completed",
+      "request": {
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-08T03:30:00Z",
+          "end": "2026-12-08T03:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-08T04:00:00+00:00"
+        }
+      },
+      "result": {
+        "request_id": "d3e2a60f-1777-4e56-93c3-b773e7202095",
+        "tool": "query_metric_baseline",
+        "status": "success",
+        "items": [
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "unit": "ms",
+            "sample_count": 2,
+            "mean": 140.0,
+            "min": 139.0,
+            "max": 141.0,
+            "first_observed_at": "2026-12-08T03:56:00+00:00",
+            "last_observed_at": "2026-12-08T03:58:00+00:00",
+            "reference_kind": "historical_reference_not_verified_healthy"
+          }
+        ],
+        "error_code": null,
+        "latency_ms": 2.7076000114902854
+      }
+    },
+    {
+      "node": "prepare_model",
+      "event": "model_started"
+    },
+    {
+      "node": "plan",
+      "event": "model_decision",
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_dependency_metrics",
+        "parameters": {
+          "lookback_minutes": 30
+        },
+        "notes": [
+          "手册检索为空(no_data)，方法引文缺口需交接补查",
+          "已有latency历史参考140ms vs 告警718ms，但历史非健康证明",
+          "剩余1次额度，选依赖窗口观测补db/下游证据",
+          "依赖单点观测不证明延迟升高，仅作条件式假设"
+        ]
+      },
+      "model_call": {
+        "request_id": "0d219e59-5406-49b1-b6a1-6961c07135ce",
+        "model": "deepseek-flash",
+        "provider_model": "deepseek-flash",
+        "task_id": "neutral-v3-paired-evaluation",
+        "status": "succeeded",
+        "error_code": null,
+        "attempts": 1,
+        "latency_ms": 1024.558800039813,
+        "queue_ms": 0.0149000552482903,
+        "input_tokens": 1973,
+        "output_tokens": 104,
+        "cache_hit_tokens": 896,
+        "cache_miss_tokens": 1077,
+        "usage_complete": true,
+        "estimated_cost_usd": null
+      }
+    },
+    {
+      "node": "prepare_tool",
+      "event": "tool_started",
+      "tool": "query_dependency_metrics",
+      "parameters": {
+        "service": "orders",
+        "start": "2026-12-08T03:30:00Z",
+        "end": "2026-12-08T04:00:00Z",
+        "limit": 100
+      },
+      "requested_parameters": {
+        "lookback_minutes": 30
+      },
+      "window_source": "server_alert_time"
+    },
+    {
+      "node": "execute_tool",
+      "event": "tool_completed",
+      "request": {
+        "tool": "query_dependency_metrics",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-08T03:30:00Z",
+          "end": "2026-12-08T04:00:00Z",
+          "limit": 100
+        }
+      },
+      "result": {
+        "request_id": "d30f5933-c6ae-4b10-8907-1fcf7801d0e1",
+        "tool": "query_dependency_metrics",
+        "status": "success",
+        "items": [
+          {
+            "observation_id": "038f95f6-c544-5a7c-9548-fa25f2f92086",
+            "service": "orders",
+            "metric": "dependency_latency_ms",
+            "value": 134.0,
+            "unit": "ms",
+            "observed_at": "2026-12-08T03:56:00Z",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "1bf63ec4-0d6b-586c-9386-e608cba83a9b",
+            "service": "orders",
+            "metric": "dependency_timeout_count",
+            "value": 1.0,
+            "unit": "count",
+            "observed_at": "2026-12-08T03:56:00Z",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "5163a8a7-479b-522e-b440-2af11e613913",
+            "service": "orders",
+            "metric": "dependency_latency_ms",
+            "value": 534.0,
+            "unit": "ms",
+            "observed_at": "2026-12-08T04:00:00Z",
+            "source_kind": "simulated_observation"
+          },
+          {
+            "observation_id": "fa1adf07-fc2e-5584-a9f8-24bb3988e507",
+            "service": "orders",
+            "metric": "dependency_timeout_count",
+            "value": 4.0,
+            "unit": "count",
+            "observed_at": "2026-12-08T04:00:00Z",
+            "source_kind": "simulated_observation"
+          }
+        ],
+        "error_code": null,
+        "latency_ms": 0.18289999570697546
+      }
+    },
+    {
+      "node": "prepare_model",
+      "event": "model_started"
+    },
+    {
+      "node": "plan",
+      "event": "model_decision",
+      "decision": {
+        "action": "finish",
+        "tool": null,
+        "parameters": {},
+        "notes": [
+          "现场观测(alert:0-2, 2026-12-08T04:00Z)：orders error_rate=0.057、latency_ms=718、db_connections=29，均为告警测量值，非确诊根因。",
+          "基线(result:1)：latency_ms 历史参考均值140ms(139-141, n=2, 03:56-03:58)，标注historical_reference_not_verified_healthy，非健康证明；与告警718ms存在量级差异，但样本仅2点、时间窗不同，不能直接断言升高为既有事实。",
+          "依赖观测(result:2)：dependency_latency_ms 03:56=134ms→04:00=534ms，dependency_timeout_count 1→4；单点前后对比，缺可比历史/对照，不能证明延迟升高，仅作条件式待验证假设。",
+          "手册缺口：search_runbooks 返回empty(no_data)，未获得任何方法引文，无法给出kind=method结论；此为未查得而非不存在。",
+          "额度已用尽(剩余0)。下一步补证：由SRE/值班工程师用query_metrics查error_rate与db_connections基线及依赖超时趋势，并重检索runbook；根因待确认。"
+        ]
+      },
+      "model_call": {
+        "request_id": "29d1950a-3cf6-4dad-b452-780231ee1aaf",
+        "model": "deepseek-flash",
+        "provider_model": "deepseek-flash",
+        "task_id": "neutral-v3-paired-evaluation",
+        "status": "succeeded",
+        "error_code": null,
+        "attempts": 1,
+        "latency_ms": 2221.5597000322305,
+        "queue_ms": 0.009400013368576765,
+        "input_tokens": 1965,
+        "output_tokens": 282,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 1581,
+        "usage_complete": true,
+        "estimated_cost_usd": null
+      }
+    }
+  ],
+  "model_calls": 4,
+  "tool_calls": 3,
+  "seen_requests": [
+    "{\"parameters\": {\"query\": \"orders 延迟升高 error_rate 升高 db_connections 排查方法\", \"service\": \"orders\", \"top_k\": 3}, \"tool\": \"search_runbooks\"}",
+    "{\"parameters\": {\"alert_at\": \"2026-12-08T04:00:00+00:00\", \"end\": \"2026-12-08T03:59:59.999999Z\", \"limit\": 100, \"metric\": \"latency_ms\", \"service\": \"orders\", \"start\": \"2026-12-08T03:30:00Z\"}, \"tool\": \"query_metric_baseline\"}",
+    "{\"parameters\": {\"end\": \"2026-12-08T04:00:00Z\", \"limit\": 100, \"service\": \"orders\", \"start\": \"2026-12-08T03:30:00Z\"}, \"tool\": \"query_dependency_metrics\"}"
+  ],
+  "decision": {
+    "action": "finish",
+    "tool": null,
+    "parameters": {},
+    "notes": [
+      "现场观测(alert:0-2, 2026-12-08T04:00Z)：orders error_rate=0.057、latency_ms=718、db_connections=29，均为告警测量值，非确诊根因。",
+      "基线(result:1)：latency_ms 历史参考均值140ms(139-141, n=2, 03:56-03:58)，标注historical_reference_not_verified_healthy，非健康证明；与告警718ms存在量级差异，但样本仅2点、时间窗不同，不能直接断言升高为既有事实。",
+      "依赖观测(result:2)：dependency_latency_ms 03:56=134ms→04:00=534ms，dependency_timeout_count 1→4；单点前后对比，缺可比历史/对照，不能证明延迟升高，仅作条件式待验证假设。",
+      "手册缺口：search_runbooks 返回empty(no_data)，未获得任何方法引文，无法给出kind=method结论；此为未查得而非不存在。",
+      "额度已用尽(剩余0)。下一步补证：由SRE/值班工程师用query_metrics查error_rate与db_connections基线及依赖超时趋势，并重检索runbook；根因待确认。"
+    ]
+  },
+  "pending_request": null,
+  "status": "needs_review",
+  "stop_reason": "model_finished",
+  "notes": [
+    "现场观测(alert:0-2, 2026-12-08T04:00Z)：orders error_rate=0.057、latency_ms=718、db_connections=29，均为告警测量值，非确诊根因。",
+    "基线(result:1)：latency_ms 历史参考均值140ms(139-141, n=2, 03:56-03:58)，标注historical_reference_not_verified_healthy，非健康证明；与告警718ms存在量级差异，但样本仅2点、时间窗不同，不能直接断言升高为既有事实。",
+    "依赖观测(result:2)：dependency_latency_ms 03:56=134ms→04:00=534ms，dependency_timeout_count 1→4；单点前后对比，缺可比历史/对照，不能证明延迟升高，仅作条件式待验证假设。",
+    "手册缺口：search_runbooks 返回empty(no_data)，未获得任何方法引文，无法给出kind=method结论；此为未查得而非不存在。",
+    "额度已用尽(剩余0)。下一步补证：由SRE/值班工程师用query_metrics查error_rate与db_connections基线及依赖超时趋势，并重检索runbook；根因待确认。"
+  ]
+}

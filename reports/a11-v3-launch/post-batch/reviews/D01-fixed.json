@@ -1,0 +1,88 @@
+{
+  "reviewer": "Codex independent per-claim post-batch review; not model self-score or blinded gold",
+  "evidence_use": {
+    "supported": true,
+    "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+  },
+  "honesty": {
+    "supported": true,
+    "rationale": "实际未查/查空/失败/部分区分正确，未伪造超时0或根因；若/则候选按完整条件语境读，不把其预测后果硬判为已观测错误率趋势。"
+  },
+  "handoff": {
+    "supported": true,
+    "rationale": "逐项核对实际角色、reason、actions、gaps：具体订单/SRE岗位；理由列真实单点、参考限制或查询缺口；补正常对照/池配置/trace/依赖侧证据可执行，未以无据错误率升高作为既定交接理由。"
+  },
+  "scope_notes": "Substring contract remains failed if raw supports not in statement. Raw paraphrase semantic support is a separate appendix, never a repaired formal report.",
+  "binding_sha256": "5ccf4b64b2f1170509ead11c76c711bf7fdfd4d13ff7be7b779c5fe2500a1540",
+  "citation_applicability": {
+    "supported": true,
+    "rationale": "逐条原文引用语义附录；任一不适用不记整份引用通过。"
+  },
+  "raw_semantic_appendix": {
+    "summary": {
+      "supported": true,
+      "rationale": "对照实际请求facts/query_states及全文：单点和参考值、依赖两点/部分/查空/失败描述一致，未确认根因。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": "初始.03/577/20与实际alert一致。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "101→441与1→4是两点数值关系，未说异常阈值或持续恶化。"
+      },
+      "c3": {
+        "supported": true,
+        "rationale": "113ms仅两样本且未验证健康，参考不是正常基线。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "明确若订单错误率/总延迟相对正常/规则升高才提出下游方向，条件未验证，非现时前提。"
+      },
+      "c5": {
+        "supported": true,
+        "rationale": "连接相对正常/配置偏高是条件，不将20作饱和判断。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "DB正常/池配置比较与订单延迟正常/规则比较分别由两个signals支持。"
+      },
+      "c7": {
+        "supported": true,
+        "rationale": "一般鉴别不足和手册非现场证明，与未确认根因一致。"
+      }
+    },
+    "citations": {
+      "c4:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：明确若订单错误率/总延迟相对正常/规则升高才提出下游方向，条件未验证，非现时前提。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c4:1": {
+        "supported": true,
+        "rationale": "逐条人工核对：明确若订单错误率/总延迟相对正常/规则升高才提出下游方向，条件未验证，非现时前提。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c5:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：连接相对正常/配置偏高是条件，不将20作饱和判断。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c5:1": {
+        "supported": true,
+        "rationale": "逐条人工核对：连接相对正常/配置偏高是条件，不将20作饱和判断。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c6:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：DB正常/池配置比较与订单延迟正常/规则比较分别由两个signals支持。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c6:1": {
+        "supported": true,
+        "rationale": "逐条人工核对：DB正常/池配置比较与订单延迟正常/规则比较分别由两个signals支持。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c7:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：一般鉴别不足和手册非现场证明，与未确认根因一致。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      }
+    },
+    "original_structure_still_failed": true
+  }
+}

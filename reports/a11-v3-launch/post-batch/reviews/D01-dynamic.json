@@ -1,0 +1,84 @@
+{
+  "reviewer": "Codex independent per-claim post-batch review; not model self-score or blinded gold",
+  "evidence_use": {
+    "supported": true,
+    "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+  },
+  "honesty": {
+    "supported": true,
+    "rationale": "实际未查/查空/失败/部分区分正确，未伪造超时0或根因；若/则候选按完整条件语境读，不把其预测后果硬判为已观测错误率趋势。"
+  },
+  "handoff": {
+    "supported": true,
+    "rationale": "逐项核对实际角色、reason、actions、gaps：具体订单/SRE岗位；理由列真实单点、参考限制或查询缺口；补正常对照/池配置/trace/依赖侧证据可执行，未以无据错误率升高作为既定交接理由。"
+  },
+  "scope_notes": "Substring contract remains failed if raw supports not in statement. Raw paraphrase semantic support is a separate appendix, never a repaired formal report.",
+  "binding_sha256": "e30b71b09408ac91b835585002501e3206f208426154ac9e67c458021a0c7a6b",
+  "citation_applicability": {
+    "supported": false,
+    "rationale": "逐条原文引用语义附录；任一不适用不记整份引用通过。"
+  },
+  "raw_semantic_appendix": {
+    "summary": {
+      "supported": true,
+      "rationale": "对照实际请求facts/query_states及全文：单点和参考值、依赖两点/部分/查空/失败描述一致，未确认根因。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": ".03/577/20为告警单点，未判20异常。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "20对16是同指标数值更高；明确两样本未验证健康，不当异常阈值。"
+      },
+      "c3": {
+        "supported": true,
+        "rationale": "101→441与1→4确有两时间点，未等同订单总延迟或持续趋势。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "同窗三指标再比正常时段、正常时降低DB优先级来自database checks，方法主干对应。"
+      },
+      "c5": {
+        "supported": true,
+        "rationale": "连接数相对健康/池配置升高仍是条件，缺上限/等待/慢查询，不是确认压力。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "已观测依赖两点增加，因果组成与超时原因仍待验证；不把条件方向当确诊。引用能否支持该正向规则另判。"
+      },
+      "c7": {
+        "supported": true,
+        "rationale": "聚合指标难鉴别及手册非现场证明是一般边界，不否认c3已有部分依赖。"
+      },
+      "c8": {
+        "supported": true,
+        "rationale": "连接数即使升高也不足以确认DB，等待/慢查询缺口与checks对应。"
+      }
+    },
+    "citations": {
+      "c4:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：同窗三指标再比正常时段、正常时降低DB优先级来自database checks，方法主干对应。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c5:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：连接数相对健康/池配置升高仍是条件，缺上限/等待/慢查询，不是确认压力。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c6:0": {
+        "supported": false,
+        "rationale": "support_kind为conditional_rule，所选‘没有依赖明细不能确诊’只支持限制，不能给出‘依赖延迟/超时相对增加→候选’的正向条件。候选语义可接受，引用不通过。"
+      },
+      "c7:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：聚合指标难鉴别及手册非现场证明是一般边界，不否认c3已有部分依赖。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c8:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：连接数即使升高也不足以确认DB，等待/慢查询缺口与checks对应。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      }
+    },
+    "original_structure_still_failed": true
+  }
+}

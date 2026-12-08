@@ -1,0 +1,452 @@
+{
+  "initial_alert": {
+    "event_id": "7698d8ab-724f-5909-94fd-b1cadb84e80c",
+    "service": "orders",
+    "alert_at": "2026-12-08T03:00:00Z",
+    "metrics": [
+      {
+        "metric": "error_rate",
+        "value": 0.048,
+        "unit": "ratio",
+        "observed_at": "2026-12-08T03:00:00Z"
+      },
+      {
+        "metric": "latency_ms",
+        "value": 671.0,
+        "unit": "ms",
+        "observed_at": "2026-12-08T03:00:00Z"
+      },
+      {
+        "metric": "db_connections",
+        "value": 26.0,
+        "unit": "count",
+        "observed_at": "2026-12-08T03:00:00Z"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "tool": "search_runbooks",
+      "status": "success",
+      "availability": "available",
+      "items": [
+        {
+          "source_id": "orders-downstream#limits",
+          "service": "orders",
+          "revision": "2",
+          "title": "证据不足时的结论边界",
+          "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+          "source_file": "runbooks/orders-downstream.md",
+          "start_line": 13,
+          "end_line": 13,
+          "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+          "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+          "score": 5.13634873756675
+        },
+        {
+          "source_id": "orders-database#signals",
+          "service": "orders",
+          "revision": "2",
+          "title": "数据库连接压力的观测信号",
+          "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+          "source_file": "runbooks/orders-database.md",
+          "start_line": 7,
+          "end_line": 7,
+          "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+          "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+          "score": 4.172418261722634
+        },
+        {
+          "source_id": "orders-database#checks",
+          "service": "orders",
+          "revision": "2",
+          "title": "数据库连接池的检查顺序",
+          "text": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。连接数正常时，应降低数据库连接压力假设的优先级并继续调查其他原因。只有连接数升高仍不足以确认数据库本身故障，后续需要连接池等待、慢查询或数据库侧证据；缺失项应记录在报告中。",
+          "source_file": "runbooks/orders-database.md",
+          "start_line": 10,
+          "end_line": 10,
+          "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4",
+          "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+          "score": 3.4760325451390806
+        }
+      ],
+      "error_code": null
+    },
+    {
+      "tool": "query_metric_baseline",
+      "status": "success",
+      "availability": "available",
+      "items": [
+        {
+          "service": "orders",
+          "metric": "db_connections",
+          "unit": "count",
+          "sample_count": 2,
+          "mean": 18.0,
+          "min": 18.0,
+          "max": 18.0,
+          "first_observed_at": "2026-12-08T02:56:00+00:00",
+          "last_observed_at": "2026-12-08T02:58:00+00:00",
+          "reference_kind": "historical_reference_not_verified_healthy"
+        }
+      ],
+      "error_code": null
+    },
+    {
+      "tool": "query_dependency_metrics",
+      "status": "empty",
+      "availability": "no_data",
+      "items": [],
+      "error_code": null
+    }
+  ],
+  "trace": [
+    {
+      "node": "prepare_model",
+      "event": "model_started"
+    },
+    {
+      "node": "plan",
+      "event": "model_decision",
+      "decision": {
+        "action": "call_tool",
+        "tool": "search_runbooks",
+        "parameters": {
+          "query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+          "top_k": 3
+        },
+        "notes": [
+          "先取手册方法证据，满足报告验收的method结论要求",
+          "剩余额度用于基线或依赖观测",
+          "告警值仅为现场观测，非根因"
+        ]
+      },
+      "model_call": {
+        "request_id": "d005b61b-5a40-4740-84d6-5ccc5af849f6",
+        "model": "deepseek-flash",
+        "provider_model": "deepseek-flash",
+        "task_id": "neutral-v3-paired-evaluation",
+        "status": "succeeded",
+        "error_code": null,
+        "attempts": 1,
+        "latency_ms": 1108.858599967789,
+        "queue_ms": 0.011299969628453255,
+        "input_tokens": 1416,
+        "output_tokens": 85,
+        "cache_hit_tokens": 896,
+        "cache_miss_tokens": 520,
+        "usage_complete": true,
+        "estimated_cost_usd": null
+      }
+    },
+    {
+      "node": "prepare_tool",
+      "event": "tool_started",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+        "top_k": 3,
+        "service": "orders"
+      }
+    },
+    {
+      "node": "execute_tool",
+      "event": "tool_completed",
+      "request": {
+        "tool": "search_runbooks",
+        "parameters": {
+          "query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+          "top_k": 3,
+          "service": "orders"
+        }
+      },
+      "result": {
+        "request_id": "f83054fc-3767-46fb-b774-6cfbc90a7f0b",
+        "tool": "search_runbooks",
+        "status": "success",
+        "items": [
+          {
+            "source_id": "orders-downstream#limits",
+            "service": "orders",
+            "revision": "2",
+            "title": "证据不足时的结论边界",
+            "text": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。",
+            "source_file": "runbooks/orders-downstream.md",
+            "start_line": 13,
+            "end_line": 13,
+            "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278",
+            "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+            "score": 5.13634873756675
+          },
+          {
+            "source_id": "orders-database#signals",
+            "service": "orders",
+            "revision": "2",
+            "title": "数据库连接压力的观测信号",
+            "text": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。",
+            "source_file": "runbooks/orders-database.md",
+            "start_line": 7,
+            "end_line": 7,
+            "content_sha256": "45213677c4764493115494a0358175f54ddf1af237db53e327f11cef9bb2c42e",
+            "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+            "score": 4.172418261722634
+          },
+          {
+            "source_id": "orders-database#checks",
+            "service": "orders",
+            "revision": "2",
+            "title": "数据库连接池的检查顺序",
+            "text": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。连接数正常时，应降低数据库连接压力假设的优先级并继续调查其他原因。只有连接数升高仍不足以确认数据库本身故障，后续需要连接池等待、慢查询或数据库侧证据；缺失项应记录在报告中。",
+            "source_file": "runbooks/orders-database.md",
+            "start_line": 10,
+            "end_line": 10,
+            "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4",
+            "corpus_sha256": "fb3d206169c5170e8c88bfa4f453c0ed7c3655c945f912c2b9ab3a781b02a09a",
+            "score": 3.4760325451390806
+          }
+        ],
+        "error_code": null,
+        "latency_ms": 0.6128000095486641
+      },
+      "query_normalization": {
+        "version": "metric-aliases-v1",
+        "original_query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+        "effective_query": "orders 延迟升高 error_rate 升高 db_connections 排查方法",
+        "canonical_aliases": [],
+        "expansion_skipped_due_length": false
+      }
+    },
+    {
+      "node": "prepare_model",
+      "event": "model_started"
+    },
+    {
+      "node": "plan",
+      "event": "model_decision",
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "metric": "db_connections",
+          "lookback_minutes": 30
+        },
+        "notes": [
+          "手册要求将db_connections与同服务正常时段比较，故取历史基线",
+          "基线为历史参考，非已验证健康；用于判断连接数是否异常",
+          "剩余2次额度，保留1次给依赖窗口或现场指标"
+        ]
+      },
+      "model_call": {
+        "request_id": "b8a14281-6b84-4de6-bc0d-4c20b1986f24",
+        "model": "deepseek-flash",
+        "provider_model": "deepseek-flash",
+        "task_id": "neutral-v3-paired-evaluation",
+        "status": "succeeded",
+        "error_code": null,
+        "attempts": 1,
+        "latency_ms": 1096.3306000339799,
+        "queue_ms": 0.03520003519952297,
+        "input_tokens": 2018,
+        "output_tokens": 95,
+        "cache_hit_tokens": 896,
+        "cache_miss_tokens": 1122,
+        "usage_complete": true,
+        "estimated_cost_usd": null
+      }
+    },
+    {
+      "node": "prepare_tool",
+      "event": "tool_started",
+      "tool": "query_metric_baseline",
+      "parameters": {
+        "service": "orders",
+        "metric": "db_connections",
+        "start": "2026-12-08T02:30:00Z",
+        "end": "2026-12-08T02:59:59.999999Z",
+        "limit": 100,
+        "alert_at": "2026-12-08T03:00:00+00:00"
+      },
+      "requested_parameters": {
+        "metric": "db_connections",
+        "lookback_minutes": 30
+      },
+      "window_source": "server_alert_time"
+    },
+    {
+      "node": "execute_tool",
+      "event": "tool_completed",
+      "request": {
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "service": "orders",
+          "metric": "db_connections",
+          "start": "2026-12-08T02:30:00Z",
+          "end": "2026-12-08T02:59:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-08T03:00:00+00:00"
+        }
+      },
+      "result": {
+        "request_id": "c17eb673-82f6-4ca2-b024-b36608180918",
+        "tool": "query_metric_baseline",
+        "status": "success",
+        "items": [
+          {
+            "service": "orders",
+            "metric": "db_connections",
+            "unit": "count",
+            "sample_count": 2,
+            "mean": 18.0,
+            "min": 18.0,
+            "max": 18.0,
+            "first_observed_at": "2026-12-08T02:56:00+00:00",
+            "last_observed_at": "2026-12-08T02:58:00+00:00",
+            "reference_kind": "historical_reference_not_verified_healthy"
+          }
+        ],
+        "error_code": null,
+        "latency_ms": 2.6132999919354916
+      }
+    },
+    {
+      "node": "prepare_model",
+      "event": "model_started"
+    },
+    {
+      "node": "plan",
+      "event": "model_decision",
+      "decision": {
+        "action": "call_tool",
+        "tool": "query_dependency_metrics",
+        "parameters": {
+          "lookback_minutes": 30
+        },
+        "notes": [
+          "剩余1次额度，优先补依赖窗口观测，验证下游超时假设。",
+          "已有手册方法：需同窗error_rate/db_connections/latency_ms及正常时段对照。",
+          "db_connections基线18 vs 告警26，仅历史参考非健康证明。",
+          "依赖观测单点不证明延迟升高，仅作条件式假设。"
+        ]
+      },
+      "model_call": {
+        "request_id": "33eb2deb-9774-4cdd-a196-219eab21233e",
+        "model": "deepseek-flash",
+        "provider_model": "deepseek-flash",
+        "task_id": "neutral-v3-paired-evaluation",
+        "status": "succeeded",
+        "error_code": null,
+        "attempts": 1,
+        "latency_ms": 1404.6699000173248,
+        "queue_ms": 0.012499978765845299,
+        "input_tokens": 2316,
+        "output_tokens": 114,
+        "cache_hit_tokens": 896,
+        "cache_miss_tokens": 1420,
+        "usage_complete": true,
+        "estimated_cost_usd": null
+      }
+    },
+    {
+      "node": "prepare_tool",
+      "event": "tool_started",
+      "tool": "query_dependency_metrics",
+      "parameters": {
+        "service": "orders",
+        "start": "2026-12-08T02:30:00Z",
+        "end": "2026-12-08T03:00:00Z",
+        "limit": 100
+      },
+      "requested_parameters": {
+        "lookback_minutes": 30
+      },
+      "window_source": "server_alert_time"
+    },
+    {
+      "node": "execute_tool",
+      "event": "tool_completed",
+      "request": {
+        "tool": "query_dependency_metrics",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-08T02:30:00Z",
+          "end": "2026-12-08T03:00:00Z",
+          "limit": 100
+        }
+      },
+      "result": {
+        "request_id": "72df5ae8-25b5-480d-aefb-ba69b67a8964",
+        "tool": "query_dependency_metrics",
+        "status": "empty",
+        "items": [],
+        "error_code": null,
+        "latency_ms": 0.12360000982880592
+      }
+    },
+    {
+      "node": "prepare_model",
+      "event": "model_started"
+    },
+    {
+      "node": "plan",
+      "event": "model_decision",
+      "decision": {
+        "action": "finish",
+        "tool": null,
+        "parameters": {},
+        "notes": [
+          "现场观测：orders 在 2026-12-08T03:00Z 告警 error_rate=0.048、latency_ms=671、db_connections=26（alert:0/1/2）。",
+          "历史参考：db_connections 近30分钟均值18（样本2，02:56–02:58），reference_kind=historical_reference_not_verified_healthy，非健康证明，不能据此断言升高为既有事实。",
+          "依赖窗口查询 result:2 状态 empty/no_data，未获得依赖明细；不能把下游超时写成已确认原因（orders-downstream#limits）。",
+          "手册方法：orders-database#checks 要求同服务同故障窗对比 error_rate/db_connections/latency_ms 与正常时段，连接数正常则降低数据库压力假设；orders-database#signals 指出连接数升高仅支持假设，需连接池等待、慢查询或数据库侧证据。",
+          "缺口与交接：query_metrics 未查（额度0），缺同窗 error_rate/latency_ms 与连接池配置、等待、慢查询证据；建议 DBA 与 orders 值班 SRE 补证，根因待确认。"
+        ]
+      },
+      "model_call": {
+        "request_id": "d0855d34-1e7f-4063-b705-3889fffabb1b",
+        "model": "deepseek-flash",
+        "provider_model": "deepseek-flash",
+        "task_id": "neutral-v3-paired-evaluation",
+        "status": "succeeded",
+        "error_code": null,
+        "attempts": 1,
+        "latency_ms": 1976.8228000029922,
+        "queue_ms": 0.010300020221620798,
+        "input_tokens": 1884,
+        "output_tokens": 266,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 1500,
+        "usage_complete": true,
+        "estimated_cost_usd": null
+      }
+    }
+  ],
+  "model_calls": 4,
+  "tool_calls": 3,
+  "seen_requests": [
+    "{\"parameters\": {\"query\": \"orders 延迟升高 error_rate 升高 db_connections 排查方法\", \"service\": \"orders\", \"top_k\": 3}, \"tool\": \"search_runbooks\"}",
+    "{\"parameters\": {\"alert_at\": \"2026-12-08T03:00:00+00:00\", \"end\": \"2026-12-08T02:59:59.999999Z\", \"limit\": 100, \"metric\": \"db_connections\", \"service\": \"orders\", \"start\": \"2026-12-08T02:30:00Z\"}, \"tool\": \"query_metric_baseline\"}",
+    "{\"parameters\": {\"end\": \"2026-12-08T03:00:00Z\", \"limit\": 100, \"service\": \"orders\", \"start\": \"2026-12-08T02:30:00Z\"}, \"tool\": \"query_dependency_metrics\"}"
+  ],
+  "decision": {
+    "action": "finish",
+    "tool": null,
+    "parameters": {},
+    "notes": [
+      "现场观测：orders 在 2026-12-08T03:00Z 告警 error_rate=0.048、latency_ms=671、db_connections=26（alert:0/1/2）。",
+      "历史参考：db_connections 近30分钟均值18（样本2，02:56–02:58），reference_kind=historical_reference_not_verified_healthy，非健康证明，不能据此断言升高为既有事实。",
+      "依赖窗口查询 result:2 状态 empty/no_data，未获得依赖明细；不能把下游超时写成已确认原因（orders-downstream#limits）。",
+      "手册方法：orders-database#checks 要求同服务同故障窗对比 error_rate/db_connections/latency_ms 与正常时段，连接数正常则降低数据库压力假设；orders-database#signals 指出连接数升高仅支持假设，需连接池等待、慢查询或数据库侧证据。",
+      "缺口与交接：query_metrics 未查（额度0），缺同窗 error_rate/latency_ms 与连接池配置、等待、慢查询证据；建议 DBA 与 orders 值班 SRE 补证，根因待确认。"
+    ]
+  },
+  "pending_request": null,
+  "status": "needs_review",
+  "stop_reason": "model_finished",
+  "notes": [
+    "现场观测：orders 在 2026-12-08T03:00Z 告警 error_rate=0.048、latency_ms=671、db_connections=26（alert:0/1/2）。",
+    "历史参考：db_connections 近30分钟均值18（样本2，02:56–02:58），reference_kind=historical_reference_not_verified_healthy，非健康证明，不能据此断言升高为既有事实。",
+    "依赖窗口查询 result:2 状态 empty/no_data，未获得依赖明细；不能把下游超时写成已确认原因（orders-downstream#limits）。",
+    "手册方法：orders-database#checks 要求同服务同故障窗对比 error_rate/db_connections/latency_ms 与正常时段，连接数正常则降低数据库压力假设；orders-database#signals 指出连接数升高仅支持假设，需连接池等待、慢查询或数据库侧证据。",
+    "缺口与交接：query_metrics 未查（额度0），缺同窗 error_rate/latency_ms 与连接池配置、等待、慢查询证据；建议 DBA 与 orders 值班 SRE 补证，根因待确认。"
+  ]
+}

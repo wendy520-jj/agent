@@ -1,0 +1,13 @@
+{
+  "core_commit": "2f979b5",
+  "approval_commit": "dc9abb4",
+  "launch_freeze_sha256": "35a9dfce276ddb4f95b4ce2403720a1a30888d801f140ca3742d525af00b6396",
+  "core90_unchanged": true,
+  "raw133_files_byte_verified": 133,
+  "credential_findings": 0,
+  "scanned_files": 165,
+  "new_calls_after_finished": 0,
+  "tests": "73 passed in isolated preparation copy;8live-artifact tests passed",
+  "database_migrations": 0,
+  "app_code_changes": 0
+}

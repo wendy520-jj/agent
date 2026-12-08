@@ -1,0 +1,25 @@
+{
+  "event_id": "7698d8ab-724f-5909-94fd-b1cadb84e80c",
+  "service": "orders",
+  "alert_at": "2026-12-08T03:00:00Z",
+  "metrics": [
+    {
+      "metric": "error_rate",
+      "value": 0.048,
+      "unit": "ratio",
+      "observed_at": "2026-12-08T03:00:00Z"
+    },
+    {
+      "metric": "latency_ms",
+      "value": 671.0,
+      "unit": "ms",
+      "observed_at": "2026-12-08T03:00:00Z"
+    },
+    {
+      "metric": "db_connections",
+      "value": 26.0,
+      "unit": "count",
+      "observed_at": "2026-12-08T03:00:00Z"
+    }
+  ]
+}

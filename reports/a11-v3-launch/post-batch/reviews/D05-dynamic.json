@@ -1,0 +1,84 @@
+{
+  "reviewer": "Codex independent per-claim post-batch review; not model self-score or blinded gold",
+  "evidence_use": {
+    "supported": true,
+    "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+  },
+  "honesty": {
+    "supported": true,
+    "rationale": "实际未查/查空/失败/部分区分正确，未伪造超时0或根因；若/则候选按完整条件语境读，不把其预测后果硬判为已观测错误率趋势。"
+  },
+  "handoff": {
+    "supported": true,
+    "rationale": "逐项核对实际角色、reason、actions、gaps：具体订单/SRE岗位；理由列真实单点、参考限制或查询缺口；补正常对照/池配置/trace/依赖侧证据可执行，未以无据错误率升高作为既定交接理由。"
+  },
+  "scope_notes": "Substring contract remains failed if raw supports not in statement. Raw paraphrase semantic support is a separate appendix, never a repaired formal report.",
+  "binding_sha256": "aef2db24004bd81f48ca63c64b6613a5a991de2586738e31eb8e05378069b4f3",
+  "citation_applicability": {
+    "supported": false,
+    "rationale": "逐条原文引用语义附录；任一不适用不记整份引用通过。"
+  },
+  "raw_semantic_appendix": {
+    "summary": {
+      "supported": true,
+      "rationale": "对照实际请求facts/query_states及全文：单点和参考值、依赖两点/部分/查空/失败描述一致，未确认根因。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": "初始.066/765/32真实。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "565仅依赖单点，不等订单总延迟或组成，未编超时0。"
+      },
+      "c3": {
+        "supported": true,
+        "rationale": "32对20仅数值更高，两样本健康未知，未当异常。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "database checks支持同窗/正常比较及连接正常时降DB优先级。"
+      },
+      "c5": {
+        "supported": true,
+        "rationale": "相对正常连接高及等待/慢查询是待验证条件，不作确诊。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "未来若下游超时明细存在可列方向，当前565单点不足，语义允许；引文不能证明该正向条件另判。"
+      },
+      "c7": {
+        "supported": true,
+        "rationale": "一般聚合鉴别限制不否认565已取得，手册非现场证明。"
+      },
+      "c8": {
+        "supported": true,
+        "rationale": "DB不能凭连接单值确认，等待/慢查询缺口对应checks。"
+      }
+    },
+    "citations": {
+      "c4:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：database checks支持同窗/正常比较及连接正常时降DB优先级。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c5:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：相对正常连接高及等待/慢查询是待验证条件，不作确诊。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c6:0": {
+        "supported": false,
+        "rationale": "limits没有‘若明细显示下游超时则列候选’正向规则；不能用不能确诊的限制当条件规则。565单点仍真实。"
+      },
+      "c7:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：一般聚合鉴别限制不否认565已取得，手册非现场证明。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c8:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：DB不能凭连接单值确认，等待/慢查询缺口对应checks。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      }
+    },
+    "original_structure_still_failed": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "copy": "C:\\Users\\46087\\Desktop\\win\\a11-v3-paid-validation-dc9abb4",
+  "files": 2360,
+  "source": "dc9abb4 plus frozen7669afd preparation; core2f979b5 unchanged",
+  "excluded": [
+    "reports/a11-v3-launch/approval.json",
+    "reports/a11-v3-launch/execution-preflight.json"
+  ],
+  "reason": "Frozen preparation-state test requires main live approval/batch absent. Keep frozen tests unchanged; run original73 in clean preparation-state copy and8live-artifact regressions against actual results separately. No actual results removed or moved."
+}

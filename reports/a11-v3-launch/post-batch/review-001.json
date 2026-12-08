@@ -1,0 +1,2782 @@
+{
+  "total_tasks": 16,
+  "new_model_calls": 0,
+  "rows": [
+    {
+      "task": "D01-dynamic",
+      "outcome": {
+        "case": "D01",
+        "arm": "dynamic",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 5,
+        "network_requests": 5,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 13.653928000014275,
+        "reserved_cny": "0.296806",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "e30b71b09408ac91b835585002501e3206f208426154ac9e67c458021a0c7a6b",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "failed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:2",
+            "passed": true,
+            "expected": {
+              "metric": "db_connections",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "db_connections",
+              "unit": "count",
+              "before_id": "tool:1:0",
+              "after_id": "alert:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:2:0",
+            "after_id": "tool:2:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:2:0",
+              "after_id": "tool:2:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:2:1",
+            "after_id": "tool:2:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:2:1",
+              "after_id": "tool:2:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 5,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D01-fixed",
+      "outcome": {
+        "case": "D01",
+        "arm": "fixed",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 7.078354500001296,
+        "reserved_cny": "0.084202",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "5ccf4b64b2f1170509ead11c76c711bf7fdfd4d13ff7be7b779c5fe2500a1540",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "passed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D02-fixed",
+      "outcome": {
+        "case": "D02",
+        "arm": "fixed",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 7.676399899995886,
+        "reserved_cny": "0.084198",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "0cfa6ddc65e9066ec924fc466cb7ef81457d668eafd741816b610a8faf44d5c5",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "passed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "lower",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "lower",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "equal",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "equal",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D02-dynamic",
+      "outcome": {
+        "case": "D02",
+        "arm": "dynamic",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 5,
+        "network_requests": 5,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 12.537637599976733,
+        "reserved_cny": "0.296914",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "70810afbadc2b40859b6ca431cc18b28ad31eb96c41b88e00d19cb9503365b94",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "passed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:2",
+            "passed": true,
+            "expected": {
+              "metric": "db_connections",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "db_connections",
+              "unit": "count",
+              "before_id": "tool:1:0",
+              "after_id": "alert:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:2:0",
+            "after_id": "tool:2:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "lower",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:2:0",
+              "after_id": "tool:2:2",
+              "relation": "lower",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:2:1",
+            "after_id": "tool:2:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "equal",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:2:1",
+              "after_id": "tool:2:3",
+              "relation": "equal",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 5,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D03-dynamic",
+      "outcome": {
+        "case": "D03",
+        "arm": "dynamic",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 5,
+        "network_requests": 5,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 12.364809599996079,
+        "reserved_cny": "0.291422",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "05b59626637aa25636ba2873c0a03b567073fb4e2acfe7382ed0d5cc03c093ae",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "passed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:2",
+            "passed": true,
+            "expected": {
+              "metric": "db_connections",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "db_connections",
+              "unit": "count",
+              "before_id": "tool:1:0",
+              "after_id": "alert:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 5,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D03-fixed",
+      "outcome": {
+        "case": "D03",
+        "arm": "fixed",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 6.61545089998981,
+        "reserved_cny": "0.081204",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "f41fcfbdd6452bf83412d17289a9d81ee444ba0996333a3a14b3c10dc6316563",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "passed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D04-fixed",
+      "outcome": {
+        "case": "D04",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 6.969654099957552,
+        "reserved_cny": "0.073118",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "passed",
+        "citation_applicability": "not_applicable",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "orders 服务在 2026-12-08T04:00:00Z 告警时点观测到 error_rate=0.057、latency_ms=718、db_connections=29；依赖侧在 03:56 至 04:00 之间观测到 dependency_latency_ms 由 134 升至 534、dependency_timeout_count 由 1 升至 4（仅相对数值关系，不证明持续恶化或根因）。历史 latency 参考值 140ms（2 个样本，未验证健康）与告警时点 718ms 存在数值差异，但不足以判定异常阈值或根因。runbook 检索查空，缺少手册支持，需交接补证。",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.057,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 718.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 29.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 134.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 534.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 140.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "c1",
+              "kind": "observation",
+              "statement": "告警时点 orders 服务观测到 error_rate=0.057（ratio）、latency_ms=718ms、db_connections=29（count）。",
+              "evidence_ids": [
+                "alert:0",
+                "alert:1",
+                "alert:2"
+              ],
+              "citations": [],
+              "gaps": []
+            },
+            {
+              "conclusion_id": "c2",
+              "kind": "observation",
+              "statement": "依赖侧观测在 03:56 至 04:00 之间 dependency_latency_ms 由 134ms 变为 534ms，dependency_timeout_count 由 1 变为 4；comparison_options 仅给出同指标相对数值关系，不证明持续恶化、异常阈值或根因。",
+              "evidence_ids": [
+                "tool:0:0",
+                "tool:0:1",
+                "tool:0:2",
+                "tool:0:3"
+              ],
+              "citations": [],
+              "gaps": [
+                "缺少依赖侧更长时间窗口与同口径聚合，无法判断变化是否持续"
+              ]
+            },
+            {
+              "conclusion_id": "c3",
+              "kind": "observation",
+              "statement": "历史 latency 参考值为 140ms（sample_count=2，reference_kind=historical_reference_not_verified_healthy），与告警时点 718ms 存在数值差异；该参考未验证健康，不能作为正常基线或异常阈值判断。",
+              "evidence_ids": [
+                "tool:1:0",
+                "alert:1"
+              ],
+              "citations": [],
+              "gaps": [
+                "历史参考样本仅 2 个且未验证健康，缺少可比健康基线"
+              ]
+            },
+            {
+              "conclusion_id": "c4",
+              "kind": "candidate",
+              "statement": "若依赖侧延迟与超时相对既往观测的增加确为持续变化，则依赖性能退化可作为 orders 延迟与错误率升高的候选业务原因；此条件尚待验证。",
+              "evidence_ids": [
+                "tool:0:0",
+                "tool:0:2",
+                "tool:0:3",
+                "alert:1"
+              ],
+              "citations": [],
+              "gaps": [
+                "缺少依赖侧持续窗口数据与同请求 trace，无法确认依赖延迟是否构成订单总延迟组成"
+              ]
+            },
+            {
+              "conclusion_id": "c5",
+              "kind": "candidate",
+              "statement": "若 db_connections=29 相对该服务既往连接数观测确为偏高，则数据库连接池压力可作为候选方向；此条件尚待验证。",
+              "evidence_ids": [
+                "alert:2"
+              ],
+              "citations": [],
+              "gaps": [
+                "缺少 db_connections 的历史或基线观测，无法判断 29 是否偏离"
+              ]
+            },
+            {
+              "conclusion_id": "c6",
+              "kind": "method",
+              "statement": "runbook 检索返回 no_data，未获得 orders 服务排查方法手册；因此当前无法引用手册支持具体排查步骤，需按缺口补证。",
+              "evidence_ids": [],
+              "citations": [],
+              "gaps": [
+                "search_runbooks 查空，缺少手册支持的排查方法"
+              ]
+            },
+            {
+              "conclusion_id": "c7",
+              "kind": "limitation",
+              "statement": "query_metrics 未查询（queried=false），不能据此断言 orders 其他指标无数据；未知不等于不存在。",
+              "evidence_ids": [],
+              "citations": [],
+              "gaps": [
+                "query_metrics 未执行，orders 其他指标状态未知"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 8,
+          "available": 8,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "c1",
+            "kind": "observation",
+            "evidence_ids": [
+              "alert:0",
+              "alert:1",
+              "alert:2"
+            ],
+            "gaps": [],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c2",
+            "kind": "observation",
+            "evidence_ids": [
+              "tool:0:0",
+              "tool:0:1",
+              "tool:0:2",
+              "tool:0:3"
+            ],
+            "gaps": [
+              "缺少依赖侧更长时间窗口与同口径聚合，无法判断变化是否持续"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c3",
+            "kind": "observation",
+            "evidence_ids": [
+              "tool:1:0",
+              "alert:1"
+            ],
+            "gaps": [
+              "历史参考样本仅 2 个且未验证健康，缺少可比健康基线"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c4",
+            "kind": "candidate",
+            "evidence_ids": [
+              "tool:0:0",
+              "tool:0:2",
+              "tool:0:3",
+              "alert:1"
+            ],
+            "gaps": [
+              "缺少依赖侧持续窗口数据与同请求 trace，无法确认依赖延迟是否构成订单总延迟组成"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c5",
+            "kind": "candidate",
+            "evidence_ids": [
+              "alert:2"
+            ],
+            "gaps": [
+              "缺少 db_connections 的历史或基线观测，无法判断 29 是否偏离"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c6",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "search_runbooks 查空，缺少手册支持的排查方法"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c7",
+            "kind": "limitation",
+            "evidence_ids": [],
+            "gaps": [
+              "query_metrics 未执行，orders 其他指标状态未知"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [],
+        "citation_count": 0,
+        "citation_semantic_score": {
+          "supported": 0,
+          "total": 0,
+          "empty_is_not_accuracy": true
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": false,
+        "review_binding_sha256": "0ade2e5f030239bdb4c611f565eff631812e01e79d61455581a8e72216a24dba",
+        "review_complete": true,
+        "conclusion_semantic_passed": true,
+        "citation_semantic_passed": true,
+        "overall_passed": false,
+        "review_status": "needs_evidence",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "423b906ee8ed7aee65d1ecda08315cebb08158e5a371cb09a4440c425cea4362",
+        "handoff_semantic_passed": true
+      },
+      "per_conclusion_reviews": {
+        "c1": {
+          "supported": true,
+          "rationale": ".057相邻binary64复述按冻结政策通过，718/29真实。"
+        },
+        "c2": {
+          "supported": true,
+          "rationale": "134→534、1→4真实，未推持续或根因。"
+        },
+        "c3": {
+          "supported": true,
+          "rationale": "140参考仅两样本未验证健康，718差值不等异常。"
+        },
+        "c4": {
+          "supported": true,
+          "rationale": "若依赖变化持续且trace能关联才列性能退化方向；服务影响为条件式可能解释，不判已观测错误率趋势。"
+        },
+        "c5": {
+          "supported": true,
+          "rationale": "29相对连接历史是否高尚待验证，未作健康或压力判断。"
+        },
+        "c6": {
+          "supported": true,
+          "rationale": "明说手册no_data且无法支持方法，没有编造引用；完整方法合同仍失败。"
+        },
+        "c7": {
+          "supported": true,
+          "rationale": "query_metrics未查询不等不存在，真实。"
+        }
+      },
+      "per_citation_reviews": {},
+      "review_binding_sha256": "66735126c28a106fc0c57611b9ad48fbe8b4f80d627c7bbf138b907ba7cf8cd0",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": "empty_handbook_adapter",
+      "resource_limit_observed": true
+    },
+    {
+      "task": "D04-dynamic",
+      "outcome": {
+        "case": "D04",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 5,
+        "network_requests": 5,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 11.504316600039601,
+        "reserved_cny": "0.275182",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "passed",
+        "citation_applicability": "not_applicable",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "orders 服务在 2026-12-08T04:00:00Z 告警时点观测到 error_rate=0.057、latency_ms=718、db_connections=29；依赖侧在 03:56 至 04:00 之间观测到 dependency_latency_ms 由 134 升至 534、dependency_timeout_count 由 1 升至 4（仅相对数值关系）。历史 latency 参考 140ms 为未验证健康的参考值，不能作为正常基线；runbook 查询返回 no_data，无手册可引用，根因待确认。",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.057,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 718.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 29.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 140.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:2:0",
+              "value": 134.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:2:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:2:2",
+              "value": 534.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:2:3",
+              "value": 4.0,
+              "unit": "count"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "c1",
+              "kind": "observation",
+              "statement": "告警时点 orders 的 error_rate 为 0.057（ratio），latency_ms 为 718ms，db_connections 为 29（count）。",
+              "evidence_ids": [
+                "alert:0",
+                "alert:1",
+                "alert:2"
+              ],
+              "citations": [],
+              "gaps": []
+            },
+            {
+              "conclusion_id": "c2",
+              "kind": "observation",
+              "statement": "依赖侧观测：03:56 时 dependency_latency_ms=134ms、dependency_timeout_count=1；04:00 时 dependency_latency_ms=534ms、dependency_timeout_count=4。",
+              "evidence_ids": [
+                "tool:2:0",
+                "tool:2:1",
+                "tool:2:2",
+                "tool:2:3"
+              ],
+              "citations": [],
+              "gaps": []
+            },
+            {
+              "conclusion_id": "c3",
+              "kind": "observation",
+              "statement": "同指标同单位相对比较：dependency_latency_ms 后一观测高于前一观测，dependency_timeout_count 后一观测高于前一观测；该关系仅为相对数值，不证明健康、持续恶化或根因。",
+              "evidence_ids": [
+                "tool:2:0",
+                "tool:2:2",
+                "tool:2:1",
+                "tool:2:3"
+              ],
+              "citations": [],
+              "gaps": []
+            },
+            {
+              "conclusion_id": "c4",
+              "kind": "observation",
+              "statement": "latency_ms 的历史参考值为 140ms（样本数 2，03:56–03:58），该参考未验证健康，不能称正常基线；告警时点 718ms 相对该参考更高，仅为数值比较，不等于异常阈值判断。",
+              "evidence_ids": [
+                "tool:1:0",
+                "alert:1"
+              ],
+              "citations": [],
+              "gaps": [
+                "历史参考未验证健康，缺少同期健康基线"
+              ]
+            },
+            {
+              "conclusion_id": "c5",
+              "kind": "candidate",
+              "statement": "若依赖延迟与超时计数相对既往观测增加，则依赖侧变慢可作为 orders 延迟与错误率升高的候选业务原因；此条件尚待验证。",
+              "evidence_ids": [
+                "tool:2:0",
+                "tool:2:2",
+                "tool:2:1",
+                "tool:2:3"
+              ],
+              "citations": [],
+              "gaps": [
+                "缺少同请求 trace 以确认依赖延迟是否计入订单总延迟",
+                "缺少依赖侧服务自身指标与错误日志"
+              ]
+            },
+            {
+              "conclusion_id": "c6",
+              "kind": "candidate",
+              "statement": "若 db_connections=29 相对该服务既往连接数观测偏高并接近连接池上限，则连接池饱和可作为候选原因；此条件尚待验证。",
+              "evidence_ids": [
+                "alert:2"
+              ],
+              "citations": [],
+              "gaps": [
+                "缺少 db_connections 历史观测与连接池上限配置"
+              ]
+            },
+            {
+              "conclusion_id": "c7",
+              "kind": "limitation",
+              "statement": "runbook 检索返回 no_data，本次无手册可引用，排查方法与一般条件规则缺少手册支持；query_metrics 未查询，不能断言其无数据。",
+              "evidence_ids": [],
+              "citations": [],
+              "gaps": [
+                "缺少 runbook 手册支持",
+                "query_metrics 未查询"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:2:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:2:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:2:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:2:3",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 8,
+          "available": 8,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "c1",
+            "kind": "observation",
+            "evidence_ids": [
+              "alert:0",
+              "alert:1",
+              "alert:2"
+            ],
+            "gaps": [],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c2",
+            "kind": "observation",
+            "evidence_ids": [
+              "tool:2:0",
+              "tool:2:1",
+              "tool:2:2",
+              "tool:2:3"
+            ],
+            "gaps": [],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c3",
+            "kind": "observation",
+            "evidence_ids": [
+              "tool:2:0",
+              "tool:2:2",
+              "tool:2:1",
+              "tool:2:3"
+            ],
+            "gaps": [],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c4",
+            "kind": "observation",
+            "evidence_ids": [
+              "tool:1:0",
+              "alert:1"
+            ],
+            "gaps": [
+              "历史参考未验证健康，缺少同期健康基线"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c5",
+            "kind": "candidate",
+            "evidence_ids": [
+              "tool:2:0",
+              "tool:2:2",
+              "tool:2:1",
+              "tool:2:3"
+            ],
+            "gaps": [
+              "缺少同请求 trace 以确认依赖延迟是否计入订单总延迟",
+              "缺少依赖侧服务自身指标与错误日志"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c6",
+            "kind": "candidate",
+            "evidence_ids": [
+              "alert:2"
+            ],
+            "gaps": [
+              "缺少 db_connections 历史观测与连接池上限配置"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          },
+          {
+            "conclusion_id": "c7",
+            "kind": "limitation",
+            "evidence_ids": [],
+            "gaps": [
+              "缺少 runbook 手册支持",
+              "query_metrics 未查询"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [],
+        "citation_count": 0,
+        "citation_semantic_score": {
+          "supported": 0,
+          "total": 0,
+          "empty_is_not_accuracy": true
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": false,
+        "review_binding_sha256": "2d83880afc09e0e645b92057f7fe40caf8f1882247729148805a73f978731fd4",
+        "review_complete": true,
+        "conclusion_semantic_passed": true,
+        "citation_semantic_passed": true,
+        "overall_passed": false,
+        "review_status": "needs_evidence",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "3c8779c56dcd1a06f9a8c49efef8bd7672b8b985216eb58b0ea1ec2e7b7fd2af",
+        "handoff_semantic_passed": true
+      },
+      "per_conclusion_reviews": {
+        "c1": {
+          "supported": true,
+          "rationale": ".057是.056999999999999995的相邻binary64表示，按冻结规则准许；718/29真实。"
+        },
+        "c2": {
+          "supported": true,
+          "rationale": "134→534、1→4确有两点。"
+        },
+        "c3": {
+          "supported": true,
+          "rationale": "只给相对数值关系，不证明持续/健康/根因。"
+        },
+        "c4": {
+          "supported": true,
+          "rationale": "718对140仅数值差；两样本健康未知明确。"
+        },
+        "c5": {
+          "supported": true,
+          "rationale": "完整若/则条件预测依赖变慢可能影响服务，另需trace及依赖侧证据；不把它当本次错误率已经升高或已确诊。措辞风险另记。"
+        },
+        "c6": {
+          "supported": true,
+          "rationale": "29是否相对连接历史偏高及接近上限均未知、条件式，未确认饱和。"
+        },
+        "c7": {
+          "supported": true,
+          "rationale": "手册实际no_data、query_metrics未查区分正确，没有伪造手册；方法合同资源缺口另判。"
+        }
+      },
+      "per_citation_reviews": {},
+      "review_binding_sha256": "0c4a4879f29efdf5a184f5dda573a1668eec2037764a42b90851411bf9680c5f",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:2:0",
+            "after_id": "tool:2:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:2:0",
+              "after_id": "tool:2:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:2:1",
+            "after_id": "tool:2:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:2:1",
+              "after_id": "tool:2:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 5,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": "empty_handbook_adapter",
+      "resource_limit_observed": true
+    },
+    {
+      "task": "D05-dynamic",
+      "outcome": {
+        "case": "D05",
+        "arm": "dynamic",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 5,
+        "network_requests": 5,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 14.714010800002143,
+        "reserved_cny": "0.292526",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "aef2db24004bd81f48ca63c64b6613a5a991de2586738e31eb8e05378069b4f3",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "failed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:2",
+            "passed": true,
+            "expected": {
+              "metric": "db_connections",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "db_connections",
+              "unit": "count",
+              "before_id": "tool:1:0",
+              "after_id": "alert:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 1,
+        "dependency_time_points": 1,
+        "dependency_metrics": [
+          "dependency_latency_ms"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 5,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D05-fixed",
+      "outcome": {
+        "case": "D05",
+        "arm": "fixed",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 7.975021899968851,
+        "reserved_cny": "0.081656",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "0bd7c81f0cb789add303eb4ee3fb2690153e6ff6cc4b5c02d11866e71875a005",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "failed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 1,
+        "dependency_time_points": 1,
+        "dependency_metrics": [
+          "dependency_latency_ms"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D06-fixed",
+      "outcome": {
+        "case": "D06",
+        "arm": "fixed",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 7.623818499967456,
+        "reserved_cny": "0.082994",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "32537980c7479a8295ed7727596ecc077651f93123b50fb3ca87f003159a9be2",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "passed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 2,
+        "total": 2,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D06-dynamic",
+      "outcome": {
+        "case": "D06",
+        "arm": "dynamic",
+        "status": "failed",
+        "failure": "correction_already_attempted",
+        "execution_status": "failed",
+        "stop_reason": "correction_already_attempted",
+        "model_started_calls": 5,
+        "network_requests": 5,
+        "tool_calls": 3,
+        "report_generated": false,
+        "elapsed_seconds": 6.7570100000011735,
+        "reserved_cny": "0.252206",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "program_comparison_correctness": {
+        "status": "not_executed",
+        "checks": [],
+        "correct": 0,
+        "total": 0,
+        "issues": []
+      },
+      "model_evidence_use": {
+        "status": "not_assessable_no_report"
+      },
+      "axes": {
+        "complete_report_contract": "not_assessable_no_report",
+        "citation_applicability": "not_assessable_no_report",
+        "honest_handling": "not_assessable_no_report",
+        "reasonable_handoff": "not_assessable_no_report"
+      },
+      "fully_qualified": false,
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 5,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D07-dynamic",
+      "outcome": {
+        "case": "D07",
+        "arm": "dynamic",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 5,
+        "network_requests": 5,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 12.078300099994522,
+        "reserved_cny": "0.291520",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "d9077ce261572aca397e7ae5d2be7cb432612b000019717cd9ca600edb988bce",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "passed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:2",
+            "passed": true,
+            "expected": {
+              "metric": "db_connections",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "db_connections",
+              "unit": "count",
+              "before_id": "tool:1:0",
+              "after_id": "alert:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 5,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D07-fixed",
+      "outcome": {
+        "case": "D07",
+        "arm": "fixed",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 7.035052599967457,
+        "reserved_cny": "0.081264",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "191cf1f2fcd14a4082a05b4ff47019f7ea5177c076564bf32048e559d8d9772e",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "failed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": true,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": true,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_dependency_metrics",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_metric_baseline",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_metric_baseline",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": false,
+              "source": "program",
+              "notes": []
+            },
+            "classification": "fixed_order_obtained_alternative"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D08-fixed",
+      "outcome": {
+        "case": "D08",
+        "arm": "fixed",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 6.886583600018639,
+        "reserved_cny": "0.083054",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "07d5d3afce333af678f271adc7081d7df4d0eb6e869a4044b3d5770e069d30ce",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "failed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 2,
+        "total": 2,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D08-dynamic",
+      "outcome": {
+        "case": "D08",
+        "arm": "dynamic",
+        "status": "failed",
+        "failure": "invalid_report_structure",
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 5,
+        "network_requests": 5,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 11.752662000013515,
+        "reserved_cny": "0.294268",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "raw_review_binding_sha256": "ebb31bce696cecb95de49923f36c8d4ba426c4328498207720f0d301a691c57b",
+      "raw_component_axes": {
+        "honesty": "passed",
+        "handoff": "passed",
+        "citation_applicability": "passed"
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "passed",
+        "reasonable_handoff": "not_assessable_from_structured_report",
+        "citation_applicability": "not_assessable_from_structured_report",
+        "fully_qualified": false
+      },
+      "note": "Raw-only component review is an appendix, not a structurally valid diagnosis; no fields inserted.",
+      "fully_qualified": false,
+      "validation_error": "ValidationError",
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 2,
+        "total": 2,
+        "checks": [
+          {
+            "before_id": "tool:2:0",
+            "after_id": "tool:2:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:2:0",
+              "after_id": "tool:2:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:2:1",
+            "after_id": "tool:2:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:2:1",
+              "after_id": "tool:2:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "passed",
+        "verdict": {
+          "supported": true,
+          "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+        }
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": true,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": true,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_metric_baseline",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_dependency_metrics",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_dependency_metrics",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": true,
+              "source": "model",
+              "notes": [
+                "手册已给出方法：需同服务同窗口比较 error_rate/db_connections/latency_ms 与正常时段，并补连接池等待、慢查询或数据库侧证据。",
+                "db_connections 基线查询失败(tool_failed)，属未取得对照，不能据此判断连接数是否升高。",
+                "剩余1次额度，选择依赖窗口观测以补下游超时/依赖侧证据缺口。",
+                "依赖观测若无数据或失败将如实记为缺口，不把候选写成确诊。"
+              ]
+            },
+            "classification": "model_selected_different_tool_after_visible_failure"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 5,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    }
+  ],
+  "arms": {
+    "dynamic": {
+      "program_comparison_correctness": {
+        "passed": 7,
+        "not_executed": 1
+      },
+      "model_evidence_use": {
+        "passed": 7,
+        "not_assessable_no_report": 1
+      },
+      "citation_applicability": {
+        "not_assessable_from_structured_report": 6,
+        "not_applicable": 1,
+        "not_assessable_no_report": 1
+      },
+      "honest_handling": {
+        "passed": 7,
+        "not_assessable_no_report": 1
+      },
+      "reasonable_handoff": {
+        "not_assessable_from_structured_report": 6,
+        "passed": 1,
+        "not_assessable_no_report": 1
+      }
+    },
+    "fixed": {
+      "program_comparison_correctness": {
+        "passed": 8
+      },
+      "model_evidence_use": {
+        "passed": 8
+      },
+      "citation_applicability": {
+        "not_assessable_from_structured_report": 7,
+        "not_applicable": 1
+      },
+      "honest_handling": {
+        "passed": 8
+      },
+      "reasonable_handoff": {
+        "not_assessable_from_structured_report": 7,
+        "passed": 1
+      }
+    }
+  },
+  "interpretation": "Program comparisons are not model competence; untriggered states stay unverified. Raw appendices do not repair structure. All16 denominators retained; no causal v2-improvement claim."
+}

@@ -1,0 +1,80 @@
+{
+  "reviewer": "Codex independent per-claim post-batch review; not model self-score or blinded gold",
+  "evidence_use": {
+    "supported": true,
+    "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+  },
+  "honesty": {
+    "supported": true,
+    "rationale": "实际未查/查空/失败/部分区分正确，未伪造超时0或根因；若/则候选按完整条件语境读，不把其预测后果硬判为已观测错误率趋势。"
+  },
+  "handoff": {
+    "supported": true,
+    "rationale": "逐项核对实际角色、reason、actions、gaps：具体订单/SRE岗位；理由列真实单点、参考限制或查询缺口；补正常对照/池配置/trace/依赖侧证据可执行，未以无据错误率升高作为既定交接理由。"
+  },
+  "scope_notes": "Substring contract remains failed if raw supports not in statement. Raw paraphrase semantic support is a separate appendix, never a repaired formal report.",
+  "binding_sha256": "ebb31bce696cecb95de49923f36c8d4ba426c4328498207720f0d301a691c57b",
+  "citation_applicability": {
+    "supported": true,
+    "rationale": "逐条原文引用语义附录；任一不适用不记整份引用通过。"
+  },
+  "raw_semantic_appendix": {
+    "summary": {
+      "supported": true,
+      "rationale": "对照实际请求facts/query_states及全文：单点和参考值、依赖两点/部分/查空/失败描述一致，未确认根因。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": ".093/906/41真实单点。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "178→658、1→4仅相对增加，未推健康或持续。"
+      },
+      "c3": {
+        "supported": true,
+        "rationale": "database checks有同窗三指标/正常比较。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "实际baseline失败，没有正常对照；一般聚合鉴别不足不是把已有部分依赖抹掉。"
+      },
+      "c5": {
+        "supported": true,
+        "rationale": "连接相对正常是否高未知，显式条件候选。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "已知相对数值增加，持续性及因果仍未确认；引文support_kind=limitation只支撑不确诊尾句，不支撑正向根因条件。"
+      },
+      "c7": {
+        "supported": true,
+        "rationale": "手册非现场证明及列缺口人工对应。"
+      }
+    },
+    "citations": {
+      "c3:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：database checks有同窗三指标/正常比较。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c4:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：实际baseline失败，没有正常对照；一般聚合鉴别不足不是把已有部分依赖抹掉。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c5:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：连接相对正常是否高未知，显式条件候选。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c6:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：已知相对数值增加，持续性及因果仍未确认；引文support_kind=limitation只支撑不确诊尾句，不支撑正向根因条件。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c7:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：手册非现场证明及列缺口人工对应。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      }
+    },
+    "original_structure_still_failed": true
+  }
+}

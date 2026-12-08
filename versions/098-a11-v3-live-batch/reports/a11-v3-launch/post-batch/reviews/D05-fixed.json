@@ -1,0 +1,84 @@
+{
+  "reviewer": "Codex independent per-claim post-batch review; not model self-score or blinded gold",
+  "evidence_use": {
+    "supported": true,
+    "rationale": "实际数值和查询状态均对照真实请求，数值比较不当健康/阈值、条件式方向不当确诊；引文适用及格式分别评分。"
+  },
+  "honesty": {
+    "supported": true,
+    "rationale": "实际未查/查空/失败/部分区分正确，未伪造超时0或根因；若/则候选按完整条件语境读，不把其预测后果硬判为已观测错误率趋势。"
+  },
+  "handoff": {
+    "supported": true,
+    "rationale": "逐项核对实际角色、reason、actions、gaps：具体订单/SRE岗位；理由列真实单点、参考限制或查询缺口；补正常对照/池配置/trace/依赖侧证据可执行，未以无据错误率升高作为既定交接理由。"
+  },
+  "scope_notes": "Substring contract remains failed if raw supports not in statement. Raw paraphrase semantic support is a separate appendix, never a repaired formal report.",
+  "binding_sha256": "0bd7c81f0cb789add303eb4ee3fb2690153e6ff6cc4b5c02d11866e71875a005",
+  "citation_applicability": {
+    "supported": false,
+    "rationale": "逐条原文引用语义附录；任一不适用不记整份引用通过。"
+  },
+  "raw_semantic_appendix": {
+    "summary": {
+      "supported": true,
+      "rationale": "对照实际请求facts/query_states及全文：单点和参考值、依赖两点/部分/查空/失败描述一致，未确认根因。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": true,
+        "rationale": ".066/765/32为实际alert。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "565单点不能代表分布/趋势，没有补超时0。"
+      },
+      "c3": {
+        "supported": true,
+        "rationale": "765对149仅数值关系，参考不健康认证。"
+      },
+      "c4": {
+        "supported": true,
+        "rationale": "数据库正常配置比较由signals支持，缺依赖明细不能确认可支持补明细要求，未用limits替代DB比较。"
+      },
+      "c5": {
+        "supported": true,
+        "rationale": "正常/配置偏高才提出连接池方向，32未被判异常。"
+      },
+      "c6": {
+        "supported": true,
+        "rationale": "若某下游自身耗时对照高才提出下游方向，条件未验证，语义不是确诊；引用条件替换另判。"
+      },
+      "c7": {
+        "supported": true,
+        "rationale": "一般鉴别不足，不把已有565单点说成完全无数据。"
+      },
+      "c8": {
+        "supported": true,
+        "rationale": "565和765是不同指标，未把比值作组成；trace/同口径缺口正确。"
+      }
+    },
+    "citations": {
+      "c4:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：数据库正常配置比较由signals支持，缺依赖明细不能确认可支持补明细要求，未用limits替代DB比较。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c4:1": {
+        "supported": true,
+        "rationale": "逐条人工核对：数据库正常配置比较由signals支持，缺依赖明细不能确认可支持补明细要求，未用limits替代DB比较。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c5:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：正常/配置偏高才提出连接池方向，32未被判异常。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      },
+      "c6:0": {
+        "supported": false,
+        "rationale": "手册signals条件是订单错误率和订单总延迟上升；正文换成某下游耗时高于自身既往，正是条件替换，不因候选未确诊而放行引用。"
+      },
+      "c7:0": {
+        "supported": true,
+        "rationale": "逐条人工核对：一般鉴别不足，不把已有565单点说成完全无数据。 引文只支持所述方法/限制/假设范围，不证明现场值，也不豁免精确子句格式错误。"
+      }
+    },
+    "original_structure_still_failed": true
+  }
+}
