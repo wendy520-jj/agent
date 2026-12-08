@@ -1,0 +1,5 @@
+..........................................................               [100%]
+58 passed in 1.82s
+
+exit_code=0
+Restricted-sandbox additional run was interrupted; normal Windows offline result above is authoritative.

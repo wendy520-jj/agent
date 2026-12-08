@@ -1,0 +1,5 @@
+...........................................................              [100%]
+59 passed in 1.77s
+
+exit_code=0
+No model/API calls. Only offline contract/retained-record regression.

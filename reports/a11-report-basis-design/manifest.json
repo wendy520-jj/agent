@@ -1,0 +1,21 @@
+{
+  "base_commit": "1af7c32",
+  "status": "offline_design_only_not_runtime",
+  "hash_mode": "sha256 CRLF normalized to LF",
+  "files": {
+    "reports/a11-report-basis-design/DESIGN.txt": "3c8e1a31fd75791aa82c2322f416d5bcf9d52f9f896c56adefba12f17018b964",
+    "reports/a11-report-basis-design/offline-initial-results.json": "3cf0f6290a3e8a01207bfb1dc36343b75d14c516a7baf70a0aaae63c81ffd07e",
+    "reports/a11-report-basis-design/offline-results.json": "12095adc4cf3ec1b1dbaaf28ec94fb081495fbc12fb01cea9c3df99499a8c5d1",
+    "reports/a11-report-basis-design/prototype.py": "6883c180f598b8974cfeace96ce8e9a67da2bb342424d1fc4a61a55177f1fb45",
+    "reports/a11-report-basis-design/REVIEW.txt": "26a8279ed9eb5e739df0be095a55c3dd5ecf98491ffcfa51bd1931ea179fb048",
+    "reports/a11-report-basis-design/tests-initial.txt": "d91460ef2b85bb304022059766185c50ab376358942d35205890586a882b55db",
+    "reports/a11-report-basis-design/tests.txt": "70d86570e4d41489c8d0d7bab82781f14ad585adc49369aa36809fcad2bcc161",
+    "reports/a11-report-basis-design/validate.py": "c01785395e3a406ddc332b7fa7d44e1ed6b7e779a8337c327f635ebe602601ce",
+    "tests/test_a11_report_basis_design.py": "58dbc414d59172f6066feb0997e07da49fee20278b2f2ded31ffeeb4b4a475f2"
+  },
+  "existing_live_freeze": "a18b5031f2ff56de43bbc0137c852f1f9c08b375e400e3ad540a428954d2cdd1",
+  "historical_raw_files_verified": 175,
+  "current_live_calls": 1,
+  "new_paid_calls": 0,
+  "new_paid_authorization_requested": false
+}

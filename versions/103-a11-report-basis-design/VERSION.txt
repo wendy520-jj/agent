@@ -1,0 +1,4 @@
+Version103 / base1af7c32 / offline design only
+Separate observed hypotheses, cited general rules and methods; optional rule-ID links.
+59related tests passed; 7old semantic defects retained, 2authored semantic blindspot controls.
+No runtime/prompt/score changes, no new model calls, no claimed semantic improvement.
