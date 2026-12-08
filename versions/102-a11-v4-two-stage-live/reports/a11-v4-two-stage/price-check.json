@@ -1,0 +1,20 @@
+{
+  "query_date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "currency": "CNY",
+  "per_million_tokens": {
+    "peak_input_cache_miss": "2",
+    "peak_input_cache_hit": "0.04",
+    "peak_output": "8",
+    "offpeak_input_cache_miss": "1",
+    "offpeak_output": "4"
+  },
+  "configured_model": "deepseek-flash",
+  "documented_model_version": "DeepSeek-V4.1-Flash-1017",
+  "reservation_uses": "peak cache-miss; no discounts assumed",
+  "actual_invoice_available": false,
+  "execution_rule": "If official rates exceed reserved 2/8 before execution, stop and request revised approval",
+  "rechecked_date": "2026-12-08",
+  "recheck_result": "Official Flash peak2/8 unchanged; budget remains 7calls/CNY1"
+}

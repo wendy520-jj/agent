@@ -1,0 +1,65 @@
+...F.................................................................... [ 63%]
+.........................................                                [100%]
+================================== FAILURES ===================================
+__ test_query_state_limitations_need_no_fabricated_numeric_ids[tool_failed] ___
+
+tmp_path = WindowsPath('C:/Users/46087/AppData/Local/Temp/pytest-of-46087/pytest-226/test_query_state_limitations_n1')
+availability = 'tool_failed'
+
+    @pytest.mark.parametrize("availability", ["no_data", "tool_failed", "unqueried"])
+    def test_query_state_limitations_need_no_fabricated_numeric_ids(tmp_path, availability):
+        fixture = deepcopy(m.load(m.ROOT / "stage-b-fixture.json"))
+        if availability == "no_data":
+            fixture["dependency_rows"] = []
+        elif availability == "tool_failed":
+            fixture["fail_tools"] = ["query_dependency_metrics"]
+        retriever = AliasRunbookRetriever.from_directory()
+        registry = m.harness.make_registry(fixture, tmp_path / "state.db", retriever)
+        decisions = [] if availability == "unqueried" else [
+            {"action": "call_tool", "tool": "query_dependency_metrics", "parameters": {"lookback_minutes": 5}}]
+        decisions += [
+            {"action": "call_tool", "tool": "search_runbooks", "parameters": {"query": "orders error rate latency db connections troubleshooting", "top_k": 3}},
+            {"action": "finish"}]
+        requests = []
+        index = 0
+        def reply(req):
+            nonlocal index
+            body = json.loads(req.content)
+            requests.append(body)
+            if body["max_tokens"] == 2048:
+                prompt = body["messages"][0]["content"]
+                assert m.v4.QUERY_STATE_INSTRUCTIONS in prompt
+                cat = json.loads(prompt.split("\nDiagnosis evidence: ", 1)[1])
+                row = next(x for x in cat["query_states"] if x["tool"] == "query_dependency_metrics")
+                if availability == "unqueried":
+                    assert not row["queried"] and not row["attempts"]
+                    statement = "query_dependency_metrics未查询，不能判断其可查询的数据是否存在。"
+                else:
+                    attempt = row["attempts"][0]
+                    assert attempt["availability"] == availability
+                    statement = f"query_dependency_metrics {attempt['query_id']}在对应窗口返回{availability}；不能据此断言依赖指标为零或全局不存在。"
+                result = authored(cat)
+                result["conclusions"].append({"conclusion_id": "query-state", "kind": "limitation",
+                    "statement": statement, "evidence_ids": [], "citations": [], "conditions": [],
+                    "gaps": ["尚缺可用于比较的依赖观测"]})
+                return response(result)
+            result = decisions[index]
+            index += 1
+            return response(result)
+        async def run():
+            async with httpx.AsyncClient(transport=httpx.MockTransport(reply), trust_env=False) as client:
+                return await m.session.run_v4(InferenceManager(CompatibleProvider(config(), client)), registry,
+                    InitialAlert.model_validate(fixture["alert"]), retriever,
+                    budget=SharedBudget(call_cap=6), task_id="OFFLINE_QUERY_STATE_CONTRACT_ONLY")
+        result = asyncio.run(run())
+        report = result["report"]
+>       assert report["checks"]["integrity_passed"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests\test_a11_v4_two_stage.py:157: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_a11_v4_two_stage.py::test_query_state_limitations_need_no_fabricated_numeric_ids[tool_failed]
+1 failed, 112 passed in 6.88s
+
+exit_code=1

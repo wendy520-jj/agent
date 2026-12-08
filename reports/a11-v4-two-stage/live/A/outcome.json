@@ -1,0 +1,9 @@
+{
+  "stage": "A",
+  "execution_kind": "authorized_real",
+  "failure": null,
+  "report_generated": true,
+  "semantic_status": "pending_independent_review",
+  "model_score": "awaiting_review",
+  "network_requests": 1
+}

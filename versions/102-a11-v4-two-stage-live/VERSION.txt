@@ -1,0 +1,5 @@
+Version102 / frozen987f12f live validation
+A1call report generated, structure and8facts pass, citation semantics fail. B not run.
+117related tests pass,2preauthorization checks deselected. No code/prompt/scorer tuning.
+Tokens5162+1486; peak-estimateCNY.022212; time-applicableestimate.011106, not invoice.
+Final review live/REVIEW.txt; original raw/grades retained.

@@ -1,0 +1,20 @@
+{
+  "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "checked_date": "2026-12-08",
+  "request_time_asia_shanghai": "2026-12-08T12:20:38.230328+08:00",
+  "calls": 1,
+  "usage": {
+    "prompt_tokens": 5162,
+    "completion_tokens": 1486,
+    "total_tokens": 6648,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 5162
+  },
+  "peak_no_cache_upper_estimated_cny": "0.022212",
+  "time_applicable_offpeak_no_cache_estimated_cny": "0.011106",
+  "reason": "Request is12:20Asia/Shanghai, outside weekday peak9-12/14-18. No cache hit reported. Both estimates are not an invoice.",
+  "additional_requests_after_semantic_failure": 0
+}

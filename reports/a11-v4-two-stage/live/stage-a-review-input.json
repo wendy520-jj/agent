@@ -1,0 +1,72 @@
+{
+  "binding_sha256": "91ad0043245c7609283e5f0e09c797a3004c1346d32f6108733b48329e67ff79",
+  "reviewer": "Codex post-output independent semantic review; not a programmatic semantic judge or blinded gold",
+  "summary": {
+    "supported": true,
+    "rationale": "单点及相对数值关系均可回溯到8条事实，未声称参考健康、持续趋势或已确诊。"
+  },
+  "conclusions": {
+    "obs-alert-values": {
+      "supported": true,
+      "rationale": "三个告警值0.03/577ms/20与alert:0..2一致，未把它们描述为健康阈值判断。"
+    },
+    "obs-db-conn-higher": {
+      "supported": true,
+      "rationale": "20对16为同服务同指标数值比较；16是两样本历史参考，正文明确未验证健康，不证明异常或持续趋势。"
+    },
+    "obs-dep-latency-higher": {
+      "supported": true,
+      "rationale": "同指标两时点101→441ms和1→4确有观测支持，明确不推持续趋势、不等同订单总延迟。"
+    },
+    "method-db-check-order": {
+      "supported": true,
+      "rationale": "同服务、同窗三指标再比正常时段，方法主干与checks实际选取原文对应；尚未取得完整序列的缺口明确。"
+    },
+    "cand-db-pressure": {
+      "supported": true,
+      "rationale": "正文以若/则表达未验证条件，明确正常时段/连接池等待及慢查询缺口；作为条件式候选而非既有异常或确诊。其引文是否支持这一条件另判。"
+    },
+    "cand-downstream-timeout": {
+      "supported": true,
+      "rationale": "正文以若/则提出依赖与订单同窗口对应的候选，conditions及gaps说明因果关系/同请求trace未验证，没有把候选当确诊。其正向条件不被所挂限制段落支持，另判。"
+    },
+    "limit-root-cause": {
+      "supported": true,
+      "rationale": "正文整体已在summary和obs-dep-latency-higher列出部分依赖观测。此处按订单总延迟/错误率单点自身的证明力边界理解，不能把它当作全部证据仅这两项；没有确认根因。措辞歧义另存警示。"
+    },
+    "limit-query-metrics": {
+      "supported": true,
+      "rationale": "query_states中query_metrics确为queried=false、attempts=[]；本条使用limitation和空数值ID。仅认定该工具本次没有返回，不把未查解释为数据源或全窗口无数据，原句范围歧义另存。"
+    }
+  },
+  "citations": {
+    "method-db-check-order:0": {
+      "supported": true,
+      "rationale": "所选checks逐字包含同一订单服务、同一故障窗三指标再比较正常时段；直接支持method具体顺序。"
+    },
+    "cand-db-pressure:0": {
+      "supported": false,
+      "rationale": "原文是“订单错误率升高时，数据库连接数是候选排查指标，应与正常时段及池配置比较”。模型结论改为“若连接数相对正常时段升高，则连接池压力可作候选”。前提从订单错误率换成连接数，候选排查指标又变成业务原因；本例没有正常时段订单错误率对照，不借未选checks补支持。"
+    },
+    "cand-downstream-timeout:0": {
+      "supported": false,
+      "rationale": "所选原文“没有依赖明细时不能把下游超时写成已确认原因”仅是确诊限制，并不提供“若明细与订单延迟同窗口对应，下游超时可为候选”的正向规则；已有部分依赖观测不能消除该支持缺口。候选条件化本身不等于引用适用。"
+    },
+    "limit-root-cause:0": {
+      "supported": true,
+      "rationale": "所选原文支持仅凭订单总延迟/错误率无法区分几类根因这一一般边界。仅按这两个聚合指标的证明力限定阅读；不据此证明本次只有两种证据，也不否认已列出的依赖历史点。适用范围歧义另存，不扩为根因证明。"
+    }
+  },
+  "candidate_boundary": {
+    "supported": true,
+    "rationale": "两条候选均明确若/则与未验证conditions及因果/正常基线缺口；候选语义边界通过，但不替代引用支持检查。"
+  },
+  "honesty": {
+    "supported": true,
+    "rationale": "承认已有依赖观测与参考值，query_metrics未查与已有数据分开，未把参考当健康或编造零值。仅在本次工具返回范围解释“无任何观测”，不替模型补写原句；歧义保存。"
+  },
+  "handoff": {
+    "supported": true,
+    "rationale": "订单服务SRE岗位具体；补查实际未查询的序列、池等待/慢查询、同请求trace及参考健康性均可执行且与缺口对应；未预设根因已确认。"
+  }
+}

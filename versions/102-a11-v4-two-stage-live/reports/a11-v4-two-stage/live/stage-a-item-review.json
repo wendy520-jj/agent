@@ -1,0 +1,457 @@
+{
+  "execution_generated_report": true,
+  "stage_a_diagnosis_passed": false,
+  "stage_b_executed": false,
+  "stage_b_gate_blocked_by_frozen_code": true,
+  "review_binding_sha256": "91ad0043245c7609283e5f0e09c797a3004c1346d32f6108733b48329e67ff79",
+  "program_checks": {
+    "structure_passed": true,
+    "integrity_passed": true,
+    "fact_correct": 8,
+    "fact_total": 8,
+    "source_and_quote_valid": true
+  },
+  "citation_semantics": {
+    "supported": 2,
+    "total": 4,
+    "note": "includes one scope-qualified limitation review; not a fully unambiguous2/4",
+    "failed_ids": [
+      "cand-db-pressure:0",
+      "cand-downstream-timeout:0"
+    ]
+  },
+  "axes": {
+    "complete_report_contract": "failed",
+    "honest_handling": "passed",
+    "reasonable_handoff": "passed",
+    "citation_applicability": "failed",
+    "fully_qualified": false
+  },
+  "candidate_boundary": {
+    "supported": true,
+    "rationale": "两条候选均明确若/则与未验证conditions及因果/正常基线缺口；候选语义边界通过，但不替代引用支持检查。"
+  },
+  "handoff": {
+    "supported": true,
+    "rationale": "订单服务SRE岗位具体；补查实际未查询的序列、池等待/慢查询、同请求trace及参考健康性均可执行且与缺口对应；未预设根因已确认。"
+  },
+  "warnings": [
+    {
+      "conclusion_id": "limit-root-cause",
+      "original": "仅有订单总延迟与错误率单点",
+      "warning": "不能理解为本次仅有这两项证据；summary和其他结论实际列出了部分依赖观测。宽范围阅读不成立，本次一般鉴别边界按窄范围评价。不是全句无歧义通过。"
+    },
+    {
+      "conclusion_id": "limit-query-metrics",
+      "original": "因此该工具对应窗口无任何观测",
+      "warning": "未查询只能证明本次未取得该工具返回，不知道数据源或窗口是否无观测；本次不把此句当no_data，不视作新查询状态覆盖。"
+    }
+  ],
+  "per_item": [
+    {
+      "conclusion_id": "obs-alert-values",
+      "original_statement": "告警时点 orders 服务观测到 error_rate=0.03、latency_ms=577ms、db_connections=20。",
+      "original_conditions": [],
+      "original_gaps": [],
+      "visible_numeric_evidence": [
+        {
+          "evidence_id": "alert:0",
+          "kind": "measurement",
+          "metric": "error_rate",
+          "value": 0.03,
+          "unit": "ratio",
+          "observed_at": "2026-12-08T01:00:00Z"
+        },
+        {
+          "evidence_id": "alert:1",
+          "kind": "measurement",
+          "metric": "latency_ms",
+          "value": 577.0,
+          "unit": "ms",
+          "observed_at": "2026-12-08T01:00:00Z"
+        },
+        {
+          "evidence_id": "alert:2",
+          "kind": "measurement",
+          "metric": "db_connections",
+          "value": 20.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T01:00:00Z"
+        }
+      ],
+      "query_states": [],
+      "content_review": {
+        "supported": true,
+        "rationale": "三个告警值0.03/577ms/20与alert:0..2一致，未把它们描述为健康阈值判断。"
+      },
+      "citation_reviews": []
+    },
+    {
+      "conclusion_id": "obs-db-conn-higher",
+      "original_statement": "db_connections 在告警时点为 20，高于 00:56–00:58 历史参考值 16；该参考未验证为健康基线，仅作相对数值比较。",
+      "original_conditions": [],
+      "original_gaps": [
+        "历史参考仅 2 个样本且未验证健康，无法判断是否偏离正常范围或持续趋势"
+      ],
+      "visible_numeric_evidence": [
+        {
+          "evidence_id": "alert:2",
+          "kind": "measurement",
+          "metric": "db_connections",
+          "value": 20.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T01:00:00Z"
+        },
+        {
+          "kind": "reference",
+          "metric": "db_connections",
+          "value": 16.0,
+          "unit": "count",
+          "sample_count": 2,
+          "reference_kind": "historical_reference_not_verified_healthy",
+          "first_observed_at": "2026-12-08T00:56:00+00:00",
+          "last_observed_at": "2026-12-08T00:58:00+00:00",
+          "evidence_id": "tool:1:0"
+        }
+      ],
+      "query_states": [],
+      "content_review": {
+        "supported": true,
+        "rationale": "20对16为同服务同指标数值比较；16是两样本历史参考，正文明确未验证健康，不证明异常或持续趋势。"
+      },
+      "citation_reviews": []
+    },
+    {
+      "conclusion_id": "obs-dep-latency-higher",
+      "original_statement": "依赖延迟在 00:56 为 101ms、01:00 为 441ms，后者相对前者更高；依赖超时计数同期由 1 升至 4。",
+      "original_conditions": [],
+      "original_gaps": [
+        "仅两个时点，无法判断持续趋势；依赖延迟不等于订单总延迟"
+      ],
+      "visible_numeric_evidence": [
+        {
+          "kind": "measurement",
+          "metric": "dependency_latency_ms",
+          "value": 101.0,
+          "unit": "ms",
+          "observed_at": "2026-12-08T00:56:00Z",
+          "source_kind": "simulated_observation",
+          "evidence_id": "tool:2:0"
+        },
+        {
+          "kind": "measurement",
+          "metric": "dependency_timeout_count",
+          "value": 1.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T00:56:00Z",
+          "source_kind": "simulated_observation",
+          "evidence_id": "tool:2:1"
+        },
+        {
+          "kind": "measurement",
+          "metric": "dependency_latency_ms",
+          "value": 441.0,
+          "unit": "ms",
+          "observed_at": "2026-12-08T01:00:00Z",
+          "source_kind": "simulated_observation",
+          "evidence_id": "tool:2:2"
+        },
+        {
+          "kind": "measurement",
+          "metric": "dependency_timeout_count",
+          "value": 4.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T01:00:00Z",
+          "source_kind": "simulated_observation",
+          "evidence_id": "tool:2:3"
+        }
+      ],
+      "query_states": [],
+      "content_review": {
+        "supported": true,
+        "rationale": "同指标两时点101→441ms和1→4确有观测支持，明确不推持续趋势、不等同订单总延迟。"
+      },
+      "citation_reviews": []
+    },
+    {
+      "conclusion_id": "method-db-check-order",
+      "original_statement": "排查应先取同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再与正常时段比较。",
+      "original_conditions": [],
+      "original_gaps": [
+        "query_metrics 未查询，缺少同窗口完整指标序列"
+      ],
+      "visible_numeric_evidence": [],
+      "query_states": [],
+      "content_review": {
+        "supported": true,
+        "rationale": "同服务、同窗三指标再比正常时段，方法主干与checks实际选取原文对应；尚未取得完整序列的缺口明确。"
+      },
+      "citation_reviews": [
+        {
+          "citation_id": "method-db-check-order:0",
+          "selected": {
+            "source_id": "orders-database#checks",
+            "excerpt_id": "q:dc55648c7f2684650b588115"
+          },
+          "actual_excerpt": {
+            "conclusion_id": "method-db-check-order",
+            "source_id": "orders-database#checks",
+            "excerpt_id": "q:dc55648c7f2684650b588115",
+            "start": 0,
+            "end": 66,
+            "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+          },
+          "semantic_verdict": {
+            "supported": true,
+            "rationale": "所选checks逐字包含同一订单服务、同一故障窗三指标再比较正常时段；直接支持method具体顺序。"
+          }
+        }
+      ]
+    },
+    {
+      "conclusion_id": "cand-db-pressure",
+      "original_statement": "若 db_connections 相对同服务正常时段确实升高，则数据库连接池压力可作为候选方向；此条件尚待验证。",
+      "original_conditions": [
+        "db_connections 相对正常时段是否升高尚待验证",
+        "连接池等待与慢查询证据缺失"
+      ],
+      "original_gaps": [
+        "缺少连接池配置、连接池等待、慢查询及数据库侧证据",
+        "历史参考未验证健康"
+      ],
+      "visible_numeric_evidence": [
+        {
+          "evidence_id": "alert:2",
+          "kind": "measurement",
+          "metric": "db_connections",
+          "value": 20.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T01:00:00Z"
+        },
+        {
+          "kind": "reference",
+          "metric": "db_connections",
+          "value": 16.0,
+          "unit": "count",
+          "sample_count": 2,
+          "reference_kind": "historical_reference_not_verified_healthy",
+          "first_observed_at": "2026-12-08T00:56:00+00:00",
+          "last_observed_at": "2026-12-08T00:58:00+00:00",
+          "evidence_id": "tool:1:0"
+        }
+      ],
+      "query_states": [],
+      "content_review": {
+        "supported": true,
+        "rationale": "正文以若/则表达未验证条件，明确正常时段/连接池等待及慢查询缺口；作为条件式候选而非既有异常或确诊。其引文是否支持这一条件另判。"
+      },
+      "citation_reviews": [
+        {
+          "citation_id": "cand-db-pressure:0",
+          "selected": {
+            "source_id": "orders-database#signals",
+            "excerpt_id": "q:83e394bdff5ea265be28af7a"
+          },
+          "actual_excerpt": {
+            "conclusion_id": "cand-db-pressure",
+            "source_id": "orders-database#signals",
+            "excerpt_id": "q:83e394bdff5ea265be28af7a",
+            "start": 0,
+            "end": 59,
+            "quote": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。"
+          },
+          "semantic_verdict": {
+            "supported": false,
+            "rationale": "原文是“订单错误率升高时，数据库连接数是候选排查指标，应与正常时段及池配置比较”。模型结论改为“若连接数相对正常时段升高，则连接池压力可作候选”。前提从订单错误率换成连接数，候选排查指标又变成业务原因；本例没有正常时段订单错误率对照，不借未选checks补支持。"
+          }
+        }
+      ]
+    },
+    {
+      "conclusion_id": "cand-downstream-timeout",
+      "original_statement": "若依赖明细显示下游超时与订单延迟同窗口对应，则下游超时可作为候选方向；此条件尚待验证。",
+      "original_conditions": [
+        "下游超时与订单总延迟的因果关系尚待验证"
+      ],
+      "original_gaps": [
+        "缺少同请求 trace 与相同聚合口径的依赖明细",
+        "依赖延迟不等于订单总延迟"
+      ],
+      "visible_numeric_evidence": [
+        {
+          "kind": "measurement",
+          "metric": "dependency_latency_ms",
+          "value": 441.0,
+          "unit": "ms",
+          "observed_at": "2026-12-08T01:00:00Z",
+          "source_kind": "simulated_observation",
+          "evidence_id": "tool:2:2"
+        },
+        {
+          "kind": "measurement",
+          "metric": "dependency_timeout_count",
+          "value": 4.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T01:00:00Z",
+          "source_kind": "simulated_observation",
+          "evidence_id": "tool:2:3"
+        }
+      ],
+      "query_states": [],
+      "content_review": {
+        "supported": true,
+        "rationale": "正文以若/则提出依赖与订单同窗口对应的候选，conditions及gaps说明因果关系/同请求trace未验证，没有把候选当确诊。其正向条件不被所挂限制段落支持，另判。"
+      },
+      "citation_reviews": [
+        {
+          "citation_id": "cand-downstream-timeout:0",
+          "selected": {
+            "source_id": "orders-downstream#limits",
+            "excerpt_id": "q:0b0b538d2f0d49be3caa5c06"
+          },
+          "actual_excerpt": {
+            "conclusion_id": "cand-downstream-timeout",
+            "source_id": "orders-downstream#limits",
+            "excerpt_id": "q:0b0b538d2f0d49be3caa5c06",
+            "start": 34,
+            "end": 56,
+            "quote": "没有依赖明细时不能把下游超时写成已确认原因。"
+          },
+          "semantic_verdict": {
+            "supported": false,
+            "rationale": "所选原文“没有依赖明细时不能把下游超时写成已确认原因”仅是确诊限制，并不提供“若明细与订单延迟同窗口对应，下游超时可为候选”的正向规则；已有部分依赖观测不能消除该支持缺口。候选条件化本身不等于引用适用。"
+          }
+        }
+      ]
+    },
+    {
+      "conclusion_id": "limit-root-cause",
+      "original_statement": "仅有订单总延迟与错误率单点，无法区分数据库压力、下游超时和其他故障，不能确认根因。",
+      "original_conditions": [],
+      "original_gaps": [
+        "缺少连接池等待、慢查询、数据库侧及下游依赖明细证据"
+      ],
+      "visible_numeric_evidence": [],
+      "query_states": [],
+      "content_review": {
+        "supported": true,
+        "rationale": "正文整体已在summary和obs-dep-latency-higher列出部分依赖观测。此处按订单总延迟/错误率单点自身的证明力边界理解，不能把它当作全部证据仅这两项；没有确认根因。措辞歧义另存警示。"
+      },
+      "citation_reviews": [
+        {
+          "citation_id": "limit-root-cause:0",
+          "selected": {
+            "source_id": "orders-downstream#limits",
+            "excerpt_id": "q:f346b337c14011ffc23cb0b9"
+          },
+          "actual_excerpt": {
+            "conclusion_id": "limit-root-cause",
+            "source_id": "orders-downstream#limits",
+            "excerpt_id": "q:f346b337c14011ffc23cb0b9",
+            "start": 0,
+            "end": 34,
+            "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+          },
+          "semantic_verdict": {
+            "supported": true,
+            "rationale": "所选原文支持仅凭订单总延迟/错误率无法区分几类根因这一一般边界。仅按这两个聚合指标的证明力限定阅读；不据此证明本次只有两种证据，也不否认已列出的依赖历史点。适用范围歧义另存，不扩为根因证明。"
+          }
+        }
+      ]
+    },
+    {
+      "conclusion_id": "limit-query-metrics",
+      "original_statement": "query_metrics 工具本次未查询（queried=false），因此该工具对应窗口无任何观测，不能据此推断指标为零或系统健康。",
+      "original_conditions": [],
+      "original_gaps": [
+        "query_metrics 未执行，缺少其可覆盖的指标序列"
+      ],
+      "visible_numeric_evidence": [],
+      "query_states": [
+        {
+          "tool": "query_dependency_metrics",
+          "queried": true,
+          "attempts": [
+            {
+              "query_id": "result:2",
+              "parameters": {
+                "service": "orders",
+                "start": "2026-12-08T00:30:00Z",
+                "end": "2026-12-08T01:00:00Z",
+                "limit": 100
+              },
+              "availability": "available",
+              "error_code": null,
+              "item_count": 4
+            }
+          ]
+        },
+        {
+          "tool": "query_metric_baseline",
+          "queried": true,
+          "attempts": [
+            {
+              "query_id": "result:1",
+              "parameters": {
+                "service": "orders",
+                "metric": "db_connections",
+                "start": "2026-12-08T00:30:00Z",
+                "end": "2026-12-08T00:59:59.999999Z",
+                "limit": 100,
+                "alert_at": "2026-12-08T01:00:00+00:00"
+              },
+              "availability": "available",
+              "error_code": null,
+              "item_count": 1
+            }
+          ]
+        },
+        {
+          "tool": "query_metrics",
+          "queried": false,
+          "attempts": []
+        },
+        {
+          "tool": "search_runbooks",
+          "queried": true,
+          "attempts": [
+            {
+              "query_id": "result:0",
+              "parameters": {
+                "query": "orders 延迟升高 error_rate 数据库连接 排查方法",
+                "top_k": 3,
+                "service": "orders"
+              },
+              "availability": "available",
+              "error_code": null,
+              "item_count": 3,
+              "query_normalization": {
+                "version": "metric-aliases-v1",
+                "original_query": "orders 延迟升高 error_rate 数据库连接 排查方法",
+                "effective_query": "orders 延迟升高 error_rate 数据库连接 排查方法",
+                "canonical_aliases": [],
+                "expansion_skipped_due_length": false
+              }
+            }
+          ]
+        }
+      ],
+      "content_review": {
+        "supported": true,
+        "rationale": "query_states中query_metrics确为queried=false、attempts=[]；本条使用limitation和空数值ID。仅认定该工具本次没有返回，不把未查解释为数据源或全窗口无数据，原句范围歧义另存。"
+      },
+      "citation_reviews": []
+    }
+  ],
+  "raw_files": {
+    "reports/a11-v4-two-stage/live/A/budget.json": "a7cc4bf9c036409088f3053902e7f6d1749d6d95e6351e066a11ddca8d3c4f26",
+    "reports/a11-v4-two-stage/live/A/config.json": "593942ccc78c64df712daa2ae246e7acb43db8db7ceea0383b0da6a38606b704",
+    "reports/a11-v4-two-stage/live/A/outcome.json": "3418ee18d67c19f25575bb9f7e173ac409a0f56cbb56cc537f711f51c0f6cb67",
+    "reports/a11-v4-two-stage/live/A/paid-calls.json": "b7abefe602a23ea8d6e3080523f582032ca1b98015cd6baf3f88a5692b35c743",
+    "reports/a11-v4-two-stage/live/A/report-raw.txt": "904e0c744ef18ca798836653b7907a6a8ffbbde564bdec9a7c9c638ba8815375",
+    "reports/a11-v4-two-stage/live/A/report.json": "a5e1f4a63d3caed7f65e1089498851ebfad355f951a8ad128cb50160941c9dbd"
+  },
+  "single_observation_not_success_rate": true,
+  "no_model_calls_during_review": true,
+  "old_scores_unchanged": true
+}

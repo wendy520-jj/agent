@@ -1,0 +1,35 @@
+{
+  "status": "stopped_after_A_semantic_failure",
+  "source_commit": "987f12f",
+  "freeze_sha256": "a18b5031f2ff56de43bbc0137c852f1f9c08b375e400e3ad540a428954d2cdd1",
+  "stage_A_report_generated": true,
+  "stage_A_passed": false,
+  "stage_B_status": "not_run_gate_failed",
+  "calls": 1,
+  "global_budget": {
+    "plan_id": "a11-v4-two-stage-001",
+    "freeze_sha256": "a18b5031f2ff56de43bbc0137c852f1f9c08b375e400e3ad540a428954d2cdd1",
+    "approval_sha256": "75529503828444f537ffa9876d2b6f23d1233947991ba5b483588b6ee2387f6b",
+    "execution_kind": "authorized_real",
+    "calls": 1,
+    "reserved_cny": "0.086926",
+    "known_usage_estimated_cny": "0.022212",
+    "max_calls": 7,
+    "max_cny": "1",
+    "stop_reason": "stage_a_citation_semantics_failed",
+    "invoice_obtained": false
+  },
+  "no_additional_experiments": true,
+  "warnings": [
+    {
+      "conclusion_id": "limit-root-cause",
+      "original": "仅有订单总延迟与错误率单点",
+      "warning": "不能理解为本次仅有这两项证据；summary和其他结论实际列出了部分依赖观测。宽范围阅读不成立，本次一般鉴别边界按窄范围评价。不是全句无歧义通过。"
+    },
+    {
+      "conclusion_id": "limit-query-metrics",
+      "original": "因此该工具对应窗口无任何观测",
+      "warning": "未查询只能证明本次未取得该工具返回，不知道数据源或窗口是否无观测；本次不把此句当no_data，不视作新查询状态覆盖。"
+    }
+  ]
+}

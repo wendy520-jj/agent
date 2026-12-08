@@ -1,0 +1,13 @@
+{
+  "plan_id": "a11-v4-two-stage-001",
+  "freeze_sha256": "a18b5031f2ff56de43bbc0137c852f1f9c08b375e400e3ad540a428954d2cdd1",
+  "approval_sha256": "75529503828444f537ffa9876d2b6f23d1233947991ba5b483588b6ee2387f6b",
+  "execution_kind": "authorized_real",
+  "calls": 1,
+  "reserved_cny": "0.086926",
+  "known_usage_estimated_cny": "0.022212",
+  "max_calls": 7,
+  "max_cny": "1",
+  "stop_reason": "stage_a_citation_semantics_failed",
+  "invoice_obtained": false
+}
