@@ -1,0 +1,4 @@
+85 passed in 3.77s; exit code 0.
+Same 5 test files as tests.txt, offline, normal Windows host.
+Additional restricted-sandbox run stalled after 25 tests and was interrupted; it is not counted as a pass.
+No model/API calls.

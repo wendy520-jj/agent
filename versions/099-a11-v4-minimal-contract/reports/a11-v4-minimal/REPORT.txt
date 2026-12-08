@@ -1,0 +1,76 @@
+A11 v4 两处最小修复：交付与离线验收 — 2026-12-08
+
+1. 交付范围
+基于fa36957，分支fix/a11-v4-minimal-contract；开始时工作区干净。
+只修报告引用绑定与非执行notes处理，未调用模型/API、未付费、未安装依赖或修改数据库结构，A10仍暂缓。
+保留app和v3冻结文件原字节。新入口是reports/a11-v4-minimal/session.py:run_v4，
+使用原LangGraph/Inference Manager/真实只读工具，仅显式选用v4；旧默认、历史记录与评分不切换。
+新增report.py/notes.py/session.py为最小运行层；offline.py提供明确派生的回放材料，freeze.py核验本层与旧133原始文件。
+
+2. 报告合同
+statement只写一次；每个conclusion_id一条中心主张，引用直接挂在该条，只有source_id/excerpt_id。
+删除supports和support_kind，取消文字精确子串检查，不让模型把statement或手册再抄一遍。
+复合表述中需不同支持的部分拆成不同ID条目；split_example示范候选不挂限制段落，c6.limit才挂限制引用。
+程序不假装能自动证明语言主张的原子性，语义范围仍需逐条审查；不替模型拆写旧报告。
+原引用存在性、服务范围、版本快照、原文跨度提取、数值政策、完整方法来源及独立语义检查都保留。
+新契约绑定全部正文与目录，旧v3审查票不能直接迁移；格式兼容不代表引用正确或诊断成功。
+
+3. notes核对与实现
+源码核对：旧graph.py的notes只进入state.notes/Trace，不控制_prepare_tool的权限、参数、去重，
+也不进入evidence_catalogue/query_ledger；原200字却在InvestigationDecision动作校验中硬拦截。
+新ActionDecision保留action/tool/parameters合法性和顶层额外字段拦截，notes为可选非执行备注。
+长于200字、多于5项或备注类型不符合建议均单独留format_issues，不作为动作失败理由，不触发付费纠正。
+原始完整回答和raw_notes进Trace；显示摘要最多5项×200字符，明确display_shortened和非执行/非诊断标签，
+并指明原文在Trace。session返回planning_notes_view，不用显示摘要冒充原文。
+notes里的命令/参数/审批文字不执行、不注入参数、不作为事实；报告仍只读真实告警/工具目录。
+真正动作非法、权限/参数错、重复查询、预算/时限不足仍拒绝；最多一次真正动作格式纠正，网络重试0。
+纠正的控制字段存在性、JSON类型和值仍锁定；notes变化记录diff与原文，不宣称语义保持。
+报告输出2048、规划512、3工具、4正常规划+1纠正+1报告和40/45/60/110秒时限未增加。
+
+4. 本批原始失败记录的兼容性验证
+原文保留在原路径及offline-result的original_raw，派生投影只删废弃supports/support_kind，逐字段记录删除位置和值。
+summary、facts、statement、结论ID、条件、gap、引用ID和交接完全不改。
+15份可用旧报告在该显式投影后均通过新结构；不是说包含废字段的旧原文可直接当新Schema回答。
+14份通过原有完整性检查。D03-fixed/c4为查询no_data状态，却kind=observation且evidence_ids=[]，
+继承的数值观测合同仍判missing_observation_support。Trace支持该查空状态，本轮不虚构数值ID或顺便改第三处设计。
+原来0/8对0/8成绩不变，不重新给旧报告评分；原文合并主张仍可能需未来模型拆分，旧正票没有自动移植。
+
+5. 五项真实引用语义缺陷保留
+D01-dynamic/c6:0：limits“不足以确诊”不支持正向候选条件。
+D05-dynamic/c6:0：limits不包含“明细显示超时即可列候选”的正向规则。
+D05-fixed/c6:0：用订单错误率/总延迟条件引用支持下游自身耗时对照，条件替换。
+D07-fixed/c7:0：把原订单错误率条件换成依赖超时，引用条件不对应。
+D08-fixed/c3:0：基线工具失败/无对照事实挂手册非故障证明段落，不支持具体结论。
+offline-result.five_semantic_defects逐项保留原句/ID/旧理由。新结构可解析时，这5条引用仍failed。
+这是已有人工作出的负标签及绑定回归，非自动语义分类器；没有通过去字段洗白语义缺陷。
+
+6. D06回放
+真实旧5次HTTP回答按顺序回放到新LangGraph；工具在临时SQLite执行，第一轮多余type仍用唯一一次纠正。
+纠正允许备注保持非执行信息，保留原/纠正文及notes差异，不扩控制字段修复范围。
+旧最终finish的notes长度108/146/142/204/212完整保留，显示为108/146/142/200/200并标截短；
+动作可合法finish，不再因为204/212字阻断报告。此时追加第6个明确标注的Mock报告验证路由，结构/证据检查通过、语义pending。
+该第6个是测试作者编写的Mock，不是给原D06补出一份真实模型答案，不计新模型成功或旧成绩更正。
+前5响应usage来自历史请求，不计新Token测量或费用。没有把回放当可恢复已消费付费批次。
+
+7. 测试与完整性
+85项离线相关回归通过，3.79秒，含旧v3/实测/逐条复核回归。
+覆盖：两字段引用Schema、未知引文与篡改快照拦截、5负例、旧票不能复用、数值/单位分离、notes长/多/异型不执行，
+控制字段改动仍拦截、第二次纠正禁止、服务范围/去重、预算/截止时间、备注不进报告证据、旧记录摘要不变。
+本轮不是旧822项全量重跑，不虚构全量结果。旧两个冻结清单仍通过，旧真实48请求与0/8成绩保持。
+DESIGN.txt记录设计依据；offline-result.json保留所有派生说明与回放；tests.txt是最终结果。
+复现命令（项目根目录，无API调用）：
+.venv\Scripts\python.exe -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_a11_v4_minimal.py tests/test_a11_v3_live_results.py tests/test_a11_v3.py tests/test_a11_failure_audit.py tests/test_a11_v2_live_results.py
+新冻结校验命令：.venv\Scripts\python.exe -X utf8 -B -m reports.a11-v4-minimal.freeze
+新增文件均不含真实凭据；脱敏包逐字节导出并列源/导出摘要，保留旧记录，不提交Key。
+
+8. 小规模真实验证预算提案（不执行、不沿用旧授权）
+A：1次保存的中性模拟案例同证据报告，检查结构、事实、引用语义、诚实及交接。失败即停止，不追加A。
+B：A通过后，仅1条新中性告警完整调查，工具由模型选择；正式前独立冻结该新案例与两阶段输入/账本。
+最多1+6=7调用、人民币1元硬上限。按2026-12-08官方高峰未缓存输入2/输出8元每百万Token，
+65536输入上界、512规划/2048报告计算：A最多0.147456元，B最多0.823296元，合计0.970752元。
+模型deepseek-flash，关闭思考，零网络重试，B最多一次真正动作格式纠正；无报告纠正，无16任务整批，无追加重跑。
+价格来源：https://api-docs.deepseek.com/zh-cn/quick_start/pricing/；正式前复核价格，超上界则停止。
+预算不是新授权或账单。本轮新模型调用0、费用0；后续等待审查，不自动开始付费验证。
+
+补充复核：同一85项在正常Windows环境再次通过，3.77秒，退出码0。
+受限沙箱内的额外复跑停在25项后手动中止，不计通过；见tests-final-repeat.txt。

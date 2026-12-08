@@ -1,0 +1,6 @@
+Version 099 / base fa36957 / opt-in a11-v4-atomic-claim-v1
+Direct claim citations; non-executing notes raw preserved and display bounded.
+85 offline regressions passed; 15 compatible structures, 14 integrity passes.
+Five real citation defects retained; D06 final report is explicitly Mock.
+Old raw records and grades unchanged. New API calls 0, cost 0.
+Future proposal only: two gated stages, at most 7 calls / CNY 1.

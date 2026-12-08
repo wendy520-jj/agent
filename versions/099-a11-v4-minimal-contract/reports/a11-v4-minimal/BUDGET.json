@@ -1,0 +1,39 @@
+{
+  "status": "proposal_only_not_authorized",
+  "new_paid_calls_this_turn": 0,
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "stage_a": {
+    "task": "One report using saved neutralD01-dynamic evidence only, v4contract; no verdict or known-error answer in prompt",
+    "max_calls": 1,
+    "max_cny_upper": "0.147456",
+    "report_output_tokens": 2048,
+    "corrections": 0
+  },
+  "stage_b": {
+    "task": "One fresh neutral alert, fixture to be independently frozen before paid execution, model chooses tools",
+    "gate": "Only afterA passes structure,facts,quote support and honest handoff; failure stops without further calls",
+    "max_calls": 6,
+    "normal_plans": 4,
+    "max_explicit_action_corrections": 1,
+    "reports": 1,
+    "tool_cap": 3,
+    "max_cny_upper": "0.823296"
+  },
+  "total_max_calls": 7,
+  "total_cny_upper": "0.970752",
+  "total_cny_cap": "1",
+  "network_retries": 0,
+  "attempt_manager_graph_task_seconds": [
+    40,
+    45,
+    60,
+    110
+  ],
+  "tariff_checked_date": "2026-12-08",
+  "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "peak_input_no_cache_cny_per_million": "2",
+  "peak_output_cny_per_million": "8",
+  "failure_policy": "Preserve raw and stop stage;no edits/retries or16task batch;unused old authorization never reused",
+  "not_invoice": true
+}
