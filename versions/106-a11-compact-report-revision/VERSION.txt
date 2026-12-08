@@ -1,0 +1,4 @@
+Version106 / basecfae6c8 / compact typed report + at most one revision
+Freeze d596c1c130b15fe7a7ff2ce945976a33645531599a421e28f7a442667a30cfc3
+126related offline tests passed,1old prep-only check deselected. No real model calls.
+Shared<=2calls/CNY.30 proposed; old reports/scores unchanged. No keyword semantic pass or program-repaired answers.

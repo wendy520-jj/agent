@@ -1,0 +1,29 @@
+{
+  "plan_id": "compact-report-one-case-with-one-revision-001",
+  "base_commit": "cfae6c8",
+  "runtime": "reports.a11-report-compact.run.execute",
+  "case_count": 1,
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "network_retries": 0,
+  "initial_calls": 1,
+  "max_report_revisions": 1,
+  "total_max_calls": 2,
+  "max_cny": "0.30",
+  "worst_case_reservation_cny": "0.294912",
+  "max_output_tokens_per_call": 2048,
+  "max_conclusions": 8,
+  "max_input_reservation_per_call": 65536,
+  "timeouts_seconds": {
+    "attempt": 40,
+    "manager": 45,
+    "whole_task_including_review_wait": 90
+  },
+  "frozen_initial_prompt_chars": 8818,
+  "frozen_initial_input_upper": 28462,
+  "frozen_initial_reservation_cny": "0.073308",
+  "revision_triggers": "Locatable program errors or separately trusted evidence-conflict feedback bound to exact current answer+catalogue; no keyword semantics",
+  "source_evidence": "Same existing simulation tool evidence; original answers/grades are not in initial model input.",
+  "failure_policy": "One revision only; no network retry; full independent review of selected final version; no automatic dynamic stage",
+  "new_authorization_required": true
+}

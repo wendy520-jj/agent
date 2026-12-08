@@ -1,0 +1,6 @@
+........................................................................ [ 57%]
+......................................................                   [100%]
+126 passed, 1 deselected in 3.86s
+
+exit_code=0
+Only1old preauthorization-only check excluded. All real HTTP blocked or explicitly Mock; new real calls0.
