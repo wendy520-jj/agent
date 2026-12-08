@@ -1,0 +1,140 @@
+{
+  "authored_not_model_output": true,
+  "draft": {
+    "summary": "有依赖两点变化，根因待确认。",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "value": 0.03,
+        "unit": "ratio"
+      },
+      {
+        "evidence_id": "alert:1",
+        "value": 577.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "alert:2",
+        "value": 20.0,
+        "unit": "count"
+      },
+      {
+        "evidence_id": "tool:1:0",
+        "value": 16.0,
+        "unit": "count"
+      },
+      {
+        "evidence_id": "tool:2:0",
+        "value": 101.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "tool:2:1",
+        "value": 1.0,
+        "unit": "count"
+      },
+      {
+        "evidence_id": "tool:2:2",
+        "value": 441.0,
+        "unit": "ms"
+      },
+      {
+        "evidence_id": "tool:2:3",
+        "value": 4.0,
+        "unit": "count"
+      }
+    ],
+    "conclusions": [
+      {
+        "conclusion_id": "h1",
+        "kind": "candidate",
+        "statement": "若池等待成立，数据库压力待查。",
+        "evidence_ids": [
+          "alert:2",
+          "tool:1:0"
+        ],
+        "citations": [],
+        "conditions": [
+          "池等待未验证"
+        ],
+        "gaps": [
+          "缺池配置/慢查询"
+        ],
+        "basis_ids": []
+      },
+      {
+        "conclusion_id": "h2",
+        "kind": "candidate",
+        "statement": "若同请求关联成立，下游超时待查。",
+        "evidence_ids": [
+          "tool:2:2",
+          "tool:2:3"
+        ],
+        "citations": [],
+        "conditions": [
+          "因果未验证"
+        ],
+        "gaps": [
+          "缺同请求trace"
+        ],
+        "basis_ids": []
+      },
+      {
+        "conclusion_id": "r",
+        "kind": "rule",
+        "statement": "连接池压力可能伴随订单延迟升高。",
+        "evidence_ids": [],
+        "citations": [
+          {
+            "source_id": "orders-database#signals",
+            "excerpt_id": "q:6c18679bff31959159ac3252"
+          }
+        ],
+        "conditions": [],
+        "gaps": [],
+        "basis_ids": []
+      },
+      {
+        "conclusion_id": "m",
+        "kind": "method",
+        "statement": "取同服务同窗三指标，与正常时段比较。",
+        "evidence_ids": [],
+        "citations": [
+          {
+            "source_id": "orders-database#checks",
+            "excerpt_id": "q:dc55648c7f2684650b588115"
+          }
+        ],
+        "conditions": [],
+        "gaps": [],
+        "basis_ids": []
+      },
+      {
+        "conclusion_id": "l",
+        "kind": "limitation",
+        "statement": "query_metrics未查，不知其数据可用性。",
+        "evidence_ids": [],
+        "citations": [],
+        "conditions": [],
+        "gaps": [
+          "指标序列未查"
+        ],
+        "basis_ids": []
+      }
+    ],
+    "handoff": {
+      "role": "订单SRE",
+      "reason": "因果未明。",
+      "actions": [
+        "补池等待及同请求trace。"
+      ],
+      "gaps": [
+        "缺因果证据"
+      ]
+    }
+  },
+  "compact_raw": "{\"summary\":\"有依赖两点变化，根因待确认。\",\"facts\":[{\"evidence_id\":\"alert:0\",\"value\":0.03,\"unit\":\"ratio\"},{\"evidence_id\":\"alert:1\",\"value\":577.0,\"unit\":\"ms\"},{\"evidence_id\":\"alert:2\",\"value\":20.0,\"unit\":\"count\"},{\"evidence_id\":\"tool:1:0\",\"value\":16.0,\"unit\":\"count\"},{\"evidence_id\":\"tool:2:0\",\"value\":101.0,\"unit\":\"ms\"},{\"evidence_id\":\"tool:2:1\",\"value\":1.0,\"unit\":\"count\"},{\"evidence_id\":\"tool:2:2\",\"value\":441.0,\"unit\":\"ms\"},{\"evidence_id\":\"tool:2:3\",\"value\":4.0,\"unit\":\"count\"}],\"conclusions\":[{\"conclusion_id\":\"h1\",\"kind\":\"candidate\",\"statement\":\"若池等待成立，数据库压力待查。\",\"evidence_ids\":[\"alert:2\",\"tool:1:0\"],\"citations\":[],\"conditions\":[\"池等待未验证\"],\"gaps\":[\"缺池配置/慢查询\"],\"basis_ids\":[]},{\"conclusion_id\":\"h2\",\"kind\":\"candidate\",\"statement\":\"若同请求关联成立，下游超时待查。\",\"evidence_ids\":[\"tool:2:2\",\"tool:2:3\"],\"citations\":[],\"conditions\":[\"因果未验证\"],\"gaps\":[\"缺同请求trace\"],\"basis_ids\":[]},{\"conclusion_id\":\"r\",\"kind\":\"rule\",\"statement\":\"连接池压力可能伴随订单延迟升高。\",\"evidence_ids\":[],\"citations\":[{\"source_id\":\"orders-database#signals\",\"excerpt_id\":\"q:6c18679bff31959159ac3252\"}],\"conditions\":[],\"gaps\":[],\"basis_ids\":[]},{\"conclusion_id\":\"m\",\"kind\":\"method\",\"statement\":\"取同服务同窗三指标，与正常时段比较。\",\"evidence_ids\":[],\"citations\":[{\"source_id\":\"orders-database#checks\",\"excerpt_id\":\"q:dc55648c7f2684650b588115\"}],\"conditions\":[],\"gaps\":[],\"basis_ids\":[]},{\"conclusion_id\":\"l\",\"kind\":\"limitation\",\"statement\":\"query_metrics未查，不知其数据可用性。\",\"evidence_ids\":[],\"citations\":[],\"conditions\":[],\"gaps\":[\"指标序列未查\"],\"basis_ids\":[]}],\"handoff\":{\"role\":\"订单SRE\",\"reason\":\"因果未明。\",\"actions\":[\"补池等待及同请求trace。\"],\"gaps\":[\"缺因果证据\"]}}",
+  "utf8_bytes": 1834,
+  "output_budget": 2048,
+  "notes": "Background r is independent and NOT attributed to either hypothesis, so it cannot reverse implication. Can be omitted if unnecessary. Full valid rule application is separately tested using existing D01-fixed/c4. No exact provider tokenization is claimed."
+}

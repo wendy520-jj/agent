@@ -1,0 +1,11 @@
+{
+  "approved": true,
+  "plan_id": "native-rule-basis-one-report-001",
+  "freeze_sha256": "46e6c59c0904821013ce280480ab5756720ae1836cc9f509516a13005abd177d",
+  "max_calls": 1,
+  "max_cny": "0.15",
+  "network_retries": 0,
+  "source_commit": "4b0f5b2",
+  "authorization_basis": "User replied 继续 directly to explicit one-call/0.15CNY request for frozen4b0f5b2. This task only; complete or fail then stop.",
+  "at_utc": "2026-12-08T07:47:12.965129+00:00"
+}

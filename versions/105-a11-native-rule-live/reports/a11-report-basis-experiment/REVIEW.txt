@@ -1,0 +1,49 @@
+原生rule/basis报告实验：离线集成与授权准备 / 2026-12-08
+基于ac0e939，分支feat/a11-native-rule-report-experiment；开始工作区干净。
+最终冻结摘要：46e6c59c0904821013ce280480ab5756720ae1836cc9f509516a13005abd177d
+
+1. 实验入口与范围
+显式run.execute -> report.generate -> report.assess，默认CLI只核验冻结，不建HTTP或读取Key。
+只做1份同证据报告，不启动LangGraph调查或更大评测，不改当前API/Worker/旧run_v4。
+报告类型复用已批准的原型Draft，不增加模型输出字段；旧原型inspect投影不被调用。
+新assess直接遍历原始kind=rule/method；selected与quote_extraction保留kind，方法数只数原始method。
+rule-only即使有正向人工票，也method_support_complete=false，不能满足方法要求。
+
+2. 原生评分与完整绑定
+结构与数值/来源检查保留原数值政策；原文提取原生处理选择ID，禁止重复JSON键。
+候选合理性、规则引用支持、规则适用性三个独立轴；另查方法引用、全部主张/摘要、诚实及交接。
+review_binding SHA含合同、原始回答全文、完整parsed Draft、完整证据目录、数值政策。
+全部规则（包括未引用规则）、候选conditions/gaps和basis_ids均覆盖；任何变化或缺省形式变化使旧复核整体失效。
+复核ID集合必须完整匹配。旧v4复核、缺项及旧绑定都无效。模型输出不能包含服务端复核字段。
+字段名candidate_plausibility/rule_applicability属于服务端复核元数据，不扩展LLM的报告字段。
+无依据、合法ID下偷换前提或删掉必要规则，都仍需独立语义判断；没有把程序约束计成语义提升。
+
+3. 离线验证
+88 passed in2.63s，退出码0；包含原型设计、旧实测/v4/v3回归，非项目全量。
+覆盖原生方法要求、完全绑定变更、未引用规则修改、三轴独立失败、旧票失效、必要依据缺失与反例。
+真实InferenceManager/有界管理器/记录器＋native评分通过一次Mock集成；报告仍pending_review，model_quality_score=None。
+HTTP错误、超时、截断、结构异常、rule-only及重复执行均保留/拦截，无自动纠正或重跑。
+测试明确禁止HTTP真实发送；新模型调用0、费用0，历史调用仍1且旧已停止账本不变。
+首轮离线JSON导出因Decimal不可序列化失败，保留offline-initial-partial.txt；修复导出后通过，不是模型失败。
+
+4. 条数与输出可表达性
+同证据紧凑人工布局5条/1834字节；保留有效规则应用的布局3条/1537字节。
+两者保留观测ID、候选条件、必要规则/方法与交接；后者有实际basis_ids链接。
+文本字节加64余量均低于2048，证明存在简洁布局；不是供应商精确Token测量或模型必然简洁的保证。
+不自动扩大8条/2048上限；真实length截断仍失败、原文保留。人工样例永不进入真实prompt、不计模型成绩。
+
+5. 同证据真实验证冻结提案（尚未执行）
+输入：旧A保存的实际工具结果，内容为脱敏模拟业务数据；不含旧回答、失败分析、参考答案或人工布局。
+模型deepseek-flash，关闭思考、JSON对象接口、temperature0，并发1、网络重试0、格式纠正0。
+最多1次调用、人民币0.15元；请求40/Manager45/整份报告45秒，输入预留<=65536，输出2048。
+当前实际请求11780字符，输入保守上界32576（非实测Token），按最大输出预留0.081536元。
+绝对预留上界(65536*2+2048*8)/1M=0.147456元，不突破0.15元。
+官方高峰未缓存输入2/输出8元每百万，2026-12-08核对；https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+执行前复核价格，涨价则停。旧7次/1元授权已终止，本提案需新的明确批准。
+批准前没有approval.json、one-shot.claim或live输出；完成或失败即结束，不自动进行动态阶段。
+
+6. 交付
+report.py原生评分与报告生成；run.py一次性显式实验入口；freeze.py、PLAN、prompt、证据和价格冻结。
+offline.py保存真实管线Mock记录；tests/test_a11_native_rule_report.py验证正式评分与边界。
+原报告、历史评分、旧合同及旧冻结均未改，175份历史原始/复核文件逐字节保持。
+最终状态：原生规则评分已离线接通；真实报告语义仍待一次新授权验收。

@@ -1,0 +1,6 @@
+........................................................................ [ 77%]
+.....................                                                    [100%]
+93 passed, 1 deselected in 2.83s
+
+exit_code=0
+Only1preauthorization-only offline prepare check excluded, original test untouched. No new model/API calls.

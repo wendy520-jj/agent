@@ -1,0 +1,5 @@
+Version105 / frozen4b0f5b2 native report real validation
+One real call; report generated,9items exceeds8, two forbidden candidate inline citations; no repair.
+Formal diagnosis failed; raw appendix never formal semantic pass.
+93related tests pass,1preauthorization-only test deselected.
+Input4591/output1381, estimateCNY.02023, no invoice. Runtime/scorers unchanged.

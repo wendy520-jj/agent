@@ -1,0 +1,9 @@
+{
+  "calls": 1,
+  "reserved_cny": "0.081536",
+  "max_calls": 1,
+  "max_cny": "0.15",
+  "stop_reason": "invalid_report_structure",
+  "execution_kind": "authorized_real",
+  "freeze_sha256": "46e6c59c0904821013ce280480ab5756720ae1836cc9f509516a13005abd177d"
+}

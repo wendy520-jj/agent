@@ -1,0 +1,9 @@
+{
+  "report_generated": true,
+  "failure": "invalid_report_structure",
+  "calls": 1,
+  "semantic_status": "pending_independent_review",
+  "model_quality_score": null,
+  "execution_kind": "authorized_real",
+  "no_dynamic_stage": true
+}

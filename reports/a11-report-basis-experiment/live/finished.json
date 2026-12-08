@@ -1,0 +1,19 @@
+{
+  "source_commit": "4b0f5b2",
+  "freeze_sha256": "46e6c59c0904821013ce280480ab5756720ae1836cc9f509516a13005abd177d",
+  "report_generated": true,
+  "formal_structure_passed": false,
+  "diagnosis_passed": false,
+  "failure_stage": "native report schema validation",
+  "causes": [
+    "9conclusions exceeds8",
+    "2candidate items still contain forbidden inline handbook citations (individual offline audit; hidden by outer length error)"
+  ],
+  "call_count": 1,
+  "input_tokens": 4591,
+  "output_tokens": 1381,
+  "estimated_cny": "0.02023",
+  "no_dynamic_stage": true,
+  "no_retries_or_more_calls": true,
+  "old_scores_unchanged": true
+}

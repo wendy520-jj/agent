@@ -1,0 +1,19 @@
+{
+  "official_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "checked_date": "2026-12-08",
+  "request_at_asia_shanghai": "2026-12-08T15:47:28.377153+08:00",
+  "tariff": "peak input2/output8CNY per million, no cache hit",
+  "estimated_cny": "0.02023",
+  "not_invoice": true,
+  "usage": {
+    "prompt_tokens": 4591,
+    "completion_tokens": 1381,
+    "total_tokens": 5972,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4591
+  },
+  "reserved_cny": "0.081536"
+}
