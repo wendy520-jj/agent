@@ -1,0 +1,13 @@
+{
+  "approved": false,
+  "batch_id": "a11-v3-2f979b5-paired-001",
+  "freeze_sha256": "ac419238afc11c36300be0d10270a7887aa6ab8a19d11b23d8b0b27720207ba9",
+  "core_freeze_sha256": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+  "core_commit": "2f979b5",
+  "max_calls": 56,
+  "max_cny": "8",
+  "tasks": 16,
+  "network_retries": 0,
+  "max_explicit_corrections_per_task": 1,
+  "note": "REQUEST ONLY. Not an execution approval; a new explicit one-shot user authorization is required."
+}

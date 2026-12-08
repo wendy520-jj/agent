@@ -1,0 +1,8 @@
+{
+  "batch_id": "a11-v3-2f979b5-paired-001",
+  "freeze_sha256": "OFFLINE_ONLY",
+  "core_freeze_sha256": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+  "source_commit": "2f979b5",
+  "approval_sha256": "40021f5fcbe177764966e4d2d76b76e650380a754729a4354bd9613def0441e2",
+  "started_at_utc": "2026-12-08T02:07:26.320086+00:00"
+}

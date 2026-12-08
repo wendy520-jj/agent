@@ -1,0 +1,17 @@
+{
+  "offline_mock_only": true,
+  "actual_launcher_exercised": true,
+  "launch_freeze_sha256": "35a9dfce276ddb4f95b4ce2403720a1a30888d801f140ca3742d525af00b6396",
+  "core_freeze_sha256": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+  "tasks_retained": 16,
+  "mock_http_calls": 56,
+  "real_model_calls": 0,
+  "no_api_key_read": true,
+  "program_comparison_correct": 32,
+  "program_comparison_checks": 32,
+  "all_model_evidence_use_pending": true,
+  "main_approval_exists": false,
+  "main_batch_exists": false,
+  "no_live_claim": true,
+  "new_paid_cny": "0"
+}

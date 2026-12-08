@@ -1,0 +1,6 @@
+Frozen core2f979b5 retained byte-for-byte. A11v3 launch preparation only.
+73offline regression tests pass;full16task56HTTPMock execution retained.
+Program comparisons32/32,all model evidence-use grades pending.
+Official tariffs checked2026-12-08;peak reservation total7.766016CNY <8cap.
+Request56calls/8CNY one-shot;actual authorizationfalse,paid calls0.
+No app/dependency/DBschema change; rollback preparation commit does not modify old records.

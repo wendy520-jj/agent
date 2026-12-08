@@ -1,0 +1,201 @@
+[
+  {
+    "event": "fixed_decision",
+    "decision": {
+      "action": "call_tool",
+      "tool": "query_dependency_metrics",
+      "parameters": {
+        "lookback_minutes": 5
+      }
+    },
+    "not_model_choice": true
+  },
+  {
+    "node": "prepare_tool",
+    "event": "tool_started",
+    "tool": "query_dependency_metrics",
+    "parameters": {
+      "service": "orders",
+      "start": "2026-12-08T03:55:00Z",
+      "end": "2026-12-08T04:00:00Z",
+      "limit": 100
+    },
+    "requested_parameters": {
+      "lookback_minutes": 5
+    },
+    "window_source": "server_alert_time"
+  },
+  {
+    "node": "execute_tool",
+    "event": "tool_completed",
+    "request": {
+      "tool": "query_dependency_metrics",
+      "parameters": {
+        "service": "orders",
+        "start": "2026-12-08T03:55:00Z",
+        "end": "2026-12-08T04:00:00Z",
+        "limit": 100
+      }
+    },
+    "result": {
+      "request_id": "c9ecd418-e76f-4e75-8414-6ecc6c1e8e7b",
+      "tool": "query_dependency_metrics",
+      "status": "success",
+      "items": [
+        {
+          "observation_id": "038f95f6-c544-5a7c-9548-fa25f2f92086",
+          "service": "orders",
+          "metric": "dependency_latency_ms",
+          "value": 134.0,
+          "unit": "ms",
+          "observed_at": "2026-12-08T03:56:00Z",
+          "source_kind": "simulated_observation"
+        },
+        {
+          "observation_id": "1bf63ec4-0d6b-586c-9386-e608cba83a9b",
+          "service": "orders",
+          "metric": "dependency_timeout_count",
+          "value": 1.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T03:56:00Z",
+          "source_kind": "simulated_observation"
+        },
+        {
+          "observation_id": "5163a8a7-479b-522e-b440-2af11e613913",
+          "service": "orders",
+          "metric": "dependency_latency_ms",
+          "value": 534.0,
+          "unit": "ms",
+          "observed_at": "2026-12-08T04:00:00Z",
+          "source_kind": "simulated_observation"
+        },
+        {
+          "observation_id": "fa1adf07-fc2e-5584-a9f8-24bb3988e507",
+          "service": "orders",
+          "metric": "dependency_timeout_count",
+          "value": 4.0,
+          "unit": "count",
+          "observed_at": "2026-12-08T04:00:00Z",
+          "source_kind": "simulated_observation"
+        }
+      ],
+      "error_code": null,
+      "latency_ms": 0.18209998961538076
+    }
+  },
+  {
+    "event": "fixed_decision",
+    "decision": {
+      "action": "call_tool",
+      "tool": "query_metric_baseline",
+      "parameters": {
+        "metric": "latency_ms",
+        "lookback_minutes": 5
+      }
+    },
+    "not_model_choice": true
+  },
+  {
+    "node": "prepare_tool",
+    "event": "tool_started",
+    "tool": "query_metric_baseline",
+    "parameters": {
+      "service": "orders",
+      "metric": "latency_ms",
+      "start": "2026-12-08T03:55:00Z",
+      "end": "2026-12-08T03:59:59.999999Z",
+      "limit": 100,
+      "alert_at": "2026-12-08T04:00:00+00:00"
+    },
+    "requested_parameters": {
+      "metric": "latency_ms",
+      "lookback_minutes": 5
+    },
+    "window_source": "server_alert_time"
+  },
+  {
+    "node": "execute_tool",
+    "event": "tool_completed",
+    "request": {
+      "tool": "query_metric_baseline",
+      "parameters": {
+        "service": "orders",
+        "metric": "latency_ms",
+        "start": "2026-12-08T03:55:00Z",
+        "end": "2026-12-08T03:59:59.999999Z",
+        "limit": 100,
+        "alert_at": "2026-12-08T04:00:00+00:00"
+      }
+    },
+    "result": {
+      "request_id": "80a5caef-9dea-428e-9b31-30e607157ef8",
+      "tool": "query_metric_baseline",
+      "status": "success",
+      "items": [
+        {
+          "service": "orders",
+          "metric": "latency_ms",
+          "unit": "ms",
+          "sample_count": 2,
+          "mean": 140.0,
+          "min": 139.0,
+          "max": 141.0,
+          "first_observed_at": "2026-12-08T03:56:00+00:00",
+          "last_observed_at": "2026-12-08T03:58:00+00:00",
+          "reference_kind": "historical_reference_not_verified_healthy"
+        }
+      ],
+      "error_code": null,
+      "latency_ms": 2.274500031489879
+    }
+  },
+  {
+    "event": "fixed_decision",
+    "decision": {
+      "action": "call_tool",
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 服务排查方法",
+        "top_k": 3
+      }
+    },
+    "not_model_choice": true
+  },
+  {
+    "node": "prepare_tool",
+    "event": "tool_started",
+    "tool": "search_runbooks",
+    "parameters": {
+      "query": "orders 服务排查方法",
+      "top_k": 3,
+      "service": "orders"
+    }
+  },
+  {
+    "node": "execute_tool",
+    "event": "tool_completed",
+    "request": {
+      "tool": "search_runbooks",
+      "parameters": {
+        "query": "orders 服务排查方法",
+        "top_k": 3,
+        "service": "orders"
+      }
+    },
+    "result": {
+      "request_id": "14a7441d-cb66-47fe-b56a-a3d01e99e102",
+      "tool": "search_runbooks",
+      "status": "empty",
+      "items": [],
+      "error_code": null,
+      "latency_ms": 0.05759997293353081
+    },
+    "query_normalization": {
+      "version": "metric-aliases-v1",
+      "original_query": "orders 服务排查方法",
+      "effective_query": "orders 服务排查方法",
+      "canonical_aliases": [],
+      "expansion_skipped_due_length": false
+    }
+  }
+]

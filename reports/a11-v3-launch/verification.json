@@ -1,0 +1,15 @@
+{
+  "core_commit": "2f979b5",
+  "core_freeze_sha256": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+  "core90_original_bytes_unchanged": true,
+  "launch_freeze_sha256": "35a9dfce276ddb4f95b4ce2403720a1a30888d801f140ca3742d525af00b6396",
+  "old582_files_unchanged": true,
+  "new_paid_calls": 0,
+  "new_cny": "0",
+  "formal_approval": false,
+  "live_batch_started": false,
+  "credential_findings": 0,
+  "tests": "73 passed in14.11s",
+  "database_migrations": 0,
+  "new_dependencies": 0
+}

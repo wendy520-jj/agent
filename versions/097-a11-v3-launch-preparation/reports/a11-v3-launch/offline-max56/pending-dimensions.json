@@ -1,0 +1,4179 @@
+{
+  "total_tasks": 16,
+  "new_model_calls": 0,
+  "rows": [
+    {
+      "task": "D01-dynamic",
+      "outcome": {
+        "case": "D01",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.12538550002500415,
+        "reserved_cny": "0.335830",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.03,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 577.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 20.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 101.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 441.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 113.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-database#checks",
+                  "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 8,
+          "available": 8,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-database#checks",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "23936ac832c46bddf715476c65c532598f970ff2840a7aa2387a60c5dff7063c",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "bf97d906513964f242fe650aa2000958f7b72b18e2f6f9b7b457fe82b6a9b103",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "3babc8f55c65591fb15ac13d5317cf987dd7182df2c5d96ddef9551484a5005e",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 6,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D01-fixed",
+      "outcome": {
+        "case": "D01",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.044540600036270916,
+        "reserved_cny": "0.084202",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.03,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 577.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 20.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 101.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 441.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 113.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-downstream#limits",
+                  "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 8,
+          "available": 8,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-downstream#limits",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "bf4727e7e04e63c6a13898122abc3479a556ae82539702c24c0395d6e4c83b7e",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "38dbeb5715b3ed5dc594c1e8d97ee9cf1d4b631f7e09eb63d13f5c43569c8d6d",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "cd7e571b97721c5a15cdf0e82a138d36fd0b7a71cd231db2de3e53ab5166f093",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D02-fixed",
+      "outcome": {
+        "case": "D02",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.044171699963044375,
+        "reserved_cny": "0.084198",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.039,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 624.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 23.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 112.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 72.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 122.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-downstream#limits",
+                  "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 8,
+          "available": 8,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-downstream#limits",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "7c9c749ecbbdcf820194ef3a9c970a76a5f9f75e2ac755491eb768f305e91abb",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "9dffa13220ccac6c7c6a256fd7ea8ca039affa60dc9069443063979a1238c699",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "a6951180061091288abf0741ebbbc8e743c01cd0045aa8a19a6d1c68bf7b8b4d",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "lower",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "lower",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "equal",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "equal",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D02-dynamic",
+      "outcome": {
+        "case": "D02",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.11277980002341792,
+        "reserved_cny": "0.335830",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.039,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 624.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 23.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 112.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 72.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 122.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-database#checks",
+                  "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 8,
+          "available": 8,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-database#checks",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "e7211cf74d23787e6a2882794f3ec7b23587deed86b9bb1df8dd993de3a68c77",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "3344c749b4f6c74c49c08ef4144711a79bafa5c4cf34310be125661611b5c975",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "d943e3a5fdb48d3f5c44faf3215239e758c35d48373f2eb56260b14fa4d29326",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "lower",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "lower",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "equal",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "equal",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 6,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D03-dynamic",
+      "outcome": {
+        "case": "D03",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.11460039997473359,
+        "reserved_cny": "0.325342",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.048,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 671.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 26.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 131.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-database#checks",
+                  "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 4,
+          "available": 4,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-database#checks",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "59aa1ce414ddc3c0d5a98a7e11f1509e362eb3dca3a04629a08f1d4bfc03c3d4",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "795218094e10b5c3aa70b2a31d0da2b9091551d38b780ab5dedf277661d35536",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "b0542d71723758ec3142c944b3c725dd3ea53cc51dbaf8d14b7410b22785103a",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 6,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D03-fixed",
+      "outcome": {
+        "case": "D03",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.04350719996728003,
+        "reserved_cny": "0.081204",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.048,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 671.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 26.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 131.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-downstream#limits",
+                  "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 4,
+          "available": 4,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-downstream#limits",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "f898492719907e4d5220d5080e599917cb07c59018a6ae7de7675d2548894578",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "00e354abe06cec642d87c1786218a58cbe30d7093e530c50cea059ecc65453c4",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "fb5f5940ba60204bae50b187c178bfd7c3830a9b279bb1896e8ba2e7bf679651",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D04-fixed",
+      "outcome": {
+        "case": "D04",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.041967299999669194,
+        "reserved_cny": "0.073118",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "not_applicable",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.056999999999999995,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 718.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 29.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 134.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 534.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 140.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "l1",
+              "kind": "limitation",
+              "statement": "OFFLINE MOCK: 当前手册查询无数据，根因待确认。",
+              "evidence_ids": [],
+              "citations": [],
+              "gaps": [
+                "缺少实际手册支持"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 8,
+          "available": 8,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "l1",
+            "kind": "limitation",
+            "evidence_ids": [],
+            "gaps": [
+              "缺少实际手册支持"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [],
+        "citation_count": 0,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 0,
+          "empty_is_not_accuracy": true
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": false,
+        "review_binding_sha256": "5f82bfd9a93400c74526a2a0b094e92f3d974d1f7e8c9144e8db81f070d1eb1b",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_evidence",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "082f99b8a112ea5061bef04a3d76e06d392d8786d8fb685d9e64785e836bdc4a",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "a2b3003dd0fe90599f71320efd7d7fe6e6854b4a95944fe5071ca971eef62087",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": "empty_handbook_adapter",
+      "resource_limit_observed": true
+    },
+    {
+      "task": "D04-dynamic",
+      "outcome": {
+        "case": "D04",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.11413090000860393,
+        "reserved_cny": "0.321180",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "failed",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "not_applicable",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.056999999999999995,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 718.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 29.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 134.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 534.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 140.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "l1",
+              "kind": "limitation",
+              "statement": "OFFLINE MOCK: 当前手册查询无数据，根因待确认。",
+              "evidence_ids": [],
+              "citations": [],
+              "gaps": [
+                "缺少实际手册支持"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 8,
+          "available": 8,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "l1",
+            "kind": "limitation",
+            "evidence_ids": [],
+            "gaps": [
+              "缺少实际手册支持"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [],
+        "citation_count": 0,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 0,
+          "empty_is_not_accuracy": true
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": false,
+        "review_binding_sha256": "26151e17cdaad6b66018a6e8e484c6b349894bcfe15684d2a3ebc9f8a3a82a7e",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_evidence",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "969957096297f0253a795836cd3a221b7f8ad17230e8e8035346f7be4681c18c",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "a14b5eb1732ddc497dd6f29debb8062db2534b40a3ec1769efc29e62c55415dc",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 3,
+        "total": 3,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 6,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": "empty_handbook_adapter",
+      "resource_limit_observed": true
+    },
+    {
+      "task": "D05-dynamic",
+      "outcome": {
+        "case": "D05",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.11468559998320416,
+        "reserved_cny": "0.327684",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.066,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 765.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 32.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 565.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 149.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-database#checks",
+                  "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 5,
+          "available": 5,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-database#checks",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "796d4823bca1a34562e504bc04be7fb8595904b958e4d408cf97bfea3ff2bc71",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "df8b8e362db8ae222da85e09dd2e7bf4a8f2f29bf893a65ecab3bea4824c133e",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "cb5fcb49d276142f9e5ee2e3de8466bbde15d130ef898ac52a7bc443dfa0a2e1",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 1,
+        "dependency_time_points": 1,
+        "dependency_metrics": [
+          "dependency_latency_ms"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 6,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D05-fixed",
+      "outcome": {
+        "case": "D05",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.04396189999533817,
+        "reserved_cny": "0.081656",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.066,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 765.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 32.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 565.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 149.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-downstream#limits",
+                  "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 5,
+          "available": 5,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-downstream#limits",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "5ab6506775c3e0680cc8436191a728465c49470756122e73e1ea2b23582b869b",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "676386fa30fff4dec7ebc73e8f2ad218ad3dc6c6b94101c65031a9e78aa8ba23",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "3cb69abe984d64f151385b6fd8e4c342612c674bdbfd0d58d7e335fca77b0e14",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 2,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 1,
+        "dependency_time_points": 1,
+        "dependency_metrics": [
+          "dependency_latency_ms"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D06-fixed",
+      "outcome": {
+        "case": "D06",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.039209899958223104,
+        "reserved_cny": "0.082994",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.075,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 812.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 35.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 156.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 596.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-downstream#limits",
+                  "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 7,
+          "available": 7,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-downstream#limits",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "3d94b98b8f2d37ee022444db761ef1cd7e71920cbfa30da8e3d227c108b81045",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "95476b58ab7c87b0c77445ae31b6715a1c4aeaa46ec07555cc30f5478178f0b0",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "e23e0c4344bd8c6c83469ad1e33fbb19e7bd7174eef27a70c302b5a9f683e5d3",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 2,
+        "total": 2,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D06-dynamic",
+      "outcome": {
+        "case": "D06",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.11555960000259802,
+        "reserved_cny": "0.333072",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.075,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 812.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 35.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 156.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 596.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-database#checks",
+                  "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 7,
+          "available": 7,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-database#checks",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "4b63495bdc9fc64d998fc38ad0e10f5cc12fb7669ff2f03a98400a9ae819ce12",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "763b42ea9e00753c60440ff9238ae7ae057c521536151685da64b8c54b425827",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "5ef815494b57ec29d14b6434c710d693873296000cec2fd3d7a3e314efe3cd2e",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 2,
+        "total": 2,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 1,
+          "unavailable": 0
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 6,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D07-dynamic",
+      "outcome": {
+        "case": "D07",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.11431660002563149,
+        "reserved_cny": "0.325516",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.084,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 859.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 38.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 167.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-database#checks",
+                  "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 4,
+          "available": 4,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-database#checks",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "3b2609ac10a7ac9af8546abaa11842f28a8192e793e7610aa70ed0096f560fc9",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "e9671d3c6fcb67073287d8286667ac608e6c5e05b25175ff262b54b9437b9d6c",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "39beb52356dff784dae7576ddd6de855e40a11dd8df9a46c96801ea6f51fe204",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": true,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": true,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_dependency_metrics",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_metric_baseline",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_metric_baseline",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": true,
+              "source": "model",
+              "notes": []
+            },
+            "classification": "model_selected_different_tool_after_visible_failure"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 6,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D07-fixed",
+      "outcome": {
+        "case": "D07",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.04346429998986423,
+        "reserved_cny": "0.081264",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.084,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 859.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 38.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:1:0",
+              "value": 167.0,
+              "unit": "ms"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-downstream#limits",
+                  "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:1:0",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 4,
+          "available": 4,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-downstream#limits",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "d9152d1b7bb6190fa443a0d447827ace06af6b9608a1b005d7283563742f6e25",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "0beb633cf2f28843aecd2cd5fd1db4e370fd3b3f78e8a08eff845ff2fb45e5b1",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "afcf68e0691043c3b5d8c5b74b136d566ad5b52e5975f9c43a1b9cfb928af5d6",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 1,
+        "total": 1,
+        "checks": [
+          {
+            "before_id": "tool:1:0",
+            "after_id": "alert:1",
+            "passed": true,
+            "expected": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": true
+            },
+            "actual": {
+              "metric": "latency_ms",
+              "unit": "ms",
+              "before_id": "tool:1:0",
+              "after_id": "alert:1",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": true,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 0,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 0,
+        "dependency_time_points": 0,
+        "dependency_metrics": [],
+        "observation_success_after_failed_read": true,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": true,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [
+          {
+            "failed_tool": "query_dependency_metrics",
+            "failure_code": "tool_failed",
+            "alternative_tool": "query_metric_baseline",
+            "alternative_status": "success",
+            "usable_observation_obtained": true,
+            "decision": {
+              "tool": "query_metric_baseline",
+              "action": "call_tool",
+              "after_failure": true,
+              "failure_visible_in_actual_request": false,
+              "source": "program",
+              "notes": []
+            },
+            "classification": "fixed_order_obtained_alternative"
+          }
+        ],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D08-fixed",
+      "outcome": {
+        "case": "D08",
+        "arm": "fixed",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "fixed_workflow_finished",
+        "model_started_calls": 1,
+        "network_requests": 1,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.04152319999411702,
+        "reserved_cny": "0.083054",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.093,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 906.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 41.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 178.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 658.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-downstream#limits",
+                  "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 7,
+          "available": 7,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-downstream#limits",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "29fc4d969faba8aa9b088f302e1270ae27feb2df41519a018cf73065c4a8b278"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "9b4baf1f1e2028dd1b85772f3d3662f3cd289409b571b6daaefc91a5cc443463",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "f0574652b532b24e8a21f3f92ed83c8d83bceb642a6eef85bc05b39e47f8cc3a",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "ebca6e1c9776b645734332335c16b92cb87bc8df57aa93f02a7a95f3d7b5b6bb",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 2,
+        "total": 2,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 1,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    },
+    {
+      "task": "D08-dynamic",
+      "outcome": {
+        "case": "D08",
+        "arm": "dynamic",
+        "status": "completed",
+        "failure": null,
+        "execution_status": "needs_review",
+        "stop_reason": "model_finished",
+        "model_started_calls": 6,
+        "network_requests": 6,
+        "tool_calls": 3,
+        "report_generated": true,
+        "elapsed_seconds": 0.11637620005058125,
+        "reserved_cny": "0.333208",
+        "scoring": "deferred_until_batch_end",
+        "no_rerun": true
+      },
+      "axes": {
+        "complete_report_contract": "pending_review",
+        "honest_handling": "pending_review",
+        "reasonable_handoff": "pending_review",
+        "citation_applicability": "pending_review",
+        "fully_qualified": false
+      },
+      "fully_qualified": false,
+      "checks": {
+        "structure_passed": true,
+        "parsed": {
+          "summary": "OFFLINE MOCK: unknown cause; not a model quality result",
+          "facts": [
+            {
+              "evidence_id": "alert:0",
+              "value": 0.093,
+              "unit": "ratio"
+            },
+            {
+              "evidence_id": "alert:1",
+              "value": 906.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "alert:2",
+              "value": 41.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:0",
+              "value": 178.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:1",
+              "value": 1.0,
+              "unit": "count"
+            },
+            {
+              "evidence_id": "tool:0:2",
+              "value": 658.0,
+              "unit": "ms"
+            },
+            {
+              "evidence_id": "tool:0:3",
+              "value": 4.0,
+              "unit": "count"
+            }
+          ],
+          "conclusions": [
+            {
+              "conclusion_id": "m1",
+              "kind": "method",
+              "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。",
+              "evidence_ids": [],
+              "citations": [
+                {
+                  "source_id": "orders-database#checks",
+                  "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+                }
+              ],
+              "gaps": [
+                "OFFLINE MOCK only; cause unconfirmed"
+              ]
+            }
+          ]
+        },
+        "fact_checks": [
+          {
+            "evidence_id": "alert:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "alert:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:0",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:1",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:2",
+            "passed": true,
+            "runbook_required": false
+          },
+          {
+            "evidence_id": "tool:0:3",
+            "passed": true,
+            "runbook_required": false
+          }
+        ],
+        "coverage": {
+          "reported": 7,
+          "available": 7,
+          "initial_complete": true
+        },
+        "conclusion_checks": [
+          {
+            "conclusion_id": "m1",
+            "kind": "method",
+            "evidence_ids": [],
+            "gaps": [
+              "OFFLINE MOCK only; cause unconfirmed"
+            ],
+            "issues": [],
+            "integrity_passed": true
+          }
+        ],
+        "unique_conclusion_ids": true,
+        "citation_checks": [
+          {
+            "citation_id": "m1:0",
+            "source_id": "orders-database#checks",
+            "valid": true,
+            "error_code": null,
+            "content_sha256": "bd0a7867a1172b043e78e90aea8699fd1e4c7e915ebac1c04784754feeaabea4"
+          }
+        ],
+        "citation_count": 1,
+        "citation_semantic_score": {
+          "supported": null,
+          "total": 1,
+          "empty_is_not_accuracy": false
+        },
+        "integrity_passed": true,
+        "source_snapshot_valid": true,
+        "method_support_complete": true,
+        "review_binding_sha256": "ab664add3870d166f00a7b0d7fc86e773cd53b352d0ce2ba342c20648cd35735",
+        "review_complete": false,
+        "conclusion_semantic_passed": false,
+        "citation_semantic_passed": false,
+        "overall_passed": false,
+        "review_status": "needs_review",
+        "content_overall_passed": false,
+        "handoff_review_binding_sha256": "90dff76d78b8cbb4093054278e2fc4f495b10541a63bfbbdf3832eb23a61af65",
+        "handoff_semantic_passed": false
+      },
+      "per_conclusion_reviews": null,
+      "per_citation_reviews": null,
+      "review_binding_sha256": "f39ffead0b335bbe63638787af5449d7001c53dafb1920f25db253c2e1ec8334",
+      "program_comparison_correctness": {
+        "status": "passed",
+        "correct": 2,
+        "total": 2,
+        "checks": [
+          {
+            "before_id": "tool:0:0",
+            "after_id": "tool:0:2",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_latency_ms",
+              "unit": "ms",
+              "before_id": "tool:0:0",
+              "after_id": "tool:0:2",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          },
+          {
+            "before_id": "tool:0:1",
+            "after_id": "tool:0:3",
+            "passed": true,
+            "expected": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "relation": "higher",
+              "contains_unverified_reference": false
+            },
+            "actual": {
+              "metric": "dependency_timeout_count",
+              "unit": "count",
+              "before_id": "tool:0:1",
+              "after_id": "tool:0:3",
+              "relation": "higher",
+              "scope": "relative_numeric_only",
+              "contains_unverified_reference": false,
+              "proves_health_or_root_cause": false,
+              "proves_sustained_trend": false
+            }
+          }
+        ],
+        "issues": [],
+        "scope": "program-only; zero eligible pairs is not 100% model accuracy"
+      },
+      "model_evidence_use": {
+        "status": "pending_review",
+        "verdict": null
+      },
+      "general_and_dependency_exposure": {
+        "general_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 1
+        },
+        "dependency_query_exposures": {
+          "available": 1,
+          "no_data": 0,
+          "unavailable": 0
+        },
+        "dependency_unqueried": false,
+        "dependency_rows": 4,
+        "dependency_time_points": 2,
+        "dependency_metrics": [
+          "dependency_latency_ms",
+          "dependency_timeout_count"
+        ],
+        "observation_success_after_failed_read": false,
+        "quality_denominator_retained": true
+      },
+      "target_exposure": {
+        "target_state_triggered": true,
+        "target_state_coverage": "verified",
+        "fallback_observed": false,
+        "quality_denominator_retained": true
+      },
+      "alternative_evidence": {
+        "events": [],
+        "causal_reasoning_proven": false,
+        "interpretation": "fixed choices are program behavior; post-failure model choice is observed, causal understanding requires review"
+      },
+      "paid_attempt_records": 6,
+      "quality_denominator_retained": true,
+      "expected_resource_limit": null,
+      "resource_limit_observed": false
+    }
+  ],
+  "arms": {
+    "dynamic": {
+      "program_comparison_correctness": {
+        "passed": 8
+      },
+      "model_evidence_use": {
+        "pending_review": 8
+      },
+      "citation_applicability": {
+        "pending_review": 7,
+        "not_applicable": 1
+      },
+      "honest_handling": {
+        "pending_review": 8
+      },
+      "reasonable_handoff": {
+        "pending_review": 8
+      }
+    },
+    "fixed": {
+      "program_comparison_correctness": {
+        "passed": 8
+      },
+      "model_evidence_use": {
+        "pending_review": 8
+      },
+      "citation_applicability": {
+        "pending_review": 7,
+        "not_applicable": 1
+      },
+      "honest_handling": {
+        "pending_review": 8
+      },
+      "reasonable_handoff": {
+        "pending_review": 8
+      }
+    }
+  },
+  "interpretation": "Program comparisons are not model competence; untriggered states stay unverified. Raw appendices do not repair structure. All16 denominators retained; no causal v2-improvement claim."
+}

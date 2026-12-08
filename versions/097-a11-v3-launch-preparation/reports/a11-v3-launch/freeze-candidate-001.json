@@ -1,0 +1,21 @@
+{
+  "core_commit": "2f979b5",
+  "core_freeze_sha256": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+  "hash_mode": "sha256-text-crlf-to-lf-v1",
+  "files": {
+    "reports/a11-v3-launch/run.py": "984d35fb6273d8f9a39d6075d7e7cbe9d84f93a3b320e0f0e16170e9fa609291",
+    "reports/a11-v3-launch/review.py": "60c3e67965776826b29408e82bbfc3032ad7c32717671649b46c4c0b6a99966b",
+    "reports/a11-v3-launch/mock.py": "3cc73179b7f73b77ce67fc8d5d369003c7aad61d2c7892f001ccfc8ceeb3ec06",
+    "reports/a11-v3-launch/freeze.py": "1f86b406bac5be2f3e9437fbb6b3ea84fe62b8a7fe4773b94fe1071ebb1742c4",
+    "reports/a11-v3-launch/PLAN.json": "ed2fbd61f02b60ec0898c0075ac67cb5f9ca2350b8e69cfd2ddcab78192c0291",
+    "reports/a11-v3-launch/RUBRIC.json": "e78a79857108ce93bcedd7ce2f5da981f0e37ab93da39ff4f01e6962604d8368",
+    "reports/a11-v3-launch/CASES-reference-only.json": "fb6dad6112ffde75626ea7c23f4988c95d8dc086c754b9be5afb9f9aa4639c78",
+    "reports/a11-v3-launch/price-check.json": "5b0f88da324c0b101b412a3935bd32e2208a42b042618d3efb605611aa9ebd0e",
+    "reports/a11-v3-launch/RUNBOOK.txt": "1181983133516e0572dacae4a756e3ef06c1511bb8205ba11d7929e44643331c",
+    "reports/a11-v3-fix/freeze.json": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+    "reports/a11-concentrated-fix/recording.py": "1eaaae890bd0f7825665e3cc50483a3c3d8552faf35517406da3d49c96ddec83",
+    "reports/final-five-call-acceptance/run.py": "404e69ad01b185acadfe623fcb921cf84184ff4317b6e6f3e6ad6546da815c49",
+    "reports/a11-v2-launch/review.py": "fd892c5cd518da3864e2979397a599589d9400bcd361aba584bf637bf56056b5",
+    "tests/test_a11_v3_launch.py": "62667ac7ace835da8e870a186d8bf597d577472daa91f66cb1d576fd9f7c68f2"
+  }
+}

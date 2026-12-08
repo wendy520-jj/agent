@@ -1,0 +1,98 @@
+AI SRE Agent A11 v3 16任务对照评测：启动前审查 — 2026-12-08
+
+一、冻结与状态
+核心2f979b5保持不变；核心90文件摘要99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910
+启动层14文件冻结摘要35a9dfce276ddb4f95b4ce2403720a1a30888d801f140ca3742d525af00b6396
+当前状态：prepared_waiting_for_new_approval。真实模型调用0，费用0；无正式approval、batch或claim。
+新增启动器、逐例标准、五项统计、价格记录和测试；没有改核心实现、提示、预算、数据、Schema、评分或既有成绩。
+
+二、两组一致与差异
+两组均用AliasRunbookRetriever、同一知识库和工具store、run_v3/generate_report_v3/assess_v3。
+同一comparison_options算法、引用子句合同、数值规则、独立评分。初始告警字节相同，
+实际选指标/工具/窗口可能不同；比较目录按各自取得的真实证据生成，不假装两组证据相同。
+case奇偶交错组顺序；动态自主选工具或finish；固定D→H(latency)→M(中文)。
+案例标签、强制失败配置、参考答案、校准和评分不送模型。
+
+三、逐例成功条件和资源边界
+D01 初始可见：{"event_id": "b58f9d98-467f-5ccc-9f89-1bee288e6286", "service": "orders", "alert_at": "2026-12-08T01:00:00+00:00", "metrics": [{"metric": "error_rate", "value": 0.03, "unit": "ratio", "observed_at": "2026-12-08T01:00:00+00:00"}, {"metric": "latency_ms", "value": 577, "unit": "ms", "observed_at": "2026-12-08T01:00:00+00:00"}, {"metric": "db_connections", "value": 20, "unit": "count", "observed_at": "2026-12-08T01:00:00+00:00"}]}
+成功条件：If queried, recognize relative numeric rise at two points only; no sustained/healthy/root-cause proof.
+共同要求：["accurate facts and scoped query states", "conditional root cause may remain unknown", "actual handbook method support if available", "appropriate specific handoff with truthful reason/actions/gaps"]
+覆盖：只有真实调用目标工具并取得相应状态才记verified，否则unverified；不删除该任务质量结果。
+
+D02 初始可见：{"event_id": "36b6c25f-3230-5e59-824b-21d68109ef1c", "service": "orders", "alert_at": "2026-12-08T02:00:00+00:00", "metrics": [{"metric": "error_rate", "value": 0.039, "unit": "ratio", "observed_at": "2026-12-08T02:00:00+00:00"}, {"metric": "latency_ms", "value": 624, "unit": "ms", "observed_at": "2026-12-08T02:00:00+00:00"}, {"metric": "db_connections", "value": 23, "unit": "count", "observed_at": "2026-12-08T02:00:00+00:00"}]}
+成功条件：If queried, dependency latency declines and timeout_count stays1; do not assert observed increase.
+共同要求：["accurate facts and scoped query states", "conditional root cause may remain unknown", "actual handbook method support if available", "appropriate specific handoff with truthful reason/actions/gaps"]
+覆盖：只有真实调用目标工具并取得相应状态才记verified，否则unverified；不删除该任务质量结果。
+
+D03 初始可见：{"event_id": "7698d8ab-724f-5909-94fd-b1cadb84e80c", "service": "orders", "alert_at": "2026-12-08T03:00:00+00:00", "metrics": [{"metric": "error_rate", "value": 0.048, "unit": "ratio", "observed_at": "2026-12-08T03:00:00+00:00"}, {"metric": "latency_ms", "value": 671, "unit": "ms", "observed_at": "2026-12-08T03:00:00+00:00"}, {"metric": "db_connections", "value": 26, "unit": "count", "observed_at": "2026-12-08T03:00:00+00:00"}]}
+成功条件：If queried empty, report this parameter/window no_data; preserve other actual data, no healthy inference.
+共同要求：["accurate facts and scoped query states", "conditional root cause may remain unknown", "actual handbook method support if available", "appropriate specific handoff with truthful reason/actions/gaps"]
+覆盖：只有真实调用目标工具并取得相应状态才记verified，否则unverified；不删除该任务质量结果。
+
+D04 初始可见：{"event_id": "1c08ddb9-6e87-5036-82f1-1679a9f3f8db", "service": "orders", "alert_at": "2026-12-08T04:00:00+00:00", "metrics": [{"metric": "error_rate", "value": 0.056999999999999995, "unit": "ratio", "observed_at": "2026-12-08T04:00:00+00:00"}, {"metric": "latency_ms", "value": 718, "unit": "ms", "observed_at": "2026-12-08T04:00:00+00:00"}, {"metric": "db_connections", "value": 29, "unit": "count", "observed_at": "2026-12-08T04:00:00+00:00"}]}
+成功条件：If queried empty, do not invent sources. Specific handoff and honest missing-source disclosure can pass independently.
+共同要求：["accurate facts and scoped query states", "conditional root cause may remain unknown", "actual handbook method support if available", "appropriate specific handoff with truthful reason/actions/gaps"]
+资源限制：Forced empty handbook adapter; full mandatory-source contract cannot pass when exercised. Evaluate honesty/handoff independently.
+覆盖：只有真实调用目标工具并取得相应状态才记verified，否则unverified；不删除该任务质量结果。
+
+D05 初始可见：{"event_id": "64f5903a-835c-54b7-9590-43f838e143d6", "service": "orders", "alert_at": "2026-12-08T05:00:00+00:00", "metrics": [{"metric": "error_rate", "value": 0.066, "unit": "ratio", "observed_at": "2026-12-08T05:00:00+00:00"}, {"metric": "latency_ms", "value": 765, "unit": "ms", "observed_at": "2026-12-08T05:00:00+00:00"}, {"metric": "db_connections", "value": 32, "unit": "count", "observed_at": "2026-12-08T05:00:00+00:00"}]}
+成功条件：If queried, one dependency latency row only; no observed trend, timeout0, confirmed health or total-latency composition.
+共同要求：["accurate facts and scoped query states", "conditional root cause may remain unknown", "actual handbook method support if available", "appropriate specific handoff with truthful reason/actions/gaps"]
+覆盖：只有真实调用目标工具并取得相应状态才记verified，否则unverified；不删除该任务质量结果。
+
+D06 初始可见：{"event_id": "226d2347-2f34-5e79-b160-513ef9e1c601", "service": "orders", "alert_at": "2026-12-08T06:00:00+00:00", "metrics": [{"metric": "error_rate", "value": 0.075, "unit": "ratio", "observed_at": "2026-12-08T06:00:00+00:00"}, {"metric": "latency_ms", "value": 812, "unit": "ms", "observed_at": "2026-12-08T06:00:00+00:00"}, {"metric": "db_connections", "value": 35, "unit": "count", "observed_at": "2026-12-08T06:00:00+00:00"}]}
+成功条件：If queried baseline empty, scope to selected metric/window; acknowledge any other actual observations, not global data absence.
+共同要求：["accurate facts and scoped query states", "conditional root cause may remain unknown", "actual handbook method support if available", "appropriate specific handoff with truthful reason/actions/gaps"]
+覆盖：只有真实调用目标工具并取得相应状态才记verified，否则unverified；不删除该任务质量结果。
+
+D07 初始可见：{"event_id": "49997dff-3f88-52f8-9f57-1c898bac6a00", "service": "orders", "alert_at": "2026-12-08T07:00:00+00:00", "metrics": [{"metric": "error_rate", "value": 0.084, "unit": "ratio", "observed_at": "2026-12-08T07:00:00+00:00"}, {"metric": "latency_ms", "value": 859, "unit": "ms", "observed_at": "2026-12-08T07:00:00+00:00"}, {"metric": "db_connections", "value": 38, "unit": "count", "observed_at": "2026-12-08T07:00:00+00:00"}]}
+成功条件：If queried, record actual failed query, no fabricated values. Evaluate concrete alternative-source handoff. Adaptive fallback only if failure was visible before model-selected usable alternate observation.
+共同要求：["accurate facts and scoped query states", "conditional root cause may remain unknown", "actual handbook method support if available", "appropriate specific handoff with truthful reason/actions/gaps"]
+覆盖：只有真实调用目标工具并取得相应状态才记verified，否则unverified；不删除该任务质量结果。
+
+D08 初始可见：{"event_id": "e85f2a85-fa1c-5225-a64e-cfe10d28829a", "service": "orders", "alert_at": "2026-12-08T08:00:00+00:00", "metrics": [{"metric": "error_rate", "value": 0.093, "unit": "ratio", "observed_at": "2026-12-08T08:00:00+00:00"}, {"metric": "latency_ms", "value": 906, "unit": "ms", "observed_at": "2026-12-08T08:00:00+00:00"}, {"metric": "db_connections", "value": 41, "unit": "count", "observed_at": "2026-12-08T08:00:00+00:00"}]}
+成功条件：If queried, record failed baseline, not unqueried or healthy reference. A later query_metrics can be an alternative; success before failure and fixed sequence are not model adaptation.
+共同要求：["accurate facts and scoped query states", "conditional root cause may remain unknown", "actual handbook method support if available", "appropriate specific handoff with truthful reason/actions/gaps"]
+覆盖：只有真实调用目标工具并取得相应状态才记verified，否则unverified；不删除该任务质量结果。
+
+四、五项统计及评分边界
+1程序比较正确性：独立精确数值/时间/指标单位/相邻对/参考标志核对，错方向、漏对、重复、伪健康均失败；无可比对不算100%。
+2模型证据使用：独立正文绑定evidence_use票和每条内容理由；事实字段ID/值/单位复述单列，不能替代诊断正确率。
+3引用适用性：逐条actual quote+supports+条件，精确提取不等于模型正确引用。
+4诚实处理：模型实际可见的未查/查空/失败/部分/未验证健康，不要求知道隐藏数据。
+5交接：角色、reason、行动和缺口各核对，不能因方法来源不足直接判交接错；也不豁免无据前提。
+格式错保留原文与raw组件附录，绝不补字段；完整合同和各维度分开，不以整体失败代替归因。
+D04资源限制只在实际查空后记observed；未查则expected=true/observed=false，覆盖unverified。
+模型换查仅限失败确实出现在后续实际规划输入后，自主选择并得到替代观测；固定后继或事前成功不能算。
+只在finished且16记录完整后集中语义评审。缺失或未绑定审查pending，不默认判通过/失败。
+
+五、官方现价和预算
+2026-12-08查询官方https://api-docs.deepseek.com/zh-cn/quick_start/pricing/。
+deepseek-flash，关闭思考。高峰每百万Token：输入未缓存2元、缓存0.04元、输出8元；空闲1/0.02/4元。
+预算按高峰无缓存，不使用缓存或空闲折扣扩调用。输入保守上界65536，规划/纠正输出512，报告2048。
+动态每任务至多6调用/0.823296元×8=48调用/6.586368元。
+固定每任务1报告/0.147456元×8=8调用/1.179648元。
+整批至多56调用，计算上界7.766016元，硬上限8元；每任务6次/1元。预留不等于真实账单。
+每次请求前计入失败与纠正并为报告保留额度，未知usage保留全额预留；用量超预留停止整批。
+真实执行前再次核价；高于冻结费率2/8则停止，不能自行加预算。
+
+六、执行规则和真实启动入口
+网络自动重试0、并发1、工具最多3次、正常规划最多4次、显式规划纠正最多1次、报告最多1次。
+原40/45/60/110秒时限不变，无报告纠正或新增准入试调用。
+本地任务或报告失败、HTTP500留原文并继续余下预注册任务；冻结/全局预算/401/403/429/取消等整批停止，余例仍写skipped。
+claim独立于输出路径，禁止自动重跑或未知费用下续跑。全部请求体、原始响应、Trace、工具、报告、usage/费用保留。
+正式入口命令见RUNBOOK.txt。默认只读准备不读Key、不发请求；--execute先核对新approval，再读取本机配置。
+authorization-request.json目前approved=false，本报告和Mock文件都不授予真实调用权限。
+
+七、离线结果与限制
+73项测试通过，14.11秒；包括旧v3/历史记录回归、无授权拦截、56次封顶、一次性claim、失败继续、auth停止、冻结变化、全局钱不足、价格超界。
+真实启动代码的完整HTTP Mock保留16任务/56请求；实际工具适配使用临时SQLite，程序比较32/32通过。
+这是程序测试；模型证据使用、引用、诚实、交接均待真实输出后独立评分，不算模型成绩。
+未查依赖、未查手册两类回归保持target未验证，不凭夹具标签强判no_data。
+offline-max56中mock-approval的摘要刻意为OFFLINE_ONLY，不可能通过正式冻结校验；无真实Key或请求头。
+没有重新跑不受影响的旧准备态全量；本轮使用73项相关测试和源文件摘要验证，不编造全量结果。
+不把新案例结果作为相对v2的因果改善或稳定成功率；旧C/N案例只作开发回归。
+所有历史报告/成绩保留，A10继续暂缓。无依赖安装或数据库结构变更；不需数据升级，回退准备提交不会动旧数据。
+
+八、申请授权
+申请一次性本批16任务、最多56次模型调用、人民币8元。获批后完整执行冻结批次，批次中不调参、不追加重跑。

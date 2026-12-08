@@ -1,0 +1,11 @@
+{
+  "approved": true,
+  "batch_id": "a11-v3-2f979b5-paired-001",
+  "freeze_sha256": "OFFLINE_ONLY",
+  "max_calls": 56,
+  "max_cny": "8",
+  "tasks": 16,
+  "network_retries": 0,
+  "max_explicit_corrections_per_task": 1,
+  "note": "MOCK ONLY, DOES NOT AUTHORIZE LIVE CALLS; hash intentionally cannot match live freeze"
+}

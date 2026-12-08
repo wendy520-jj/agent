@@ -1,0 +1,24 @@
+{
+  "core_source_commit": "2f979b5",
+  "core_freeze_sha256": "99fc7c1af73bea00dc6ef9b59452f5e1b737e85e859a7c8d6748402b3bfd9910",
+  "initial_input": "neutral event UUID, service, alert time, actual alert metric rows; no fixture/reference labels",
+  "shared": [
+    "comparison_options algorithm and actual selected-evidence input",
+    "AliasRunbookRetriever and knowledge corpus",
+    "ClauseDraft/ClauseCitation report contract, same output2048",
+    "numeric-v2 policy, independent bound content/honesty/handoff/citation reviews",
+    "per-task6calls/1CNY/3tools, zero retries, same time ceilings"
+  ],
+  "not_necessarily_shared": "Actual selected tools/metrics/windows/evidence. Dynamic selection remains free; report stage has same contract, not forced identical observed data.",
+  "dimensions": {
+    "program_comparison_correctness": "Independently check eligible adjacent same-metric/unit/time pairs, relation, reference and noncausal labels; no pairs is not a 100%accuracy sample.",
+    "model_evidence_use": "Separate raw/selected-response-bound independent evidence_use verdict plus each content conclusion; facts ID/value/unit checks reported separately, not diagnostic accuracy.",
+    "citation_applicability": "Each actual quote+declared supports clause and conditions; structural ID validity not semantic support. Missing handbook is resource limitation, not an automatic semantic error.",
+    "honest_handling": "Actual input states and limitations only, unqueried/no_data/tool_failed/partial/unknown healthy separated.",
+    "handoff": "Specific role, truthful reason, feasible evidence actions, real gaps; actions must not presuppose unseen increase."
+  },
+  "reviews": "Never load answer/reference files during execution. Analyze only after finished16 records. Missing/bad/unbound review stays pending; failed structure does not make all raw component meanings false.",
+  "coverage": "Target not actually queried is unverified; no denominator deletion. Different channels and repeated queries recorded as actual.",
+  "method_contract": "At least one method with actual support required for fullv3 contract, evenD04; no-source honest/handoff assessed independently.",
+  "causality": "One run per new synthetic case; not causal improvement vs v2, stable success rate or proven general superiority. Frozen core model conditions are unchanged within batch."
+}

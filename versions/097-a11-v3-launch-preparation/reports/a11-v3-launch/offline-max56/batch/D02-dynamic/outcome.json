@@ -1,0 +1,16 @@
+{
+  "case": "D02",
+  "arm": "dynamic",
+  "status": "completed",
+  "failure": null,
+  "execution_status": "needs_review",
+  "stop_reason": "model_finished",
+  "model_started_calls": 6,
+  "network_requests": 6,
+  "tool_calls": 3,
+  "report_generated": true,
+  "elapsed_seconds": 0.11277980002341792,
+  "reserved_cny": "0.335830",
+  "scoring": "deferred_until_batch_end",
+  "no_rerun": true
+}

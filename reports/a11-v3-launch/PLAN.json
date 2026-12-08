@@ -1,0 +1,63 @@
+{
+  "batch_id": "a11-v3-2f979b5-paired-001",
+  "schedule": [
+    {
+      "case": "D01",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "D02",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "D03",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "D04",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "D05",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "D06",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    },
+    {
+      "case": "D07",
+      "arms": [
+        "dynamic",
+        "fixed"
+      ]
+    },
+    {
+      "case": "D08",
+      "arms": [
+        "fixed",
+        "dynamic"
+      ]
+    }
+  ],
+  "tasks": 16,
+  "order": "counterbalanced arms by case parity; fixed before dynamic for even cases"
+}
