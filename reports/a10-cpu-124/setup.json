@@ -1,0 +1,29 @@
+{
+  "command": [
+    ".runtime\\llama-b12774\\llama-server.exe",
+    "--model",
+    ".runtime\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "--alias",
+    "aiops-local-qwen05",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--n-gpu-layers",
+    "0",
+    "--threads",
+    "6",
+    "--threads-batch",
+    "6",
+    "--ctx-size",
+    "2048",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "128",
+    "--ubatch-size",
+    "128"
+  ],
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "available_gib": 3.673
+}

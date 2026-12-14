@@ -1,0 +1,302 @@
+{
+  "available_gib": 3.159,
+  "rows": [
+    {
+      "arrival_ms": 0.2625000197440386,
+      "begin_ms": 0.2704000798985362,
+      "end_ms": 191.18590001016855,
+      "queue_ms": 0.007900060154497623,
+      "first_text_ms": 25.620199972763658,
+      "text_at_ms": 25.890600052662194,
+      "arrival_to_text_ms": 25.628100032918155,
+      "e2e_ms": 190.9233999904245,
+      "sse": {
+        "request": {
+          "model": "aiops-local-qwen05",
+          "messages": [
+            {
+              "role": "user",
+              "content": "请用一句简短的中文说明：CPU使用率升高是否足以确定根因？不要使用工具，不要输出JSON。"
+            }
+          ],
+          "temperature": 0,
+          "max_tokens": 96,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "raw_lines": [
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"CPU\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"使用\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"率\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"升高\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"不一定\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"意味着\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"根\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"因\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"。\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[],\"created\":1797258851,\"id\":\"chatcmpl-hJ9iaZZ5PlG5MF5Mv6sRCycvEWbyiTts\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":56,\"total_tokens\":66,\"prompt_tokens_details\":{\"cached_tokens\":55}},\"timings\":{\"cache_n\":55,\"prompt_n\":1,\"prompt_ms\":20.079,\"prompt_per_token_ms\":20.079,\"prompt_per_second\":49.80327705563026,\"predicted_n\":10,\"predicted_ms\":163.69,\"predicted_per_token_ms\":18.18777777777778,\"predicted_per_second\":54.981978129390924}}",
+          "",
+          "data: [DONE]"
+        ],
+        "text": "CPU使用率升高不一定意味着根因。",
+        "usage": {
+          "prompt_tokens": 56,
+          "completion_tokens": 10,
+          "prompt_cache_hit_tokens": null,
+          "prompt_cache_miss_tokens": null
+        },
+        "first_text_ms": 25.620199972763658,
+        "finish_reason": "stop",
+        "finish_reasons": [
+          "stop"
+        ],
+        "done": true,
+        "status": "succeeded",
+        "error_code": null,
+        "http_status": 200,
+        "latency_ms": 190.9002000465989
+      }
+    },
+    {
+      "arrival_ms": 0.686699990183115,
+      "begin_ms": 0.6905000191181898,
+      "end_ms": 372.317900066264,
+      "queue_ms": 0.003800028935074806,
+      "first_text_ms": 204.243200016208,
+      "text_at_ms": 204.93370003532618,
+      "arrival_to_text_ms": 204.24700004514307,
+      "e2e_ms": 371.63120007608086,
+      "sse": {
+        "request": {
+          "model": "aiops-local-qwen05",
+          "messages": [
+            {
+              "role": "user",
+              "content": "请用一句简短的中文说明：CPU使用率升高是否足以确定根因？不要使用工具，不要输出JSON。"
+            }
+          ],
+          "temperature": 0,
+          "max_tokens": 96,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "raw_lines": [
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"CPU\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"使用\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"率\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"升高\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"不一定\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"意味着\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"根\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"因\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"。\"}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[],\"created\":1797258851,\"id\":\"chatcmpl-hs57LGP3JjylLQ19FiqtnsyufYX5kxLW\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":56,\"total_tokens\":66,\"prompt_tokens_details\":{\"cached_tokens\":55}},\"timings\":{\"cache_n\":55,\"prompt_n\":1,\"prompt_ms\":15.188,\"prompt_per_token_ms\":15.188,\"prompt_per_second\":65.84145377929944,\"predicted_n\":10,\"predicted_ms\":165.101,\"predicted_per_token_ms\":18.344555555555555,\"predicted_per_second\":54.51208654096583}}",
+          "",
+          "data: [DONE]"
+        ],
+        "text": "CPU使用率升高不一定意味着根因。",
+        "usage": {
+          "prompt_tokens": 56,
+          "completion_tokens": 10,
+          "prompt_cache_hit_tokens": null,
+          "prompt_cache_miss_tokens": null
+        },
+        "first_text_ms": 204.243200016208,
+        "finish_reason": "stop",
+        "finish_reasons": [
+          "stop"
+        ],
+        "done": true,
+        "status": "succeeded",
+        "error_code": null,
+        "http_status": 200,
+        "latency_ms": 371.6106000356376
+      }
+    },
+    {
+      "arrival_ms": 0.9447000920772552,
+      "begin_ms": 191.24459999147803,
+      "end_ms": 544.2911999998614,
+      "queue_ms": 190.29989989940077,
+      "first_text_ms": 197.8499999968335,
+      "text_at_ms": 389.09459998831153,
+      "arrival_to_text_ms": 388.1498998962343,
+      "e2e_ms": 543.3464999077842,
+      "sse": {
+        "request": {
+          "model": "aiops-local-qwen05",
+          "messages": [
+            {
+              "role": "user",
+              "content": "请用一句简短的中文说明：CPU使用率升高是否足以确定根因？不要使用工具，不要输出JSON。"
+            }
+          ],
+          "temperature": 0,
+          "max_tokens": 96,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "raw_lines": [
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"CPU\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"使用\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"率\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"升高\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"不一定\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"意味着\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"根\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"因\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"。\"}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[],\"created\":1797258851,\"id\":\"chatcmpl-UC2tHYC0pYjHeLOEl8VqbXMABmR6zZ47\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":56,\"total_tokens\":66,\"prompt_tokens_details\":{\"cached_tokens\":55}},\"timings\":{\"cache_n\":55,\"prompt_n\":1,\"prompt_ms\":18.683,\"prompt_per_token_ms\":18.683,\"prompt_per_second\":53.52459455119627,\"predicted_n\":10,\"predicted_ms\":153.216,\"predicted_per_token_ms\":17.024,\"predicted_per_second\":58.7406015037594}}",
+          "",
+          "data: [DONE]"
+        ],
+        "text": "CPU使用率升高不一定意味着根因。",
+        "usage": {
+          "prompt_tokens": 56,
+          "completion_tokens": 10,
+          "prompt_cache_hit_tokens": null,
+          "prompt_cache_miss_tokens": null
+        },
+        "first_text_ms": 197.8499999968335,
+        "finish_reason": "stop",
+        "finish_reasons": [
+          "stop"
+        ],
+        "done": true,
+        "status": "succeeded",
+        "error_code": null,
+        "http_status": 200,
+        "latency_ms": 353.02339994814247
+      }
+    },
+    {
+      "arrival_ms": 0.9604000952094793,
+      "begin_ms": 372.41200008429587,
+      "end_ms": 710.3436000179499,
+      "queue_ms": 371.4515999890864,
+      "first_text_ms": 188.890999997966,
+      "text_at_ms": 561.3030000822619,
+      "arrival_to_text_ms": 560.3425999870524,
+      "e2e_ms": 709.3831999227405,
+      "sse": {
+        "request": {
+          "model": "aiops-local-qwen05",
+          "messages": [
+            {
+              "role": "user",
+              "content": "请用一句简短的中文说明：CPU使用率升高是否足以确定根因？不要使用工具，不要输出JSON。"
+            }
+          ],
+          "temperature": 0,
+          "max_tokens": 96,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          }
+        },
+        "raw_lines": [
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":null}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"CPU\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"使用\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"率\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"升高\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"不一定\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"意味着\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"根\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"因\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":null,\"index\":0,\"delta\":{\"content\":\"。\"}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\"}",
+          "",
+          "data: {\"choices\":[],\"created\":1797258852,\"id\":\"chatcmpl-COOlBQOIf8H86Ytxl43iY0TZGv9laRn5\",\"model\":\"aiops-local-qwen05\",\"system_fingerprint\":\"b12774-171527522\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":10,\"prompt_tokens\":56,\"total_tokens\":66,\"prompt_tokens_details\":{\"cached_tokens\":55}},\"timings\":{\"cache_n\":55,\"prompt_n\":1,\"prompt_ms\":18.448,\"prompt_per_token_ms\":18.448,\"prompt_per_second\":54.20641803989592,\"predicted_n\":10,\"predicted_ms\":148.859,\"predicted_per_token_ms\":16.53988888888889,\"predicted_per_second\":60.459898293015534}}",
+          "",
+          "data: [DONE]"
+        ],
+        "text": "CPU使用率升高不一定意味着根因。",
+        "usage": {
+          "prompt_tokens": 56,
+          "completion_tokens": 10,
+          "prompt_cache_hit_tokens": null,
+          "prompt_cache_miss_tokens": null
+        },
+        "first_text_ms": 188.890999997966,
+        "finish_reason": "stop",
+        "finish_reasons": [
+          "stop"
+        ],
+        "done": true,
+        "status": "succeeded",
+        "error_code": null,
+        "http_status": 200,
+        "latency_ms": 337.91749994270504
+      }
+    }
+  ],
+  "stats": {
+    "ok": 4,
+    "total": 4,
+    "seconds": 0.7103436000179499,
+    "requests_s": 5.631077692399738,
+    "tokens_s": 56.31077692399738,
+    "median_ms": {
+      "queue_ms": 95.15389997977763,
+      "first_text_ms": 193.37049999739975,
+      "arrival_to_text_ms": 296.19844997068867,
+      "e2e_ms": 457.4888499919325
+    }
+  }
+}
