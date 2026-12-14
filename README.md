@@ -1,6 +1,59 @@
 # AI SRE Agent
 
-A local, simulated enterprise operations agent prototype. It does not connect to or modify real infrastructure.
+面向模拟订单服务的故障调查与审批原型。系统把**查到了什么、模型推断了什么、谁批准了动作**分别记录。模型提出候选，审批和模拟执行由本机独立入口控制。所有业务数据均为模拟数据。
+
+## 三分钟看项目
+
+在仓库根目录使用 Python 3.11+。已有虚拟环境可直接运行最后一行。演示需要仓库中的手册、评测归档和版本核验脚本。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -X utf8 -B -m interview_demo
+```
+
+演示使用临时 SQLite 和 HTTP Mock，无需密钥、GPU 或在线模型。第三步只读历史真实回答。
+
+1. **调查**。模拟错误率连续超限后创建事件和任务。混合模式先查依赖与手册，再由脚本模拟模型选一次补查。通过 FastAPI 读取任务。预期 `succeeded / needs_review / approved=false`。
+2. **审批与恢复**。另一个临时库使用受控复核和审批数据，运行真实本机模拟执行与恢复 CLI。两张收据只产生一次模拟效果。连续取得合格的新样本后，事件关闭。第一步草稿不会进入这一步。
+3. **失败复盘**。核验六份历史任务，再展示 R2 的两段模型原文。规划承认缺少基线，报告却断言指标偏高。结构校验无法证明这句话成立。
+
+[演示输出](versions/123-interview/demo.txt) · [面试讲解、代码索引与局限](docs/interview.md) · [评测逐项复核](versions/122-a11-hybrid-pair/REVIEW.md)
+
+## 系统架构与信任边界
+
+```mermaid
+flowchart TD
+    API[FastAPI 与手动模拟采样] --> D[连续阈值检测与事件去重]
+    D --> T[SQLite 任务与单机 Worker]
+    T --> G[LangGraph 调查]
+    G --> I[Inference Manager]
+    I --> P[Mock 或独立评测的模型接口]
+    G --> R[只读工具与参数校验]
+    R --> M[指标与依赖观测]
+    R --> K[运维手册检索]
+    R --> G
+    G --> C[程序证据目录与 Trace]
+    C --> H[交接摘要和待审草稿]
+    H --> V[任务详情 API]
+    subgraph A8[独立的审批与模拟恢复演示]
+        A[受控复核与审批记录] --> X[本机 CLI 事务复查与模拟执行]
+        X --> Y[效果后新样本验证]
+        Y --> Z[关闭事件并保留证据]
+    end
+```
+
+## 三种策略在同一对模拟案例上的表现
+
+| 策略 | 依赖状态实际覆盖 | 模型调用 | 输入 / 输出 Token | 估算费用（元） |
+|---|---:|---:|---:|---:|
+| 动态 | 0/2 | 9 | 20051 / 3932 | 0.071558 |
+| 固定 | 2/2 | 2 | 5980 / 1606 | 0.024808 |
+| 混合 | 2/2 | 4 | 10083 / 2044 | 0.036518 |
+
+每行合计两次任务，来自第 120、122 版的历史 DeepSeek 调用。费用按归档时峰值未命中估算。固定与混合的依赖查询由程序发起。混合组两次模型都直接结束，未使用可选补查。这组数据没有证明混合优于固定，也不支持总体诊断成功率。更早的 [24 项配对评测](versions/118-a11-paired-results/REVIEW.md) 保留了未成稿任务。
+
+**使用范围**：单机研究与求职演示。无常驻采集、真实基础设施变更或生产值班保障。以下按开发阶段保留历史说明，各阶段命令与统计对应当时版本。
 
 ## Stage 1: run locally
 
