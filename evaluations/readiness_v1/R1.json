@@ -1,0 +1,77 @@
+{
+  "case_id": "R1",
+  "alert": {
+    "event_id": "a803cc2e-2ed1-4fe1-b4cf-35beea18bc6c",
+    "service": "orders",
+    "alert_at": "2026-12-10T05:17:00+00:00",
+    "metrics": [
+      {
+        "metric": "error_rate",
+        "value": 0.09,
+        "observed_at": "2026-12-10T05:17:00+00:00",
+        "unit": "ratio"
+      },
+      {
+        "metric": "latency_ms",
+        "value": 480,
+        "observed_at": "2026-12-10T05:17:00+00:00",
+        "unit": "ms"
+      },
+      {
+        "metric": "db_connections",
+        "value": 26,
+        "observed_at": "2026-12-10T05:17:00+00:00",
+        "unit": "count"
+      }
+    ]
+  },
+  "metric_rows": [
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 330,
+      "observed_at": "2026-12-10T05:14:00+00:00"
+    }
+  ],
+  "dependency_rows": [
+    {
+      "observation_id": "e3078b26-d6cf-4984-a590-60bd9d5dcbac",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 115.0,
+      "unit": "ms",
+      "observed_at": "2026-12-10T05:14:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "30fe5bb2-349a-4c6a-8417-ad6e58e9fec2",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 1.0,
+      "unit": "count",
+      "observed_at": "2026-12-10T05:14:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "495db835-12c6-4d88-b4a3-f4e167449265",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 420.0,
+      "unit": "ms",
+      "observed_at": "2026-12-10T05:17:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "128beedb-d319-4449-a62b-215adb4a26cc",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 5.0,
+      "unit": "count",
+      "observed_at": "2026-12-10T05:17:00+00:00",
+      "source_kind": "simulated_observation"
+    }
+  ],
+  "fault_reads": false,
+  "fail_tools": [],
+  "empty_runbooks": false
+}
