@@ -1,4 +1,5 @@
 """Offline integration demo. Run from the checkout with python -m aiops_evidence."""
+import argparse
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -18,13 +19,20 @@ from aiops_evidence.worker import EvidenceWorker
 BOOKS = Path(__file__).resolve().parents[1] / "reports/a11-method-evidence/runbooks"
 
 
-def demo():
+def demo(*, hybrid=False):
     query = "orders 延迟升高 error_rate 数据库连接 排查方法"
     plans = iter([
         {"action": "call_tool", "tool": "search_runbooks", "parameters": {"query": query, "top_k": 3}},
         {"action": "call_tool", "tool": "query_dependency_metrics", "parameters": {"lookback_minutes": 5}},
         {"action": "finish"},
     ])
+    if hybrid:
+        query = "orders 服务排查方法"
+        plans = iter([
+            {"action": "call_tool", "tool": "query_metric_baseline",
+             "parameters": {"metric": "error_rate", "lookback_minutes": 5}},
+            {"action": "finish"},
+        ])
     sent = []
 
     def mock(request):
@@ -53,7 +61,7 @@ def demo():
         task = tasks.enqueue(incident["id"])
         config = ModelConfig(endpoint="https://mock.invalid/chat/completions", model="offline-mock",
                              attempt_timeout=1, total_timeout=2, retries=0, max_output_tokens_limit=2048)
-        worker = EvidenceWorker(tasks, model_config=config, model_transport=httpx.MockTransport(mock), runbook_dir=BOOKS)
+        worker = EvidenceWorker(tasks, model_config=config, model_transport=httpx.MockTransport(mock), runbook_dir=BOOKS, hybrid=hybrid)
         worker.run_once()
         with TestClient(create_app(db, model_config=config)) as api:
             response = api.get("/api/v1/tasks/" + task["id"])
@@ -65,7 +73,9 @@ def demo():
                   if e["event"] == "tool_completed" and e["request"]["tool"] == "search_runbooks"]
         if traced != [query] or not sent or any(query in prompt for prompt in sent):
             raise RuntimeError("Trace / report isolation failed")
-        return {"mode": "offline_http_mock", "task_status": row["status"],
+        actions = [{"source": e.get("source", "model"), "tool": e["request"]["tool"]}
+                   for e in result["graph_state"]["trace"] if e["event"] == "tool_completed"]
+        return {"actions": actions, "investigation_mode": result["investigation_mode"], "mode": "offline_http_mock", "task_status": row["status"],
                 "trace_only_search": traced, "report_contains_search": False,
                 "observed": evidence["facts"], "comparisons": evidence["comparison_options"],
                 "query_states": evidence["query_states"], "recipient": result["handoff_summary"]["recipient"],
@@ -73,4 +83,6 @@ def demo():
 
 
 if __name__ == "__main__":
-    print(json.dumps(demo(), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hybrid", action="store_true")
+    print(json.dumps(demo(hybrid=parser.parse_args().hybrid), ensure_ascii=False, indent=2))

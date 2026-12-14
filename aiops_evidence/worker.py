@@ -37,8 +37,46 @@ def planning_status(payload):
 
 
 class EvidenceGraph(InvestigationGraphV2):
+    def _prepare_tool(self, state):
+        # The inherited orders bootstrap passes an expanded window. Adapt only
+        # its trusted first action, never a model request, to the v2 schema.
+        seeded = (self.hybrid and state["tool_calls"] == 0 and state["trace"]
+                  and state["trace"][-1].get("event") == "program_observation_policy")
+        if seeded:
+            decision = {**state["decision"], "parameters": {"lookback_minutes": 5}}
+            state = {**state, "decision": decision}
+        prepared = super()._prepare_tool(state)
+        if seeded and prepared.get("pending_request"):
+            prepared["trace"][-1]["source"] = "program:orders_minimum_v1"
+        return prepared
+
+    async def _execute_tool(self, state, runtime):
+        first = await super()._execute_tool(state, runtime)
+        source = "program:orders_minimum_v1"
+        if state["trace"][-1].get("source") != source or not first.get("trace"):
+            return first
+        first["trace"][-1]["source"] = source
+        if state["tool_calls"] >= self.limits.max_tool_calls:
+            return first
+        # Keep the real first outcome, even when unavailable. Prepare and
+        # checkpoint the handbook read under the same limits and ownership.
+        service = state["initial_alert"]["service"]
+        decision = dict(action="call_tool", tool="search_runbooks", notes=[],
+                        parameters={"query": f"{service} 服务排查方法", "top_k": 3})
+        current = {**state, **first, "decision": decision}
+        current.update(super()._prepare_tool(current))
+        if current["status"] == "running":
+            current["trace"][-1]["source"] = source
+            second = await super()._execute_tool(current, runtime)
+            if second.get("trace"):
+                second["trace"][-1]["source"] = source
+            current.update(second)
+        return current
+
     def _prompt(self, state):
         instructions, data = super()._prompt(state).split("\nPlanning input: ", 1)
+        if self.hybrid:
+            instructions = instructions.replace("首查由程序执行", "初始取证由程序执行")
         payload = json.loads(data)
         payload["remaining_information"] = planning_status(payload)
         instructions = instructions.replace(
@@ -50,7 +88,8 @@ class EvidenceWorker(Worker):
     """The inherited lease fence and Mock-only transport checks still apply."""
 
     def __init__(self, tasks, *, model_config, model_transport, runbook_dir: Path,
-                 dependency_query=None):
+                 dependency_query=None, hybrid=False):
+        self.minimum_evidence = hybrid
         if model_config.max_output_tokens_limit < report.OUTPUT_TOKENS:
             raise ValueError("Compact reports require 2048 output tokens")
         limits = GraphLimits(max_model_calls=4, max_tool_calls=3, timeout_seconds=12)
@@ -81,11 +120,11 @@ class EvidenceWorker(Worker):
                 bounded = BudgetedManagerV2(manager, budget, graph_seconds=self.graph_limits.timeout_seconds,
                                             total_seconds=self.handler_budget - 2)
                 graph = EvidenceGraph(bounded, registry, limits=self.graph_limits, history_lookback=True,
-                                      report_contract=True)
+                                      report_contract=True, hybrid=self.minimum_evidence)
                 graph.structured_planning = True
                 state = await graph.run(alert, task_id=claim.task_id, checkpoint=checkpoint)
                 result.update(self._investigation_result(claim, state, partial=False))
-                result["investigation_mode"] = "compact_review"
+                result["investigation_mode"] = "compact_hybrid" if self.minimum_evidence else "compact_review"
                 try:
                     cat = catalogue_v3(state, self.index)
                     report.source_check(cat, self.index)

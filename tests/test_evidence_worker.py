@@ -36,7 +36,7 @@ def test_archived_input_removes_hypothesis_without_changing_trace_or_facts():
     assert report.binding("{}", cat) != report.binding("{}", before)
 
 
-def exercise(tmp_path, *, query=QUERY, mode="valid"):
+def exercise(tmp_path, *, query=QUERY, mode="valid", hybrid=False):
     db = tmp_path / "test.db"
     initialize_database(db)
     incidents = IncidentService(db)
@@ -56,6 +56,18 @@ def exercise(tmp_path, *, query=QUERY, mode="valid"):
                     "parameters": {"metric": NOTE, "start": "invalid", "end": "invalid"}}
     if mode == "planner_failure":
         plans[1] = {"action": "unknown"}
+    if hybrid:
+        query = "orders 服务排查方法"
+        baseline = {"action": "call_tool", "tool": "query_metric_baseline",
+                    "parameters": {"metric": "error_rate", "lookback_minutes": 5}}
+        if mode == "repeat":
+            plans = [plans[1]]
+        elif mode == "over":
+            plans = [baseline, plans[1]]
+        elif mode == "finish":
+            plans = [plans[-1]]
+        else:
+            plans = [baseline, plans[-1]]
     plans = iter(plans)
 
     async def dependencies(args):
@@ -72,6 +84,11 @@ def exercise(tmp_path, *, query=QUERY, mode="valid"):
     def mock(req):
         prompt = json.loads(req.content)["messages"][0]["content"]
         if "\nEvidence catalogue: " not in prompt:
+            if hybrid:
+                payload = json.loads(prompt.split("Planning input: ")[1])
+                assert payload["remaining_tool_calls"] == 3 - len(payload["tool_evidence"])
+                assert [x["tool"] for x in payload["tool_evidence"][:2]] == [
+                    "query_dependency_metrics", "search_runbooks"]
             reply = next(plans)
         else:
             reports.append(prompt)
@@ -89,7 +106,7 @@ def exercise(tmp_path, *, query=QUERY, mode="valid"):
     config = ModelConfig(endpoint="https://mock.invalid/chat/completions", model="offline-mock",
                          attempt_timeout=1, total_timeout=2, retries=0, max_output_tokens_limit=2048)
     worker = EvidenceWorker(tasks, model_config=config, model_transport=httpx.MockTransport(mock),
-                            runbook_dir=BOOKS, dependency_query=dependencies)
+                            runbook_dir=BOOKS, dependency_query=dependencies, hybrid=hybrid)
     assert worker.run_once() and not worker.run_once()
     row = TaskService(db).get(task["id"])
     result = row["result"]
@@ -174,3 +191,36 @@ def test_task_api_demo():
     assert view["trace_only_search"] == [QUERY] and not view["report_contains_search"]
     assert view["task_status"] == "succeeded" and view["review"] == "needs_review"
     assert not view["approved"]
+
+
+@pytest.mark.parametrize("mode,availability,items", [
+    ("found", "available", 2), ("valid", "no_data", 0),
+    ("partial", "available", 1), ("tool_error", "unavailable", 0),
+])
+def test_hybrid_worker_minimum_evidence(tmp_path, mode, availability, items):
+    row, reports = exercise(tmp_path, mode=mode, hybrid=True)
+    assert row["status"] == "succeeded" and len(reports) == 1
+    result = row["result"]
+    assert result["investigation_mode"] == "compact_hybrid"
+    graph = result["graph_state"]
+    assert graph["tool_calls"] == 3
+    completed = [e for e in graph["trace"] if e["event"] == "tool_completed"]
+    assert [e.get("source", "model") for e in completed] == [
+        "program:orders_minimum_v1", "program:orders_minimum_v1", "model"]
+    assert completed[0]["request"]["parameters"]["service"] == "orders"
+    assert completed[-1]["request"]["tool"] == "query_metric_baseline"
+    dep = graph["evidence"][0]
+    assert dep["availability"] == availability and len(dep["items"]) == items
+    assert not result["compact_draft"]["accepted"]
+
+
+@pytest.mark.parametrize("mode,code,count", [
+    ("repeat", "repeated_tool_request", 2), ("over", "tool_budget_exhausted", 3),
+    ("finish", None, 2),
+])
+def test_hybrid_keeps_original_limits(tmp_path, mode, code, count):
+    row, reports = exercise(tmp_path, mode=mode, hybrid=True)
+    assert row["result"]["graph_state"]["tool_calls"] == count
+    assert row["status"] == ("failed" if code else "succeeded")
+    assert row["error_code"] == code
+    assert len(reports) == (0 if code else 1)
