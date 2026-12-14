@@ -1,0 +1,30 @@
+[
+  {
+    "case": "R1",
+    "arm": "hybrid",
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "search_runbooks"
+    ],
+    "seen": [
+      "available"
+    ],
+    "calls": 2,
+    "attempts": 1
+  },
+  {
+    "case": "R2",
+    "arm": "hybrid",
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "search_runbooks"
+    ],
+    "seen": [
+      "tool_failed"
+    ],
+    "calls": 2,
+    "attempts": 1
+  }
+]
