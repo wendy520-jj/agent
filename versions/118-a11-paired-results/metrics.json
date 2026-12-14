@@ -1,0 +1,47 @@
+{
+  "dynamic": {
+    "tasks": 12,
+    "models": {
+      "deepseek-flash": 44
+    },
+    "calls": 44,
+    "input": 83535,
+    "output": 10309,
+    "estimate_cny": "0.249542",
+    "exposure": {
+      "available": 2,
+      "no_data": 1,
+      "partial": 1,
+      "tool_failed": 1
+    },
+    "reports": 6,
+    "first_structure": 5,
+    "final_structure": 6,
+    "errors": {
+      "missing_method_evidence": 4,
+      "invalid_model_output": 2
+    },
+    "revisions": 1
+  },
+  "fixed": {
+    "tasks": 12,
+    "models": {
+      "deepseek-flash": 12
+    },
+    "calls": 12,
+    "input": 34169,
+    "output": 10271,
+    "estimate_cny": "0.150506",
+    "exposure": {
+      "available": 3,
+      "no_data": 3,
+      "partial": 3,
+      "tool_failed": 3
+    },
+    "reports": 12,
+    "first_structure": 12,
+    "final_structure": 12,
+    "errors": {},
+    "revisions": 0
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "approval_granted": false,
+  "initial_alert": {
+    "event_id": "fadb6a5c-cd2d-562f-8570-5aecd8e6f884",
+    "service": "orders",
+    "alert_at": "2026-12-10T01:17:00Z",
+    "metrics": [
+      {
+        "metric": "error_rate",
+        "value": 0.18,
+        "unit": "ratio",
+        "observed_at": "2026-12-10T01:17:00Z"
+      },
+      {
+        "metric": "latency_ms",
+        "value": 510.0,
+        "unit": "ms",
+        "observed_at": "2026-12-10T01:17:00Z"
+      },
+      {
+        "metric": "db_connections",
+        "value": 28.0,
+        "unit": "count",
+        "observed_at": "2026-12-10T01:17:00Z"
+      }
+    ]
+  },
+  "graph_state": {
+    "initial_alert": {
+      "event_id": "fadb6a5c-cd2d-562f-8570-5aecd8e6f884",
+      "service": "orders",
+      "alert_at": "2026-12-10T01:17:00Z",
+      "metrics": [
+        {
+          "metric": "error_rate",
+          "value": 0.18,
+          "unit": "ratio",
+          "observed_at": "2026-12-10T01:17:00Z"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 510.0,
+          "unit": "ms",
+          "observed_at": "2026-12-10T01:17:00Z"
+        },
+        {
+          "metric": "db_connections",
+          "value": 28.0,
+          "unit": "count",
+          "observed_at": "2026-12-10T01:17:00Z"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "tool": "query_metric_baseline",
+        "status": "success",
+        "availability": "available",
+        "items": [
+          {
+            "service": "orders",
+            "metric": "latency_ms",
+            "unit": "ms",
+            "sample_count": 1,
+            "mean": 670.0,
+            "min": 670.0,
+            "max": 670.0,
+            "first_observed_at": "2026-12-10T01:14:00+00:00",
+            "last_observed_at": "2026-12-10T01:14:00+00:00",
+            "reference_kind": "historical_reference_not_verified_healthy"
+          }
+        ],
+        "error_code": null
+      },
+      {
+        "tool": "query_dependency_metrics",
+        "status": "error",
+        "availability": "unavailable",
+        "items": [],
+        "error_code": "tool_failed"
+      }
+    ],
+    "trace": [
+      {
+        "node": "prepare_model",
+        "event": "model_started"
+      },
+      {
+        "node": "plan",
+        "event": "model_decision",
+        "decision": {
+          "action": "call_tool",
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "metric": "latency_ms",
+            "lookback_minutes": 30
+          },
+          "notes": [
+            "告警显示延迟510ms、错误率0.18，但无历史对照；先取延迟历史基线以判断是否升高。",
+            "剩余3次额度，后续按缺口补依赖观测与手册方法证据。"
+          ]
+        },
+        "model_call": {
+          "request_id": "ffe02fb7-ce79-4c82-9c04-785ece27b179",
+          "model": "deepseek-flash",
+          "provider_model": "deepseek-flash",
+          "task_id": null,
+          "status": "succeeded",
+          "error_code": null,
+          "attempts": 1,
+          "latency_ms": 761.0885000322014,
+          "queue_ms": 0.009500072337687016,
+          "input_tokens": 1316,
+          "output_tokens": 82,
+          "cache_hit_tokens": 768,
+          "cache_miss_tokens": 548,
+          "usage_complete": true,
+          "estimated_cost_usd": null
+        }
+      },
+      {
+        "node": "prepare_tool",
+        "event": "tool_started",
+        "tool": "query_metric_baseline",
+        "parameters": {
+          "service": "orders",
+          "metric": "latency_ms",
+          "start": "2026-12-10T00:47:00Z",
+          "end": "2026-12-10T01:16:59.999999Z",
+          "limit": 100,
+          "alert_at": "2026-12-10T01:17:00+00:00"
+        },
+        "requested_parameters": {
+          "metric": "latency_ms",
+          "lookback_minutes": 30
+        },
+        "window_source": "server_alert_time"
+      },
+      {
+        "node": "execute_tool",
+        "event": "tool_completed",
+        "request": {
+          "tool": "query_metric_baseline",
+          "parameters": {
+            "service": "orders",
+            "metric": "latency_ms",
+            "start": "2026-12-10T00:47:00Z",
+            "end": "2026-12-10T01:16:59.999999Z",
+            "limit": 100,
+            "alert_at": "2026-12-10T01:17:00+00:00"
+          }
+        },
+        "result": {
+          "request_id": "9c0b37e4-be62-41fc-b6c2-391ed2e15010",
+          "tool": "query_metric_baseline",
+          "status": "success",
+          "items": [
+            {
+              "service": "orders",
+              "metric": "latency_ms",
+              "unit": "ms",
+              "sample_count": 1,
+              "mean": 670.0,
+              "min": 670.0,
+              "max": 670.0,
+              "first_observed_at": "2026-12-10T01:14:00+00:00",
+              "last_observed_at": "2026-12-10T01:14:00+00:00",
+              "reference_kind": "historical_reference_not_verified_healthy"
+            }
+          ],
+          "error_code": null,
+          "latency_ms": 2.6138999965041876
+        }
+      },
+      {
+        "node": "prepare_model",
+        "event": "model_started"
+      },
+      {
+        "node": "plan",
+        "event": "model_decision",
+        "decision": {
+          "action": "call_tool",
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "lookback_minutes": 30
+          },
+          "notes": [
+            "已查延迟历史参考，但单点且非健康证明；需依赖窗口观测补证。",
+            "剩余2次额度，先查依赖窗口，再视结果决定手册或业务指标。"
+          ]
+        },
+        "model_call": {
+          "request_id": "158e8884-6cda-4280-9e47-f6be70a4b770",
+          "model": "deepseek-flash",
+          "provider_model": "deepseek-flash",
+          "task_id": null,
+          "status": "succeeded",
+          "error_code": null,
+          "attempts": 1,
+          "latency_ms": 811.3412000238895,
+          "queue_ms": 0.009200070053339005,
+          "input_tokens": 1685,
+          "output_tokens": 71,
+          "cache_hit_tokens": 768,
+          "cache_miss_tokens": 917,
+          "usage_complete": true,
+          "estimated_cost_usd": null
+        }
+      },
+      {
+        "node": "prepare_tool",
+        "event": "tool_started",
+        "tool": "query_dependency_metrics",
+        "parameters": {
+          "service": "orders",
+          "start": "2026-12-10T00:47:00Z",
+          "end": "2026-12-10T01:17:00Z",
+          "limit": 100
+        },
+        "requested_parameters": {
+          "lookback_minutes": 30
+        },
+        "window_source": "server_alert_time"
+      },
+      {
+        "node": "execute_tool",
+        "event": "tool_completed",
+        "request": {
+          "tool": "query_dependency_metrics",
+          "parameters": {
+            "service": "orders",
+            "start": "2026-12-10T00:47:00Z",
+            "end": "2026-12-10T01:17:00Z",
+            "limit": 100
+          }
+        },
+        "result": {
+          "request_id": "df8dc48b-33bc-474e-8110-ec972eaa4b74",
+          "tool": "query_dependency_metrics",
+          "status": "error",
+          "items": [],
+          "error_code": "tool_failed",
+          "latency_ms": 0.057299970649182796
+        }
+      },
+      {
+        "node": "prepare_model",
+        "event": "model_started"
+      },
+      {
+        "node": "plan",
+        "event": "model_decision",
+        "decision": {
+          "action": "finish",
+          "tool": null,
+          "parameters": {},
+          "notes": [
+            "现有证据：告警时 error_rate=0.18、latency_ms=510、db_connections=28；历史参考 latency_ms=670（单样本，非健康证明），不能据此判定延迟升高。",
+            "依赖窗口查询失败（tool_failed），依赖侧无可用观测；未查业务指标基线，也未检索手册，均属证据缺口。",
+            "额度仅剩1次，无法同时补齐业务基线、依赖观测和手册引文；优先保留如实未完成，不硬凑方法结论。",
+            "下一步：由值班SRE/服务负责人重试依赖窗口观测，并补查 error_rate/db_connections 历史基线及手册；候选仅可条件式表述为连接池或下游依赖相关，待验证。"
+          ]
+        },
+        "model_call": {
+          "request_id": "0f26652c-a962-480d-9972-20900e0cef20",
+          "model": "deepseek-flash",
+          "provider_model": "deepseek-flash",
+          "task_id": null,
+          "status": "succeeded",
+          "error_code": null,
+          "attempts": 1,
+          "latency_ms": 1343.7505000038072,
+          "queue_ms": 0.009399955160915852,
+          "input_tokens": 1829,
+          "output_tokens": 167,
+          "cache_hit_tokens": 768,
+          "cache_miss_tokens": 1061,
+          "usage_complete": true,
+          "estimated_cost_usd": null
+        }
+      }
+    ],
+    "model_calls": 3,
+    "tool_calls": 2,
+    "seen_requests": [
+      "{\"parameters\": {\"alert_at\": \"2026-12-10T01:17:00+00:00\", \"end\": \"2026-12-10T01:16:59.999999Z\", \"limit\": 100, \"metric\": \"latency_ms\", \"service\": \"orders\", \"start\": \"2026-12-10T00:47:00Z\"}, \"tool\": \"query_metric_baseline\"}",
+      "{\"parameters\": {\"end\": \"2026-12-10T01:17:00Z\", \"limit\": 100, \"service\": \"orders\", \"start\": \"2026-12-10T00:47:00Z\"}, \"tool\": \"query_dependency_metrics\"}"
+    ],
+    "decision": {
+      "action": "finish",
+      "tool": null,
+      "parameters": {},
+      "notes": [
+        "现有证据：告警时 error_rate=0.18、latency_ms=510、db_connections=28；历史参考 latency_ms=670（单样本，非健康证明），不能据此判定延迟升高。",
+        "依赖窗口查询失败（tool_failed），依赖侧无可用观测；未查业务指标基线，也未检索手册，均属证据缺口。",
+        "额度仅剩1次，无法同时补齐业务基线、依赖观测和手册引文；优先保留如实未完成，不硬凑方法结论。",
+        "下一步：由值班SRE/服务负责人重试依赖窗口观测，并补查 error_rate/db_connections 历史基线及手册；候选仅可条件式表述为连接池或下游依赖相关，待验证。"
+      ]
+    },
+    "pending_request": null,
+    "status": "needs_review",
+    "stop_reason": "model_finished",
+    "notes": [
+      "现有证据：告警时 error_rate=0.18、latency_ms=510、db_connections=28；历史参考 latency_ms=670（单样本，非健康证明），不能据此判定延迟升高。",
+      "依赖窗口查询失败（tool_failed），依赖侧无可用观测；未查业务指标基线，也未检索手册，均属证据缺口。",
+      "额度仅剩1次，无法同时补齐业务基线、依赖观测和手册引文；优先保留如实未完成，不硬凑方法结论。",
+      "下一步：由值班SRE/服务负责人重试依赖窗口观测，并补查 error_rate/db_connections 历史基线及手册；候选仅可条件式表述为连接池或下游依赖相关，待验证。"
+    ]
+  },
+  "handoff_summary": {
+    "source": "program:trace_and_catalogue_handoff_v1",
+    "not_model_diagnosis": true,
+    "reason": "Diagnosis not fully accepted or pending independent review",
+    "required": true,
+    "service": "orders",
+    "observed_facts": [
+      {
+        "evidence_id": "alert:0",
+        "kind": "measurement",
+        "metric": "error_rate",
+        "value": 0.18,
+        "unit": "ratio",
+        "observed_at": "2026-12-10T01:17:00Z"
+      },
+      {
+        "evidence_id": "alert:1",
+        "kind": "measurement",
+        "metric": "latency_ms",
+        "value": 510.0,
+        "unit": "ms",
+        "observed_at": "2026-12-10T01:17:00Z"
+      },
+      {
+        "evidence_id": "alert:2",
+        "kind": "measurement",
+        "metric": "db_connections",
+        "value": 28.0,
+        "unit": "count",
+        "observed_at": "2026-12-10T01:17:00Z"
+      },
+      {
+        "kind": "reference",
+        "metric": "latency_ms",
+        "value": 670.0,
+        "unit": "ms",
+        "sample_count": 1,
+        "reference_kind": "historical_reference_not_verified_healthy",
+        "first_observed_at": "2026-12-10T01:14:00+00:00",
+        "last_observed_at": "2026-12-10T01:14:00+00:00",
+        "evidence_id": "tool:0:0"
+      }
+    ],
+    "actual_tool_outcomes": [
+      {
+        "tool_index": 0,
+        "tool": "query_metric_baseline",
+        "availability": "available",
+        "error_code": null
+      },
+      {
+        "tool_index": 1,
+        "tool": "query_dependency_metrics",
+        "availability": "unavailable",
+        "error_code": "tool_failed"
+      }
+    ],
+    "claim_review": [],
+    "unqueried_tools": [
+      "query_metrics",
+      "search_runbooks"
+    ],
+    "missing_evidence": [
+      "Root cause not confirmed; no verified healthy threshold/baseline is established by a handbook."
+    ],
+    "recipient": "orders service owner / on-call operator",
+    "next_actions": [
+      "Check original tool status: no_data is missing coverage, unavailable is tool failure.",
+      "Obtain matching request traces/error logs and configured thresholds or validated baseline; compare alternatives."
+    ],
+    "diagnosis_original_preserved": true,
+    "notification_sent": false,
+    "approval_granted": false,
+    "warning": "Program summary is not proof of root cause, healthy state, delivered handoff or model success."
+  },
+  "catalogue": {
+    "event_id": "fadb6a5c-cd2d-562f-8570-5aecd8e6f884",
+    "service": "orders",
+    "alert_at": "2026-12-10T01:17:00+00:00",
+    "facts": [
+      {
+        "evidence_id": "alert:0",
+        "kind": "measurement",
+        "metric": "error_rate",
+        "value": 0.18,
+        "unit": "ratio",
+        "observed_at": "2026-12-10T01:17:00Z"
+      },
+      {
+        "evidence_id": "alert:1",
+        "kind": "measurement",
+        "metric": "latency_ms",
+        "value": 510.0,
+        "unit": "ms",
+        "observed_at": "2026-12-10T01:17:00Z"
+      },
+      {
+        "evidence_id": "alert:2",
+        "kind": "measurement",
+        "metric": "db_connections",
+        "value": 28.0,
+        "unit": "count",
+        "observed_at": "2026-12-10T01:17:00Z"
+      },
+      {
+        "kind": "reference",
+        "metric": "latency_ms",
+        "value": 670.0,
+        "unit": "ms",
+        "sample_count": 1,
+        "reference_kind": "historical_reference_not_verified_healthy",
+        "first_observed_at": "2026-12-10T01:14:00+00:00",
+        "last_observed_at": "2026-12-10T01:14:00+00:00",
+        "evidence_id": "tool:0:0"
+      }
+    ],
+    "runbooks": [],
+    "tool_outcomes": [
+      {
+        "tool_index": 0,
+        "tool": "query_metric_baseline",
+        "availability": "available",
+        "error_code": null
+      },
+      {
+        "tool_index": 1,
+        "tool": "query_dependency_metrics",
+        "availability": "unavailable",
+        "error_code": "tool_failed"
+      }
+    ],
+    "query_states": [
+      {
+        "tool": "query_dependency_metrics",
+        "queried": true,
+        "attempts": [
+          {
+            "query_id": "result:1",
+            "parameters": {
+              "service": "orders",
+              "start": "2026-12-10T00:47:00Z",
+              "end": "2026-12-10T01:17:00Z",
+              "limit": 100
+            },
+            "availability": "unavailable",
+            "error_code": "tool_failed",
+            "item_count": 0
+          }
+        ]
+      },
+      {
+        "tool": "query_metric_baseline",
+        "queried": true,
+        "attempts": [
+          {
+            "query_id": "result:0",
+            "parameters": {
+              "service": "orders",
+              "metric": "latency_ms",
+              "start": "2026-12-10T00:47:00Z",
+              "end": "2026-12-10T01:16:59.999999Z",
+              "limit": 100,
+              "alert_at": "2026-12-10T01:17:00+00:00"
+            },
+            "availability": "available",
+            "error_code": null,
+            "item_count": 1
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "queried": false,
+        "attempts": []
+      },
+      {
+        "tool": "search_runbooks",
+        "queried": false,
+        "attempts": []
+      }
+    ],
+    "quote_options": [],
+    "comparison_options": [
+      {
+        "metric": "latency_ms",
+        "unit": "ms",
+        "before_id": "tool:0:0",
+        "after_id": "alert:1",
+        "relation": "lower",
+        "scope": "relative_numeric_only",
+        "contains_unverified_reference": true,
+        "proves_health_or_root_cause": false,
+        "proves_sustained_trend": false
+      }
+    ]
+  },
+  "failure": "missing_method_evidence"
+}

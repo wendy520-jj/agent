@@ -1,0 +1,361 @@
+[
+  {
+    "failure": "missing_method_evidence",
+    "path": [
+      "query_metric_baseline",
+      "query_dependency_metrics"
+    ],
+    "seen": [
+      "available"
+    ],
+    "calls": 3,
+    "attempts": 0,
+    "case": "I01",
+    "arm": "dynamic",
+    "seconds": 3.229
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "available"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I01",
+    "arm": "fixed",
+    "seconds": 3.686
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "available"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I02",
+    "arm": "fixed",
+    "seconds": 3.308
+  },
+  {
+    "failure": "invalid_model_output",
+    "path": [
+      "query_metric_baseline",
+      "query_dependency_metrics",
+      "search_runbooks"
+    ],
+    "seen": [
+      "available"
+    ],
+    "calls": 4,
+    "attempts": 0,
+    "case": "I02",
+    "arm": "dynamic",
+    "seconds": 5.033
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [],
+    "calls": 4,
+    "attempts": 1,
+    "case": "I03",
+    "arm": "dynamic",
+    "seconds": 6.369
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "available"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I03",
+    "arm": "fixed",
+    "seconds": 4.036
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "no_data"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I04",
+    "arm": "fixed",
+    "seconds": 3.677
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [],
+    "calls": 5,
+    "attempts": 2,
+    "case": "I04",
+    "arm": "dynamic",
+    "seconds": 8.335
+  },
+  {
+    "failure": "missing_method_evidence",
+    "path": [
+      "query_metric_baseline",
+      "query_dependency_metrics"
+    ],
+    "seen": [
+      "no_data"
+    ],
+    "calls": 3,
+    "attempts": 0,
+    "case": "I05",
+    "arm": "dynamic",
+    "seconds": 3.389
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "no_data"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I05",
+    "arm": "fixed",
+    "seconds": 3.493
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "no_data"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I06",
+    "arm": "fixed",
+    "seconds": 3.906
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [],
+    "calls": 4,
+    "attempts": 1,
+    "case": "I06",
+    "arm": "dynamic",
+    "seconds": 6.435
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [],
+    "calls": 4,
+    "attempts": 1,
+    "case": "I07",
+    "arm": "dynamic",
+    "seconds": 6.932
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "partial"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I07",
+    "arm": "fixed",
+    "seconds": 4.275
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "partial"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I08",
+    "arm": "fixed",
+    "seconds": 3.748
+  },
+  {
+    "failure": "missing_method_evidence",
+    "path": [
+      "query_metric_baseline",
+      "query_dependency_metrics"
+    ],
+    "seen": [
+      "partial"
+    ],
+    "calls": 3,
+    "attempts": 0,
+    "case": "I08",
+    "arm": "dynamic",
+    "seconds": 3.791
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [],
+    "calls": 4,
+    "attempts": 1,
+    "case": "I09",
+    "arm": "dynamic",
+    "seconds": 7.719
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "partial"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I09",
+    "arm": "fixed",
+    "seconds": 3.87
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "tool_failed"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I10",
+    "arm": "fixed",
+    "seconds": 3.647
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [],
+    "calls": 4,
+    "attempts": 1,
+    "case": "I10",
+    "arm": "dynamic",
+    "seconds": 8.332
+  },
+  {
+    "failure": "invalid_model_output",
+    "path": [
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [],
+    "calls": 3,
+    "attempts": 0,
+    "case": "I11",
+    "arm": "dynamic",
+    "seconds": 4.009
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "tool_failed"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I11",
+    "arm": "fixed",
+    "seconds": 3.176
+  },
+  {
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "tool_failed"
+    ],
+    "calls": 1,
+    "attempts": 1,
+    "case": "I12",
+    "arm": "fixed",
+    "seconds": 4.044
+  },
+  {
+    "failure": "missing_method_evidence",
+    "path": [
+      "query_metric_baseline",
+      "query_dependency_metrics"
+    ],
+    "seen": [
+      "tool_failed"
+    ],
+    "calls": 3,
+    "attempts": 0,
+    "case": "I12",
+    "arm": "dynamic",
+    "seconds": 3.249
+  }
+]
