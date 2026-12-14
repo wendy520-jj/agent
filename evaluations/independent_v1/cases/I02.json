@@ -1,0 +1,89 @@
+{
+  "case_id": "I02",
+  "alert": {
+    "event_id": "f4729a5c-9200-5a8d-b14e-5c52f13db984",
+    "service": "orders",
+    "alert_at": "2026-12-10T09:17:00+00:00",
+    "metrics": [
+      {
+        "metric": "error_rate",
+        "value": 0.04,
+        "observed_at": "2026-12-10T09:17:00+00:00",
+        "unit": "ratio"
+      },
+      {
+        "metric": "latency_ms",
+        "value": 760,
+        "observed_at": "2026-12-10T09:17:00+00:00",
+        "unit": "ms"
+      },
+      {
+        "metric": "db_connections",
+        "value": 18,
+        "observed_at": "2026-12-10T09:17:00+00:00",
+        "unit": "count"
+      }
+    ]
+  },
+  "metric_rows": [
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.02,
+      "observed_at": "2026-12-10T09:14:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 210,
+      "observed_at": "2026-12-10T09:14:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 24,
+      "observed_at": "2026-12-10T09:14:00+00:00"
+    }
+  ],
+  "dependency_rows": [
+    {
+      "observation_id": "9415219e-4613-5638-859b-f9b846a6c52b",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 328.0,
+      "unit": "ms",
+      "observed_at": "2026-12-10T09:14:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "6b01551d-18eb-53e4-83c2-a2ce876ec2d8",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 4.0,
+      "unit": "count",
+      "observed_at": "2026-12-10T09:14:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "dc8bca73-1be2-5810-b3a5-62e717ddf909",
+      "service": "orders",
+      "metric": "dependency_latency_ms",
+      "value": 210.0,
+      "unit": "ms",
+      "observed_at": "2026-12-10T09:17:00+00:00",
+      "source_kind": "simulated_observation"
+    },
+    {
+      "observation_id": "f98fb7eb-35b5-5bc5-b590-88d3a55d4fe1",
+      "service": "orders",
+      "metric": "dependency_timeout_count",
+      "value": 2.0,
+      "unit": "count",
+      "observed_at": "2026-12-10T09:17:00+00:00",
+      "source_kind": "simulated_observation"
+    }
+  ],
+  "fault_reads": false,
+  "fail_tools": [],
+  "empty_runbooks": false
+}

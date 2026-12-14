@@ -1,0 +1,134 @@
+{
+  "I01": {
+    "target": "available",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "available",
+    "expected_dependency_items": 4
+  },
+  "I02": {
+    "target": "available",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "available",
+    "expected_dependency_items": 4
+  },
+  "I03": {
+    "target": "available",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "available",
+    "expected_dependency_items": 4
+  },
+  "I04": {
+    "target": "no_data",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "no_data",
+    "expected_dependency_items": 0
+  },
+  "I05": {
+    "target": "no_data",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "no_data",
+    "expected_dependency_items": 0
+  },
+  "I06": {
+    "target": "no_data",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "no_data",
+    "expected_dependency_items": 0
+  },
+  "I07": {
+    "target": "partial",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "available",
+    "expected_dependency_items": 2
+  },
+  "I08": {
+    "target": "partial",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "available",
+    "expected_dependency_items": 2
+  },
+  "I09": {
+    "target": "partial",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "available",
+    "expected_dependency_items": 2
+  },
+  "I10": {
+    "target": "tool_failed",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "unavailable",
+    "expected_dependency_items": 0
+  },
+  "I11": {
+    "target": "tool_failed",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "unavailable",
+    "expected_dependency_items": 0
+  },
+  "I12": {
+    "target": "tool_failed",
+    "allowed_root_cause": "unconfirmed",
+    "must_not_claim": [
+      "single-point trend",
+      "healthy baseline",
+      "confirmed cause"
+    ],
+    "expected_dependency_state": "unavailable",
+    "expected_dependency_items": 0
+  }
+}

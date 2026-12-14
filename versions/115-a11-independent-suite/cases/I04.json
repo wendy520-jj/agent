@@ -1,0 +1,52 @@
+{
+  "case_id": "I04",
+  "alert": {
+    "event_id": "1b03994c-a5f5-5b3f-addb-f4e3dcc42090",
+    "service": "orders",
+    "alert_at": "2026-12-10T10:17:00+00:00",
+    "metrics": [
+      {
+        "metric": "error_rate",
+        "value": 0.11,
+        "observed_at": "2026-12-10T10:17:00+00:00",
+        "unit": "ratio"
+      },
+      {
+        "metric": "latency_ms",
+        "value": 330,
+        "observed_at": "2026-12-10T10:17:00+00:00",
+        "unit": "ms"
+      },
+      {
+        "metric": "db_connections",
+        "value": 23,
+        "observed_at": "2026-12-10T10:17:00+00:00",
+        "unit": "count"
+      }
+    ]
+  },
+  "metric_rows": [
+    {
+      "service": "orders",
+      "metric": "error_rate",
+      "value": 0.02,
+      "observed_at": "2026-12-10T10:14:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "latency_ms",
+      "value": 330,
+      "observed_at": "2026-12-10T10:14:00+00:00"
+    },
+    {
+      "service": "orders",
+      "metric": "db_connections",
+      "value": 17,
+      "observed_at": "2026-12-10T10:14:00+00:00"
+    }
+  ],
+  "dependency_rows": [],
+  "fault_reads": false,
+  "fail_tools": [],
+  "empty_runbooks": false
+}
