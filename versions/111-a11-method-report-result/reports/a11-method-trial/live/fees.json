@@ -1,0 +1,43 @@
+{
+  "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "rates_cny_per_million_hit_miss_output": [
+    "0.02",
+    "1",
+    "4"
+  ],
+  "period": "off peak",
+  "calls": [
+    {
+      "index": 1,
+      "beijing": "2026-12-14T18:00:47.420761+08:00",
+      "estimated_cny": "0.0037072",
+      "usage": {
+        "prompt_tokens": 3116,
+        "completion_tokens": 775,
+        "total_tokens": 3891,
+        "prompt_tokens_details": {
+          "cached_tokens": 2560
+        },
+        "prompt_cache_hit_tokens": 2560,
+        "prompt_cache_miss_tokens": 556
+      }
+    },
+    {
+      "index": 2,
+      "beijing": "2026-12-14T18:01:12.561058+08:00",
+      "estimated_cny": "0.00424744",
+      "usage": {
+        "prompt_tokens": 4206,
+        "completion_tokens": 763,
+        "total_tokens": 4969,
+        "prompt_tokens_details": {
+          "cached_tokens": 3072
+        },
+        "prompt_cache_hit_tokens": 3072,
+        "prompt_cache_miss_tokens": 1134
+      }
+    }
+  ],
+  "estimated_cny": "0.00795464",
+  "invoice": false
+}

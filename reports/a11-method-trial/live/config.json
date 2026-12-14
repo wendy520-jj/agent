@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "attempt_timeout": 40.0,
+  "total_timeout": 45.0,
+  "retries": 0,
+  "concurrency": 1,
+  "backoff": 0.2,
+  "thinking_mode": "disabled",
+  "json_output": true,
+  "max_output_tokens_limit": 2048,
+  "input_usd_per_million": null,
+  "output_usd_per_million": null
+}

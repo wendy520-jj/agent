@@ -1,0 +1,34 @@
+{
+  "reviewer": "Codex independent evidence review",
+  "binding_sha256": "d86077055fe827d989590c49776aa75b0dd162f2a319500b994623646c619d15",
+  "issues": [
+    {
+      "evidence_ids": [
+        "alert:0",
+        "alert:1"
+      ],
+      "path": [
+        "conclusions",
+        0,
+        "statement"
+      ],
+      "code": "evidence_conflict",
+      "message": "候选原因尚未确认，但正文预设订单错误率与延迟升高。两者只有单点，没有同指标历史对照。"
+    },
+    {
+      "evidence_ids": [
+        "alert:0",
+        "alert:2",
+        "tool:1:0"
+      ],
+      "path": [
+        "conclusions",
+        0,
+        "basis_ids",
+        0
+      ],
+      "code": "evidence_conflict",
+      "message": "r1 的第一项以前提订单错误率升高为条件，现有观测未建立该前提，conditions 未区分此条件与已适用的归因限制。"
+    }
+  ]
+}

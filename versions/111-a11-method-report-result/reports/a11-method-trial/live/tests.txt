@@ -1,0 +1,4 @@
+.venv\Scripts\python.exe -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_a11_method_trial.py tests/test_a11_method_evidence.py tests/test_a11_compact_report.py --tb=short
+.....................................................                    [100%]
+53 passed in 3.79s
+Exit 0
