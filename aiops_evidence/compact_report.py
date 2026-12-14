@@ -90,6 +90,14 @@ def evidence_view(catalogue):
         fact["evidence_id"] for fact in view["facts"]
         if fact["kind"] == "measurement" and fact["evidence_id"] not in compared
     ]
+    # Only the report input is annotated. Never mutate observations or the review binding.
+    view["comparison_by_observation"] = {}
+    for fact in view["facts"]:
+        if fact["kind"] == "measurement":
+            view["comparison_by_observation"][fact["evidence_id"]] = [
+                {"id": item["before_id"], "relation": item["relation"]}
+                for item in view["comparison_options"] if item["after_id"] == fact["evidence_id"]
+            ]
     view["quote_options"] = [{k: q[k] for k in ("source_id", "excerpt_id", "quote")} for q in catalogue["quote_options"]]
     view["sources"] = [{k: b[k] for k in ("source_id", "title", "revision")} for b in catalogue["runbooks"]]
     return view
@@ -104,7 +112,7 @@ def prompt(catalogue):
         "method独立写排查方法并选引用，完整合同至少一个method；rule独立保留手册一般前提与有限结论并选引用，不能代替method。"
         "手册摘录存在不等于支持主张，更不等于规则适用本例；未知前提不能写成现场事实，限制不能当正向原因。"
         "数值和单位以facts为准，comparison_options仅证明同指标相对变化，不证明健康、持续性或根因。"
-        "observations_without_prior_comparison列出的观测没有更早的可比值，不能据此断言升降；依赖延迟不等于订单总延迟；历史参考未验证健康。"
+        "comparison_by_observation按观测ID列出对照，空列表只能陈述数值，不能断言升降。告警中出现的指标不等于越过阈值；手册前提不是现场事实。依赖延迟不等于订单总延迟；历史参考未验证健康。"
         "query_states未查/查空/失败严格区分；无数据不等于零或健康，不推测未查询的隐藏数据。"
         "handoff只给具体岗位及可执行补证行动，结合目录和候选条件阅读；不再重复数值、原因或缺口清单。"
         "只选择实际quote_options的source_id/excerpt_id，服务器提取原文；结构通过仍需事实及语义复核。"

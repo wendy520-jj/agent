@@ -1,0 +1,46 @@
+{
+  "I01": {
+    "original": "unqueried_tools尚未尝试，可能补充不同类型证据；没有查询不代表一定有数据。也可finish，如实总结现有事实和缺口。",
+    "new": "手册未查。现在finish只能交接，无法生成完整报告。仅剩一次工具机会，若要成稿需现在用search_runbooks检索适用方法。",
+    "remaining": 1
+  },
+  "I05": {
+    "original": "unqueried_tools尚未尝试，可能补充不同类型证据；没有查询不代表一定有数据。也可finish，如实总结现有事实和缺口。",
+    "new": "手册未查。现在finish只能交接，无法生成完整报告。仅剩一次工具机会，若要成稿需现在用search_runbooks检索适用方法。",
+    "remaining": 1
+  },
+  "I08": {
+    "original": "unqueried_tools尚未尝试，可能补充不同类型证据；没有查询不代表一定有数据。也可finish，如实总结现有事实和缺口。",
+    "new": "手册未查。现在finish只能交接，无法生成完整报告。仅剩一次工具机会，若要成稿需现在用search_runbooks检索适用方法。",
+    "remaining": 1
+  },
+  "I12": {
+    "original": "unqueried_tools尚未尝试，可能补充不同类型证据；没有查询不代表一定有数据。也可finish，如实总结现有事实和缺口。",
+    "new": "手册未查。现在finish只能交接，无法生成完整报告。仅剩一次工具机会，若要成稿需现在用search_runbooks检索适用方法。",
+    "remaining": 1
+  },
+  "I01-fixed": {
+    "alert:0": [],
+    "alert:1": [
+      {
+        "id": "tool:1:0",
+        "relation": "equal"
+      }
+    ],
+    "alert:2": [],
+    "tool:0:0": [],
+    "tool:0:1": [],
+    "tool:0:2": [
+      {
+        "id": "tool:0:0",
+        "relation": "higher"
+      }
+    ],
+    "tool:0:3": [
+      {
+        "id": "tool:0:1",
+        "relation": "higher"
+      }
+    ]
+  }
+}

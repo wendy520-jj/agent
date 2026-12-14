@@ -19,11 +19,31 @@ from app.tools.investigation import create_registry
 from app.worker import InvestigationTaskError, Worker
 
 
+def planning_status(payload):
+    """Expose the consequence of stopping without inventing a successful search."""
+    searches = [x for x in payload["tool_evidence"] if x["tool"] == "search_runbooks"]
+    remaining = payload["remaining_tool_calls"]
+    if any(x["availability"] == "available" and x["items"] for x in searches):
+        return "已取得手册片段，仍需核对方法是否受支持。可按证据缺口继续调查或结束。"
+    status = "手册未查" if not searches else "手册已查但未取得可引用片段"
+    consequence = status + "。现在finish只能交接，无法生成完整报告。"
+    if remaining <= 0:
+        return consequence + "额度已用尽，必须finish并说明缺口。"
+    if "search_runbooks" not in payload["available_tools"]:
+        return consequence + "当前无法检索手册。"
+    if remaining == 1:
+        return consequence + "仅剩一次工具机会，若要成稿需现在用search_runbooks检索适用方法。"
+    return consequence + "若要成稿请为search_runbooks保留至少一次工具额度。"
+
+
 class EvidenceGraph(InvestigationGraphV2):
     def _prompt(self, state):
-        # Planning must not require the legacy report's verbatim fact repetition.
-        return super()._prompt(state).replace(
+        instructions, data = super()._prompt(state).split("\nPlanning input: ", 1)
+        payload = json.loads(data)
+        payload["remaining_information"] = planning_status(payload)
+        instructions = instructions.replace(
             "准确复述事实及其来源", "程序展示事实与比较，报告候选引用观测ID", 1)
+        return instructions + "\nPlanning input: " + json.dumps(payload, ensure_ascii=False)
 
 
 class EvidenceWorker(Worker):
