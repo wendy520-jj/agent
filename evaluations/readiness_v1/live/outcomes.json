@@ -1,0 +1,56 @@
+[
+  {
+    "case": "R1",
+    "arm": "dynamic",
+    "failure": null,
+    "path": [
+      "search_runbooks",
+      "query_metric_baseline"
+    ],
+    "seen": [],
+    "calls": 4,
+    "attempts": 1
+  },
+  {
+    "case": "R1",
+    "arm": "fixed",
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "available"
+    ],
+    "calls": 1,
+    "attempts": 1
+  },
+  {
+    "case": "R2",
+    "arm": "fixed",
+    "failure": null,
+    "path": [
+      "query_dependency_metrics",
+      "query_metric_baseline",
+      "search_runbooks"
+    ],
+    "seen": [
+      "tool_failed"
+    ],
+    "calls": 1,
+    "attempts": 1
+  },
+  {
+    "case": "R2",
+    "arm": "dynamic",
+    "failure": null,
+    "path": [
+      "search_runbooks",
+      "query_metric_baseline"
+    ],
+    "seen": [],
+    "calls": 5,
+    "attempts": 2
+  }
+]

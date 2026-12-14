@@ -1,0 +1,48 @@
+{
+  "R1-dynamic": {
+    "calls": 4,
+    "input": 8063,
+    "output": 1326,
+    "peak_cny": "0.026734",
+    "structure": [
+      true
+    ],
+    "coverage": []
+  },
+  "R1-fixed": {
+    "calls": 1,
+    "input": 3211,
+    "output": 859,
+    "peak_cny": "0.013294",
+    "structure": [
+      true
+    ],
+    "coverage": [
+      "available"
+    ]
+  },
+  "R2-fixed": {
+    "calls": 1,
+    "input": 2769,
+    "output": 747,
+    "peak_cny": "0.011514",
+    "structure": [
+      true
+    ],
+    "coverage": [
+      "tool_failed"
+    ]
+  },
+  "R2-dynamic": {
+    "calls": 5,
+    "input": 11988,
+    "output": 2606,
+    "peak_cny": "0.044824",
+    "structure": [
+      false,
+      true
+    ],
+    "coverage": []
+  }
+}
+0.096366

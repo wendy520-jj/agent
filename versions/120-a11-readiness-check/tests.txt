@@ -1,0 +1,2 @@
+pytest tests/test_a11_readiness.py tests/test_a11_independent.py tests/test_evidence_worker.py -q -p no:cacheprovider --tb=short
+27 passed in 7.48s
