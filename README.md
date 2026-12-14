@@ -2,13 +2,15 @@
 
 面向模拟订单服务的故障调查与审批原型。系统把**查到了什么、模型推断了什么、谁批准了动作**分别记录。模型提出候选，审批和模拟执行由本机独立入口控制。所有业务数据均为模拟数据。
 
+[第 124 版工程验收与本机负载实测](versions/124-a12-acceptance/REPORT.md) · [逐例核算及受控恢复验收入口](acceptance_demo.py)
+
 ## 三分钟看项目
 
 在仓库根目录使用 Python 3.11+。已有虚拟环境可直接运行最后一行。演示需要仓库中的手册、评测归档和版本核验脚本。
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -c requirements-dev.lock -e ".[dev]"
 .\.venv\Scripts\python.exe -X utf8 -B -m interview_demo
 ```
 

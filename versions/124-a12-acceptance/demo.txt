@@ -1,0 +1,18 @@
+1. 混合调查 | 临时 SQLite + HTTP Mock + FastAPI 任务详情
+  程序  query_dependency_metrics  no_data  0 条
+  程序  search_runbooks  available  3 条
+  模拟模型  query_metric_baseline  no_data  0 条
+  succeeded / needs_review / approved=false
+  转交 orders service owner / on-call operator
+2. 独立审批恢复夹具 | 另一个临时库，未执行上一步的草稿
+  执行收据 2，模拟效果 1
+  恢复验证 pending -> pending -> pending -> verified -> verified
+  恢复记录 1，事件 resolved
+3. 历史真实回答 | 只读核验，不发送请求
+  模式 / 调用次数 / 输入Token / 输出Token / 估算人民币
+dynamic 9 20051 3932 0.071558
+fixed 2 5980 1606 0.024808
+hybrid 4 10083 2044 0.036518
+  R2 规划原文 告警仅显示错误率0.15、延迟590ms、连接数31，缺少可比基线，不能确认异常幅度或根因。
+  R2 报告原文 数据库连接池压力是待验证候选：告警时 db_connections=31，且错误率与延迟同时偏高，但缺少正常时段对照和连接池配置，不能据此确认根因。
+  复核意见：缺少基线或阈值，不能认定两项指标同时偏高。
