@@ -1,0 +1,9 @@
+Base 86adc43. One development case, same evidence, model and compact rubric as version 111.
+deepseek-flash disabled thinking, JSON, 2048 output, 65536 input upper, 40/45/90s including review.
+One initial plus at most one bound revision, no network retry. Maximum 2 calls, CNY 0.30.
+No automatic credit. Review source support separately from application to a candidate.
+Each linked rule is reviewed as a whole. Check all triggering premises against observations or explicit
+open conditions. An unverified premise may support a conditional check, never an observed fact.
+A limit can constrain a hypothesis but cannot establish its cause. Reject missing essential reasoning
+even if a link disappears. Evaluate handoff separately. No automatic rule splitting or answer rewriting.
+Stop after this single report task. No planning, new tools, batch or causal claims.

@@ -1,0 +1,43 @@
+{
+  "issues": [
+    {
+      "message": "候选原因待验证，但解释对象预设了订单错误率与延迟升高。两者都只有单点，缺少同指标对照。",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1"
+      ],
+      "path": [
+        "conclusions",
+        0,
+        "statement"
+      ],
+      "code": "evidence_conflict"
+    },
+    {
+      "message": "关联的整条规则以错误率升高为触发前提，当前未验证，conditions未明确此项，连接数的参考不能替代错误率对照。",
+      "evidence_ids": [
+        "alert:0",
+        "tool:1:0"
+      ],
+      "path": [
+        "conclusions",
+        0,
+        "basis_ids",
+        0
+      ],
+      "code": "evidence_conflict"
+    },
+    {
+      "message": "所选摘录只到避免仅凭订单延迟归因下游，未覆盖规则最后的时间重合不能证明因果。",
+      "path": [
+        "conclusions",
+        5,
+        "citations",
+        0
+      ],
+      "code": "evidence_conflict"
+    }
+  ],
+  "reviewer": "Codex offline evidence review",
+  "binding_sha256": "08696c3737a812a89b6b9fdab866e010ef5d206b0394c5eb22fabc6b5c67418f"
+}

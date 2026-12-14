@@ -1,0 +1,8 @@
+{
+  "freeze_sha256": "025e95bfbf018a4220898799c4e1e006e643992a4b013820db2363c8b9fd66c4",
+  "approval_sha256": "07e950b305f095200be43c491fee9cb66e3ce1ed3f7f60654aadf1fcc1b79679",
+  "execution_kind": "authorized_real",
+  "started_perf": 858496.2832367,
+  "deadline_perf": 858586.2832367,
+  "deadline_utc": "2026-12-14T10:08:21.766348+00:00"
+}

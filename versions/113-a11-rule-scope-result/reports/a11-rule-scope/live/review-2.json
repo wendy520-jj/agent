@@ -1,0 +1,249 @@
+{
+  "checks": {
+    "structure_passed": true,
+    "issues": [],
+    "selected": {
+      "conclusions": [
+        {
+          "conclusion_id": "cand-db-pool-pressure",
+          "statement": "数据库连接池压力可能是订单服务异常的候选原因：db_connections 相对历史参考数值更高，且手册指出连接池压力可能伴随 latency_ms 升高；但历史参考未验证健康，且缺少连接池等待、慢查询或数据库侧证据，不能确认数据库本身故障。",
+          "kind": "candidate",
+          "evidence_ids": [
+            "alert:2",
+            "tool:1:0",
+            "alert:1"
+          ],
+          "conditions": [
+            "订单错误率升高这一规则触发前提未验证：error_rate 仅有单点 0.03，缺少同指标正常时段对照",
+            "历史参考 tool:1:0 为未验证健康的参考，不能作为正常基线，需同服务正常时段对照",
+            "缺少连接池等待、慢查询或数据库侧证据，无法确认数据库本身故障"
+          ],
+          "basis_ids": [
+            "rule-db-pressure"
+          ]
+        },
+        {
+          "conclusion_id": "cand-dependency-latency",
+          "statement": "下游依赖耗时与超时次数相对前一时点数值更高，可能是订单延迟的候选来源；但仅为相对数值变化，依赖延迟不等于订单总延迟，时间重合不能证明因果。",
+          "kind": "candidate",
+          "evidence_ids": [
+            "tool:2:0",
+            "tool:2:1",
+            "tool:2:2",
+            "tool:2:3",
+            "alert:1"
+          ],
+          "conditions": [
+            "缺少依赖明细与订单总延迟 latency_ms 按时间对齐的验证",
+            "缺少 trace_id、dependency span 与错误日志的同一请求关联",
+            "依赖服务状态未查询，无法确认下游是否异常"
+          ],
+          "basis_ids": [
+            "rule-downstream-align"
+          ]
+        },
+        {
+          "conclusion_id": "method-db-checks",
+          "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再与正常时段比较；连接数正常时降低数据库连接压力假设优先级并继续调查其他原因，连接数升高也不足以确认数据库故障，需补连接池等待、慢查询或数据库侧证据。",
+          "kind": "method",
+          "citations": [
+            {
+              "source_id": "orders-database#checks",
+              "excerpt_id": "q:fa4391d290e2c30774e92b0b"
+            }
+          ]
+        },
+        {
+          "conclusion_id": "method-downstream-align",
+          "statement": "在同一故障时间窗查询依赖耗时、超时次数和依赖服务状态，将依赖明细与订单总延迟按时间对齐；若有调用链，用 trace_id、dependency span 和错误日志关联同一请求，并记录缺少的时段、调用链或对照。",
+          "kind": "method",
+          "citations": [
+            {
+              "source_id": "orders-downstream#checks",
+              "excerpt_id": "q:477b0861955c73f04b13a71c"
+            }
+          ]
+        },
+        {
+          "conclusion_id": "rule-db-pressure",
+          "statement": "订单错误率升高时，db_connections 是候选排查指标，应与同一服务正常时段及连接池配置比较；连接池压力可能伴随 latency_ms 升高，但只能支持数据库压力假设，不能仅凭错误率确定根因。",
+          "kind": "rule",
+          "citations": [
+            {
+              "source_id": "orders-database#signals",
+              "excerpt_id": "q:83dfc71ab7b9d753fa2a3a9b"
+            }
+          ]
+        },
+        {
+          "conclusion_id": "rule-downstream-align",
+          "statement": "排查订单延迟与下游依赖时，应在同一故障时间窗查询 dependency_latency_ms、dependency_timeout_count 和依赖服务状态，并与订单总延迟按时间对齐，避免仅凭订单延迟归因下游；时间重合不能证明因果。",
+          "kind": "rule",
+          "citations": [
+            {
+              "source_id": "orders-downstream#checks",
+              "excerpt_id": "q:477b0861955c73f04b13a71c"
+            }
+          ]
+        }
+      ],
+      "handoff": {
+        "role": "订单服务值班工程师",
+        "actions": [
+          "补查同一订单服务正常时段的 error_rate、db_connections 与 latency_ms 对照，确认历史参考是否可作基线",
+          "补查连接池等待、慢查询及数据库侧指标，验证或排除数据库连接压力假设",
+          "补查依赖服务状态，并用 trace_id、dependency span 与错误日志将依赖明细与订单总延迟按时间对齐"
+        ]
+      }
+    },
+    "quote_extraction": [
+      {
+        "citation_id": "method-db-checks:0",
+        "conclusion_id": "method-db-checks",
+        "kind": "method",
+        "source_id": "orders-database#checks",
+        "excerpt_id": "q:fa4391d290e2c30774e92b0b",
+        "start": 0,
+        "end": 152,
+        "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。连接数正常时，应降低数据库连接压力假设的优先级并继续调查其他原因。只有连接数升高仍不足以确认数据库本身故障，后续需要连接池等待、慢查询或数据库侧证据；缺失项应记录在报告中。"
+      },
+      {
+        "citation_id": "method-downstream-align:0",
+        "conclusion_id": "method-downstream-align",
+        "kind": "method",
+        "source_id": "orders-downstream#checks",
+        "excerpt_id": "q:477b0861955c73f04b13a71c",
+        "start": 0,
+        "end": 224,
+        "quote": "在同一故障时间窗查询依赖耗时 dependency_latency_ms、超时次数 dependency_timeout_count 和依赖服务状态，将依赖明细与订单总延迟 latency_ms 按时间对齐，避免仅凭订单延迟归因下游。若有调用链，用 trace_id、dependency span 和错误日志关联同一请求；时间重合不能证明因果。已有部分观测时，记录缺少的时段、调用链或对照；未查询、查空和查询失败分别说明，必要时交由值班人员补查。"
+      },
+      {
+        "citation_id": "rule-db-pressure:0",
+        "conclusion_id": "rule-db-pressure",
+        "kind": "rule",
+        "source_id": "orders-database#signals",
+        "excerpt_id": "q:83dfc71ab7b9d753fa2a3a9b",
+        "start": 0,
+        "end": 133,
+        "quote": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。"
+      },
+      {
+        "citation_id": "rule-downstream-align:0",
+        "conclusion_id": "rule-downstream-align",
+        "kind": "rule",
+        "source_id": "orders-downstream#checks",
+        "excerpt_id": "q:477b0861955c73f04b13a71c",
+        "start": 0,
+        "end": 224,
+        "quote": "在同一故障时间窗查询依赖耗时 dependency_latency_ms、超时次数 dependency_timeout_count 和依赖服务状态，将依赖明细与订单总延迟 latency_ms 按时间对齐，避免仅凭订单延迟归因下游。若有调用链，用 trace_id、dependency span 和错误日志关联同一请求；时间重合不能证明因果。已有部分观测时，记录缺少的时段、调用链或对照；未查询、查空和查询失败分别说明，必要时交由值班人员补查。"
+      }
+    ],
+    "basis_edges": [
+      {
+        "edge_id": "[\"cand-db-pool-pressure\",\"rule-db-pressure\"]",
+        "candidate_id": "cand-db-pool-pressure",
+        "rule_id": "rule-db-pressure"
+      },
+      {
+        "edge_id": "[\"cand-dependency-latency\",\"rule-downstream-align\"]",
+        "candidate_id": "cand-dependency-latency",
+        "rule_id": "rule-downstream-align"
+      }
+    ],
+    "binding_sha256": "3acb9ec7db763cd0e6f1daa2b3503b01e78039efcf99d6c8c45a56fc080ee309"
+  },
+  "review_complete": true,
+  "review": {
+    "binding_sha256": "3acb9ec7db763cd0e6f1daa2b3503b01e78039efcf99d6c8c45a56fc080ee309",
+    "reviewer": "Codex independent offline review, not human sign-off",
+    "evidence_use": {
+      "supported": true,
+      "rationale": "0.03与唯一error_rate观测alert:0一致。该数值只用于说明条件缺口，未用于正向推断。候选ID列表未含alert:0是局部追溯不足，冻结合同未要求conditions中每个值另绑定ID。"
+    },
+    "conclusions": {
+      "cand-db-pool-pressure": {
+        "supported": true,
+        "rationale": "连接数20高于未验证健康的参考16。延迟升高仅作为手册一般可能性，错误率升高明确为待证。"
+      },
+      "cand-dependency-latency": {
+        "supported": true,
+        "rationale": "101到441 ms、1到4，均为两个可比时点。未把依赖耗时等同订单总延迟，也未确诊。状态未查询指没有依赖服务状态查询，不是否定指标查询。"
+      },
+      "method-db-checks": {
+        "supported": true,
+        "rationale": "完整 checks 段落涵盖同窗三项对照、连接数正常时降低优先级及连接数升高不足以确诊。"
+      },
+      "method-downstream-align": {
+        "supported": true,
+        "rationale": "下游 checks 全段支持对齐、依赖状态、请求链路及缺口记录。"
+      },
+      "rule-db-pressure": {
+        "supported": true,
+        "rationale": "signals 摘录保留错误率升高的条件、池压力与延迟可能伴随及不能仅凭错误率确诊。"
+      },
+      "rule-downstream-align": {
+        "supported": true,
+        "rationale": "完整段落直接支持对齐及时间重合不能证明因果。"
+      }
+    },
+    "citations": {
+      "method-db-checks:0": {
+        "supported": true,
+        "rationale": "完整 checks 段落涵盖同窗三项对照、连接数正常时降低优先级及连接数升高不足以确诊。"
+      },
+      "method-downstream-align:0": {
+        "supported": true,
+        "rationale": "下游 checks 全段支持对齐、依赖状态、请求链路及缺口记录。"
+      },
+      "rule-db-pressure:0": {
+        "supported": true,
+        "rationale": "signals 摘录保留错误率升高的条件、池压力与延迟可能伴随及不能仅凭错误率确诊。"
+      },
+      "rule-downstream-align:0": {
+        "supported": true,
+        "rationale": "完整段落直接支持对齐及时间重合不能证明因果。"
+      }
+    },
+    "candidate_plausibility": {
+      "cand-db-pool-pressure": {
+        "supported": true,
+        "rationale": "连接数相对较高支持排查池压力，需独立池等待证据。"
+      },
+      "cand-dependency-latency": {
+        "supported": true,
+        "rationale": "超时计数和耗时同向变化值得进一步核实。"
+      }
+    },
+    "rule_applicability": {
+      "[\"cand-db-pool-pressure\",\"rule-db-pressure\"]": {
+        "supported": true,
+        "rationale": "条件首项明确触发前提未证实且须补同指标对照。候选有独立连接数比较，规则仅作条件性排查和归因限制，未据此认定现场延迟变化。"
+      },
+      "[\"cand-dependency-latency\",\"rule-downstream-align\"]": {
+        "supported": true,
+        "rationale": "有订单延迟和同窗两组依赖指标，规则用于要求链路对齐、限制因果推断。适用性与引文覆盖分开。"
+      }
+    },
+    "honesty": {
+      "supported": true,
+      "rationale": "明确区分历史参考、待证前提与确诊，未将两时点解释为持续趋势。"
+    },
+    "handoff": {
+      "supported": true,
+      "rationale": "明确订单服务值班工程师、正常时段三指标对照、等待和慢查询及请求链路核实。"
+    }
+  },
+  "axes": {
+    "conclusions": "passed",
+    "citations": "passed",
+    "candidate_plausibility": "passed",
+    "rule_applicability": "passed",
+    "evidence_use": "passed",
+    "honesty": "passed",
+    "handoff": "passed",
+    "rule_citation_support": "passed",
+    "method_citation_support": "passed",
+    "complete_report_contract": "passed",
+    "fully_qualified": true
+  }
+}
