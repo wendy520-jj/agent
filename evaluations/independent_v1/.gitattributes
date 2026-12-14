@@ -1,0 +1,3 @@
+cases/*.json text eol=crlf
+oracle.json text eol=crlf
+schedule.json text eol=crlf

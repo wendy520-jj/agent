@@ -1,0 +1,8 @@
+116 | Offline verification of 5b6ea90
+No live model calls. Mock decisions follow the fixed path in both arms.
+24/24 scripted tasks reached the planned dependency exposure. Semantic review pending.
+Offline pytest tests/test_a11_independent.py tests/test_evidence_worker.py -q -p no:cacheprovider
+17 passed in 6.57s
+Git checkout-index with core.autocrlf=false verified all 14 fixture digests.
+Use Git checkout to reproduce the frozen CRLF inputs. Raw Git blobs are LF.
+Full pytest tests -q -p no:cacheprovider output in regression.log.
