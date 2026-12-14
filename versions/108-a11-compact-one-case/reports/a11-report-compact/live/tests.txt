@@ -1,0 +1,1 @@
+42 passed in 2.23s / exit 0 / python -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_a11_compact_report.py --tb=line (offline)

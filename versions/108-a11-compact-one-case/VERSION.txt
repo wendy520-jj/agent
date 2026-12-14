@@ -1,0 +1,15 @@
+A11 / 108 / frozen ffe1145 / 2026-12-14 / finished, authorization consumed
+One same-evidence simulation report, no planning or tool selection. Both HTTP 200, stop, deepseek-flash.
+No network retry. First draft had no structural issue. Codex independent review supplied four locatable conflicts
+within the original 90 seconds. This is assisted revision, not autonomous recovery or human signoff.
+Raw model and pending-review views unchanged. review-1.json and review-2.json contain separate bound
+review votes and results computed by the unchanged scorer. Both fail. No further generation.
+Both: 7 conclusions, 5/5 excerpts found; 4/5 supported. m2 cites a limitation as a concrete alignment method.
+Draft 1 assumes service trends from single points. Draft 2 corrects c1/c2, but keeps m2 and c2->r2.
+c1->r1 lacks the service error-rate comparison. c1->r3 is acceptable only as a diagnostic limit.
+Even if rule links are read as general cautions, m2 independently prevents acceptance. Handoff passes both times.
+Provider peak rates checked https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ 2026-12-14
+Beijing 17:46. CNY per million cache hit/miss/output 0.04/2/8. Not an invoice.
+1: 0 hit + 3013 miss + 782 output = 3795 tokens, CNY 0.012282
+2: 2944 hit + 1274 miss + 814 output = 5032 tokens, CNY 0.00917776
+Total 8827 tokens. Estimated CNY 0.02145976. No-cache estimate 0.027230. Reserved 0.156542. Cap 0.30.

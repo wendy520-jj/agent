@@ -1,0 +1,55 @@
+{
+  "issues": [
+    {
+      "message": "错误率与总延迟升高被预设为现场前提，两者仅有单点，r1 的触发前提尚未建立。",
+      "evidence_ids": [
+        "alert:0",
+        "alert:1"
+      ],
+      "path": [
+        "conclusions",
+        0,
+        "statement"
+      ],
+      "code": "evidence_conflict"
+    },
+    {
+      "message": "订单总延迟升高缺少同指标对照，依赖的对照不能替代。",
+      "evidence_ids": [
+        "alert:1",
+        "tool:2:2"
+      ],
+      "path": [
+        "conclusions",
+        1,
+        "statement"
+      ],
+      "code": "evidence_conflict"
+    },
+    {
+      "message": "r2 是限制归因的条件，现场已有部分依赖观测，不能以无明细限制正向支持此候选。",
+      "evidence_ids": [
+        "tool:2:2",
+        "tool:2:3"
+      ],
+      "path": [
+        "conclusions",
+        1,
+        "basis_ids",
+        0
+      ],
+      "code": "evidence_conflict"
+    },
+    {
+      "message": "所选摘录只说明单凭总延迟或错误率不能区分原因，未给出所声称的具体查询及对齐方法。",
+      "path": [
+        "conclusions",
+        3,
+        "statement"
+      ],
+      "code": "evidence_conflict"
+    }
+  ],
+  "reviewer": "Codex independent evidence review",
+  "binding_sha256": "932fabb9c090422fc00825f174d824d7262992d45dd5385fc72643243d0611c1"
+}

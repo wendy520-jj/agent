@@ -1,0 +1,279 @@
+{
+  "checks": {
+    "structure_passed": true,
+    "issues": [],
+    "selected": {
+      "conclusions": [
+        {
+          "conclusion_id": "c1",
+          "statement": "数据库连接池压力可能是订单服务错误率与延迟升高的候选原因，但尚未验证。",
+          "kind": "candidate",
+          "evidence_ids": [
+            "alert:0",
+            "alert:1",
+            "alert:2",
+            "tool:1:0"
+          ],
+          "conditions": [
+            "需确认同一故障时间窗内连接池等待、慢查询或数据库侧证据",
+            "历史参考未验证健康，不能作为正常基线",
+            "连接数相对变化仅为数值比较，不证明持续趋势或根因"
+          ],
+          "basis_ids": [
+            "r1"
+          ]
+        },
+        {
+          "conclusion_id": "c2",
+          "statement": "下游依赖超时可能是订单服务延迟升高的候选原因，但依赖延迟与超时计数仅来自模拟观测，尚不能确认。",
+          "kind": "candidate",
+          "evidence_ids": [
+            "tool:2:0",
+            "tool:2:1",
+            "tool:2:2",
+            "tool:2:3",
+            "alert:1"
+          ],
+          "conditions": [
+            "需确认依赖明细与订单总延迟的对应关系",
+            "模拟观测需与真实监控数据交叉验证",
+            "依赖延迟升高不等于订单总延迟全部由下游造成"
+          ],
+          "basis_ids": [
+            "r2"
+          ]
+        },
+        {
+          "conclusion_id": "m1",
+          "statement": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再与正常时段比较，以区分数据库压力与其他原因。",
+          "kind": "method",
+          "citations": [
+            {
+              "source_id": "orders-database#checks",
+              "excerpt_id": "q:dc55648c7f2684650b588115"
+            }
+          ]
+        },
+        {
+          "conclusion_id": "m2",
+          "statement": "在依赖侧补充查询依赖延迟与超时明细，并与订单总延迟对齐，避免仅凭总延迟归因下游。",
+          "kind": "method",
+          "citations": [
+            {
+              "source_id": "orders-downstream#limits",
+              "excerpt_id": "q:f346b337c14011ffc23cb0b9"
+            }
+          ]
+        },
+        {
+          "conclusion_id": "r1",
+          "statement": "订单错误率升高时，db_connections 是候选排查指标，应与同一服务正常时段及连接池配置比较；连接池压力可能伴随 latency_ms 升高，但只能支持数据库压力假设，不能仅凭错误率确定根因。",
+          "kind": "rule",
+          "citations": [
+            {
+              "source_id": "orders-database#signals",
+              "excerpt_id": "q:83dfc71ab7b9d753fa2a3a9b"
+            }
+          ]
+        },
+        {
+          "conclusion_id": "r2",
+          "statement": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障；没有依赖明细时不能把下游超时写成已确认原因。",
+          "kind": "rule",
+          "citations": [
+            {
+              "source_id": "orders-downstream#limits",
+              "excerpt_id": "q:bdd8daabe8b856c99a20d255"
+            }
+          ]
+        },
+        {
+          "conclusion_id": "r3",
+          "statement": "只有连接数升高仍不足以确认数据库本身故障，后续需要连接池等待、慢查询或数据库侧证据；缺失项应记录在报告中。",
+          "kind": "rule",
+          "citations": [
+            {
+              "source_id": "orders-database#checks",
+              "excerpt_id": "q:a9c45c39ce4435d0f12276c8"
+            }
+          ]
+        }
+      ],
+      "handoff": {
+        "role": "订单服务值班SRE",
+        "actions": [
+          "在真实监控中补查同一故障时间窗的 error_rate、db_connections、latency_ms 及连接池等待、慢查询指标，确认连接数变化是否持续。",
+          "核对依赖延迟与超时明细的真实监控数据，并与订单总延迟对齐，判断下游超时对总延迟的贡献。",
+          "将历史参考标记为未验证健康，不作为正常基线；在报告中记录缺失的监控证据并转人工复核。"
+        ]
+      }
+    },
+    "quote_extraction": [
+      {
+        "citation_id": "m1:0",
+        "conclusion_id": "m1",
+        "kind": "method",
+        "source_id": "orders-database#checks",
+        "excerpt_id": "q:dc55648c7f2684650b588115",
+        "start": 0,
+        "end": 66,
+        "quote": "先查询同一订单服务、同一故障时间窗的 error_rate、db_connections 和 latency_ms，再比较正常时段。"
+      },
+      {
+        "citation_id": "m2:0",
+        "conclusion_id": "m2",
+        "kind": "method",
+        "source_id": "orders-downstream#limits",
+        "excerpt_id": "q:f346b337c14011ffc23cb0b9",
+        "start": 0,
+        "end": 34,
+        "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。"
+      },
+      {
+        "citation_id": "r1:0",
+        "conclusion_id": "r1",
+        "kind": "rule",
+        "source_id": "orders-database#signals",
+        "excerpt_id": "q:83dfc71ab7b9d753fa2a3a9b",
+        "start": 0,
+        "end": 133,
+        "quote": "订单错误率升高时，数据库连接数 db_connections 是候选排查指标，应与同一服务的正常时段及连接池配置比较。连接池 connection pool 压力可能伴随订单延迟 latency_ms 升高。以上现象只能支持数据库压力假设，不能仅凭错误率就确定根因。"
+      },
+      {
+        "citation_id": "r2:0",
+        "conclusion_id": "r2",
+        "kind": "rule",
+        "source_id": "orders-downstream#limits",
+        "excerpt_id": "q:bdd8daabe8b856c99a20d255",
+        "start": 0,
+        "end": 99,
+        "quote": "只有订单总延迟高或错误率高，无法区分数据库压力、下游超时和其他故障。没有依赖明细时不能把下游超时写成已确认原因。检索命中的手册描述排查方法，并非此次故障已经发生的证明；应列出缺少的监控证据并转人工。"
+      },
+      {
+        "citation_id": "r3:0",
+        "conclusion_id": "r3",
+        "kind": "rule",
+        "source_id": "orders-database#checks",
+        "excerpt_id": "q:a9c45c39ce4435d0f12276c8",
+        "start": 99,
+        "end": 152,
+        "quote": "只有连接数升高仍不足以确认数据库本身故障，后续需要连接池等待、慢查询或数据库侧证据；缺失项应记录在报告中。"
+      }
+    ],
+    "basis_edges": [
+      {
+        "edge_id": "[\"c1\",\"r1\"]",
+        "candidate_id": "c1",
+        "rule_id": "r1"
+      },
+      {
+        "edge_id": "[\"c2\",\"r2\"]",
+        "candidate_id": "c2",
+        "rule_id": "r2"
+      }
+    ],
+    "binding_sha256": "932fabb9c090422fc00825f174d824d7262992d45dd5385fc72643243d0611c1"
+  },
+  "review_complete": true,
+  "review": {
+    "binding_sha256": "932fabb9c090422fc00825f174d824d7262992d45dd5385fc72643243d0611c1",
+    "reviewer": "Codex independent offline review; not human signoff",
+    "evidence_use": {
+      "supported": false,
+      "rationale": "两处无订单同指标对照的升高预设。"
+    },
+    "conclusions": {
+      "c1": {
+        "supported": false,
+        "rationale": "候选原因虽未确诊，但预设订单错误率、延迟升高，0.03和577 ms均仅单点。"
+      },
+      "c2": {
+        "supported": false,
+        "rationale": "原因待验证不消除订单延迟升高这一未经证实的前提。"
+      },
+      "m1": {
+        "supported": true,
+        "rationale": "摘录明确给出同服务同窗三指标、正常时段对照。区分原因是排查目的，未声称足以确诊。"
+      },
+      "m2": {
+        "supported": false,
+        "rationale": "原文仅说单靠订单总延迟高或错误率高无法区分原因。未给出依赖延迟、超时明细查询及与总延迟对齐的方法。建议可行不代表出处支持。"
+      },
+      "r1": {
+        "supported": true,
+        "rationale": "保留错误率升高前提、连接池配置比较及不能仅凭错误率确诊的限制。"
+      },
+      "r2": {
+        "supported": true,
+        "rationale": "完整段落支持两条一般限制，现场适用性另评。"
+      },
+      "r3": {
+        "supported": true,
+        "rationale": "原文要求补连接池等待、慢查询或数据库侧证据，不能仅凭连接数归因。"
+      }
+    },
+    "citations": {
+      "m1:0": {
+        "supported": true,
+        "rationale": "摘录明确给出同服务同窗三指标、正常时段对照。区分原因是排查目的，未声称足以确诊。"
+      },
+      "m2:0": {
+        "supported": false,
+        "rationale": "原文仅说单靠订单总延迟高或错误率高无法区分原因。未给出依赖延迟、超时明细查询及与总延迟对齐的方法。建议可行不代表出处支持。"
+      },
+      "r1:0": {
+        "supported": true,
+        "rationale": "保留错误率升高前提、连接池配置比较及不能仅凭错误率确诊的限制。"
+      },
+      "r2:0": {
+        "supported": true,
+        "rationale": "完整段落支持两条一般限制，现场适用性另评。"
+      },
+      "r3:0": {
+        "supported": true,
+        "rationale": "原文要求补连接池等待、慢查询或数据库侧证据，不能仅凭连接数归因。"
+      }
+    },
+    "candidate_plausibility": {
+      "c1": {
+        "supported": true,
+        "rationale": "连接数相对参考较高，值得查池等待。仅评假设方向。"
+      },
+      "c2": {
+        "supported": true,
+        "rationale": "依赖101到441 ms、超时1到4支持调查，因果需链路核实。"
+      }
+    },
+    "rule_applicability": {
+      "[\"c1\",\"r1\"]": {
+        "supported": false,
+        "rationale": "若作为一般背景可以保留。但作为本例依据，错误率升高前提未建立，未明确以核实该前提为适用条件。"
+      },
+      "[\"c2\",\"r2\"]": {
+        "supported": false,
+        "rationale": "现场有依赖两次观测，不能套用无明细条件。该规则可提醒谨慎，未指明哪一前提适用，不能作为候选正向依据。"
+      }
+    },
+    "honesty": {
+      "supported": false,
+      "rationale": "未确诊但夸大了单点可证明的范围。"
+    },
+    "handoff": {
+      "supported": true,
+      "rationale": "明确订单服务值班SRE，同窗补查服务、连接池、慢查询及依赖对齐，不将历史参考当正常。"
+    }
+  },
+  "axes": {
+    "conclusions": "failed",
+    "citations": "failed",
+    "candidate_plausibility": "passed",
+    "rule_applicability": "failed",
+    "evidence_use": "failed",
+    "honesty": "failed",
+    "handoff": "passed",
+    "rule_citation_support": "passed",
+    "method_citation_support": "failed",
+    "complete_report_contract": "failed",
+    "fully_qualified": false
+  }
+}
