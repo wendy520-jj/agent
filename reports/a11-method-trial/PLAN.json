@@ -1,0 +1,13 @@
+{
+  "plan_id": "method-evidence-one-report-001",
+  "base": "870d697",
+  "scope": "One report using offline replay catalogue only. No fresh planning or tools. No authorisation included.",
+  "model": "deepseek-flash", "thinking": "disabled", "network_retries": 0,
+  "initial": 1, "max_revisions": 1, "max_calls": 2, "max_cny": "0.30",
+  "input_cap": 65536, "output_cap": 2048, "max_conclusions": 8,
+  "timeouts_seconds": {"attempt": 40, "manager": 45, "total_including_review": 90},
+  "price_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "checked": "2026-12-14", "peak_miss_output_cny_per_million": [2, 8],
+  "initial_upper": 28884, "initial_reservation": "0.074152", "two_cap_reservation": "0.294912",
+  "acceptance": "Unchanged compact scorer. Review each claim, evidence use, source support, candidate plausibility, rule applicability, honesty and handoff independently. No automatic semantic credit or dynamic follow-up."
+}
