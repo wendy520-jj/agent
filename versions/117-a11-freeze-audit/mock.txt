@@ -1,0 +1,25 @@
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['available'], 'calls': 5, 'attempts': 1, 'case': 'I01', 'arm': 'dynamic', 'seconds': 0.207}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['available'], 'calls': 1, 'attempts': 1, 'case': 'I01', 'arm': 'fixed', 'seconds': 0.063}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['available'], 'calls': 1, 'attempts': 1, 'case': 'I02', 'arm': 'fixed', 'seconds': 0.064}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['available'], 'calls': 5, 'attempts': 1, 'case': 'I02', 'arm': 'dynamic', 'seconds': 0.203}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['available'], 'calls': 5, 'attempts': 1, 'case': 'I03', 'arm': 'dynamic', 'seconds': 0.196}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['available'], 'calls': 1, 'attempts': 1, 'case': 'I03', 'arm': 'fixed', 'seconds': 0.06}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['no_data'], 'calls': 1, 'attempts': 1, 'case': 'I04', 'arm': 'fixed', 'seconds': 0.061}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['no_data'], 'calls': 5, 'attempts': 1, 'case': 'I04', 'arm': 'dynamic', 'seconds': 0.196}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['no_data'], 'calls': 5, 'attempts': 1, 'case': 'I05', 'arm': 'dynamic', 'seconds': 0.194}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['no_data'], 'calls': 1, 'attempts': 1, 'case': 'I05', 'arm': 'fixed', 'seconds': 0.059}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['no_data'], 'calls': 1, 'attempts': 1, 'case': 'I06', 'arm': 'fixed', 'seconds': 0.059}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['no_data'], 'calls': 5, 'attempts': 1, 'case': 'I06', 'arm': 'dynamic', 'seconds': 0.201}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['partial'], 'calls': 5, 'attempts': 1, 'case': 'I07', 'arm': 'dynamic', 'seconds': 0.197}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['partial'], 'calls': 1, 'attempts': 1, 'case': 'I07', 'arm': 'fixed', 'seconds': 0.06}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['partial'], 'calls': 1, 'attempts': 1, 'case': 'I08', 'arm': 'fixed', 'seconds': 0.063}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['partial'], 'calls': 5, 'attempts': 1, 'case': 'I08', 'arm': 'dynamic', 'seconds': 0.196}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['partial'], 'calls': 5, 'attempts': 1, 'case': 'I09', 'arm': 'dynamic', 'seconds': 0.199}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['partial'], 'calls': 1, 'attempts': 1, 'case': 'I09', 'arm': 'fixed', 'seconds': 0.089}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['tool_failed'], 'calls': 1, 'attempts': 1, 'case': 'I10', 'arm': 'fixed', 'seconds': 0.061}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['tool_failed'], 'calls': 5, 'attempts': 1, 'case': 'I10', 'arm': 'dynamic', 'seconds': 0.195}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['tool_failed'], 'calls': 5, 'attempts': 1, 'case': 'I11', 'arm': 'dynamic', 'seconds': 0.192}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['tool_failed'], 'calls': 1, 'attempts': 1, 'case': 'I11', 'arm': 'fixed', 'seconds': 0.06}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['tool_failed'], 'calls': 1, 'attempts': 1, 'case': 'I12', 'arm': 'fixed', 'seconds': 0.066}
+{'failure': None, 'path': ['query_dependency_metrics', 'query_metric_baseline', 'search_runbooks'], 'seen': ['tool_failed'], 'calls': 5, 'attempts': 1, 'case': 'I12', 'arm': 'dynamic', 'seconds': 0.199}
+544233f113ecf873e2f5ceb1e40bcb5bbbd925ccea6c2ffdcccf754e5ad2fa27

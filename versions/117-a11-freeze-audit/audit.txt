@@ -1,0 +1,1 @@
+PermissionError: Unexpected batch before creation of live/ or transport. 0 calls. Old aggregate lacks file-level hashes; exact source of mismatch unknown. Reproduce with git cat-file on 5b6ea90, normalize CRLF to LF, hash paths per run.fingerprint. All 85 entries agree. No changes to runner, cases, prompts, scoring or limits.
