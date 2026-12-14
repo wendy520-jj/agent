@@ -1,0 +1,68 @@
+{
+  "mode": "offline_http_mock",
+  "task_status": "succeeded",
+  "trace_only_search": [
+    "orders 延迟升高 error_rate 数据库连接 排查方法"
+  ],
+  "report_contains_search": false,
+  "observed": [
+    {
+      "evidence_id": "alert:0",
+      "kind": "measurement",
+      "metric": "error_rate",
+      "value": 0.2,
+      "unit": "ratio",
+      "observed_at": "2026-01-01T00:00:01Z"
+    }
+  ],
+  "comparisons": [],
+  "query_states": [
+    {
+      "tool": "query_dependency_metrics",
+      "queried": true,
+      "attempts": [
+        {
+          "query_id": "result:1",
+          "availability": "no_data",
+          "error_code": null,
+          "item_count": 0,
+          "parameters": {
+            "service": "orders",
+            "start": "2025-12-31T23:55:01Z",
+            "end": "2026-01-01T00:00:01Z",
+            "limit": 100
+          }
+        }
+      ]
+    },
+    {
+      "tool": "query_metric_baseline",
+      "queried": false,
+      "attempts": []
+    },
+    {
+      "tool": "query_metrics",
+      "queried": false,
+      "attempts": []
+    },
+    {
+      "tool": "search_runbooks",
+      "queried": true,
+      "attempts": [
+        {
+          "query_id": "result:0",
+          "availability": "available",
+          "error_code": null,
+          "item_count": 3,
+          "parameters": {
+            "service": "orders",
+            "top_k": 3
+          }
+        }
+      ]
+    }
+  ],
+  "recipient": "orders service owner / on-call operator",
+  "review": "needs_review",
+  "approved": false
+}

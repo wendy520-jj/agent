@@ -1,0 +1,7 @@
+Version 114 / base 6b2844e / opt-in SQLite Worker with compact evidence-only report input
+First full suite during integration: 17 failed, 1058 passed, 6 errors. All 23 failures/errors were Freeze membership changed.
+The v3 manifest checks all Python paths under app. Moved new files into aiops_evidence. Original frozen files unchanged.
+Final: python -X utf8 -B -m pytest -q -p no:cacheprovider --tb=short tests
+1086 passed in 112.27s, exit 0. HTTP Mock only. No API cost. No database migration.
+Demo: python -X utf8 -B -m aiops_evidence (exit 0). Task read via HTTP 200.
+Source checkout only. See aiops_evidence/README.md. The default Worker and approval system are unchanged.
