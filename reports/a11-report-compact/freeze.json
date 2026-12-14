@@ -5,8 +5,8 @@
   "hash_mode": "sha256 CRLF normalized to LF; raw/grade history hashes are byte exact",
   "files": {
     "reports/a11-report-compact/report.py": "b632971976925bef54232a4e59986cc6b2152d3d5397de63e1ceaa755151b48d",
-    "reports/a11-report-compact/session.py": "6cc1fa776fd00df19da02241df231f5eaf45fb6eb7305e5874f1829b453b8959",
-    "reports/a11-report-compact/run.py": "6326469413ddf39165642a0413d88d80f3537382ec8b1c0469dc8ad79c858b18",
+    "reports/a11-report-compact/session.py": "2d19ee84072f7b8a9c531db2c9a860a7ea66c204fe9a874759e0017ea7a8b94c",
+    "reports/a11-report-compact/run.py": "bf6e25bd817d0dec913f5d4d9f7cca2624023794770fc47da2f33e4d298e7c5d",
     "reports/a11-report-compact/offline.py": "39b93b080b6f93fbc0060902db7377822b5957c9a37dfe309e013983800fc55e",
     "reports/a11-report-compact/freeze.py": "467842a95bfe196dcd6c14a3629ed000092d93b1540302756bdb0f752052c9f6",
     "reports/a11-report-compact/catalogue.json": "23e0c703a7b1841819ff8fdae31262a61938ab8e95301a740d366455d14d9d6e",
@@ -14,7 +14,7 @@
     "reports/a11-report-compact/PLAN.json": "c983b9aa61141cd6a65d40c94241155978d28cfff88c601dff327b6dc3c5b5aa",
     "reports/a11-report-compact/price-check.json": "f9e2b92554dc4e118f9ab7cf65ac22d8ab6424477e235ba0130e7b9f5be73f11",
     "reports/a11-report-compact/DESIGN.txt": "32b84df21cdc756d86b657716e57ab4e3f02fdb1be9596a0dc02d3a4fad3c710",
-    "tests/test_a11_compact_report.py": "8a8f7097c54260c038b344bbe352aec8077324cc8724fef3ef2b3a8fa58f6642"
+    "tests/test_a11_compact_report.py": "16d8f71a53359c764fa4c02177b5dba5805b424adabcd6dbe5d96d2562f969c4"
   },
   "historical_raw_hashes": {
     "reports/a11-v3-launch/batch/config.json": "593942ccc78c64df712daa2ae246e7acb43db8db7ceea0383b0da6a38606b704",

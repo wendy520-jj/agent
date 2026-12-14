@@ -1,0 +1,6 @@
+........................................................................ [ 57%]
+.....................................................                    [100%]
+125 passed, 1 deselected in 3.42s
+
+exit_code=0
+Only1old preauthorization-only prepare check excluded; frozen originals unchanged. All HTTP responses are retained or Mock, no real calls.

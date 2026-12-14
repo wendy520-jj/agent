@@ -382,3 +382,44 @@ def test_changed_server_evidence_stops_before_generation():
     cat["comparison_options"] = []
     with pytest.raises(ValueError, match="Server evidence"):
         asyncio.run(s.run(None, cat, AliasRunbookRetriever.from_directory()))
+
+@pytest.mark.parametrize("path", [
+    ["conclusions", -1, "statement"], ["conclusions", False, "statement"],
+    ["conclusions", 0, "statement", 0], ["handoff", "role", -1],
+])
+def test_feedback_requires_real_json_path(path):
+    body, cat = o.authored_layout()
+    text = raw(body)
+    with pytest.raises(ValueError):
+        s.reviewed_conflicts(text, cat, feedback(text, cat, path))
+
+
+@pytest.mark.parametrize("file", ["global-budget.json", "session.json", "budget.json", "answer-1.txt", "task.json"])
+def test_resume_rejects_drift_before_any_second_send(setup, file):
+    approval, output = setup
+    body, cat = o.authored_layout()
+    text = raw(body)
+    calls = []
+    def reply(req):
+        calls.append(req)
+        return response(text)
+    options = dict(output=output, config_loader=o.config, inner_factory=lambda: httpx.MockTransport(reply))
+    asyncio.run(m.execute(approval, **options))
+    path = output / file
+    if file == "answer-1.txt":
+        path.write_text("replaced", encoding="utf-8")
+    else:
+        data = m.load(path)
+        if file == "session.json":
+            data["attempts"][0]["assessment"]["checks"]["issues"].append(r.issue([], "bogus", "unexpected"))
+        elif file == "task.json":
+            data["deadline_perf"] += 500
+        else:
+            data["reserved_cny"] = "0"
+        m.save(path, data)
+    fpath = output / "feedback.json"
+    m.save(fpath, feedback(text, cat))
+    with pytest.raises(PermissionError):
+        asyncio.run(m.execute(approval, feedback_path=fpath, **options))
+    assert len(calls) == 1
+    assert not (m.ROOT / "revision.claim").exists()

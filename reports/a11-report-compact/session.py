@@ -30,24 +30,31 @@ class ReportManager(BudgetedManagerV2):
 
 
 def reviewed_conflicts(raw, catalogue, feedback):
-    if not feedback:
+    if feedback is None:
         return []
-    if (feedback.get("binding_sha256") != report.binding(raw, catalogue)
+    if (not isinstance(feedback, dict) or not isinstance(feedback.get("issues"), list)
+            or not feedback["issues"] or feedback.get("binding_sha256") != report.binding(raw, catalogue)
             or not isinstance(feedback.get("reviewer"), str) or not feedback["reviewer"].strip()):
         raise ValueError("Evidence feedback must bind this exact answer and catalogue")
     body = load_object(raw)
     allowed = {f["evidence_id"] for f in catalogue["facts"]}
     result = []
     for entry in feedback.get("issues", []):
-        if entry.get("code") != "evidence_conflict" or not entry.get("path") or not isinstance(entry.get("message"), str) or not entry["message"].strip():
+        if (not isinstance(entry, dict) or entry.get("code") != "evidence_conflict"
+                or not isinstance(entry.get("path"), list) or not entry["path"]
+                or not isinstance(entry.get("message"), str) or not entry["message"].strip()):
             raise ValueError("Trusted feedback must identify a locatable evidence conflict")
         node = body
         try:
             for key in entry["path"]:
+                if not ((isinstance(node, dict) and isinstance(key, str))
+                        or (isinstance(node, list) and type(key) is int and key >= 0)):
+                    raise ValueError("Invalid JSON path segment")
                 node = node[key]
         except (KeyError, IndexError, TypeError):
             raise ValueError("Feedback path does not exist in original answer") from None
-        if set(entry.get("evidence_ids", [])) - allowed:
+        ids = entry.get("evidence_ids", [])
+        if not isinstance(ids, list) or any(not isinstance(i, str) or i not in allowed for i in ids):
             raise ValueError("Feedback contains nonexistent evidence IDs")
         result.append(report.issue(entry["path"], entry["code"], entry["message"], entry.get("evidence_ids"), "trusted_review"))
     return result

@@ -49,7 +49,7 @@ def verify_freeze():
 
 def verify_approval(path):
     frozen = verify_freeze()
-    a = load(path)
+    a = session.load_object(path.read_text(encoding="utf-8"))
     if not (a.get("approved") is True and a.get("plan_id") == PLAN_ID
             and a.get("freeze_sha256") == frozen and a.get("max_calls") == 2
             and a.get("max_cny") == "0.30" and a.get("network_retries") == 0):
@@ -71,13 +71,23 @@ class RecordingTransport(rec.RecordingTransportV2):
         return await super().handle_async_request(request)
 
 
+def resume_snapshot(output):
+    # Local drift detection, not authentication against a privileged editor.
+    names = ("task.json", "session.json", "global-budget.json", "budget.json",
+             "requests/paid-calls.json", "answer-1.txt", "config.json")
+    return {name: parent.parent.sha(output / name) for name in names}
+
+
 async def _execute(approval_path, *, feedback_path=None, output=None, config_loader=parent.parent.load_config, inner_factory=None):
     frozen = verify_approval(approval_path)
     output = output if output is not None else ROOT / "live"
     kind = "offline_mock_not_model_score" if inner_factory else "authorized_real"
     continuing = feedback_path is not None
-    feedback = load(feedback_path) if continuing else None
+    feedback = session.load_object(feedback_path.read_text(encoding="utf-8")) if continuing else None
+    seal = ROOT / "initial.claim"
     if continuing:
+        if not seal.is_file() or load(seal) != resume_snapshot(output):
+            raise PermissionError("Initial report or budget changed; cannot resume")
         meta, state, ledger = load(output / "task.json"), load(output / "session.json"), load(output / "global-budget.json")
         if (meta["freeze_sha256"] != frozen or meta["approval_sha256"] != parent.parent.sha(approval_path)
                 or meta["execution_kind"] != kind or ledger.get("stop_reason") or state["revision_used"]
@@ -117,7 +127,12 @@ async def _execute(approval_path, *, feedback_path=None, output=None, config_loa
     if continuing:
         transport.calls = load(folder / "paid-calls.json")
         transport.reserved = Decimal(ledger["reserved_cny"])
-    save(output / "config.json", config.model_dump(mode="json", exclude={"api_key"}))
+    public_config = config.model_dump(mode="json", exclude={"api_key"})
+    if continuing:
+        if load(output / "config.json") != public_config:
+            raise PermissionError("Cannot change provider settings during revision")
+    else:
+        save(output / "config.json", public_config)
     def checkpoint(value):
         save(output / "session.json", value)
         save(output / "budget.json", asdict(budget))
@@ -152,6 +167,9 @@ async def _execute(approval_path, *, feedback_path=None, output=None, config_loa
     last = state["attempts"][-1]
     view = report.user_view(last["raw_output"], load(ROOT / "catalogue.json"), AliasRunbookRetriever.from_directory()) if last["assessment"] else None
     save(output / "user-view.json", view)
+    if not continuing and state["status"] == "awaiting_independent_review":
+        with seal.open("x", encoding="utf-8") as handle:
+            json.dump(resume_snapshot(output), handle)
     return {"status": state["status"], "calls": ledger["calls"], "revision_used": state["revision_used"],
         "model_quality_score": None, "no_dynamic_stage": True}
 

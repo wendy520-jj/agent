@@ -1,0 +1,13 @@
+Version 107 / 2026-12-14 / base c0390de
+Freeze 88f0c102fdadcb4c69581f8819b02d2ec6b9cfb398ede3bad3109af22f110376
+Replaces version 106 readiness digest only. No authorization or live call.
+Before manual revision, compare the initial file hashes, original response, approval,
+provider settings, remaining time and budget. Local hashes detect file drift, not
+a malicious editor able to rewrite both the record and its seal. Keep initial.claim.
+Reject negative/boolean indexes and scalar traversal in feedback. Never infer semantic support.
+42 compact tests passed. First full run: 1053 passed, 6 failed, 1 warning.
+Five frozen preparation tests now use temporary pre-authorization inputs while checking
+the original frozen sources. Live artifacts are unchanged. One overwrite check passed
+after holding reports stable. Windows smoke child encoding matches the test runner.
+Final: python -X utf8 -B -m pytest -q -p no:cacheprovider tests --tb=line
+1059 passed, no exclusions. See tests-107.txt. Price record dated Dec 8; recheck before live use.
